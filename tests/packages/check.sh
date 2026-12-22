@@ -32,7 +32,12 @@ not() { ! "$@"; }
 same() { [ "$1" = "$2" ] || { echo "expected: $1"; echo "found:    $2"; return 1; }; }
 # Nothing in the error output: PHP starts with a warning, and an answer of
 # success, when a module does not load.
-silent() { local errors; errors="$("$@" 2>&1 > /dev/null)" && [ -z "$errors" ] || { echo "$errors"; return 1; }; }
+silent() {
+    local errors code=0
+    errors="$("$@" 2>&1 > /dev/null)" || code=$?
+    echo "$errors"
+    [ "$code" -eq 0 ] && [ -z "$errors" ]
+}
 modules() { "$1" -m 2> /dev/null | tr '[:upper:]' '[:lower:]'; }
 has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
