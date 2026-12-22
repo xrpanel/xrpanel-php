@@ -37,11 +37,49 @@ stage() {
     stages+=("| $name | $result | $((SECONDS - start)) s |")
 }
 
-platform=linux/amd64
-docker pull -q "$image"
-digest="$(docker image inspect --format '{{join .RepoDigests " "}}' "$image")"
+describe() { docker image inspect --format '{{join .RepoDigests " "}}' "$1"; }
 
-stage "Build and pack" "$image" build.sh
+# The variant of the system for the oldest processors. AlmaLinux 9 runs on
+# x86-64-v2 as it is; AlmaLinux 10 has a second build of the system for it.
+# It also has to be the one that compiles: the ordinary AlmaLinux 10 marks
+# everything linked on it as needing x86-64-v3, whatever the compiler flags.
+find_oldest() {
+    oldest="$image"
+    oldest_platform=linux/amd64
+    if [ "$el" = 9 ]; then return; fi
+    oldest=
+    oldest_platform=linux/amd64/v2
+    local candidate arch
+    for candidate in docker.io/almalinux/10-base:10 quay.io/almalinuxorg/10-base:10 docker.io/library/almalinux:10; do
+        docker pull -q --platform "$oldest_platform" "$candidate" || continue
+        arch="$(docker run --rm --platform "$oldest_platform" "$candidate" rpm -q --qf '%{ARCH}' glibc || true)"
+        echo "$candidate: $arch"
+        if [ "$arch" = x86_64_v2 ]; then
+            # A name of its own: pulling the ordinary image again would take
+            # the tag away from this one.
+            docker tag "$candidate" gate-oldest
+            oldest=gate-oldest
+            oldest_digest="$(describe "$candidate")"
+            return
+        fi
+    done
+}
+oldest_digest="the same"
+find_oldest
+if [ -z "$oldest" ]; then
+    echo "no x86-64-v2 image of AlmaLinux $el was found" >&2
+    exit 1
+fi
+
+platform=linux/amd64
+docker pull -q --platform "$platform" "$image"
+digest="$(describe "$image")"
+
+# Built on the oldest variant; everything else runs on the ordinary system,
+# which is what the servers have.
+platform="$oldest_platform"
+stage "Build and pack" "$oldest" build.sh
+platform=linux/amd64
 if [ -d "$out/rpm-r1" ]; then
     stage "Clean install, rpmbuild" "$image" install-check.sh rpm-r1
     stage "Clean install, nFPM" "$image" install-check.sh nfpm
@@ -51,37 +89,18 @@ if [ -d "$out/rpm-r1" ]; then
 fi
 stage "Libraries" "$image" libraries.sh
 stage "SELinux labels" "$image" selinux.sh
-
-# The oldest processor. AlmaLinux 9 runs on v2 as it is; 10 has a variant.
 if [ -d "$out/rpm-r1" ] && [ -n "$qemu" ]; then
-    old="$image"
-    if [ "$el" = 10 ]; then
-        old=
-        platform=linux/amd64/v2
-        for candidate in docker.io/library/almalinux:10 docker.io/almalinux/10-base:10 quay.io/almalinuxorg/10-base:10; do
-            docker pull -q --platform "$platform" "$candidate" || continue
-            arch="$(docker run --rm --platform "$platform" "$candidate" rpm -q --qf '%{ARCH}' glibc || true)"
-            echo "$candidate: $arch"
-            if [ "$arch" = x86_64_v2 ]; then
-                old="$candidate"
-                break
-            fi
-        done
-    fi
-    if [ -n "$old" ]; then
-        stage "Oldest processor" "$old" cpu.sh "" -v "$qemu:/qemu:ro"
-    else
-        stages+=("| Oldest processor | **not measured**: no v2 image found | |")
-        failed=1
-    fi
+    platform="$oldest_platform"
+    stage "Oldest processor" "$oldest" cpu.sh "" -v "$qemu:/qemu:ro"
 else
-    stages+=("| Oldest processor | not measured | |")
+    stages+=("| Oldest processor | **not measured** | |")
+    failed=1
 fi
 
 {
     echo "# Gate, AlmaLinux $el"
     echo
-    echo "Image: \`$digest\`. Commit: \`$(git -C "$root" rev-parse --short HEAD 2> /dev/null || echo none)\`. Runner: $(nproc) processors, $(awk '/MemTotal/ {printf "%.0f GiB", $2 / 1048576}' /proc/meminfo)."
+    echo "Image: \`$digest\`. Built on: \`$oldest_digest\`. Commit: \`$(git -C "$root" rev-parse --short HEAD 2> /dev/null || echo none)\`. Runner: $(nproc) processors, $(awk '/MemTotal/ {printf "%.0f GiB", $2 / 1048576}' /proc/meminfo)."
     echo
     echo "| Stage | Result | Time |"
     echo "| --- | --- | --- |"

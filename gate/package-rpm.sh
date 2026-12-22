@@ -97,7 +97,9 @@ EOF
 } > "$spec"
 cp "$spec" "$LOG/"
 
-rpmbuild -bb --define "_topdir $top" "$spec" > "$LOG/rpmbuild-$release.log" 2>&1 || {
+# On the v2 variant of AlmaLinux 10 the default is x86_64_v2, which the
+# ordinary system does not install.
+rpmbuild -bb --target x86_64 --define "_topdir $top" "$spec" > "$LOG/rpmbuild-$release.log" 2>&1 || {
     tail -30 "$LOG/rpmbuild-$release.log"
     exit 1
 }

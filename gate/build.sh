@@ -224,6 +224,8 @@ report() {
     echo
     echo "Modules that were not built: $(paste -sd' ' "$WORK/not-built" | grep . || echo none)."
     echo
+    echo "Processor the programs ask for: $(readelf -n "$STAGE$PREFIX/bin/php" | sed -n 's/.*x86 ISA needed: //p' | grep . || echo unmarked)."
+    echo
     echo "PHP API: \`$API\`. Signature of the PHP source:"
     echo
     echo '```'
