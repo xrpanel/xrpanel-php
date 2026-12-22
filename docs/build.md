@@ -70,8 +70,35 @@ Two things are checked in the image, already without network:
 The base is pinned, and the packages on top are the newest ones on the day of
 the build. The list of what was installed is in `out/images/<system>.packages`.
 
+## The packages
+
+```bash
+make source PHP=8.4
+make image SYSTEM=almalinux-10
+make packages PHP=8.4 SYSTEM=almalinux-10
+make test-packages PHP=8.4 SYSTEM=almalinux-10
+```
+
+`make packages` checks the source again, writes the file `rpmbuild` reads, and
+compiles in the build image without network. That file comes from the recipes
+and can be read before:
+
+```bash
+cargo run --locked -- spec 8.4 almalinux-10
+```
+
+The build stops by itself when:
+
+- the API number of the source is not the one in the recipe;
+- PHP shows a module that is not in the recipe, or lacks one that is;
+- the FPM has `pcntl`;
+- a file was installed that no package takes.
+
+What goes in the packages, and how they are tested, is in
+[packages.md](packages.md).
+
 ## In the CI
 
-The `build` workflow makes the images and checks the sources when a recipe, the
-tool or a script changes. Its logs are in the branch `ci-reports`, rewritten by
+The `build` workflow does all of the above, for each system, when a recipe, the
+tool, a script or a test changes. Its logs are in the branch `ci-reports`, rewritten by
 every run.

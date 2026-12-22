@@ -58,6 +58,22 @@ impl Layout {
         format!("{}/lib/modules", self.prefix())
     }
 
+    /// The options of `configure` that put everything in its place.
+    #[must_use]
+    pub fn options(&self, libdir: &str) -> Vec<String> {
+        let prefix = self.prefix();
+        vec![
+            format!("--prefix={prefix}"),
+            format!("--sysconfdir={prefix}/etc"),
+            format!("--datadir={prefix}/share"),
+            format!("--mandir={prefix}/share/man"),
+            "--localstatedir=/var".to_owned(),
+            format!("--with-libdir={libdir}"),
+            format!("--with-config-file-path={prefix}/etc"),
+            format!("--with-config-file-scan-dir={}", self.ini_directory()),
+        ]
+    }
+
     /// `xr-php84`: the FPM, the command line and the base.
     #[must_use]
     pub fn base_package(&self) -> String {

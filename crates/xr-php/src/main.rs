@@ -5,8 +5,9 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
+use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
-use xr_php::{Catalogue, Problem, containerfile, packages, rules};
+use xr_php::{Catalogue, Problem, containerfile, packages, rules, spec};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -27,6 +28,13 @@ enum Command {
     List,
     /// Writes the file that makes the build image of a system.
     Containerfile {
+        /// The system, `almalinux-10`.
+        system: String,
+    },
+    /// Writes the file `rpmbuild` reads to make the packages.
+    Spec {
+        /// The PHP line, `8.4`.
+        php: String,
         /// The system, `almalinux-10`.
         system: String,
     },
@@ -72,23 +80,36 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
         Command::Check => Ok(summary(catalogue)),
         Command::List => Ok(list(catalogue)),
         Command::Containerfile { system } => {
-            let system = catalogue
-                .systems
-                .get(system)
-                .ok_or_else(|| format!("there is no recipe for the system {system}"))?;
+            let system = find_system(catalogue, system)?;
             containerfile::containerfile(catalogue, system)
                 .ok_or_else(|| format!("nothing knows how to prepare {}", system.family))
         }
+        Command::Spec { php, system } => Ok(spec::spec(
+            catalogue,
+            find_version(catalogue, php)?,
+            find_system(catalogue, system)?,
+        )),
         Command::Source { php, into, from } => {
-            let version = catalogue
-                .versions
-                .get(php)
-                .ok_or_else(|| format!("there is no recipe for PHP {php}"))?;
+            let version = find_version(catalogue, php)?;
             let origin = from.clone().map_or(Origin::Network, Origin::Directory);
             let checked = source::obtain(catalogue, version, &origin, into)?;
             Ok(sources(&checked))
         }
     }
+}
+
+fn find_version<'a>(catalogue: &'a Catalogue, php: &str) -> Result<&'a Version, String> {
+    catalogue
+        .versions
+        .get(php)
+        .ok_or_else(|| format!("there is no recipe for PHP {php}"))
+}
+
+fn find_system<'a>(catalogue: &'a Catalogue, id: &str) -> Result<&'a System, String> {
+    catalogue
+        .systems
+        .get(id)
+        .ok_or_else(|| format!("there is no recipe for the system {id}"))
 }
 
 fn sources(checked: &[Checked]) -> String {

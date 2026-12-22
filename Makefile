@@ -1,4 +1,4 @@
-.PHONY: help test lint fmt guard recipes list source image
+.PHONY: help test lint fmt guard recipes list source image packages test-packages
 
 # What the targets below work on, unless told otherwise.
 PHP ?= 8.4
@@ -11,7 +11,11 @@ help:
 	@echo "make list      list the packages the recipes make"
 	@echo "make guard     look for keys, addresses and private names"
 	@echo "make source    bring the source of PHP=$(PHP) and check it"
-	@echo "make image     make the build image of SYSTEM=$(SYSTEM) (Docker, x86_64)"
+	@echo
+	@echo "With Docker, on x86_64:"
+	@echo "make image          make the build image of SYSTEM=$(SYSTEM)"
+	@echo "make packages       make the packages of PHP=$(PHP) for SYSTEM=$(SYSTEM)"
+	@echo "make test-packages  test them in clean containers"
 
 test: guard
 	@bash tests/guard-test.sh
@@ -41,3 +45,9 @@ source:
 
 image:
 	@bash scripts/build-image.sh $(SYSTEM)
+
+packages:
+	@bash scripts/build-packages.sh $(PHP) $(SYSTEM)
+
+test-packages:
+	@bash scripts/test-packages.sh $(PHP) $(SYSTEM)

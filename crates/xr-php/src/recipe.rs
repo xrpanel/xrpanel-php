@@ -15,6 +15,11 @@ pub struct Base {
     pub modules: Vec<String>,
     /// The modules only the command line has.
     pub cli_only: Vec<String>,
+    /// Settings of `php.ini` that are not the ones PHP recommends for
+    /// production.
+    pub ini: BTreeMap<String, String>,
+    /// What `devel` needs to compile an extension, for each system family.
+    pub devel: BTreeMap<String, Vec<String>>,
     /// The compiler and the programs every build uses, for each system family.
     pub tools: BTreeMap<String, Vec<String>>,
     /// What has to be installed to compile it, for each system family.
@@ -40,6 +45,10 @@ pub struct Version {
     pub signed_by: Vec<String>,
     /// The API number of the extensions.
     pub api: String,
+    /// The licenses of the code in the source, as an SPDX expression.
+    pub license: String,
+    /// The modules that are PHP itself: nothing turns them on or off.
+    pub always: Vec<String>,
     /// The last day of bug fixes, `2026-12-31`.
     pub active_until: String,
     /// The last day of security fixes.

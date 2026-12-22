@@ -94,6 +94,8 @@ fn check_base(file: &mut InFile<'_>, base: &Base, families: &BTreeSet<&str>) {
     check_options(file, &base.configure);
     check_build(file, "tools", &base.tools, families);
     check_build(file, "build", &base.build, families);
+    check_build(file, "devel", &base.devel, families);
+    check_ini(file, &base.ini);
     file.require(!base.modules.is_empty(), || "modules is empty".to_owned());
     for module in &base.modules {
         check_module_name(file, module);
@@ -144,6 +146,22 @@ fn check_version(file: &mut InFile<'_>, stem: &str, version: &Version, catalogue
     file.require(is_digits(&version.api, 8), || {
         format!("api {:?} is not a date", version.api)
     });
+
+    file.require(is_license(&version.license), || {
+        "license is not an SPDX expression".to_owned()
+    });
+    file.require(!version.always.is_empty(), || "always is empty".to_owned());
+    for module in &version.always {
+        check_module_name(file, module);
+        let elsewhere = catalogue
+            .base
+            .modules
+            .iter()
+            .chain(&catalogue.base.cli_only);
+        file.require(!elsewhere.into_iter().any(|other| other == module), || {
+            format!("module {module} is in always and in base.toml")
+        });
+    }
 
     file.require(!version.signed_by.is_empty(), || {
         "signed_by is empty".to_owned()
@@ -273,8 +291,8 @@ fn check_library(file: &mut InFile<'_>, stem: &str, library: &Library, catalogue
     });
     check_sha256(file, &library.sha256);
     file.require(library.release >= 1, || "release starts at 1".to_owned());
-    file.require(!library.license.trim().is_empty(), || {
-        "license is empty".to_owned()
+    file.require(is_license(&library.license), || {
+        "license is not an SPDX expression".to_owned()
     });
     let used = catalogue
         .extensions
@@ -413,6 +431,26 @@ fn check_build(
     }
 }
 
+/// The settings end up in a file and in a command that changes it.
+fn check_ini(file: &mut InFile<'_>, ini: &BTreeMap<String, String>) {
+    let small = |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit() || b"_.".contains(&b);
+    for (setting, value) in ini {
+        let good = setting.starts_with(|c: char| c.is_ascii_lowercase())
+            && setting.bytes().all(small)
+            && !value.is_empty()
+            && value
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b));
+        file.require(good, || {
+            format!("ini {setting:?} = {value:?} is not a plain setting")
+        });
+    }
+    file.require(
+        ini.get("enable_dl").is_some_and(|value| value == "Off"),
+        || "ini has to say enable_dl = \"Off\": no site loads an extension by itself".to_owned(),
+    );
+}
+
 fn check_module_name(file: &mut InFile<'_>, name: &str) {
     file.require(is_name(name), || {
         format!("module {name:?} is not in small letters, digits and underscores")
@@ -434,6 +472,13 @@ fn is_sha256(digest: &str) -> bool {
 
 fn is_https(address: &str) -> bool {
     address.starts_with("https://") && !address.contains(char::is_whitespace)
+}
+
+fn is_license(license: &str) -> bool {
+    license.starts_with(|c: char| c.is_ascii_alphanumeric() || c == '(')
+        && license
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b".-+() ".contains(&b))
 }
 
 fn is_name(name: &str) -> bool {

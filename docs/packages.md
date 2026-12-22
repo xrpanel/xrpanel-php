@@ -1,0 +1,68 @@
+# The packages
+
+| Package | What is inside |
+| --- | --- |
+| `xr-php84` | The FPM, the command line and the base extensions |
+| `xr-php84-devel` | The headers, `phpize` and `php-config`, to compile extensions |
+
+One package per extension comes next.
+
+## What they promise
+
+- **Everything is under `/opt/xrpanel/php/84`**, except the licenses, in
+  `/usr/share/licenses`. The PHP of the system is not touched, and there is no
+  `/usr/bin/php`.
+- **There are no scripts of installation.** Installing, updating or removing
+  installs no unit and starts, reloads and stops nothing. After an update, the
+  FPM that is running goes on with the old files until it gets a `SIGUSR2`.
+- **Nothing of ours is offered to the system**: no library of these packages is
+  used by a program that is not theirs.
+- **A `php.ini` someone changed is never overwritten.** An update leaves the new
+  one next to it as `php.ini.rpmnew`; a removal keeps the changed one as
+  `php.ini.rpmsave`.
+- **`xr-php84(api)`** says the API number, for extensions made outside this
+  repository.
+
+## The command line and the FPM
+
+Both have the modules of `modules` in `recipes/base.toml`. Only the command
+line has `pcntl` and `readline`.
+
+A plain build of PHP gives `pcntl` to the FPM as well. PHP makes two lists of
+its static extensions, one for the command line and one without `pcntl` and
+`readline`, and links the FPM with the first. Ours links it with the second.
+
+## The configuration
+
+`etc/php.ini` is the one PHP recommends for production, with `enable_dl = Off`:
+no site loads an extension by itself. The samples of `php-fpm.conf` are left
+out: whoever runs the FPM writes its configuration.
+
+Functions such as `exec` are **not** blocked here. What `php.ini` blocks cannot
+be given back by a pool, and it would also stop Composer on the command line.
+Blocking them for sites belongs to the configuration of the pools.
+
+## How they are compiled
+
+| What | Why |
+| --- | --- |
+| `-march=x86-64-v2` | The oldest processor in the recipe of the system |
+| Position-independent programs, full RELRO, stack protections, `_FORTIFY_SOURCE=2` | The usual protections of a server program |
+| Dates taken from the source | The same recipe gives the same date, whenever it is built |
+| `Built by xrpanel` in `php -v` | It says whose build it is. The name of the machine is nowhere |
+
+## How they are tested
+
+On the ordinary system, in a clean container, the base package alone:
+
+- it has no script, no unit and no file out of place;
+- it installs, and `php` and `php-fpm` start without a warning;
+- the version, the `php.ini` and the directory of modules are the right ones;
+- `pcntl` is in the command line and not in the FPM, and nobody has `ffi`;
+- `php-fpm -t` accepts a configuration from elsewhere;
+- removing it leaves only a `php.ini` that was changed.
+
+In the build image, without network: `devel` compiles a small extension
+(`tests/packages/sample/`), and PHP loads it.
+
+The commands are in `tests/packages/`.

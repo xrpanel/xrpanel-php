@@ -16,6 +16,7 @@ pub mod recipe;
 pub mod rules;
 pub mod signature;
 pub mod source;
+pub mod spec;
 
 pub use catalogue::Catalogue;
 pub use problem::Problem;

@@ -32,9 +32,11 @@ into something silently ignored.
 
 | Field | What it says |
 | --- | --- |
-| `configure` | Options of PHP's `configure` |
+| `configure` | Options of PHP's `configure`. The first is `--disable-all`: PHP turns nothing on by itself |
 | `modules` | What the command line **and** the FPM show |
 | `cli_only` | What only the command line has |
+| `ini` | Settings of `php.ini` that are not the ones PHP recommends for production. `enable_dl` has to be `Off` |
+| `devel` | What the package to compile extensions requires, for each system family |
 | `tools` | The compiler and the programs every build uses, for each system family |
 | `build` | What to install to compile it, for each system family |
 
@@ -47,6 +49,8 @@ into something silently ignored.
 | `source`, `sha256` | The file at php.net and its digest |
 | `signed_by` | The fingerprints of the release managers who may sign it |
 | `api` | The API number of the extensions |
+| `license` | The licenses of the code in the source |
+| `always` | The modules that are PHP itself, and nothing turns on or off |
 | `active_until`, `security_until` | The end of the bug fixes and of the security fixes |
 | `built_in` | Extensions that are part of PHP itself in this line, and get no package. From 8.5 on, `opcache` |
 

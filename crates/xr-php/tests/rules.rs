@@ -358,6 +358,56 @@ fn options_that_are_not_plain() {
     );
 }
 
+/// What the panel counts on: no site loads an extension by itself.
+#[test]
+fn enable_dl_stays_off() {
+    let refusal =
+        "base.toml: ini has to say enable_dl = \"Off\": no site loads an extension by itself";
+    refuses(
+        "dl-on",
+        "base.toml",
+        "enable_dl = \"Off\"",
+        "enable_dl = \"On\"",
+        &[refusal],
+    );
+    refuses(
+        "dl-gone",
+        "base.toml",
+        "enable_dl = \"Off\"\n",
+        "",
+        &[refusal],
+    );
+}
+
+#[test]
+fn settings_that_are_not_plain() {
+    refuses(
+        "ini",
+        "base.toml",
+        "enable_dl = \"Off\"\n",
+        "enable_dl = \"Off\"\nmemory_limit = \"1/; id\"\n",
+        &["base.toml: ini \"memory_limit\" = \"1/; id\" is not a plain setting"],
+    );
+}
+
+#[test]
+fn a_license_and_the_modules_of_php_itself() {
+    refuses(
+        "license",
+        PHP,
+        "license = \"PHP-3.01 AND",
+        "license = \"PHP-3.01; AND",
+        &["versions/8.4.toml: license is not an SPDX expression"],
+    );
+    refuses(
+        "always",
+        PHP,
+        "always = [\"core\",",
+        "always = [\"curl\", \"core\",",
+        &["versions/8.4.toml: module curl is in always and in base.toml"],
+    );
+}
+
 #[test]
 fn build_dependencies() {
     refuses(

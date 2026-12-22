@@ -22,7 +22,7 @@ const MODULES: [(&str, &str); 7] = [
 
 /// Options of `configure` that never appear, and why. The first ones bring the
 /// modules above; the last ones are decided by the layout, not by a recipe.
-const OPTIONS: [(&str, &str); 11] = [
+const OPTIONS: [(&str, &str); 13] = [
     ("--with-ffi", "brings in ffi"),
     ("--enable-dl-test", "brings in dl_test"),
     ("--enable-zend-test", "brings in zend_test"),
@@ -30,6 +30,8 @@ const OPTIONS: [(&str, &str); 11] = [
     ("--enable-zts", "changes the format of every extension"),
     ("--prefix", "is decided by the layout"),
     ("--sysconfdir", "is decided by the layout"),
+    ("--datadir", "is decided by the layout"),
+    ("--mandir", "is decided by the layout"),
     ("--localstatedir", "is decided by the layout"),
     ("--with-libdir", "is decided by the system"),
     ("--with-config-file-path", "is decided by the layout"),
