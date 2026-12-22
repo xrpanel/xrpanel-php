@@ -1,0 +1,22 @@
+name = "gd"
+summary = "Images"
+group = "images"
+default = true
+php = ["8.4"]
+configure = [
+    "--enable-gd=shared",
+    "--with-freetype",
+    "--with-jpeg",
+    "--with-webp",
+    "--with-xpm",
+]
+modules = [{ name = "gd", priority = 20 }]
+
+[build]
+almalinux = [
+    "freetype-devel",
+    "libXpm-devel",
+    "libjpeg-turbo-devel",
+    "libpng-devel",
+    "libwebp-devel",
+]

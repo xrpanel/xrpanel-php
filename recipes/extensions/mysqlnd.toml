@@ -1,0 +1,19 @@
+name = "mysqlnd"
+summary = "MySQL and MariaDB: the native driver, mysqli and the PDO driver"
+group = "database"
+default = true
+php = ["8.4"]
+configure = [
+    "--enable-mysqlnd=shared",
+    "--with-mysqli=shared,mysqlnd",
+    "--with-pdo-mysql=shared,mysqlnd",
+]
+modules = [
+    { name = "mysqlnd", priority = 20 },
+    { name = "mysqli", priority = 30 },
+    { name = "pdo_mysql", priority = 30 },
+]
+needs = ["pdo"]
+
+[build]
+almalinux = []

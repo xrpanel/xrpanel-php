@@ -1,0 +1,72 @@
+# What every PHP version has, in the package xr-php<version>.
+#
+# The modules are what the PHP in use today gives with its smallest
+# installation (docs/gate.md, question 7), so no site loses a function.
+
+configure = [
+    "--disable-rpath",
+    "--without-pear",
+    "--disable-cgi",
+    "--disable-phpdbg",
+    "--enable-fpm",
+    "--with-fpm-acl",
+    "--enable-pcntl",
+    "--with-readline",
+    "--with-openssl",
+    "--with-openssl-argon2",
+    "--with-mhash",
+    "--with-zlib",
+    "--with-bz2",
+    "--with-curl",
+    "--with-gettext",
+    "--enable-calendar",
+    "--enable-exif",
+    "--enable-ftp",
+    "--enable-sockets",
+    "--enable-shmop",
+    "--enable-sysvmsg",
+    "--enable-sysvsem",
+    "--enable-sysvshm",
+]
+
+# In the command line and in the FPM.
+modules = [
+    "bz2",
+    "calendar",
+    "ctype",
+    "curl",
+    "exif",
+    "fileinfo",
+    "filter",
+    "ftp",
+    "gettext",
+    "hash",
+    "iconv",
+    "json",
+    "libxml",
+    "openssl",
+    "phar",
+    "posix",
+    "session",
+    "shmop",
+    "sockets",
+    "sysvmsg",
+    "sysvsem",
+    "sysvshm",
+    "tokenizer",
+    "zlib",
+]
+
+# In the command line only. Sites do not control processes.
+cli_only = ["pcntl", "readline"]
+
+[build]
+almalinux = [
+    "bzip2-devel",
+    "libacl-devel",
+    "libcurl-devel",
+    "libxml2-devel",
+    "openssl-devel",
+    "readline-devel",
+    "zlib-devel",
+]

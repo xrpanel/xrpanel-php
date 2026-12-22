@@ -19,8 +19,12 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 
 ## Where it stands
 
-The project is at its **gate**: a set of measurements that decides how the
-packages will be built. See [docs/gate.md](docs/gate.md).
+| | |
+| --- | --- |
+| [docs/gate.md](docs/gate.md) | What was measured before starting, and the decisions |
+| [docs/recipes.md](docs/recipes.md) | The recipes, their rules and what is never built |
+
+The recipes exist and are checked. The packages are not built yet.
 
 ## Tests
 
@@ -28,7 +32,8 @@ packages will be built. See [docs/gate.md](docs/gate.md).
 make test
 ```
 
-It needs only `git` and `bash`, on Linux or macOS.
+It runs on Linux and macOS, and needs `git`, `bash` and Rust; the version is in
+`rust-toolchain.toml`.
 
 ## License
 

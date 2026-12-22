@@ -1,0 +1,10 @@
+name = "intl"
+summary = "Languages, dates and numbers of each country"
+group = "text"
+default = true
+php = ["8.4"]
+configure = ["--enable-intl=shared"]
+modules = [{ name = "intl", priority = 20 }]
+
+[build]
+almalinux = ["libicu-devel"]

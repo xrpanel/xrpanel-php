@@ -1,12 +1,12 @@
 # The gate
 
-Before the recipes exist, a few questions have to be answered by measuring.
-Their answers decide how the packages are built. The scripts in `gate/` are
-**throwaway**: they leave the repository when the answers are in.
+Before the recipes existed, a few questions had to be answered by measuring.
+Their answers decided how the packages are built. The scripts that measured
+were throwaway and are no longer here: they are in the history of the
+repository, up to the commit `2eae06f`.
 
-**State:** all seven questions are measured. One answer changed how the
-packages for AlmaLinux 10 are compiled (question 5); the run after that change
-is the one that confirms it.
+**State:** closed on 21 December 2026. All seven questions are answered, and
+the last run confirmed the change of question 5.
 
 ## What is built
 
@@ -15,7 +15,7 @@ PHP 8.4 with the twelve extensions of the first list (`opcache`, `mysqlnd`,
 `sodium`), on AlmaLinux 9 and 10, `x86_64`. The tree is compiled once and
 packed twice, so the two packers get exactly the same files.
 
-Every download is pinned by its SHA-256, in `gate/env.sh`.
+Every download was pinned by its SHA-256.
 
 ## The questions
 
@@ -28,21 +28,6 @@ Every download is pinned by its SHA-256, in `gate/env.sh`.
 | 5 | Which is the oldest processor that works? | The packages are compiled for `x86-64-v2` and run on an emulated processor of that level, on the v2 variant of AlmaLinux 10 |
 | 6 | Does `SIGUSR2` work after the package is replaced under a running FPM? | Eight clients ask for pages without a pause during an upgrade and six reloads. Every answer has to be 200, including a request that was already running |
 | 7 | What does our PHP lack, next to the one in use today? | Both are installed in one container, and their extensions, functions, classes, constants and settings are compared |
-
-## How to run it
-
-On GitHub, the `gate` workflow runs when something in `gate/` changes. The
-reports and the logs of the last run are in the branch `gate-reports`.
-
-On a Linux machine with Docker:
-
-```bash
-gate/run.sh 9
-gate/run.sh 10
-```
-
-The report is written to `out/el9/gate-el9.md` and `out/el10/gate-el10.md`.
-Nothing is installed on the machine: every stage runs in its own container.
 
 ## Results
 
@@ -98,12 +83,15 @@ enforcing mode was not measured.
   loader stops with `CPU ISA level is lower than required`. The compiler flags
   were right, but the start-up code that this system links into every program
   carries a mark that asks for `x86-64-v3`.
+- **Compiled on the `x86-64-v2` variant of AlmaLinux 10**, the same packages
+  run on both: the reload under load and the comparison passed on the ordinary
+  system, and the emulated old processor passed on the variant.
 
 ### 6. SIGUSR2 after the package is replaced
 
 | | AlmaLinux 9 | AlmaLinux 10 |
 | --- | --- | --- |
-| Requests during the upgrade and six reloads | 6576 | 6663 |
+| Requests during the upgrade and six reloads | 6638 | 6216 |
 | Answers other than 200 | 0 | 0 |
 | Request of 3 s that was running during the reload | 200 | 200 |
 | The master runs the new file after the signal | yes | yes |
@@ -132,8 +120,8 @@ the list of extensions PHP generates without it, and checks that it is gone.
 | --- | --- |
 | 1 | Each version and system is a job of its own, side by side |
 | 2 | **rpmbuild**, with the spec generated from the recipe |
-| 3 | We build libsodium, libmemcached, libtidy and ImageMagick, and follow their security fixes |
+| 3 | We build libsodium, libavif with its codec, libmemcached, libtidy and ImageMagick, and follow their security fixes |
 | 4 | Nothing to add to the packages |
 | 5 | The packages for AlmaLinux 10 are compiled **on its `x86-64-v2` variant**, and installed on both |
 | 6 | The upgrade is: replace the package, then send `SIGUSR2` |
-| 7 | The base package holds what the comparison showed. `chroot()` and `intltz_get_iana_id()` stay out. AVIF is still open |
+| 7 | The base package holds what the comparison showed. `chroot()` and `intltz_get_iana_id()` stay out |

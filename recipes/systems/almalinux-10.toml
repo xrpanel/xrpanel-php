@@ -1,0 +1,14 @@
+id = "almalinux-10"
+family = "almalinux"
+release = "10"
+tag = "el10"
+arch = "x86_64"
+processor = "x86-64-v2"
+libdir = "lib64"
+
+# Compiled on the x86-64-v2 variant of AlmaLinux 10, and tested on the
+# ordinary one: what the ordinary one links only runs on x86-64-v3
+# (docs/gate.md, question 5).
+build_image = "docker.io/almalinux/10-base@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd"
+build_platform = "linux/amd64/v2"
+test_image = "docker.io/library/almalinux@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375"

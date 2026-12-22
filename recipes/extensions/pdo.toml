@@ -1,0 +1,14 @@
+name = "pdo"
+summary = "PDO, and SQLite with and without it"
+group = "database"
+default = true
+php = ["8.4"]
+configure = ["--enable-pdo=shared", "--with-sqlite3=shared", "--with-pdo-sqlite=shared"]
+modules = [
+    { name = "pdo", priority = 20 },
+    { name = "sqlite3", priority = 20 },
+    { name = "pdo_sqlite", priority = 30 },
+]
+
+[build]
+almalinux = ["sqlite-devel"]

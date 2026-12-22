@@ -1,0 +1,10 @@
+name = "soap"
+summary = "SOAP services"
+group = "xml"
+default = true
+php = ["8.4"]
+configure = ["--enable-soap=shared"]
+modules = [{ name = "soap", priority = 20 }]
+
+[build]
+almalinux = []
