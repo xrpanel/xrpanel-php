@@ -225,6 +225,13 @@ fn check_extension(
     file.require(!extension.summary.trim().is_empty(), || {
         "summary is empty".to_owned()
     });
+    // It goes into the spec, where % starts a command.
+    file.require(
+        !extension
+            .summary
+            .contains(|c: char| c.is_control() || "%@|".contains(c)),
+        || "summary is not one line of plain text".to_owned(),
+    );
     if let Some(why) = forbidden::module(name) {
         file.problem(format!("extension {name} is forbidden: it {why}"));
     }
@@ -236,6 +243,9 @@ fn check_extension(
     });
     for module in &extension.modules {
         check_module_name(file, &module.name);
+        if let Some(shown) = &module.shown {
+            check_module_name(file, shown);
+        }
         if let Some(why) = forbidden::module(&module.name) {
             file.problem(format!("module {} is forbidden: it {why}", module.name));
         }

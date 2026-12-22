@@ -38,7 +38,9 @@ silent() {
     echo "$errors"
     [ "$code" -eq 0 ] && [ -z "$errors" ]
 }
-modules() { "$1" -m 2> /dev/null | tr '[:upper:]' '[:lower:]'; }
+# The modules a program shows, once each, in small letters and with _ for a
+# space. A Zend extension is in two lists.
+modules() { "$1" -m 2> /dev/null | grep -Ev '^(\[|$)' | tr '[:upper:] ' '[:lower:]_' | sort -u; }
 has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }

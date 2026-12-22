@@ -36,9 +36,15 @@ Requires: @package@ = %{version}-%{release}
 %description devel
 The headers, phpize and php-config of PHP @line@, under @prefix@.
 
+@extension_packages@
 %prep
 %setup -q -n php-@version@
-cp Zend/LICENSE ZEND_LICENSE
+# The licenses of the code PHP carries inside: each under the name of where it
+# was. They are all in the base package, which the others require.
+mkdir licenses
+find Zend ext -name 'LICENSE*' -not -path '*/tests/*' | while IFS= read -r path; do
+    cp "$path" "licenses/$(echo "$path" | tr / -)"
+done
 
 %build
 grep -qx '#define PHP_API_VERSION @api@' main/php.h
@@ -84,6 +90,9 @@ mkdir -p %{buildroot}@ini_directory@ %{buildroot}@modules_directory@
 cp php.ini-production %{buildroot}@ini@
 @ini_changes@
 
+# One file for each module, read in the order of their names.
+@extension_ini@
+
 find %{buildroot} -type f | while IFS= read -r path; do
     case "$(file -b "$path")" in
         ELF*)
@@ -96,19 +105,33 @@ done
 %check
 # The modules are the ones of the recipe: not one less, and not one more.
 shown() {
-    "$@" -n -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |
+    "$@" -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |
         tr 'A-Z ' 'a-z_' | LC_ALL=C sort
 }
 expect() { tr ' ' '\n' | grep . | LC_ALL=C sort; }
 echo '@cli_modules@' | expect > cli.expected
-shown sapi/cli/php > cli.shown
+shown sapi/cli/php -n > cli.shown
 diff cli.expected cli.shown
 echo '@fpm_modules@ cgi-fcgi' | expect > fpm.expected
-shown sapi/fpm/php-fpm > fpm.shown
+shown sapi/fpm/php-fpm -n > fpm.shown
 diff fpm.expected fpm.shown
 
+# The extensions, turned on by the files of their packages. A module that
+# needs another one loads only if its file comes after.
+export PHP_INI_SCAN_DIR=%{buildroot}@ini_directory@
+echo '@extension_modules@' | expect > extensions.expected
+for program in cli fpm; do
+    case "$program" in
+        cli) set -- sapi/cli/php ;;
+        fpm) set -- sapi/fpm/php-fpm ;;
+    esac
+    shown "$@" -c /dev/null -d extension_dir=%{buildroot}@modules_directory@ |
+        LC_ALL=C comm -13 "$program.shown" - > "$program.extensions"
+    diff extensions.expected "$program.extensions"
+done
+
 %files
-%license LICENSE ZEND_LICENSE README.REDIST.BINS
+%license LICENSE README.REDIST.BINS licenses/*
 %dir /opt/xrpanel
 %dir /opt/xrpanel/php
 %dir @prefix@
@@ -139,3 +162,5 @@ diff fpm.expected fpm.shown
 @prefix@/lib/php
 @prefix@/share/man/man1/php-config.1
 @prefix@/share/man/man1/phpize.1
+
+@extension_files@

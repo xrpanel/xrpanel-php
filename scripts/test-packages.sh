@@ -12,6 +12,9 @@ system="${2:?usage: scripts/test-packages.sh <php> <system>}"
 packages="$PWD/out/packages/$system"
 image="$(sed -n 's/^test_image = "\(.*\)"$/\1/p' "recipes/systems/$system.toml")"
 [ -n "$image" ]
+work="out/work/$system-$php"
+mkdir -p "$work"
+cargo run --quiet --locked -- contents "$php" > "$work/contents"
 
 # inside IMAGE SCRIPT [docker options]
 inside() {
@@ -20,11 +23,14 @@ inside() {
     echo "==> $script on $system"
     docker run --rm "$@" -e "PHP=$php" \
         -v "$packages:/packages:ro" -v "$PWD/tests/packages:/tests:ro" \
+        -v "$PWD/$work/contents:/contents:ro" \
         "$image" bash "/tests/$script"
 }
 
 # The system the servers have. The network is for what the packages require
 # from the system, and for nothing else.
 inside "$image" base.sh --platform linux/amd64
-# Where there is a compiler.
+inside "$image" extensions.sh --platform linux/amd64
+# Where there is a compiler, and what makes a package.
 inside "xrpanel-php-build:$system" devel.sh --network=none
+inside "xrpanel-php-build:$system" versions.sh --network=none

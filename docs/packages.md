@@ -4,8 +4,7 @@
 | --- | --- |
 | `xr-php84` | The FPM, the command line and the base extensions |
 | `xr-php84-devel` | The headers, `phpize` and `php-config`, to compile extensions |
-
-One package per extension comes next.
+| `xr-php84-gd` and others | One extension each: [extensions.md](extensions.md) |
 
 ## What they promise
 
@@ -20,6 +19,8 @@ One package per extension comes next.
 - **A `php.ini` someone changed is never overwritten.** An update leaves the new
   one next to it as `php.ini.rpmnew`; a removal keeps the changed one as
   `php.ini.rpmsave`.
+- **The licenses of the code PHP carries inside** are in the base package, which
+  every other package requires.
 - **`xr-php84(api)`** says the API number, for extensions made outside this
   repository.
 
@@ -64,5 +65,7 @@ On the ordinary system, in a clean container, the base package alone:
 
 In the build image, without network: `devel` compiles a small extension
 (`tests/packages/sample/`), and PHP loads it.
+
+The extensions have tests of their own: [extensions.md](extensions.md).
 
 The commands are in `tests/packages/`.

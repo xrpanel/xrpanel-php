@@ -521,3 +521,24 @@ fn every_file_that_cannot_be_read_is_said() {
     );
     assert_eq!(problems[1], "extensions/notes.txt: is not a .toml file");
 }
+
+/// Both go into the file `rpmbuild` reads, where `%` starts a command.
+#[test]
+fn what_an_extension_says_of_itself_is_plain() {
+    refuses(
+        "summary",
+        GD,
+        "summary = \"Images\"",
+        "summary = \"Images %(id)\"",
+        &["extensions/gd.toml: summary is not one line of plain text"],
+    );
+    refuses(
+        "shown",
+        GD,
+        "priority = 20",
+        "priority = 20, shown = \"GD Library\"",
+        &[
+            "extensions/gd.toml: module \"GD Library\" is not in small letters, digits and underscores",
+        ],
+    );
+}

@@ -122,6 +122,35 @@ pub struct Module {
     /// Is it a Zend extension?
     #[serde(default)]
     pub zend: bool,
+    /// The name PHP shows, in small letters and with `_` for a space, when it
+    /// is not the one of the `.so`.
+    #[serde(default)]
+    pub shown: Option<String>,
+}
+
+impl Module {
+    /// The file that turns it on, `20-gd.ini`. PHP reads them in order.
+    #[must_use]
+    pub fn ini(&self) -> String {
+        format!("{}-{}.ini", self.priority, self.name)
+    }
+
+    /// The line inside that file.
+    #[must_use]
+    pub fn directive(&self) -> String {
+        let kind = if self.zend {
+            "zend_extension"
+        } else {
+            "extension"
+        };
+        format!("{kind}={}", self.name)
+    }
+
+    /// The name in the list of modules.
+    #[must_use]
+    pub fn shown(&self) -> &str {
+        self.shown.as_deref().unwrap_or(&self.name)
+    }
 }
 
 /// `libraries/<name>.toml`: a library the base system does not have.

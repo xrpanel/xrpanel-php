@@ -45,6 +45,11 @@ enum Command {
         /// The system, `almalinux-10`.
         system: String,
     },
+    /// Lists what is inside the extension packages, for the tests.
+    Contents {
+        /// The PHP line, `8.4`.
+        php: String,
+    },
     /// Brings the source of a PHP line and of its libraries, and checks it.
     Source {
         /// The PHP line, `8.4`.
@@ -109,6 +114,7 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
             find_version(catalogue, php)?,
             find_system(catalogue, system)?,
         )),
+        Command::Contents { php } => Ok(spec::contents(catalogue, find_version(catalogue, php)?)),
         Command::Source { php, into, from } => {
             let version = find_version(catalogue, php)?;
             let origin = from.clone().map_or(Origin::Network, Origin::Directory);

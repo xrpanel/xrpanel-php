@@ -3,7 +3,7 @@
 
 use crate::catalogue::Catalogue;
 use crate::layout::Layout;
-use crate::recipe::{System, Version};
+use crate::recipe::{Extension, Module, System, Version};
 
 /// The file, with `@words@` in the places of what comes from the recipes.
 const BASE: &str = include_str!("spec/base.spec.in");
@@ -19,15 +19,121 @@ pub fn compiler_options(system: &System) -> String {
     format!("-O2 -march={} {PROTECTIONS}", system.processor)
 }
 
-/// The spec of a PHP line on a system: the base package and `devel`.
+/// The extensions compiled together with PHP: the ones it brings, except those
+/// that need a library of ours, which nothing builds yet.
+pub fn extensions<'a>(
+    catalogue: &'a Catalogue,
+    version: &'a Version,
+) -> impl Iterator<Item = &'a Extension> {
+    catalogue
+        .extensions_of(&version.line)
+        .filter(|extension| extension.libraries.is_empty())
+}
+
+/// What is inside each extension package, for the tests of the packages: one
+/// line each, with the name, the other extensions it needs, the modules as PHP
+/// shows them, and the files.
+#[must_use]
+pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
+    let layout = Layout::new(&version.line);
+    extensions(catalogue, version)
+        .map(|extension| {
+            let shown: Vec<&str> = extension.modules.iter().map(Module::shown).collect();
+            let files: Vec<String> = extension
+                .modules
+                .iter()
+                .flat_map(|module| files(&layout, module))
+                .collect();
+            format!(
+                "{}|{}|{}|{}\n",
+                extension.name,
+                extension.needs.join(" "),
+                shown.join(" "),
+                files.join(" "),
+            )
+        })
+        .collect::<Vec<_>>()
+        .concat()
+}
+
+/// The two files of a module: the one that turns it on, and itself.
+fn files(layout: &Layout, module: &Module) -> [String; 2] {
+    [
+        format!("{}/{}", layout.ini_directory(), module.ini()),
+        format!("{}/{}.so", layout.modules(), module.name),
+    ]
+}
+
+/// The package of an extension. It asks for the very build of PHP it was
+/// compiled with, so the package manager refuses any other.
+fn extension_package(layout: &Layout, line: &str, extension: &Extension) -> String {
+    let Extension { name, summary, .. } = extension;
+    let needs: Vec<String> = std::iter::once(layout.base_package())
+        .chain(
+            extension
+                .needs
+                .iter()
+                .map(|need| layout.extension_package(need)),
+        )
+        .map(|package| format!("Requires: {package} = %{{version}}-%{{release}}\n"))
+        .collect();
+    format!(
+        "%package {name}\nSummary: {summary}, for PHP {line}\n{}\n\
+         %description {name}\n{summary}, for PHP {line}.\n\
+         Removing the package turns it off.\n",
+        needs.concat()
+    )
+}
+
+/// The commands that write the file that turns a module on.
+fn extension_ini(layout: &Layout, extension: &Extension, module: &Module) -> String {
+    format!(
+        "printf '%%s\\n' '; From the package {}: removing it turns this off.' '{}' \\\n    \
+         > %{{buildroot}}{}/{}",
+        layout.extension_package(&extension.name),
+        module.directive(),
+        layout.ini_directory(),
+        module.ini(),
+    )
+}
+
+/// The files of the package of an extension.
+fn extension_files(layout: &Layout, extension: &Extension) -> String {
+    let files: Vec<String> = extension
+        .modules
+        .iter()
+        .map(|module| {
+            let [ini, library] = files(layout, module);
+            format!("%config(noreplace) {ini}\n{library}\n")
+        })
+        .collect();
+    format!("%files {}\n{}", extension.name, files.concat())
+}
+
+/// The spec of a PHP line on a system: the base package, `devel` and the
+/// extensions.
 #[must_use]
 pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let base = &catalogue.base;
     let layout = Layout::new(&version.line);
+    let extensions: Vec<&Extension> = extensions(catalogue, version).collect();
+    let modules = || {
+        extensions.iter().flat_map(|extension| {
+            extension
+                .modules
+                .iter()
+                .map(move |module| (*extension, module))
+        })
+    };
     let options: Vec<String> = layout
         .options(&system.libdir)
         .into_iter()
         .chain(base.configure.iter().cloned())
+        .chain(
+            extensions
+                .iter()
+                .flat_map(|extension| extension.configure.iter().cloned()),
+        )
         .map(|option| format!("    {option}"))
         .collect();
     let requires: Vec<String> = base
@@ -70,6 +176,36 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
             ("ini_changes", &ini_changes(&layout, &base.ini)),
             ("fpm_modules", &fpm.join(" ")),
             ("cli_modules", &cli.join(" ")),
+            (
+                "extension_modules",
+                &modules()
+                    .map(|(_, module)| module.shown())
+                    .collect::<Vec<_>>()
+                    .join(" "),
+            ),
+            (
+                "extension_packages",
+                &extensions
+                    .iter()
+                    .map(|extension| extension_package(&layout, &version.line, extension))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
+            (
+                "extension_ini",
+                &modules()
+                    .map(|(extension, module)| extension_ini(&layout, extension, module))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
+            (
+                "extension_files",
+                &extensions
+                    .iter()
+                    .map(|extension| extension_files(&layout, extension))
+                    .collect::<Vec<_>>()
+                    .join("\n"),
+            ),
         ],
     )
 }

@@ -92,6 +92,8 @@ The build stops by itself when:
 - the API number of the source is not the one in the recipe;
 - PHP shows a module that is not in the recipe, or lacks one that is;
 - the FPM has `pcntl`;
+- the extensions, turned on by the files of their packages, are not exactly the
+  ones of the recipes, on the command line or in the FPM;
 - a file was installed that no package takes.
 
 What goes in the packages, and how they are tested, is in

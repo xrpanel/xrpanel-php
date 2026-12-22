@@ -15,6 +15,11 @@ check "it says its API" grep -qE "^$package\(api\) = [0-9]{8}$" <<< "$(rpm -qp -
 check "it offers no library of its own to the system" same "" \
     "$(rpm -qp --provides "$file" | grep '\.so')"
 
+for name in ext-date-lib ext-fileinfo-libmagic ext-mbstring-libmbfl ext-standard-libavifinfo Zend; do
+    check "it has the license of $name" grep -qE "^/usr/share/licenses/[^/]+/$name-LICENSE" \
+        <<< "$(rpm -qlp "$file")"
+done
+
 check "it installs" dnf -y --setopt=install_weak_deps=False install "$file"
 echo "     the system added: $(rpm -qa | sort | comm -13 /tmp/packages-before - |
     grep -v '^xr-' | sed 's/-[^-]*-[^-]*$//' | paste -sd' ' | grep . || echo nothing)"

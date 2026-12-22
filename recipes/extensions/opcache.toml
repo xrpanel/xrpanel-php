@@ -4,7 +4,7 @@ group = "cache"
 default = true
 php = ["8.4"]
 configure = ["--enable-opcache"]
-modules = [{ name = "opcache", priority = 10, zend = true }]
+modules = [{ name = "opcache", priority = 10, zend = true, shown = "zend_opcache" }]
 
 [build]
 almalinux = []

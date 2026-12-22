@@ -62,7 +62,7 @@ into something silently ignored.
 | `default` | Is it installed unless someone says otherwise? |
 | `php` | The PHP lines that have it |
 | `configure` | Options of `configure` |
-| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension |
+| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension, and `shown` when PHP shows another name |
 | `needs` | Other extension packages |
 | `libraries` | Libraries of ours |
 | `build` | What to install to compile it, for each system family |
