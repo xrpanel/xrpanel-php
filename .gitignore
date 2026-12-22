@@ -1,0 +1,14 @@
+# Build and gate output
+/out/
+/target/
+
+# Names of private servers, read by scripts/guard.sh. Never published.
+/.private-names
+
+# Keys never belong in the repository
+*.key
+*.pem
+*.gpg
+*.asc
+
+.DS_Store
