@@ -3,17 +3,16 @@ name: build
 on:
   push:
     branches: [main, "feat/**"]
-    paths: ["crates/**", "recipes/**", "scripts/**", "tests/**", "Cargo.*", ".github/workflows/build.yml"]
   pull_request:
-    paths: ["crates/**", "recipes/**", "scripts/**", "tests/**", "Cargo.*", ".github/workflows/build.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  # What is on main is always finished.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 defaults:
   run:
@@ -21,43 +20,51 @@ defaults:
     shell: bash
 
 jobs:
-  source:
-    name: Source of PHP ${{ matrix.php }}
+  plan:
+    name: What to build
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ["8.4"]
-    env:
-      PHP: ${{ matrix.php }}
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Bring the source and check it
+          fetch-depth: 0
+      - name: Compare with what was built before
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSHED_OVER: ${{ github.event.before }}
         run: |
-          mkdir -p out/logs
-          make source PHP="$PHP" 2>&1 | tee "out/logs/source-$PHP.log"
-      - name: Check it again without network
-        run: |
-          cargo run --quiet --locked -- source "$PHP" --from "out/sources/$PHP" --into out/again 2>&1 |
-            tee -a "out/logs/source-$PHP.log"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: logs-source-${{ matrix.php }}
-          path: out/logs
+          case "$EVENT" in
+            pull_request) before="$PULL_REQUEST_BASE" ;;
+            push)
+              if [ "$GITHUB_REF" = refs/heads/main ]; then
+                before="$PUSHED_OVER"
+              else
+                before="$(git merge-base origin/main HEAD || true)"
+              fi
+              ;;
+            *) before= ;;
+          esac
+          matrix="$(bash scripts/plan.sh "$before")"
+          echo "$matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          if [ "$matrix" = '{"include":[]}' ]; then any=false; else any=true; fi
+          echo "any=$any" >> "$GITHUB_OUTPUT"
 
   packages:
     name: PHP ${{ matrix.php }} on ${{ matrix.system }}
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix:
-        php: ["8.4"]
-        system: [almalinux-9, almalinux-10]
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       PHP: ${{ matrix.php }}
       SYSTEM: ${{ matrix.system }}
@@ -67,7 +74,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Bring the source and check it
-        run: mkdir -p out/logs && make source PHP="$PHP"
+        run: |
+          mkdir -p out/logs
+          make source PHP="$PHP" 2>&1 | tee "$LOG.source.log"
       - name: Make the build image and check it
         run: |
           make image SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.image.log"
@@ -91,12 +100,35 @@ jobs:
           path: out/packages
           retention-days: 7
 
+  # One answer for everything above, always with the same name: it is the one
+  # the protection of main asks for. The names of the others change with the
+  # matrix, and when there is nothing to build they do not exist.
+  result:
+    name: build
+    needs: [plan, packages]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PLAN: ${{ needs.plan.result }}
+      ANY: ${{ needs.plan.outputs.any }}
+      PACKAGES: ${{ needs.packages.result }}
+    steps:
+      - name: Did everything that had to be built pass?
+        run: |
+          echo "plan: $PLAN, something to build: $ANY, packages: $PACKAGES"
+          case "$PLAN $ANY $PACKAGES" in
+            "success true success" | "success false skipped") ;;
+            *) exit 1 ;;
+          esac
+
   # The logs go to a branch of their own, with one commit only, so they can be
-  # read without a GitHub account. Only this job may write.
+  # read without a GitHub account. Only this job may write, and never for a
+  # pull request.
   reports:
     name: Publish the logs
-    needs: [source, packages]
-    if: always() && github.event_name == 'push' && needs.source.result != 'cancelled'
+    needs: [plan, packages]
+    if: always() && github.event_name == 'push' && needs.plan.outputs.any == 'true' && needs.packages.result != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -110,7 +142,7 @@ jobs:
       - name: Push the branch ci-reports
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTS: "source ${{ needs.source.result }}, packages ${{ needs.packages.result }}"
+          RESULTS: "packages ${{ needs.packages.result }}"
         run: |
           cd reports
           printf '# CI logs\n\nRun %s, commit %s: %s. Rewritten by every run.\n' \

@@ -99,6 +99,5 @@ What goes in the packages, and how they are tested, is in
 
 ## In the CI
 
-The `build` workflow does all of the above, for each system, when a recipe, the
-tool, a script or a test changes. Its logs are in the branch `ci-reports`, rewritten by
-every run.
+The `build` workflow does all of the above, for what changed. See
+[ci.md](ci.md).

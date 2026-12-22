@@ -22,6 +22,8 @@ test: guard
 	@bash tests/syntax-test.sh
 	@command -v gpg >/dev/null || echo "gpg is not installed: the signature tests only run in the CI"
 	cargo test --workspace --locked
+	@cargo build --quiet --locked
+	@XR_PHP="$(CURDIR)/target/debug/xr-php" bash tests/plan-test.sh
 	@$(MAKE) --no-print-directory recipes
 
 lint:

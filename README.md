@@ -24,6 +24,7 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 | [docs/gate.md](docs/gate.md) | What was measured before starting, and the decisions |
 | [docs/recipes.md](docs/recipes.md) | The recipes, their rules and what is never built |
 | [docs/build.md](docs/build.md) | The image that compiles, and how the source is checked |
+| [docs/ci.md](docs/ci.md) | What the CI does, and who may do what |
 | [docs/packages.md](docs/packages.md) | What is inside the packages, and what they promise |
 
 The base package of PHP 8.4 is built and tested in the CI. The extensions are

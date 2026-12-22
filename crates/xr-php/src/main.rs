@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
-use xr_php::{Catalogue, Problem, containerfile, packages, rules, spec};
+use xr_php::{Catalogue, Problem, containerfile, packages, plan, rules, spec};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -26,6 +26,13 @@ enum Command {
     Check,
     /// Lists the packages the recipes make.
     List,
+    /// Says what to build, as a matrix of GitHub Actions.
+    Plan {
+        /// The recipes as they were: only what changed since then is built.
+        /// Without them, everything is.
+        #[arg(long)]
+        since: Option<PathBuf>,
+    },
     /// Writes the file that makes the build image of a system.
     Containerfile {
         /// The system, `almalinux-10`.
@@ -79,6 +86,19 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
     match command {
         Command::Check => Ok(summary(catalogue)),
         Command::List => Ok(list(catalogue)),
+        Command::Plan { since } => {
+            let before = since
+                .as_deref()
+                .and_then(|directory| Catalogue::read(directory).ok());
+            if since.is_some() && before.is_none() {
+                // They were written for another version of this tool.
+                eprintln!("the recipes of before cannot be read: everything is built");
+            }
+            Ok(format!(
+                "{}\n",
+                plan::matrix(&plan::plan(catalogue, before.as_ref()))
+            ))
+        }
         Command::Containerfile { system } => {
             let system = find_system(catalogue, system)?;
             containerfile::containerfile(catalogue, system)

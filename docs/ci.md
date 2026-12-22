@@ -1,0 +1,83 @@
+# The CI
+
+| Workflow | When | What it does |
+| --- | --- | --- |
+| `test` | Every push and pull request | `make test`: everything that does not build PHP |
+| `build` | Every push to `main` and `feat/**`, and every pull request | Compiles and tests the packages that changed |
+
+A pull request needs two green checks to enter `main`: **test** and **build**.
+
+## What is built
+
+Only what changed. `scripts/plan.sh` compares with what was there before:
+
+| Where | Compared with |
+| --- | --- |
+| A pull request | The branch it goes into |
+| A push to `feat/**` | The point where the branch left `main` |
+| A push to `main` | What `main` had before the push |
+| Started by hand | Nothing: everything is built |
+
+- **Only recipes changed:** `xr-php plan` says which PHP lines and systems get
+  different packages because of it. A new digest of PHP 8.4 builds PHP 8.4, on
+  every system. A new image of AlmaLinux 9 builds every PHP, on AlmaLinux 9.
+- **Only documents changed**, or comments: nothing is built, and the check is
+  green in seconds.
+- **Anything else changed**, such as the tool, a script or a test of the
+  packages: everything is built. When in doubt it builds too much, and never
+  too little.
+
+```bash
+bash scripts/plan.sh main   # what your branch would build
+```
+
+## What each build does
+
+1. Brings the source of PHP and checks the digest and the signature.
+2. Makes the build image and checks it.
+3. Compiles, in a container without network.
+4. Installs the packages in clean containers and tests them.
+
+The check named `build` is the sum of all this. It exists even when there is
+nothing to build, so the protection of `main` always has its answer.
+
+## Where the results are
+
+- **Logs:** the branch `ci-reports`, rewritten by every push that builds.
+- **Packages:** at the bottom of the page of the run, for 7 days. They are not
+  signed and not for servers.
+
+## Who may do what
+
+| | Anyone | The maintainers |
+| --- | --- | --- |
+| Open a pull request | yes | yes |
+| Run the CI on it | after a maintainer allows it | yes |
+| Merge into `main` | no | with both checks green |
+| Change `main` without a pull request | no | no |
+
+- The jobs that compile can only **read** the repository.
+- One job can write, and it only publishes the logs. It does not run for pull
+  requests.
+- Every action is pinned by the hash of its commit, and only the ones made by
+  GitHub are used.
+- There are no keys in these workflows. Signing will be apart, in an
+  environment that waits for the approval of a maintainer.
+
+### How the repository is set
+
+Under **Settings → Actions → General**:
+
+| Setting | Value |
+| --- | --- |
+| Actions permissions | Only ours and the ones created by GitHub |
+| Require actions to be pinned to a full-length commit SHA | on |
+| Approval for running fork pull request workflows | all external contributors |
+| Workflow permissions | read only |
+
+Under **Settings → Rules → Rulesets**, one active ruleset for the default
+branch, with nobody in the bypass list:
+
+- restrict deletions, and block force pushes;
+- require a pull request before merging;
+- require the status checks `test` and `build`.
