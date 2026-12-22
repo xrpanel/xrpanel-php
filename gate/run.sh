@@ -44,7 +44,8 @@ stage "Build and pack" "$image" build.sh
 if [ -d "$out/rpm-r1" ]; then
     stage "Clean install, rpmbuild" "$image" install-check.sh rpm-r1
     stage "Clean install, nFPM" "$image" install-check.sh nfpm
-    stage "Reload under load" "$image" reload-check.sh
+    # SYS_PTRACE: to see which file another user's process is running.
+    stage "Reload under load" "$image" reload-check.sh "" --cap-add SYS_PTRACE
     stage "Next to Remi" "$image" remi-compare.sh
 fi
 stage "Libraries" "$image" libraries.sh
@@ -69,7 +70,8 @@ if [ -d "$out/rpm-r1" ] && [ -n "$qemu" ]; then
     if [ -n "$old" ]; then
         stage "Oldest processor" "$old" cpu.sh "" -v "$qemu:/qemu:ro"
     else
-        stages+=("| Oldest processor | not measured: no v2 image found | |")
+        stages+=("| Oldest processor | **not measured**: no v2 image found | |")
+        failed=1
     fi
 else
     stages+=("| Oldest processor | not measured | |")

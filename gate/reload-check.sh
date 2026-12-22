@@ -16,6 +16,20 @@ fi
 
 site=/srv/gate
 run=/run/gate
+
+# Whatever happens, the logs come out, and a stop halfway is said in the report.
+finish() {
+    local code=$?
+    cp "$run/fpm.log" /out/log/reload-fpm.log 2> /dev/null || true
+    cp "$run/nginx.log" /out/log/reload-nginx.log 2> /dev/null || true
+    if [ ! -s "$report" ]; then
+        printf '## 6. SIGUSR2 after the package is replaced\n\n**Not measured**: stopped at line %s.\n\n' "$stopped" > "$report"
+    fi
+    exit "$code"
+}
+stopped=unknown
+trap 'stopped=$LINENO' ERR
+trap finish EXIT
 useradd --system --home-dir "$site" --shell /sbin/nologin gatesite
 web="$(id -un nginx 2> /dev/null || id -un www-data)"
 mkdir -p "$site" "$run"
@@ -126,8 +140,6 @@ bad="$(cat "$run"/codes.* | grep -vcx 200 || true)"
     echo "| Answers other than 200 | $bad ($(cat "$run"/codes.* | sort | uniq -c | awk '{printf "%s×%s ", $1, $2}')) |"
     echo
 } > "$report"
-cp "$run/fpm.log" /out/log/reload-fpm.log
-cp "$run/nginx.log" /out/log/reload-nginx.log
 nginx -c "$run/nginx.conf" -s stop || true
 kill "$master" || true
 

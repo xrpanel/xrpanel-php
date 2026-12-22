@@ -17,14 +17,13 @@ emulate() { /qemu -cpu Nehalem "$@"; }
     echo
 } > "$report"
 
-if ! emulate /usr/bin/true > /tmp/control 2>&1; then
+# Bash, and not /usr/bin/true: in the minimal image that one is a text file.
+if ! emulate /usr/bin/bash -c 'exit 0' > /tmp/control 2>&1; then
     {
-        echo "The system itself does not run on this processor: $(head -1 /tmp/control)"
-        echo
-        echo "**Not measured** in this image."
+        echo "**Not measured**: the system itself does not run on this processor. $(tr '\n' ' ' < /tmp/control)"
         echo
     } >> "$report"
-    exit 0
+    exit 1
 fi
 
 if emulate /out/avx-control > /dev/null 2>&1; then

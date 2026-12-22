@@ -98,7 +98,7 @@ configure_php() {
         --with-config-file-scan-dir="$PREFIX/etc/php.d" \
         --disable-rpath --without-pear --disable-cgi --disable-phpdbg \
         --enable-fpm --with-fpm-acl --enable-pcntl \
-        --with-openssl --with-zlib --with-bz2 --with-curl --with-gettext \
+        --with-openssl --with-openssl-argon2 --with-mhash --with-zlib --with-bz2 --with-curl --with-gettext \
         --with-readline --enable-calendar --enable-exif --enable-ftp \
         --enable-sockets --enable-shmop --enable-sysvmsg --enable-sysvsem \
         --enable-sysvshm \
