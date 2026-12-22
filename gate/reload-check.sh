@@ -20,8 +20,9 @@ run=/run/gate
 # Whatever happens, the logs come out, and a stop halfway is said in the report.
 finish() {
     local code=$?
-    cp "$run/fpm.log" /out/log/reload-fpm.log 2> /dev/null || true
-    cp "$run/nginx.log" /out/log/reload-nginx.log 2> /dev/null || true
+    # The FPM creates its log for root only; the runner has to read the copy.
+    install -m 0644 "$run/fpm.log" /out/log/reload-fpm.log 2> /dev/null || true
+    install -m 0644 "$run/nginx.log" /out/log/reload-nginx.log 2> /dev/null || true
     if [ ! -s "$report" ]; then
         printf '## 6. SIGUSR2 after the package is replaced\n\n**Not measured**: stopped at line %s.\n\n' "$stopped" > "$report"
     fi

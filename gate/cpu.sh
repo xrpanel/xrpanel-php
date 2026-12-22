@@ -73,4 +73,22 @@ failed=0
     echo
 } >> "$report" || failed=1
 if grep -q FAILED "$report"; then failed=1; fi
+
+# Which part needs a newer processor: the program alone, then one module at a time.
+if [ "$failed" = 1 ]; then
+    try() { if emulate "$PREFIX/bin/php" -n "$@" -r 'echo 1;' > /tmp/try 2>&1; then echo ok; else echo "exit $?: $(tail -1 /tmp/try | tr '|' ' ')"; fi; }
+    {
+        echo "| Alone | Result |"
+        echo "| --- | --- |"
+        echo "| \`php -n\` | $(try) |"
+        for ini in "$PREFIX"/etc/php.d/*.ini; do
+            module="$(basename "$ini" .ini)"
+            case "$(cat "$ini")" in
+                zend_*) echo "| $module | $(try -d "zend_extension=${module#*-}") |" ;;
+                *) echo "| $module | $(try -d extension=mysqlnd -d extension=pdo -d extension=dom -d "extension=${module#*-}") |" ;;
+            esac
+        done
+        echo
+    } >> "$report"
+fi
 exit "$failed"

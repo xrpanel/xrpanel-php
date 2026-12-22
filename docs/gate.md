@@ -30,7 +30,7 @@ Every download is pinned by its SHA-256, in `gate/env.sh`.
 ## How to run it
 
 On GitHub, the `gate` workflow runs when something in `gate/` changes. The
-report is on the summary page of the run, and the logs are in its artifacts.
+reports and the logs of the last run are in the branch `gate-reports`.
 
 On a Linux machine with Docker:
 

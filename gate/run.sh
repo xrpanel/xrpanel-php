@@ -29,7 +29,8 @@ stage() {
     echo "::group::$name"
     # shellcheck disable=SC2086  # an empty argument is no argument
     docker run --rm --platform "$platform" -v "$root:/src:ro" -v "$out:/out" "$@" "$with" \
-        bash "/src/gate/$script" $argument || result="**FAILED**"
+        bash "/src/gate/$script" $argument 2>&1 | tee "$out/log/stage-${script%.sh}${argument:+-$argument}.log" ||
+        result="**FAILED**"
     echo "::endgroup::"
     [ "$result" = ok ] || failed=1
     echo "$name: $result"
