@@ -31,6 +31,7 @@ inside() {
 # from the system, and for nothing else.
 inside "$image" base.sh --platform linux/amd64
 inside "$image" extensions.sh --platform linux/amd64
+inside "$image" libraries.sh --platform linux/amd64
 # Where there is a compiler, and what makes a package.
 inside "xrpanel-php-build:$system" devel.sh --network=none
 inside "xrpanel-php-build:$system" versions.sh --network=none

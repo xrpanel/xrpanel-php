@@ -1,0 +1,24 @@
+name = "libaom"
+summary = "The AV1 codec, which AVIF images use"
+version = "3.15.3"
+release = 1
+source = "https://storage.googleapis.com/aom-releases/libaom-3.15.3.tar.gz"
+sha256 = "12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04"
+license = "BSD-2-Clause"
+license_files = ["LICENSE", "PATENTS"]
+advisories = "https://aomedia.googlesource.com/aom/+/refs/heads/main/CHANGELOG"
+tool = "cmake"
+configure = [
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DCONFIG_LIBYUV=0",
+    "-DCONFIG_WEBM_IO=0",
+    "-DENABLE_DOCS=OFF",
+    "-DENABLE_EXAMPLES=OFF",
+    "-DENABLE_TESTDATA=OFF",
+    "-DENABLE_TESTS=OFF",
+    "-DENABLE_TOOLS=OFF",
+]
+sonames = ["libaom.so.3"]
+
+[build]
+almalinux = ["cmake", "nasm"]

@@ -72,7 +72,13 @@ into something silently ignored.
 | Field | What it says |
 | --- | --- |
 | `name`, `version`, `release` | As above; a library has its own version |
+| `summary` | One line saying what it is |
 | `source`, `sha256`, `license` | The file, its digest and its license |
+| `license_files` | The texts of the license, inside the source |
+| `tool`, `configure` | `autotools` or `cmake`, and the options for it |
+| `needs` | Other libraries of ours |
+| `sonames` | The names inside, `libsodium.so.26`: see [libraries.md](libraries.md) |
+| `build` | What to install to compile it, for each system family |
 | `advisories` | Where its security fixes are announced. Whoever adds a library takes on following that page |
 
 ### `systems/<id>.toml`

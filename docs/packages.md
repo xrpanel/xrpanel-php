@@ -5,6 +5,7 @@
 | `xr-php84` | The FPM, the command line and the base extensions |
 | `xr-php84-devel` | The headers, `phpize` and `php-config`, to compile extensions |
 | `xr-php84-gd` and others | One extension each: [extensions.md](extensions.md) |
+| `xr-lib-libsodium` and others | The libraries the system does not have: [libraries.md](libraries.md) |
 
 ## What they promise
 

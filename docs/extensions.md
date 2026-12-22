@@ -7,19 +7,19 @@ turn.
 | Package | Modules |
 | --- | --- |
 | `xr-php84-bcmath` | `bcmath` |
-| `xr-php84-gd` | `gd`, with PNG, JPEG, WebP, GIF, XPM and FreeType |
+| `xr-php84-gd` | `gd`, with PNG, JPEG, WebP, AVIF, GIF, XPM and FreeType. Brings `xr-lib-libavif` |
 | `xr-php84-intl` | `intl` |
 | `xr-php84-mbstring` | `mbstring` |
 | `xr-php84-mysqlnd` | `mysqlnd`, `mysqli`, `pdo_mysql`. Needs `xr-php84-pdo` |
 | `xr-php84-opcache` | `opcache`, with the compiler to machine code (JIT), which PHP leaves off |
 | `xr-php84-pdo` | `pdo`, `sqlite3`, `pdo_sqlite` |
 | `xr-php84-soap` | `soap` |
+| `xr-php84-sodium` | `sodium`. Brings `xr-lib-libsodium` |
 | `xr-php84-xml` | `dom`, `simplexml`, `xml`, `xmlreader`, `xmlwriter`, `xsl` |
 | `xr-php84-zip` | `zip` |
 
-`curl` has no package: it is in the base, `xr-php84`. `sodium` has a recipe and
-no package yet, because the system does not have its library; the same goes for
-AVIF images in `gd`.
+`curl` has no package: it is in the base, `xr-php84`. With it, these are the
+first twelve.
 
 ## What is inside
 
@@ -49,7 +49,8 @@ So an update is always of everything that is installed of that PHP, at once.
 
 The libraries of the system come in by themselves: `rpmbuild` reads each module
 and writes down what it needs. All of them come from the repositories AlmaLinux
-has on from the start; neither EPEL nor CRB is needed.
+has on from the start; neither EPEL nor CRB is needed. What those repositories
+do not have, we compile: [libraries.md](libraries.md).
 
 ## How they are tested
 

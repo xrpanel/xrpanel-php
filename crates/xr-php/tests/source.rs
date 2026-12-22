@@ -13,6 +13,8 @@ use xr_php::Catalogue;
 use xr_php::source::{Checked, Origin, obtain, sha256};
 
 const PHP: &str = "php-8.4.29.tar.xz";
+const AOM: &str = "libaom-3.15.3.tar.gz";
+const AVIF: &str = "libavif-1.4.2.tar.gz";
 const SODIUM: &str = "libsodium-1.0.22.tar.gz";
 
 /// php.net, in a directory.
@@ -49,7 +51,6 @@ impl Site {
 
         let manager = site.key("manager");
         fs::write(site.file(PHP), "the source of PHP").expect("PHP is written");
-        fs::write(site.file(SODIUM), "the source of libsodium").expect("sodium is written");
         site.sign("manager", PHP);
         site.publish_keys("manager");
 
@@ -61,12 +62,13 @@ impl Site {
             .expect("8.4 is there");
         version.sha256 = digest;
         version.signed_by = vec![manager];
-        let digest = sha256(&site.file(SODIUM)).expect("sodium is read");
-        site.catalogue
-            .libraries
-            .get_mut("libsodium")
-            .expect("it is there")
-            .sha256 = digest;
+        let directory = site.root.join("site");
+        for (name, library) in &mut site.catalogue.libraries {
+            let file = library.source.rsplit('/').next().expect("it has a name");
+            let path = directory.join(file);
+            fs::write(&path, format!("the source of {name}")).expect("it is written");
+            library.sha256 = sha256(&path).expect("it is read");
+        }
         Some(site)
     }
 
@@ -178,7 +180,8 @@ fn the_right_file_signed_by_the_right_person() {
                 .into_owned()
         })
         .collect();
-    assert_eq!(names, [PHP, SODIUM]);
+    // libaom comes along because libavif needs it.
+    assert_eq!(names, [PHP, AOM, AVIF, SODIUM]);
     assert_eq!(
         checked[0].signed_by.as_ref(),
         site.catalogue.versions["8.4"].signed_by.first()

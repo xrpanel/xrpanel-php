@@ -39,7 +39,6 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             needs: vec![base.clone()],
         },
     ];
-    let mut libraries = Vec::new();
     for extension in catalogue.extensions_of(&version.line) {
         let mut needs = vec![base.clone()];
         needs.extend(
@@ -55,21 +54,26 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             default: extension.default,
             needs,
         });
-        for name in &extension.libraries {
-            if !libraries.contains(name) {
-                libraries.push(name.clone());
-            }
-        }
     }
-    for name in libraries {
-        if let Some(library) = catalogue.libraries.get(&name) {
-            packages.push(Package {
-                name: library_package(&name),
-                version: format!("{}-{}.{}", library.version, library.release, system.tag),
-                default: false,
-                needs: vec![],
-            });
-        }
+    for library in catalogue.libraries_of(&version.line) {
+        let name = library_package(&library.name);
+        let version = format!("{}-{}.{}", library.version, library.release, system.tag);
+        packages.push(Package {
+            name: format!("{name}-devel"),
+            version: version.clone(),
+            default: false,
+            needs: vec![name.clone()],
+        });
+        packages.push(Package {
+            name,
+            version,
+            default: false,
+            needs: library
+                .needs
+                .iter()
+                .map(|need| library_package(need))
+                .collect(),
+        });
     }
     packages
 }

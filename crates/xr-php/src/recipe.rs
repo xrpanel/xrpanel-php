@@ -159,6 +159,8 @@ impl Module {
 pub struct Library {
     /// The name, `libsodium`.
     pub name: String,
+    /// One line saying what it is.
+    pub summary: String,
     /// The exact version.
     pub version: String,
     /// The number of the package, from 1.
@@ -169,8 +171,32 @@ pub struct Library {
     pub sha256: String,
     /// The license, as an SPDX expression.
     pub license: String,
+    /// The texts of the license, inside the source.
+    pub license_files: Vec<String>,
     /// Where its security fixes are announced.
     pub advisories: String,
+    /// What it is compiled with.
+    pub tool: Tool,
+    /// The options for that tool.
+    pub configure: Vec<String>,
+    /// Other libraries of ours it needs.
+    #[serde(default)]
+    pub needs: Vec<String>,
+    /// The names programs look for, `libsodium.so.26`. The number changes when
+    /// what was compiled with the old one no longer works.
+    pub sonames: Vec<String>,
+    /// What has to be installed to compile it, for each system family.
+    pub build: BTreeMap<String, Vec<String>>,
+}
+
+/// What a library is compiled with.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Tool {
+    /// `./configure`, `make`, and `make check`.
+    Autotools,
+    /// `cmake`.
+    Cmake,
 }
 
 /// `systems/<id>.toml`: a system we make packages for.

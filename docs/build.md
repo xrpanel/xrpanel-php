@@ -80,11 +80,14 @@ make test-packages PHP=8.4 SYSTEM=almalinux-10
 ```
 
 `make packages` checks the source again, writes the file `rpmbuild` reads, and
-compiles in the build image without network. That file comes from the recipes
-and can be read before:
+compiles in the build image without network. The libraries of ours that PHP
+uses come first, each one with a file of its own, and are installed there for
+what comes after (`scripts/compile.sh`). Those files come from the recipes and
+can be read before:
 
 ```bash
 cargo run --locked -- spec 8.4 almalinux-10
+cargo run --locked -- library-spec libsodium almalinux-10
 ```
 
 The build stops by itself when:
@@ -94,6 +97,10 @@ The build stops by itself when:
 - the FPM has `pcntl`;
 - the extensions, turned on by the files of their packages, are not exactly the
   ones of the recipes, on the command line or in the FPM;
+- a library does not have the name inside that the recipe says, or `libsodium`
+  fails one of its own tests;
+- a module that uses no library of ours looks in our directory, or one that
+  does use it does not;
 - a file was installed that no package takes.
 
 What goes in the packages, and how they are tested, is in

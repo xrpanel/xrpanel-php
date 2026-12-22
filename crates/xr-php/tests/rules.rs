@@ -235,7 +235,7 @@ fn dependencies_that_are_missing() {
         r#"libraries = ["libsalt"]"#,
         &[
             "extensions/sodium.toml: uses the library libsalt, which has no recipe",
-            "libraries/libsodium.toml: no extension uses it",
+            "libraries/libsodium.toml: nothing uses it",
         ],
     );
 }
@@ -459,7 +459,7 @@ fn a_family_nothing_knows() {
         )
         .expect("the file changes its name");
     }
-    for directory in ["", "extensions"] {
+    for directory in ["", "extensions", "libraries"] {
         for entry in fs::read_dir(recipes.0.join(directory)).expect("the directory is read") {
             let path = entry.expect("the entry is read").path();
             if path.is_file() {
@@ -539,6 +539,46 @@ fn what_an_extension_says_of_itself_is_plain() {
         "priority = 20, shown = \"GD Library\"",
         &[
             "extensions/gd.toml: module \"GD Library\" is not in small letters, digits and underscores",
+        ],
+    );
+}
+
+#[test]
+fn a_library_that_is_not_well_described() {
+    let aom = "libraries/libaom.toml";
+    refuses(
+        "soname",
+        aom,
+        "libaom.so.3",
+        "libaom.so",
+        &["libraries/libaom.toml: soname \"libaom.so\" is not lib<name>.so.<number>"],
+    );
+    refuses(
+        "library-option",
+        aom,
+        "-DENABLE_DOCS=OFF",
+        "-DENABLE_DOCS=$(id)",
+        &[
+            "libraries/libaom.toml: option \"-DENABLE_DOCS=$(id)\" is not a plain --option or -Doption",
+        ],
+    );
+    refuses(
+        "license-file",
+        aom,
+        "\"PATENTS\"",
+        "\"../PATENTS\"",
+        &[
+            "libraries/libaom.toml: license file \"../PATENTS\" is not a plain path inside the source",
+        ],
+    );
+    refuses(
+        "library-circle",
+        aom,
+        "tool = \"cmake\"",
+        "tool = \"cmake\"\nneeds = [\"libavif\"]",
+        &[
+            "libraries/libaom.toml: needs itself, directly or through others",
+            "libraries/libavif.toml: needs itself, directly or through others",
         ],
     );
 }

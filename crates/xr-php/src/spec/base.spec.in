@@ -14,7 +14,7 @@
 # Nothing of ours is offered to the rest of the system, and nobody but us is
 # asked for our own files.
 %global __provides_exclude_from ^/opt/xrpanel/.*$
-%global __requires_exclude ^/opt/xrpanel/.*$
+%global __requires_exclude ^(@not_asked@)
 
 Name: @package@
 Version: @version@
@@ -56,6 +56,7 @@ export SOURCE_DATE_EPOCH
 # What phpinfo() says of the build, and not the name of the machine.
 export PHP_BUILD_PROVIDER=xrpanel
 export PHP_BUILD_SYSTEM="@system@"
+export PKG_CONFIG_PATH=@libraries@/pkgconfig
 export EXTENSION_DIR=@modules_directory@
 export CFLAGS="@cflags@ -fPIE"
 export CXXFLAGS="$CFLAGS"
@@ -75,6 +76,10 @@ sed -i \
     -e '/^BUILD_FPM = /s/\$(PHP_BINARY_OBJS:\.lo=\.o)/$(PHP_SAPI_OBJS:.lo=.o)/' \
     -e '/^\$(SAPI_FPM_PATH):/s/\$(PHP_BINARY_OBJS)/$(PHP_SAPI_OBJS)/' Makefile
 test "$(grep -cE '^(BUILD_FPM = |\$\(SAPI_FPM_PATH\):).*PHP_SAPI_OBJS' Makefile)" = 2
+
+# The modules that use a library of ours look for it where it is. The others
+# look only where the system says.
+sed -i -E '\#^[A-Z0-9_]+_SHARED_LIBADD = .*-L@libraries@( |$)#s#$# -Wl,-rpath,@libraries@#' Makefile
 
 make %{?_smp_mflags}
 
@@ -103,6 +108,15 @@ find %{buildroot} -type f | while IFS= read -r path; do
 done
 
 %check
+# Only the modules that use a library of ours look for it where it is.
+for path in %{buildroot}@modules_directory@/*.so sapi/cli/php sapi/fpm/php-fpm; do
+    case " @library_modules@ " in
+        *" ${path##*/} "*) expected=@libraries@ ;;
+        *) expected= ;;
+    esac
+    test "$(objdump -p "$path" | awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }')" = "$expected"
+done
+
 # The modules are the ones of the recipe: not one less, and not one more.
 shown() {
     "$@" -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |

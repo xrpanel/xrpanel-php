@@ -27,9 +27,10 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 | [docs/ci.md](docs/ci.md) | What the CI does, and who may do what |
 | [docs/packages.md](docs/packages.md) | What is inside the packages, and what they promise |
 | [docs/extensions.md](docs/extensions.md) | The packages of the extensions |
+| [docs/libraries.md](docs/libraries.md) | The libraries the system does not have, and who follows their fixes |
 
-PHP 8.4 and ten packages of extensions are built and tested in the CI. The
-libraries the system does not have are next. Nothing is published yet.
+PHP 8.4 with the first twelve extensions is built and tested in the CI. Nothing
+is published yet.
 
 ## Tests
 

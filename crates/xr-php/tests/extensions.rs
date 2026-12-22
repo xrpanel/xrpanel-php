@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use xr_php::Catalogue;
-use xr_php::spec::{contents, extensions, spec};
+use xr_php::spec::{contents, spec};
 
 fn repository() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -39,7 +39,7 @@ fn each_one_asks_for_the_very_build_it_was_made_with() {
     let catalogue = catalogue();
     let text = written(&catalogue);
     let base = "Requires: xr-php84 = %{version}-%{release}";
-    for extension in extensions(&catalogue, &catalogue.versions["8.4"]) {
+    for extension in catalogue.extensions_of("8.4") {
         let package = section(&text, &format!("%package {}", extension.name));
         assert!(package.contains(&base), "{}", extension.name);
     }
@@ -79,20 +79,20 @@ fn each_module_has_its_two_files() {
     }
 }
 
+/// By the name inside the library and a version not older than the one it was
+/// compiled with: a fix in the library does not need a new PHP.
 #[test]
-fn what_needs_a_library_of_ours_waits_for_it() {
-    let catalogue = catalogue();
-    let text = written(&catalogue);
-    let made: BTreeSet<&str> = extensions(&catalogue, &catalogue.versions["8.4"])
-        .map(|extension| extension.name.as_str())
-        .collect();
-    for (name, extension) in &catalogue.extensions {
-        let waits = !extension.libraries.is_empty();
-        assert_eq!(made.contains(name.as_str()), !waits, "{name}");
-        for option in &extension.configure {
-            assert_eq!(text.contains(&format!("    {option}")), !waits, "{option}");
-        }
-    }
+fn what_uses_a_library_of_ours_asks_for_it() {
+    let text = written(&catalogue());
+    assert_eq!(
+        section(&text, "%package gd")[2..],
+        ["Requires: xr-lib-libavif(libavif.so.16) >= 1.4.2"]
+    );
+    assert_eq!(
+        section(&text, "%package sodium")[2..],
+        ["Requires: xr-lib-libsodium(libsodium.so.26) >= 1.0.22"]
+    );
+    assert!(text.contains(r#"case " gd.so sodium.so " in"#));
 }
 
 /// The tests of the packages read this, inside the containers.
@@ -103,8 +103,8 @@ fn the_contents_say_what_php_shows() {
     let etc = "/opt/xrpanel/php/84/etc/php.d";
     let modules = "/opt/xrpanel/php/84/lib/modules";
     for expected in [
-        format!("gd||gd|{etc}/20-gd.ini {modules}/gd.so"),
-        format!("opcache||zend_opcache|{etc}/10-opcache.ini {modules}/opcache.so"),
+        format!("gd||gd|{etc}/20-gd.ini {modules}/gd.so|xr-lib-libaom xr-lib-libavif"),
+        format!("opcache||zend_opcache|{etc}/10-opcache.ini {modules}/opcache.so|"),
     ] {
         assert!(text.lines().any(|line| line == expected), "{expected}");
     }
@@ -115,7 +115,8 @@ fn the_contents_say_what_php_shows() {
 #[test]
 fn each_one_has_a_test_that_uses_it() {
     let catalogue = catalogue();
-    let expected: BTreeSet<String> = extensions(&catalogue, &catalogue.versions["8.4"])
+    let expected: BTreeSet<String> = catalogue
+        .extensions_of("8.4")
         .map(|extension| format!("{}.php", extension.name))
         .chain(["expect.php".to_owned()])
         .collect();

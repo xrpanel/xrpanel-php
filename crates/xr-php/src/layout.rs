@@ -4,8 +4,12 @@
 /// The directory of all PHP versions.
 pub const ROOT: &str = "/opt/xrpanel/php";
 
-/// The directory of the libraries we build.
+/// The directory of the libraries we build, for all PHP versions. Only our
+/// own files look there: the system does not know it.
 pub const LIBRARIES: &str = "/opt/xrpanel/php/lib";
+
+/// The directory of their headers.
+pub const HEADERS: &str = "/opt/xrpanel/php/include";
 
 /// The paths and names of one PHP line.
 #[derive(Debug, Clone, PartialEq, Eq)]

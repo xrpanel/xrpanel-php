@@ -19,18 +19,20 @@ mkdir -p "$packages" "$work"
 # Checked again here: whatever is compiled was checked by who compiles it.
 cargo run --quiet --locked -- source "$php" --from "$sources" --into "$work/sources"
 cargo run --quiet --locked -- spec "$php" "$system" > "$work/php.spec"
+# The libraries of ours it uses come first, in this order.
+cargo run --quiet --locked -- libraries "$php" > "$work/libraries"
+while IFS= read -r library; do
+    cargo run --quiet --locked -- library-spec "$library" "$system" > "$work/$library.spec"
+done < "$work/libraries"
 
 start=$SECONDS
 if ! docker run --rm --network=none \
     -v "$PWD/$work:/work:ro" -v "$PWD/$packages:/packages" \
-    "xrpanel-php-build:$system" \
-    rpmbuild -bb --target x86_64 \
-    --define '_topdir /build' --define '_sourcedir /work/sources' \
-    --define '_rpmdir /packages' --define '_build_name_fmt %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm' \
-    /work/php.spec > "$work/build.log" 2>&1; then
+    -v "$PWD/scripts/compile.sh:/compile.sh:ro" \
+    "xrpanel-php-build:$system" bash /compile.sh > "$work/build.log" 2>&1; then
     grep -n -m5 -E ' error: |^error: |undefined reference' "$work/build.log" >&2 || true
     tail -n 40 "$work/build.log" >&2
-    echo "packages: FAILED, the whole log is in $work/build.log" >&2
+    echo "packages: FAILED ($(grep '^==> ' "$work/build.log" | tail -n 1)), the whole log is in $work/build.log" >&2
     exit 1
 fi
 echo "packages of PHP $php for $system, in $((SECONDS - start)) s:"

@@ -1,6 +1,6 @@
 //! Every recipe, read from the disk.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
@@ -54,6 +54,40 @@ impl Catalogue {
         self.extensions
             .values()
             .filter(move |extension| extension.php.iter().any(|php| php == line))
+    }
+
+    /// The libraries of these names and the ones they need, each one once and
+    /// after the ones it needs: the order to compile them in.
+    #[must_use]
+    pub fn with_needs<'a>(&'a self, names: &[String]) -> Vec<&'a Library> {
+        let mut seen = BTreeSet::new();
+        let mut order = Vec::new();
+        for name in names {
+            self.visit(name, &mut seen, &mut order);
+        }
+        order
+    }
+
+    /// The libraries a PHP line uses, in the order to compile them in.
+    #[must_use]
+    pub fn libraries_of(&self, line: &str) -> Vec<&Library> {
+        let names: Vec<String> = self
+            .extensions_of(line)
+            .flat_map(|extension| extension.libraries.iter().cloned())
+            .collect();
+        self.with_needs(&names)
+    }
+
+    fn visit<'a>(&'a self, name: &str, seen: &mut BTreeSet<&'a str>, order: &mut Vec<&'a Library>) {
+        // The rules refuse a library that does not exist or needs itself.
+        if let Some((name, library)) = self.libraries.get_key_value(name)
+            && seen.insert(name)
+        {
+            for need in &library.needs {
+                self.visit(need, seen, order);
+            }
+            order.push(library);
+        }
     }
 }
 

@@ -46,6 +46,7 @@ pub fn check(catalogue: &Catalogue) -> Vec<Problem> {
             stem,
             library,
             catalogue,
+            &families,
         );
     }
     for (stem, system) in &catalogue.systems {
@@ -222,16 +223,7 @@ fn check_extension(
     });
     // xr-php84-devel is the package to compile extensions.
     file.require(name != "devel", || "the name devel is taken".to_owned());
-    file.require(!extension.summary.trim().is_empty(), || {
-        "summary is empty".to_owned()
-    });
-    // It goes into the spec, where % starts a command.
-    file.require(
-        !extension
-            .summary
-            .contains(|c: char| c.is_control() || "%@|".contains(c)),
-        || "summary is not one line of plain text".to_owned(),
-    );
+    check_summary(file, &extension.summary);
     if let Some(why) = forbidden::module(name) {
         file.problem(format!("extension {name} is forbidden: it {why}"));
     }
@@ -281,7 +273,13 @@ fn check_extension(
     }
 }
 
-fn check_library(file: &mut InFile<'_>, stem: &str, library: &Library, catalogue: &Catalogue) {
+fn check_library(
+    file: &mut InFile<'_>,
+    stem: &str,
+    library: &Library,
+    catalogue: &Catalogue,
+    families: &BTreeSet<&str>,
+) {
     let name = &library.name;
     file.require(stem == name, || {
         format!("name is {name}, but the file is {stem}.toml")
@@ -304,11 +302,62 @@ fn check_library(file: &mut InFile<'_>, stem: &str, library: &Library, catalogue
     file.require(is_license(&library.license), || {
         "license is not an SPDX expression".to_owned()
     });
+    check_summary(file, &library.summary);
+    check_build(file, "build", &library.build, families);
+    for option in &library.configure {
+        let good = (option.starts_with("--") || option.starts_with("-D")) && is_plain(option);
+        file.require(good, || {
+            format!("option {option:?} is not a plain --option or -Doption")
+        });
+    }
+    file.require(!library.sonames.is_empty(), || {
+        "sonames is empty".to_owned()
+    });
+    for soname in &library.sonames {
+        let good = soname.starts_with("lib")
+            && is_plain(soname)
+            && soname.split_once(".so.").is_some_and(|(_, number)| {
+                !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit())
+            });
+        file.require(good, || {
+            format!("soname {soname:?} is not lib<name>.so.<number>")
+        });
+    }
+    file.require(!library.license_files.is_empty(), || {
+        "license_files is empty".to_owned()
+    });
+    for path in &library.license_files {
+        file.require(is_plain(path) && !path.starts_with(['/', '-', '.']), || {
+            format!("license file {path:?} is not a plain path inside the source")
+        });
+    }
+    for need in &library.needs {
+        file.require(catalogue.libraries.contains_key(need), || {
+            format!("needs {need}, which has no recipe")
+        });
+    }
     let used = catalogue
         .extensions
         .values()
-        .any(|extension| extension.libraries.contains(name));
-    file.require(used, || "no extension uses it".to_owned());
+        .map(|extension| &extension.libraries)
+        .chain(catalogue.libraries.values().map(|library| &library.needs))
+        .any(|names| names.contains(name));
+    file.require(used, || "nothing uses it".to_owned());
+}
+
+/// It goes into the spec, where `%` starts a command.
+fn check_summary(file: &mut InFile<'_>, summary: &str) {
+    file.require(!summary.trim().is_empty(), || "summary is empty".to_owned());
+    file.require(
+        !summary.contains(|c: char| c.is_control() || "%@|".contains(c)),
+        || "summary is not one line of plain text".to_owned(),
+    );
+}
+
+/// Letters, digits and signs that mean nothing to a shell.
+fn is_plain(text: &str) -> bool {
+    text.bytes()
+        .all(|b| b.is_ascii_alphanumeric() || b"-_=,./+".contains(&b))
 }
 
 fn check_system(file: &mut InFile<'_>, stem: &str, system: &System) {
@@ -370,39 +419,50 @@ fn check_modules(found: &mut Found, catalogue: &Catalogue) {
 
 /// Packages that need each other, in a circle, could never be installed.
 fn check_circles(found: &mut Found, catalogue: &Catalogue) {
-    for stem in catalogue.extensions.keys() {
+    let extensions = catalogue
+        .extensions
+        .iter()
+        .map(|(name, extension)| (name.as_str(), extension.needs.as_slice()))
+        .collect();
+    let libraries = catalogue
+        .libraries
+        .iter()
+        .map(|(name, library)| (name.as_str(), library.needs.as_slice()))
+        .collect();
+    for (kind, needs) in [("extensions", extensions), ("libraries", libraries)] {
+        for stem in in_circles(&needs) {
+            found
+                .of(&format!("{kind}/{stem}.toml"))
+                .problem("needs itself, directly or through others");
+        }
+    }
+}
+
+/// The ones that are reached again by following what they need.
+fn in_circles<'a>(needs: &BTreeMap<&'a str, &'a [String]>) -> Vec<&'a str> {
+    let mut circles = Vec::new();
+    for stem in needs.keys().copied() {
         let mut seen = BTreeSet::new();
         let mut waiting = vec![stem];
         while let Some(name) = waiting.pop() {
-            for need in catalogue
-                .extensions
-                .get(name)
-                .map_or(&[][..], |found| &found.needs)
-            {
-                if need == stem {
-                    found
-                        .of(&format!("extensions/{stem}.toml"))
-                        .problem("needs itself, directly or through others");
-                    waiting.clear();
-                    break;
-                }
-                if seen.insert(need) {
+            for need in needs.get(name).copied().unwrap_or_default() {
+                if seen.insert(need.as_str()) {
                     waiting.push(need);
                 }
             }
         }
+        if seen.contains(stem) {
+            circles.push(stem);
+        }
     }
+    circles
 }
 
 fn check_options(file: &mut InFile<'_>, options: &[String]) {
     let mut seen = BTreeSet::new();
     for option in options {
         // The options reach a shell: nothing in them may mean anything there.
-        let plain = option.starts_with("--")
-            && option
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"-_=,./+".contains(&b));
-        file.require(plain, || {
+        file.require(option.starts_with("--") && is_plain(option), || {
             format!("option {option:?} is not a plain --option")
         });
         if let Some(why) = forbidden::option(option) {

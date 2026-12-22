@@ -36,8 +36,10 @@ pub fn installed(catalogue: &Catalogue, system: &System) -> BTreeSet<String> {
         .extensions
         .values()
         .map(|extension| &extension.build);
+    let libraries = catalogue.libraries.values().map(|library| &library.build);
     base.into_iter()
         .chain(extensions)
+        .chain(libraries)
         .filter_map(|lists| lists.get(&system.family))
         .flatten()
         .cloned()

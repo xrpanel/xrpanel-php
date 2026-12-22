@@ -14,6 +14,7 @@ added() { modules "$1" | LC_ALL=C sort | LC_ALL=C comm -13 "$2" -; }
 # others do not know them.
 works() { silent "$php" -d opcache.enable_cli=1 -d opcache.jit=tracing "/tests/extensions/$1.php"; }
 file_of() { package_file "$package-$1-$PHP.*.rpm"; }
+library_file() { package_file "$1-[0-9]*.rpm"; }
 # The names, the files or whatever is in a column of the extensions given.
 column() {
     local number="$1" name
@@ -22,8 +23,11 @@ column() {
         grep "^$name|" /contents | cut -d '|' -f "$number"
     done | paste -sd ' '
 }
+# The packages of our libraries, once each.
+libraries_of() { column 5 "$@" | tr ' ' '\n' | grep . | LC_ALL=C sort -u; }
 
 dnf -y -q install findutils > /dev/null 2>&1
+
 base="$(package_file "$package-$PHP.*.rpm")" || exit 1
 check "the base installs" install "$base"
 modules "$php" | LC_ALL=C sort > /tmp/cli
@@ -41,6 +45,11 @@ for name in "${names[@]}"; do
         file="$(file_of "$each")" || exit 1
         files+=("$file")
     done
+    mapfile -t libraries < <(libraries_of "${together[@]}")
+    for library in "${libraries[@]}"; do
+        file="$(library_file "$library")" || exit 1
+        files+=("$file")
+    done
     expected="$(words "$(column 3 "${together[@]}")")"
     check "no script of installation" same "" "$(rpm -qp --scripts --triggers "${files[0]}")"
     check "the files are the ones of its modules" same "$(words "$(column 4 "$name")")" \
@@ -54,7 +63,7 @@ for name in "${names[@]}"; do
     check "the command line has its modules, and no other" same "$expected" "$(added "$php" /tmp/cli)"
     check "the FPM too" same "$expected" "$(added "$fpm" /tmp/fpm)"
     check "it works" works "$name"
-    check "it is removed" dnf -y remove "${together[@]/#/$package-}"
+    check "it is removed" dnf -y remove "${together[@]/#/$package-}" "${libraries[@]}"
     check "removing turned it off" same "" "$(added "$php" /tmp/cli)"
     check "nothing of it is left" same "" \
         "$(installed | LC_ALL=C comm -13 /tmp/installed -; find "$prefix/etc/php.d" "$prefix/lib/modules" -type f)"
@@ -64,6 +73,11 @@ echo "-- all together"
 files=()
 for name in "${names[@]}"; do
     file="$(file_of "$name")" || exit 1
+    files+=("$file")
+done
+mapfile -t libraries < <(libraries_of "${names[@]}")
+for library in "${libraries[@]}"; do
+    file="$(library_file "$library")" || exit 1
     files+=("$file")
 done
 check "they install" install "${files[@]}"
@@ -77,7 +91,7 @@ for name in "${names[@]}"; do
 done
 
 echo "; changed" >> "$prefix/etc/php.d/20-gd.ini"
-check "all are removed" rpm -e "$package" "${names[@]/#/$package-}"
+check "all are removed" rpm -e "$package" "${names[@]/#/$package-}" "${libraries[@]}"
 check "a file someone changed is kept aside, where PHP does not read it" same \
-    "$prefix/etc/php.d/20-gd.ini.rpmsave" "$(find "$prefix" -type f)"
+    "$prefix/etc/php.d/20-gd.ini.rpmsave" "$(find "${prefix%/*}" -type f)"
 finish

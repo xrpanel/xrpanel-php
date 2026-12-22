@@ -1,0 +1,71 @@
+# The libraries of ours
+
+AlmaLinux does not have a few libraries the extensions need. We compile them,
+and **their security fixes become our work**: when one comes out, we publish.
+That is why the list is short, and why a library enters only when nothing in
+the system does the same.
+
+| Library | Version | For | Needs | Fixes are announced in |
+| --- | --- | --- | --- | --- |
+| `libsodium` | 1.0.22 | `sodium` | | <https://github.com/jedisct1/libsodium/releases> |
+| `libavif` | 1.4.2 | AVIF images in `gd` | `libaom` | <https://github.com/AOMediaCodec/libavif/releases> |
+| `libaom` | 3.15.3 | The codec inside those images | | <https://aomedia.googlesource.com/aom/+/refs/heads/main/CHANGELOG> |
+
+libavif can use several codecs. `libaom` is the only one that both reads and
+writes, so it is one library to follow instead of two. It is also the one that
+needs the most attention: sites give it images sent by anybody.
+
+The recipe of each one is the source of this table ([recipes.md](recipes.md)).
+
+## Where they are
+
+```
+/opt/xrpanel/php/lib/libsodium.so.26
+```
+
+One copy, for all PHP versions. The directory is not one of the system, and the
+system is not told about it: no other program finds these libraries, and a
+library of the same name in the system does not get in the way. The modules
+that use one carry the path inside (`RUNPATH`), and nothing else does.
+
+| Package | What is inside |
+| --- | --- |
+| `xr-lib-libsodium` | The library. It comes along with `xr-php84-sodium` |
+| `xr-lib-libsodium-devel` | The headers, to compile PHP. A server does not need it |
+
+## A fix in a library does not need a new PHP
+
+An extension asks for two things: the name the library has inside, with its
+number, and a version not older than the one it was compiled with.
+
+```
+xr-lib-libsodium(libsodium.so.26) >= 1.0.22
+```
+
+So a fix is a new package of that library only, and it goes in under all PHP
+versions at once. **A PHP that is running keeps the old one in memory until it
+is reloaded.**
+
+The number changes when what was compiled before no longer works. The recipe
+says it in `sonames`, and the build stops when the library says another. Then
+the extensions have to be compiled again too, and the package manager refuses
+to mix the two.
+
+## When a fix comes out
+
+1. Change `version`, `source` and `sha256` in `recipes/libraries/<name>.toml`,
+   and put `release` back to 1.
+2. Compare the digest with another source that publishes it. None of the three
+   is checked by signature yet, only by this digest: it is the recipe that says
+   which file is the good one.
+3. `make test`, and the CI builds and tests every PHP that uses it.
+
+## How they are tested
+
+- `libsodium` runs its own tests, compiled as it is delivered.
+- Each package has no script, puts nothing outside its directory, offers
+  nothing to the system and carries its license.
+- After installing, the system does not know them (`ldconfig -p`).
+- An extension without its library is refused by the package manager.
+- `sodium` and `gd` are used, and the test looks in the memory of PHP to see
+  that the library is the one in our directory.

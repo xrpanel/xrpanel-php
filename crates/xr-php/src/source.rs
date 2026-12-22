@@ -54,15 +54,7 @@ pub fn obtain(
 ) -> Result<Vec<Checked>, String> {
     fs::create_dir_all(into).map_err(|error| format!("{}: {error}", into.display()))?;
     let mut checked = vec![php(version, origin, into)?];
-    let used: Vec<&String> = catalogue
-        .extensions_of(&version.line)
-        .flat_map(|extension| &extension.libraries)
-        .collect();
-    for library in catalogue
-        .libraries
-        .values()
-        .filter(|library| used.contains(&&library.name))
-    {
+    for library in catalogue.libraries_of(&version.line) {
         let part = fetch(&library.source, origin, into)?;
         check_sha256(&part, &library.sha256)?;
         checked.push(Checked {

@@ -48,15 +48,7 @@ pub fn plan(now: &Catalogue, before: Option<&Catalogue>) -> Vec<Build> {
 /// Everything that decides what the packages are and how they are tested.
 fn everything(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let extensions: Vec<_> = catalogue.extensions_of(&version.line).collect();
-    let libraries: Vec<_> = catalogue
-        .libraries
-        .values()
-        .filter(|library| {
-            extensions
-                .iter()
-                .any(|one| one.libraries.contains(&library.name))
-        })
-        .collect();
+    let libraries = catalogue.libraries_of(&version.line);
     format!(
         "{}\n{:?}\n{}\n{}\n{extensions:?}\n{libraries:?}",
         spec(catalogue, version, system),

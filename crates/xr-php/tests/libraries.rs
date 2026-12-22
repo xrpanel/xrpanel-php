@@ -1,0 +1,96 @@
+//! The packages of the libraries the system does not have.
+
+use std::path::{Path, PathBuf};
+
+use xr_php::Catalogue;
+use xr_php::library::spec;
+
+fn recipes() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../recipes")
+}
+
+fn catalogue() -> Catalogue {
+    Catalogue::read(&recipes()).expect("the recipes are read")
+}
+
+fn written(catalogue: &Catalogue, name: &str) -> String {
+    let library = &catalogue.libraries[name];
+    spec(
+        library,
+        &catalogue.with_needs(&library.needs),
+        &catalogue.systems["almalinux-10"],
+    )
+}
+
+fn names(catalogue: &Catalogue, line: &str) -> Vec<String> {
+    catalogue
+        .libraries_of(line)
+        .iter()
+        .map(|library| library.name.clone())
+        .collect()
+}
+
+/// libavif cannot be compiled before libaom, even if the extension only asks
+/// for the first.
+#[test]
+fn each_one_comes_after_what_it_needs() {
+    let mut catalogue = catalogue();
+    let order = names(&catalogue, "8.4");
+    assert_eq!(order, ["libaom", "libavif", "libsodium"]);
+
+    catalogue.extensions.retain(|name, _| name.as_str() != "gd");
+    assert_eq!(names(&catalogue, "8.4"), ["libsodium"]);
+    assert!(names(&catalogue, "9.9").is_empty());
+}
+
+#[test]
+fn it_is_offered_only_to_our_own_packages() {
+    let text = written(&catalogue(), "libavif");
+    let offered: Vec<&str> = text
+        .lines()
+        .filter(|line| line.starts_with("Provides:"))
+        .collect();
+    assert_eq!(
+        offered,
+        ["Provides: xr-lib-libavif(libavif.so.16) = %{version}"]
+    );
+    assert!(text.contains("Requires: xr-lib-libaom(libaom.so.3) >= 3.15.3\n"));
+    // rpm must not ask the system for what only we have.
+    assert!(text.contains("%global __requires_exclude ^(/opt/xrpanel/php/|libaom[.]so[.]3[(])\n"));
+}
+
+#[test]
+fn only_what_uses_another_looks_outside_the_system() {
+    let catalogue = catalogue();
+    let avif = written(&catalogue, "libavif");
+    assert!(avif.contains("-DCMAKE_INSTALL_RPATH=/opt/xrpanel/php/lib "));
+    assert!(avif.contains("test \"$paths\" = \"/opt/xrpanel/php/lib\"\n"));
+    let aom = written(&catalogue, "libaom");
+    assert!(aom.contains("-DCMAKE_INSTALL_RPATH= "));
+    assert!(aom.contains("test \"$paths\" = \"\"\n"));
+}
+
+/// The compiler had its say: the cryptography is tested as it was compiled.
+#[test]
+fn libsodium_runs_its_own_tests() {
+    let text = written(&catalogue(), "libsodium");
+    assert!(text.contains("\n%check\nmake check %{?_smp_mflags}\n"));
+    assert!(text.contains("--libdir=/opt/xrpanel/php/lib"));
+}
+
+/// rpm runs them as root on the server. There is no reason for any.
+#[test]
+fn there_are_no_scripts_of_installation() {
+    let catalogue = catalogue();
+    for name in catalogue.libraries.keys() {
+        let text = written(&catalogue, name);
+        for script in ["%pre", "%post", "%trigger", "%filetrigger"] {
+            assert!(
+                !text
+                    .lines()
+                    .any(|line| line.starts_with(script) && !line.starts_with("%prep")),
+                "{name}: {script}"
+            );
+        }
+    }
+}

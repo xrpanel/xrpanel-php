@@ -2,7 +2,8 @@
 //! `spec/base.spec.in`; here are the words that change.
 
 use crate::catalogue::Catalogue;
-use crate::layout::Layout;
+use crate::layout::{LIBRARIES, Layout, library_package};
+use crate::library;
 use crate::recipe::{Extension, Module, System, Version};
 
 /// The file, with `@words@` in the places of what comes from the recipes.
@@ -19,24 +20,14 @@ pub fn compiler_options(system: &System) -> String {
     format!("-O2 -march={} {PROTECTIONS}", system.processor)
 }
 
-/// The extensions compiled together with PHP: the ones it brings, except those
-/// that need a library of ours, which nothing builds yet.
-pub fn extensions<'a>(
-    catalogue: &'a Catalogue,
-    version: &'a Version,
-) -> impl Iterator<Item = &'a Extension> {
-    catalogue
-        .extensions_of(&version.line)
-        .filter(|extension| extension.libraries.is_empty())
-}
-
 /// What is inside each extension package, for the tests of the packages: one
 /// line each, with the name, the other extensions it needs, the modules as PHP
-/// shows them, and the files.
+/// shows them, the files, and the packages of our libraries it takes along.
 #[must_use]
 pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
     let layout = Layout::new(&version.line);
-    extensions(catalogue, version)
+    catalogue
+        .extensions_of(&version.line)
         .map(|extension| {
             let shown: Vec<&str> = extension.modules.iter().map(Module::shown).collect();
             let files: Vec<String> = extension
@@ -44,12 +35,18 @@ pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
                 .iter()
                 .flat_map(|module| files(&layout, module))
                 .collect();
+            let libraries: Vec<String> = catalogue
+                .with_needs(&extension.libraries)
+                .iter()
+                .map(|library| library_package(&library.name))
+                .collect();
             format!(
-                "{}|{}|{}|{}\n",
+                "{}|{}|{}|{}|{}\n",
                 extension.name,
                 extension.needs.join(" "),
                 shown.join(" "),
                 files.join(" "),
+                libraries.join(" "),
             )
         })
         .collect::<Vec<_>>()
@@ -66,7 +63,12 @@ fn files(layout: &Layout, module: &Module) -> [String; 2] {
 
 /// The package of an extension. It asks for the very build of PHP it was
 /// compiled with, so the package manager refuses any other.
-fn extension_package(layout: &Layout, line: &str, extension: &Extension) -> String {
+fn extension_package(
+    catalogue: &Catalogue,
+    layout: &Layout,
+    line: &str,
+    extension: &Extension,
+) -> String {
     let Extension { name, summary, .. } = extension;
     let needs: Vec<String> = std::iter::once(layout.base_package())
         .chain(
@@ -76,6 +78,13 @@ fn extension_package(layout: &Layout, line: &str, extension: &Extension) -> Stri
                 .map(|need| layout.extension_package(need)),
         )
         .map(|package| format!("Requires: {package} = %{{version}}-%{{release}}\n"))
+        .chain(
+            extension
+                .libraries
+                .iter()
+                .filter_map(|name| catalogue.libraries.get(name))
+                .map(library::requires),
+        )
         .collect();
     format!(
         "%package {name}\nSummary: {summary}, for PHP {line}\n{}\n\
@@ -116,7 +125,7 @@ fn extension_files(layout: &Layout, extension: &Extension) -> String {
 pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let base = &catalogue.base;
     let layout = Layout::new(&version.line);
-    let extensions: Vec<&Extension> = extensions(catalogue, version).collect();
+    let extensions: Vec<&Extension> = catalogue.extensions_of(&version.line).collect();
     let modules = || {
         extensions.iter().flat_map(|extension| {
             extension
@@ -125,17 +134,6 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
                 .map(move |module| (*extension, module))
         })
     };
-    let options: Vec<String> = layout
-        .options(&system.libdir)
-        .into_iter()
-        .chain(base.configure.iter().cloned())
-        .chain(
-            extensions
-                .iter()
-                .flat_map(|extension| extension.configure.iter().cloned()),
-        )
-        .map(|option| format!("    {option}"))
-        .collect();
     let requires: Vec<String> = base
         .devel
         .get(&system.family)
@@ -171,43 +169,74 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
             ("ini_directory", &layout.ini_directory()),
             ("modules_directory", &layout.modules()),
             ("cflags", &compiler_options(system)),
-            ("configure", &options.join(" \\\n")),
+            ("libraries", LIBRARIES),
+            (
+                "not_asked",
+                &library::not_asked(&catalogue.libraries_of(&version.line)),
+            ),
+            (
+                "library_modules",
+                &join(
+                    modules()
+                        .filter(|(extension, _)| !extension.libraries.is_empty())
+                        .map(|(_, module)| format!("{}.so", module.name)),
+                    " ",
+                ),
+            ),
+            ("configure", &options(catalogue, version, system)),
             ("devel_requires", &requires.concat()),
             ("ini_changes", &ini_changes(&layout, &base.ini)),
             ("fpm_modules", &fpm.join(" ")),
             ("cli_modules", &cli.join(" ")),
             (
                 "extension_modules",
-                &modules()
-                    .map(|(_, module)| module.shown())
-                    .collect::<Vec<_>>()
-                    .join(" "),
+                &join(modules().map(|(_, module)| module.shown()), " "),
             ),
             (
                 "extension_packages",
-                &extensions
-                    .iter()
-                    .map(|extension| extension_package(&layout, &version.line, extension))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
+                &join(
+                    extensions.iter().map(|extension| {
+                        extension_package(catalogue, &layout, &version.line, extension)
+                    }),
+                    "\n",
+                ),
             ),
             (
                 "extension_ini",
-                &modules()
-                    .map(|(extension, module)| extension_ini(&layout, extension, module))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
+                &join(
+                    modules().map(|(extension, module)| extension_ini(&layout, extension, module)),
+                    "\n",
+                ),
             ),
             (
                 "extension_files",
-                &extensions
-                    .iter()
-                    .map(|extension| extension_files(&layout, extension))
-                    .collect::<Vec<_>>()
-                    .join("\n"),
+                &join(
+                    extensions
+                        .iter()
+                        .map(|extension| extension_files(&layout, extension)),
+                    "\n",
+                ),
             ),
         ],
     )
+}
+
+fn join(items: impl Iterator<Item = impl Into<String>>, between: &str) -> String {
+    let items: Vec<String> = items.map(Into::into).collect();
+    items.join(between)
+}
+
+/// The options of `configure`, one on each line.
+fn options(catalogue: &Catalogue, version: &Version, system: &System) -> String {
+    let paths = Layout::new(&version.line).options(&system.libdir);
+    let extensions = catalogue
+        .extensions_of(&version.line)
+        .flat_map(|extension| &extension.configure);
+    let all = paths
+        .iter()
+        .chain(&catalogue.base.configure)
+        .chain(extensions);
+    join(all.map(|option| format!("    {option}")), " \\\n")
 }
 
 /// Each setting takes the place of the one PHP recommends, and has to be there
@@ -229,7 +258,7 @@ fn ini_changes(layout: &Layout, settings: &std::collections::BTreeMap<String, St
 
 /// Puts the values in the places of the words. A word without a value, or a
 /// value without a word, is a mistake of ours and stops everything.
-fn fill(template: &str, values: &[(&str, &str)]) -> String {
+pub(crate) fn fill(template: &str, values: &[(&str, &str)]) -> String {
     let mut text = template.to_owned();
     for (word, value) in values {
         let place = format!("@{word}@");

@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
-use xr_php::{Catalogue, Problem, containerfile, packages, plan, rules, spec};
+use xr_php::{Catalogue, Problem, containerfile, library, packages, plan, rules, spec};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -42,6 +42,19 @@ enum Command {
     Spec {
         /// The PHP line, `8.4`.
         php: String,
+        /// The system, `almalinux-10`.
+        system: String,
+    },
+    /// Lists the libraries of ours a PHP line uses, in the order to compile
+    /// them in.
+    Libraries {
+        /// The PHP line, `8.4`.
+        php: String,
+    },
+    /// Writes the file `rpmbuild` reads to make the package of a library.
+    LibrarySpec {
+        /// The library, `libsodium`.
+        library: String,
         /// The system, `almalinux-10`.
         system: String,
     },
@@ -114,6 +127,23 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
             find_version(catalogue, php)?,
             find_system(catalogue, system)?,
         )),
+        Command::Libraries { php } => Ok(catalogue
+            .libraries_of(&find_version(catalogue, php)?.line)
+            .iter()
+            .map(|library| format!("{}\n", library.name))
+            .collect::<Vec<_>>()
+            .concat()),
+        Command::LibrarySpec { library, system } => {
+            let library = catalogue
+                .libraries
+                .get(library)
+                .ok_or_else(|| format!("no recipe for the library {library}"))?;
+            Ok(library::spec(
+                library,
+                &catalogue.with_needs(&library.needs),
+                find_system(catalogue, system)?,
+            ))
+        }
         Command::Contents { php } => Ok(spec::contents(catalogue, find_version(catalogue, php)?)),
         Command::Source { php, into, from } => {
             let version = find_version(catalogue, php)?;

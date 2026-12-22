@@ -1,0 +1,85 @@
+# Written by xr-php from the recipes. Do not edit.
+#
+# @name@, for our own packages only. The rest of the system does not see it:
+# it is outside the directories of the system, it is not offered to anybody,
+# and there are no scripts of installation.
+#
+# Its security fixes are announced in
+# @advisories@
+
+%global debug_package %{nil}
+%global _build_id_links none
+# The files are stripped below, and rpm must not touch them again.
+%global __os_install_post %{nil}
+# The options of the compiler are below, and not the ones of the system.
+%undefine _auto_set_build_flags
+# The packages do not say in which machine they were made.
+%global _buildhost xrpanel
+%global __provides_exclude_from ^@root@/.*$
+%global __requires_exclude ^(@not_asked@)
+
+Name: @package@
+Version: @version@
+Release: @release@
+Summary: @summary@, for our own PHP packages
+License: @license@
+URL: @advisories@
+Source0: @source@
+@provides@@requires@
+%description
+@summary@. @name@, under @libraries@, for our own PHP packages.
+The rest of the system does not use it.
+
+%package devel
+Summary: What is needed to compile with @package@
+Requires: @package@ = %{version}-%{release}
+
+%description devel
+The headers of @name@, to compile our own PHP packages.
+
+%prep
+%setup -q -n @name@-@version@
+
+%build
+export CFLAGS="@cflags@"
+export CXXFLAGS="$CFLAGS"
+export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
+export PKG_CONFIG_PATH=@libraries@/pkgconfig
+@compile@
+
+%install
+@install@
+
+# Only the library, its headers and how to compile with it.
+rm -rf %{buildroot}@root@/share %{buildroot}@root@/bin %{buildroot}@libraries@/cmake
+find %{buildroot} -name '*.la' -delete -o -name '*.a' -delete
+find %{buildroot} -name '*.so.*' -type f | while IFS= read -r path; do
+    chmod 0755 "$path"
+    strip --strip-unneeded "$path"
+done
+
+%check
+@check@
+# The names inside are the ones of the recipe. Another number means that what
+# was compiled with the old one has to be compiled again.
+sonames="$(find %{buildroot}@libraries@ -name '*.so.*' -type f -exec objdump -p {} + |
+    awk '$1 == "SONAME" { print $2 }' | LC_ALL=C sort)"
+test "$sonames" = "$(echo '@sonames@' | tr ' ' '\n' | LC_ALL=C sort)"
+# Where it looks for the libraries it uses: ours, or only the system.
+paths="$(find %{buildroot}@libraries@ -name '*.so.*' -type f -exec objdump -p {} + |
+    awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }' | sort -u)"
+test "$paths" = "@rpath@"
+
+%files
+%license @license_files@
+%dir /opt/xrpanel
+%dir @root@
+%dir @libraries@
+@libraries@/*.so.*
+
+%files devel
+%dir @headers@
+%dir @libraries@/pkgconfig
+@headers@/*
+@libraries@/*.so
+@libraries@/pkgconfig/*.pc

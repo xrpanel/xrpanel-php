@@ -9,8 +9,10 @@ configure = [
     "--with-jpeg",
     "--with-webp",
     "--with-xpm",
+    "--with-avif",
 ]
 modules = [{ name = "gd", priority = 20 }]
+libraries = ["libavif"]
 
 [build]
 almalinux = [

@@ -15,3 +15,10 @@ function expect(string $what, mixed $expected, mixed $found): void
         exit(1);
     }
 }
+
+/** The library in use is ours, and not one the system happens to have. */
+function expect_library(string $name): void
+{
+    preg_match_all("#\\S*/$name\\.so\\S*#", file_get_contents('/proc/self/maps'), $found);
+    expect("where $name comes from", ['/opt/xrpanel/php/lib'], array_values(array_unique(array_map('dirname', $found[0]))));
+}
