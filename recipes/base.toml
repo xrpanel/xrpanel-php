@@ -60,6 +60,25 @@ modules = [
 # In the command line only. Sites do not control processes.
 cli_only = ["pcntl", "readline"]
 
+# The compiler and the programs every build uses.
+[tools]
+almalinux = [
+    "autoconf",
+    "binutils",
+    "diffutils",
+    "file",
+    "findutils",
+    "gcc",
+    "gcc-c++",
+    "gzip",
+    "make",
+    "pkgconf-pkg-config",
+    "redhat-rpm-config",
+    "rpm-build",
+    "tar",
+    "xz",
+]
+
 [build]
 almalinux = [
     "bzip2-devel",

@@ -390,6 +390,43 @@ fn priorities() {
     );
 }
 
+/// The whole family, and not only one file: everything else stays coherent.
+#[test]
+fn a_family_nothing_knows() {
+    let recipes = Recipes::copy("unknown-family");
+    for release in ["9", "10"] {
+        let file = format!("systems/almalinux-{release}.toml");
+        recipes
+            .change(
+                &file,
+                &format!("id = \"almalinux-{release}\""),
+                &format!("id = \"beos-{release}\""),
+            )
+            .change(&file, "family = \"almalinux\"", "family = \"beos\"");
+        fs::rename(
+            recipes.0.join(&file),
+            recipes.0.join(format!("systems/beos-{release}.toml")),
+        )
+        .expect("the file changes its name");
+    }
+    for directory in ["", "extensions"] {
+        for entry in fs::read_dir(recipes.0.join(directory)).expect("the directory is read") {
+            let path = entry.expect("the entry is read").path();
+            if path.is_file() {
+                let text = fs::read_to_string(&path).expect("the file is read");
+                fs::write(&path, text.replace("almalinux = [", "beos = [")).expect("it is written");
+            }
+        }
+    }
+    assert_eq!(
+        recipes.problems(),
+        [
+            "systems/beos-10.toml: nothing knows how to prepare the family beos",
+            "systems/beos-9.toml: nothing knows how to prepare the family beos",
+        ]
+    );
+}
+
 #[test]
 fn images_are_pinned() {
     let file = "systems/almalinux-10.toml";

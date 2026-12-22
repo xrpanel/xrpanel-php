@@ -15,6 +15,8 @@ pub struct Base {
     pub modules: Vec<String>,
     /// The modules only the command line has.
     pub cli_only: Vec<String>,
+    /// The compiler and the programs every build uses, for each system family.
+    pub tools: BTreeMap<String, Vec<String>>,
     /// What has to be installed to compile it, for each system family.
     pub build: BTreeMap<String, Vec<String>>,
 }

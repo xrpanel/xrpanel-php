@@ -5,7 +5,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use xr_php::{Catalogue, Problem, packages, rules};
+use xr_php::source::{self, Checked, Origin};
+use xr_php::{Catalogue, Problem, containerfile, packages, rules};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -24,26 +25,83 @@ enum Command {
     Check,
     /// Lists the packages the recipes make.
     List,
+    /// Writes the file that makes the build image of a system.
+    Containerfile {
+        /// The system, `almalinux-10`.
+        system: String,
+    },
+    /// Brings the source of a PHP line and of its libraries, and checks it.
+    Source {
+        /// The PHP line, `8.4`.
+        php: String,
+        /// The directory to put it in.
+        #[arg(long)]
+        into: PathBuf,
+        /// A directory that already has the files, instead of the network.
+        #[arg(long)]
+        from: Option<PathBuf>,
+    },
 }
 
 fn main() -> ExitCode {
     let arguments = Arguments::parse();
-    match load(&arguments.recipes) {
-        Ok(catalogue) => {
-            match arguments.command {
-                Command::Check => println!("{}", summary(&catalogue)),
-                Command::List => print!("{}", list(&catalogue)),
-            }
-            ExitCode::SUCCESS
-        }
+    let catalogue = match load(&arguments.recipes) {
+        Ok(catalogue) => catalogue,
         Err(problems) => {
             for problem in &problems {
                 eprintln!("{problem}");
             }
             eprintln!("recipes: FAILED, {} to fix", problems.len());
+            return ExitCode::FAILURE;
+        }
+    };
+    match run(&arguments.command, &catalogue) {
+        Ok(text) => {
+            print!("{text}");
+            ExitCode::SUCCESS
+        }
+        Err(message) => {
+            eprintln!("xr-php: {message}");
             ExitCode::FAILURE
         }
     }
+}
+
+fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
+    match command {
+        Command::Check => Ok(summary(catalogue)),
+        Command::List => Ok(list(catalogue)),
+        Command::Containerfile { system } => {
+            let system = catalogue
+                .systems
+                .get(system)
+                .ok_or_else(|| format!("there is no recipe for the system {system}"))?;
+            containerfile::containerfile(catalogue, system)
+                .ok_or_else(|| format!("nothing knows how to prepare {}", system.family))
+        }
+        Command::Source { php, into, from } => {
+            let version = catalogue
+                .versions
+                .get(php)
+                .ok_or_else(|| format!("there is no recipe for PHP {php}"))?;
+            let origin = from.clone().map_or(Origin::Network, Origin::Directory);
+            let checked = source::obtain(catalogue, version, &origin, into)?;
+            Ok(sources(&checked))
+        }
+    }
+}
+
+fn sources(checked: &[Checked]) -> String {
+    let mut text = String::new();
+    for file in checked {
+        // Writing to a String never fails.
+        let _ = write!(text, "{}  {}", file.sha256, file.path.display());
+        if let Some(signer) = &file.signed_by {
+            let _ = write!(text, "  signed by {signer}");
+        }
+        text.push('\n');
+    }
+    text
 }
 
 /// Only good recipes come out of here: a list of packages made from bad ones
@@ -60,7 +118,7 @@ fn load(directory: &Path) -> Result<Catalogue, Vec<Problem>> {
 
 fn summary(catalogue: &Catalogue) -> String {
     format!(
-        "recipes: ok ({} PHP, {} extensions, {} libraries, {} systems)",
+        "recipes: ok ({} PHP, {} extensions, {} libraries, {} systems)\n",
         catalogue.versions.len(),
         catalogue.extensions.len(),
         catalogue.libraries.len(),

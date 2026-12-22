@@ -7,12 +7,15 @@
 //! them, so a correction is made in one place.
 
 pub mod catalogue;
+pub mod containerfile;
 pub mod forbidden;
 pub mod layout;
 pub mod packages;
 pub mod problem;
 pub mod recipe;
 pub mod rules;
+pub mod signature;
+pub mod source;
 
 pub use catalogue::Catalogue;
 pub use problem::Problem;

@@ -35,6 +35,7 @@ into something silently ignored.
 | `configure` | Options of PHP's `configure` |
 | `modules` | What the command line **and** the FPM show |
 | `cli_only` | What only the command line has |
+| `tools` | The compiler and the programs every build uses, for each system family |
 | `build` | What to install to compile it, for each system family |
 
 ### `versions/<line>.toml`

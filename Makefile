@@ -1,4 +1,8 @@
-.PHONY: help test lint fmt guard recipes list
+.PHONY: help test lint fmt guard recipes list source image
+
+# What the targets below work on, unless told otherwise.
+PHP ?= 8.4
+SYSTEM ?= almalinux-10
 
 help:
 	@echo "make test      everything that runs without building PHP"
@@ -6,10 +10,13 @@ help:
 	@echo "make recipes   check the recipes"
 	@echo "make list      list the packages the recipes make"
 	@echo "make guard     look for keys, addresses and private names"
+	@echo "make source    bring the source of PHP=$(PHP) and check it"
+	@echo "make image     make the build image of SYSTEM=$(SYSTEM) (Docker, x86_64)"
 
 test: guard
 	@bash tests/guard-test.sh
 	@bash tests/syntax-test.sh
+	@command -v gpg >/dev/null || echo "gpg is not installed: the signature tests only run in the CI"
 	cargo test --workspace --locked
 	@$(MAKE) --no-print-directory recipes
 
@@ -28,3 +35,9 @@ recipes:
 
 list:
 	@cargo run --quiet --locked -- list
+
+source:
+	@cargo run --quiet --locked -- source $(PHP) --into out/sources/$(PHP)
+
+image:
+	@bash scripts/build-image.sh $(SYSTEM)

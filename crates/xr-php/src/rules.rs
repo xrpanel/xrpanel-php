@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::catalogue::Catalogue;
+use crate::containerfile;
 use crate::forbidden;
 use crate::problem::Problem;
 use crate::recipe::{Base, Extension, Library, System, Version};
@@ -91,7 +92,8 @@ impl InFile<'_> {
 
 fn check_base(file: &mut InFile<'_>, base: &Base, families: &BTreeSet<&str>) {
     check_options(file, &base.configure);
-    check_build(file, &base.build, families);
+    check_build(file, "tools", &base.tools, families);
+    check_build(file, "build", &base.build, families);
     file.require(!base.modules.is_empty(), || "modules is empty".to_owned());
     for module in &base.modules {
         check_module_name(file, module);
@@ -209,7 +211,7 @@ fn check_extension(
         file.problem(format!("extension {name} is forbidden: it {why}"));
     }
     check_options(file, &extension.configure);
-    check_build(file, &extension.build, families);
+    check_build(file, "build", &extension.build, families);
 
     file.require(!extension.modules.is_empty(), || {
         "modules is empty".to_owned()
@@ -303,6 +305,9 @@ fn check_system(file: &mut InFile<'_>, stem: &str, system: &System) {
                 .all(|b| b.is_ascii_alphanumeric() || b"-_/".contains(&b));
         file.require(good, || format!("{field} {value:?} is not a plain word"));
     }
+    file.require(containerfile::knows(&system.family), || {
+        format!("nothing knows how to prepare the family {}", system.family)
+    });
     for (field, image) in [
         ("build_image", &system.build_image),
         ("test_image", &system.test_image),
@@ -383,17 +388,18 @@ fn check_options(file: &mut InFile<'_>, options: &[String]) {
 
 fn check_build(
     file: &mut InFile<'_>,
-    build: &BTreeMap<String, Vec<String>>,
+    field: &str,
+    lists: &BTreeMap<String, Vec<String>>,
     families: &BTreeSet<&str>,
 ) {
     for family in families {
-        file.require(build.contains_key(*family), || {
-            format!("build has no list for {family}")
+        file.require(lists.contains_key(*family), || {
+            format!("{field} has no list for {family}")
         });
     }
-    for (family, packages) in build {
+    for (family, packages) in lists {
         file.require(families.contains(family.as_str()), || {
-            format!("build has a list for {family}, which is not in systems/")
+            format!("{field} has a list for {family}, which is not in systems/")
         });
         for package in packages {
             let good = package.starts_with(|c: char| c.is_ascii_alphanumeric())
@@ -401,7 +407,7 @@ fn check_build(
                     .bytes()
                     .all(|b| b.is_ascii_alphanumeric() || b"-_.+".contains(&b));
             file.require(good, || {
-                format!("build package {package:?} is not a package name")
+                format!("{field} package {package:?} is not a package name")
             });
         }
     }

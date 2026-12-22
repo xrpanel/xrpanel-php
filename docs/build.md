@@ -1,0 +1,77 @@
+# Building
+
+A build has two halves. The first one uses the network and touches nothing: it
+brings the source and checks it. The second one compiles, in a container
+**without network**, with what the first half left.
+
+## The source
+
+```bash
+make source PHP=8.4
+```
+
+It leaves in `out/sources/8.4/` the source of PHP and of the libraries its
+extensions use. Nothing gets its final name before it passes everything, and
+what is refused is removed.
+
+| Check | On what | What it proves |
+| --- | --- | --- |
+| SHA-256 | Every file | It is the file the recipe was written for |
+| OpenPGP signature | The source of PHP | It was released by the PHP project |
+
+The keys come from php.net, like the file, so having them proves nothing.
+What proves is the **fingerprint** in the recipe: someone who changed the file,
+the signature and the keys at php.net would still not have a key with that
+fingerprint. The name on a key is ignored, since anyone can make a key with any
+name.
+
+A signature is refused when it is of another file, when its key expired or was
+revoked, when a second signature next to it is not good, and when there is none
+— even if the SHA-256 is right.
+
+The keys of whoever runs the command are never used: `gpg` works in a directory
+made for this and removed after.
+
+To check the files of a directory instead of downloading them:
+
+```bash
+cargo run --locked -- source 8.4 --into out/sources/8.4 --from /some/directory
+```
+
+### When a new PHP version comes out
+
+1. Change `version`, `source` and `sha256` in `recipes/versions/<line>.toml`,
+   and put `release` back to 1. The digest is in the announcement at php.net.
+2. If a new release manager signed it, the command stops and says the
+   fingerprint. Compare it with <https://www.php.net/gpg-keys.php> before
+   adding it to `signed_by`. Never copy it from the message alone.
+
+## The build image
+
+```bash
+make image SYSTEM=almalinux-10
+```
+
+It needs Docker on `x86_64`. The image is the official one of the system,
+pinned by its digest, with every package the recipes ask for in `tools` and
+`build`. The file that makes it is written from the recipes:
+
+```bash
+cargo run --locked -- containerfile almalinux-10
+```
+
+Two things are checked in the image, already without network:
+
+- every package the recipes ask for is there;
+- a program compiled in it does not ask for a processor newer than the one in
+  the recipe. AlmaLinux 10 is compiled on its `x86-64-v2` variant because of
+  this ([gate.md](gate.md), question 5).
+
+The base is pinned, and the packages on top are the newest ones on the day of
+the build. The list of what was installed is in `out/images/<system>.packages`.
+
+## In the CI
+
+The `build` workflow makes the images and checks the sources when a recipe, the
+tool or a script changes. Its logs are in the branch `ci-reports`, rewritten by
+every run.
