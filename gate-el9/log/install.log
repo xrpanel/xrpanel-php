@@ -1,0 +1,15 @@
+Installing shared extensions:     /build/stage/opt/xrpanel/php/84/lib/modules/
+Installing PHP CLI binary:        /build/stage/opt/xrpanel/php/84/bin/
+Installing PHP CLI man page:      /build/stage/opt/xrpanel/php/84/php/man/man1/
+Installing PHP FPM binary:        /build/stage/opt/xrpanel/php/84/sbin/
+Installing PHP FPM defconfig:     /build/stage/opt/xrpanel/php/84/etc/
+Installing PHP FPM man page:      /build/stage/opt/xrpanel/php/84/php/man/man8/
+Installing PHP FPM status page:   /build/stage/opt/xrpanel/php/84/php/php/fpm/
+Installing build environment:     /build/stage/opt/xrpanel/php/84/lib/php/build/
+Installing header files:          /build/stage/opt/xrpanel/php/84/include/php/
+Installing helper programs:       /build/stage/opt/xrpanel/php/84/bin/
+  program: phpize
+  program: php-config
+Installing man pages:             /build/stage/opt/xrpanel/php/84/php/man/man1/
+  page: phpize.1
+  page: php-config.1

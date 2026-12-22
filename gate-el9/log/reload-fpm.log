@@ -1,0 +1,33 @@
+[22-Dec-2026 02:41:09] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:09] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:16] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:16] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:16] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:16] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:16] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:20] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:20] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:20] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:20] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:20] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:22] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:22] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:22] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:22] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:22] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:24] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:24] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:24] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:24] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:24] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:26] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:26] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:26] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:26] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:26] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:28] NOTICE: Reloading in progress ...
+[22-Dec-2026 02:41:28] NOTICE: reloading: execvp("/opt/xrpanel/php/84/sbin/php-fpm", {"/opt/xrpanel/php/84/sbin/php-fpm", "--nodaemonize", "--fpm-config", "/run/gate/fpm.conf"})
+[22-Dec-2026 02:41:28] NOTICE: using inherited socket fd=8, "/run/gate/gate.sock"
+[22-Dec-2026 02:41:28] NOTICE: fpm is running, pid 102
+[22-Dec-2026 02:41:28] NOTICE: ready to handle connections
+[22-Dec-2026 02:41:30] NOTICE: Terminating ...

@@ -1,0 +1,5 @@
+function gd: imageavif
+function gd: imagecreatefromavif
+function intl: intltz_get_iana_id
+function standard: chroot
+gd AVIF Support

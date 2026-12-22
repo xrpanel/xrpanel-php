@@ -1,0 +1,464 @@
+Last metadata expiration check: 0:00:01 ago on Tue Dec 22 02:42:15 2026.
+Dependencies resolved.
+================================================================================
+ Package                 Architecture  Version              Repository     Size
+================================================================================
+Installing:
+ dnf-plugins-core        noarch        4.7.0-12.el10        baseos         41 k
+ epel-release            noarch        10-9.el10            extras         19 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 60 k
+Installed size: 48 k
+Downloading Packages:
+(1/2): epel-release-10-9.el10.noarch.rpm        660 kB/s |  19 kB     00:00    
+(2/2): dnf-plugins-core-4.7.0-12.el10.noarch.rp 1.4 MB/s |  41 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           137 kB/s |  60 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : dnf-plugins-core-4.7.0-12.el10.noarch                  1/2 
+  Installing       : epel-release-10-9.el10.noarch                          2/2 
+  Running scriptlet: epel-release-10-9.el10.noarch                          2/2 
+Many EPEL packages require the CodeReady Builder (CRB) repository.
+It is recommended that you run /usr/bin/crb enable to enable the CRB repository.
+
+
+Installed:
+  dnf-plugins-core-4.7.0-12.el10.noarch      epel-release-10-9.el10.noarch     
+
+Complete!
+AlmaLinux 10 - CRB                               15 kB/s | 3.8 kB     00:00    
+Extra Packages for Enterprise Linux 10 - x86_64 5.8 MB/s | 7.4 MB     00:01    
+remi-release-10.rpm                              37 kB/s |  33 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package           Arch        Version                  Repository         Size
+================================================================================
+Installing:
+ remi-release      noarch      10.3-1.el10.remi         @commandline       33 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 33 k
+Installed size: 35 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : remi-release-10.3-1.el10.remi.noarch                   1/1 
+
+Installed:
+  remi-release-10.3-1.el10.remi.noarch                                          
+
+Complete!
+Remi's Modular repository for Enterprise Linux  133 kB/s | 339 kB     00:02    
+Safe Remi's RPM repository for Enterprise Linux 109 kB/s | 343 kB     00:03    
+Dependencies resolved.
+=======================================================================================
+ Package                        Arch    Version                        Repo        Size
+=======================================================================================
+Installing:
+ php84-php-bcmath               x86_64  8.4.29-1.el10.remi             remi-safe   49 k
+ php84-php-cli                  x86_64  8.4.29-1.el10.remi             remi-safe  2.3 M
+ php84-php-fpm                  x86_64  8.4.29-1.el10.remi             remi-safe  2.0 M
+ php84-php-gd                   x86_64  8.4.29-1.el10.remi             remi-safe   51 k
+ php84-php-intl                 x86_64  8.4.29-1.el10.remi             remi-safe  183 k
+ php84-php-mbstring             x86_64  8.4.29-1.el10.remi             remi-safe  530 k
+ php84-php-mysqlnd              x86_64  8.4.29-1.el10.remi             remi-safe  143 k
+ php84-php-opcache              x86_64  8.4.29-1.el10.remi             remi-safe  526 k
+ php84-php-pdo                  x86_64  8.4.29-1.el10.remi             remi-safe   94 k
+ php84-php-pecl-zip             x86_64  1.22.8-1.el10.remi             remi-safe   61 k
+ php84-php-process              x86_64  8.4.29-1.el10.remi             remi-safe   44 k
+ php84-php-soap                 x86_64  8.4.29-1.el10.remi             remi-safe  153 k
+ php84-php-sodium               x86_64  8.4.29-1.el10.remi             remi-safe   41 k
+ php84-php-xml                  x86_64  8.4.29-1.el10.remi             remi-safe  701 k
+Installing dependencies:
+ authselect                     x86_64  1.5.3-1.el10                   baseos     223 k
+ authselect-libs                x86_64  1.5.3-1.el10                   baseos     244 k
+ capstone                       x86_64  5.0.1-8.el10_2                 appstream  1.0 M
+ checkpolicy                    x86_64  3.11-2.el10                    appstream  368 k
+ cpuinfo                        x86_64  24.09.26-1.git1e83a2f.el10_1.1 epel        42 k
+ cracklib                       x86_64  2.9.11-8.el10                  baseos      97 k
+ cracklib-dicts                 x86_64  2.9.11-8.el10                  baseos     3.6 M
+ default-fonts-core-sans        noarch  4.1-3.el10                     baseos      34 k
+ emacs-filesystem               noarch  1:29.4-19.el10_3               baseos     8.0 k
+ environment-modules            x86_64  5.6.1-3.el10_3                 baseos     803 k
+ fontconfig                     x86_64  2.15.0-7.el10                  appstream  273 k
+ fonts-filesystem               noarch  1:2.0.5-18.el10                baseos     7.7 k
+ freetype                       x86_64  2.13.2-8.el10                  baseos     412 k
+ gd3php                         x86_64  2.3.3-10.el10.remi             remi-safe  135 k
+ gdbm                           x86_64  1:1.23-12.el10_0               baseos     154 k
+ google-noto-fonts-common       noarch  20240401-5.el10                baseos      17 k
+ google-noto-sans-vf-fonts      noarch  20240401-5.el10                baseos     593 k
+ graphite2                      x86_64  1.3.14-17.el10                 baseos      95 k
+ groff-base                     x86_64  1.23.0-10.el10                 baseos     1.1 M
+ harfbuzz                       x86_64  8.4.0-6.el10                   baseos     1.0 M
+ httpd-filesystem               noarch  2.4.63-20.el10_3.1             appstream   16 k
+ jbigkit-libs                   x86_64  2.1-31.el10                    appstream   53 k
+ libX11                         x86_64  1.8.13-1.el10_3.1              appstream  651 k
+ libX11-common                  noarch  1.8.13-1.el10_3.1              appstream  187 k
+ libXau                         x86_64  1.0.11-8.el10                  appstream   32 k
+ libXpm                         x86_64  3.5.17-5.el10                  appstream   66 k
+ libaom                         x86_64  3.15.3-1.el10_3                epel       1.9 M
+ libavif                        x86_64  1.0.4-7.el10_0                 epel        89 k
+ libbrotli                      x86_64  1.1.0-8.el10_2.1               baseos     343 k
+ libdav1d                       x86_64  1.5.5-1.el10_3                 epel       663 k
+ libedit                        x86_64  3.1-52.20230828cvs.el10        baseos     105 k
+ libicu78                       x86_64  78.3-2.el10.remi               remi-safe   11 M
+ libimagequant                  x86_64  4.0.3-5.el10_0                 epel       312 k
+ libjpeg-turbo                  x86_64  3.0.2-4.el10                   appstream  253 k
+ liblerc                        x86_64  4.3.0-1.el10_3                 appstream  219 k
+ libpipeline                    x86_64  1.5.7-7.el10                   baseos      52 k
+ libpng                         x86_64  2:1.6.40-11.el10_2.1           baseos     120 k
+ libpwquality                   x86_64  1.4.5-13.el10                  baseos     107 k
+ libselinux-utils               x86_64  3.11-2.el10                    baseos     123 k
+ libsodium                      x86_64  1.0.22-1.el10_3                epel       214 k
+ libtiff                        x86_64  4.6.0-11.el10                  appstream  212 k
+ libutempter                    x86_64  1.2.1-15.el10                  baseos      26 k
+ libvmaf                        x86_64  3.0.0-2.el10_0                 epel       194 k
+ libwebp                        x86_64  1.3.2-10.el10                  appstream  287 k
+ libxcb                         x86_64  1.17.0-3.el10                  appstream  238 k
+ libxslt                        x86_64  1.1.39-9.el10                  appstream  188 k
+ man-db                         x86_64  2.12.0-10.el10                 baseos     1.2 M
+ oniguruma5php                  x86_64  6.9.10-1.el10.remi             remi-safe  217 k
+ pam                            x86_64  1.6.1-11.el10                  baseos     563 k
+ php84-php-common               x86_64  8.4.29-1.el10.remi             remi-safe  775 k
+ php84-runtime                  x86_64  8.4-3.el10.remi                remi-safe  1.1 M
+ policycoreutils                x86_64  3.11-1.el10                    baseos     233 k
+ policycoreutils-python-utils   noarch  3.11-1.el10                    appstream   45 k
+ procps-ng                      x86_64  4.0.4-13.el10                  baseos     358 k
+ python3-audit                  x86_64  4.2.1-3.el10                   appstream   69 k
+ python3-distro                 noarch  1.9.0-5.el10                   appstream   51 k
+ python3-libselinux             x86_64  3.11-2.el10                    appstream  200 k
+ python3-libsemanage            x86_64  3.11-1.el10                    appstream   80 k
+ python3-policycoreutils        noarch  3.11-1.el10                    appstream  2.1 M
+ python3-setools                x86_64  4.7.1-1.1.el10_3               baseos     829 k
+ redhat-text-vf-fonts           noarch  4.1.0-1.el10                   baseos     353 k
+ remi-libzip                    x86_64  1.12.1-1.el10.remi             remi-safe   73 k
+ scl-utils                      x86_64  1:2.0.3-5.el10                 appstream   37 k
+ svt-av1-libs                   x86_64  2.3.0-1.el10_0                 epel       2.0 M
+ tcl                            x86_64  1:8.6.13-4.el10                baseos     1.4 M
+ util-linux                     x86_64  2.40.2-24.el10_3.24            baseos     1.2 M
+ vim-filesystem                 noarch  2:9.1.083-26.el10_3            baseos      14 k
+ xml-common                     noarch  0.6.3-65.el10                  appstream   31 k
+Installing weak dependencies:
+ icu-tzdata                     noarch  2026f-1.el10.remi              remi-safe  200 k
+
+Transaction Summary
+=======================================================================================
+Install  83 Packages
+
+Total download size: 48 M
+Installed size: 161 M
+Downloading Packages:
+(1/83): fontconfig-2.15.0-7.el10.x86_64.rpm     4.4 MB/s | 273 kB     00:00    
+(2/83): checkpolicy-3.11-2.el10.x86_64.rpm      5.4 MB/s | 368 kB     00:00    
+(3/83): jbigkit-libs-2.1-31.el10.x86_64.rpm     4.5 MB/s |  53 kB     00:00    
+(4/83): httpd-filesystem-2.4.63-20.el10_3.1.noa 646 kB/s |  16 kB     00:00    
+(5/83): capstone-5.0.1-8.el10_2.x86_64.rpm       10 MB/s | 1.0 MB     00:00    
+(6/83): libX11-common-1.8.13-1.el10_3.1.noarch.  12 MB/s | 187 kB     00:00    
+(7/83): libX11-1.8.13-1.el10_3.1.x86_64.rpm      24 MB/s | 651 kB     00:00    
+(8/83): libXau-1.0.11-8.el10.x86_64.rpm         2.5 MB/s |  32 kB     00:00    
+(9/83): libXpm-3.5.17-5.el10.x86_64.rpm         6.1 MB/s |  66 kB     00:00    
+(10/83): libjpeg-turbo-3.0.2-4.el10.x86_64.rpm   21 MB/s | 253 kB     00:00    
+(11/83): liblerc-4.3.0-1.el10_3.x86_64.rpm       17 MB/s | 219 kB     00:00    
+(12/83): libtiff-4.6.0-11.el10.x86_64.rpm        16 MB/s | 212 kB     00:00    
+(13/83): libwebp-1.3.2-10.el10.x86_64.rpm        23 MB/s | 287 kB     00:00    
+(14/83): libxcb-1.17.0-3.el10.x86_64.rpm         20 MB/s | 238 kB     00:00    
+(15/83): libxslt-1.1.39-9.el10.x86_64.rpm        16 MB/s | 188 kB     00:00    
+(16/83): policycoreutils-python-utils-3.11-1.el 4.6 MB/s |  45 kB     00:00    
+(17/83): python3-audit-4.2.1-3.el10.x86_64.rpm  6.6 MB/s |  69 kB     00:00    
+(18/83): python3-distro-1.9.0-5.el10.noarch.rpm 4.3 MB/s |  51 kB     00:00    
+(19/83): python3-libselinux-3.11-2.el10.x86_64.  16 MB/s | 200 kB     00:00    
+(20/83): python3-libsemanage-3.11-1.el10.x86_64 7.0 MB/s |  80 kB     00:00    
+(21/83): xml-common-0.6.3-65.el10.noarch.rpm    2.6 MB/s |  31 kB     00:00    
+(22/83): scl-utils-2.0.3-5.el10.x86_64.rpm      1.5 MB/s |  37 kB     00:00    
+(23/83): python3-policycoreutils-3.11-1.el10.no  54 MB/s | 2.1 MB     00:00    
+(24/83): authselect-1.5.3-1.el10.x86_64.rpm      12 MB/s | 223 kB     00:00    
+(25/83): authselect-libs-1.5.3-1.el10.x86_64.rp  15 MB/s | 244 kB     00:00    
+(26/83): cracklib-2.9.11-8.el10.x86_64.rpm      9.9 MB/s |  97 kB     00:00    
+(27/83): default-fonts-core-sans-4.1-3.el10.noa 3.4 MB/s |  34 kB     00:00    
+(28/83): emacs-filesystem-29.4-19.el10_3.noarch 796 kB/s | 8.0 kB     00:00    
+(29/83): fonts-filesystem-2.0.5-18.el10.noarch. 769 kB/s | 7.7 kB     00:00    
+(30/83): environment-modules-5.6.1-3.el10_3.x86  22 MB/s | 803 kB     00:00    
+(31/83): freetype-2.13.2-8.el10.x86_64.rpm       20 MB/s | 412 kB     00:00    
+(32/83): cracklib-dicts-2.9.11-8.el10.x86_64.rp  61 MB/s | 3.6 MB     00:00    
+(33/83): gdbm-1.23-12.el10_0.x86_64.rpm          10 MB/s | 154 kB     00:00    
+(34/83): google-noto-fonts-common-20240401-5.el 1.3 MB/s |  17 kB     00:00    
+(35/83): graphite2-1.3.14-17.el10.x86_64.rpm    7.0 MB/s |  95 kB     00:00    
+(36/83): google-noto-sans-vf-fonts-20240401-5.e  31 MB/s | 593 kB     00:00    
+(37/83): groff-base-1.23.0-10.el10.x86_64.rpm    43 MB/s | 1.1 MB     00:00    
+(38/83): libbrotli-1.1.0-8.el10_2.1.x86_64.rpm   19 MB/s | 343 kB     00:00    
+(39/83): libedit-3.1-52.20230828cvs.el10.x86_64 8.0 MB/s | 105 kB     00:00    
+(40/83): harfbuzz-8.4.0-6.el10.x86_64.rpm        33 MB/s | 1.0 MB     00:00    
+(41/83): libpipeline-1.5.7-7.el10.x86_64.rpm    3.9 MB/s |  52 kB     00:00    
+(42/83): libpng-1.6.40-11.el10_2.1.x86_64.rpm   9.6 MB/s | 120 kB     00:00    
+(43/83): libpwquality-1.4.5-13.el10.x86_64.rpm  9.9 MB/s | 107 kB     00:00    
+(44/83): libselinux-utils-3.11-2.el10.x86_64.rp  11 MB/s | 123 kB     00:00    
+(45/83): libutempter-1.2.1-15.el10.x86_64.rpm   2.9 MB/s |  26 kB     00:00    
+(46/83): policycoreutils-3.11-1.el10.x86_64.rpm  16 MB/s | 233 kB     00:00    
+(47/83): pam-1.6.1-11.el10.x86_64.rpm            31 MB/s | 563 kB     00:00    
+(48/83): procps-ng-4.0.4-13.el10.x86_64.rpm      25 MB/s | 358 kB     00:00    
+(49/83): python3-setools-4.7.1-1.1.el10_3.x86_6  33 MB/s | 829 kB     00:00    
+(50/83): man-db-2.12.0-10.el10.x86_64.rpm        25 MB/s | 1.2 MB     00:00    
+(51/83): redhat-text-vf-fonts-4.1.0-1.el10.noar  23 MB/s | 353 kB     00:00    
+(52/83): vim-filesystem-9.1.083-26.el10_3.noarc 1.2 MB/s |  14 kB     00:00    
+(53/83): util-linux-2.40.2-24.el10_3.24.x86_64.  37 MB/s | 1.2 MB     00:00    
+(54/83): tcl-8.6.13-4.el10.x86_64.rpm            35 MB/s | 1.4 MB     00:00    
+(55/83): cpuinfo-24.09.26-1.git1e83a2f.el10_1.1 121 kB/s |  42 kB     00:00    
+(56/83): libavif-1.0.4-7.el10_0.x86_64.rpm      209 kB/s |  89 kB     00:00    
+(57/83): libimagequant-4.0.3-5.el10_0.x86_64.rp 1.3 MB/s | 312 kB     00:00    
+(58/83): libdav1d-1.5.5-1.el10_3.x86_64.rpm     1.7 MB/s | 663 kB     00:00    
+(59/83): libaom-3.15.3-1.el10_3.x86_64.rpm      2.5 MB/s | 1.9 MB     00:00    
+(60/83): libsodium-1.0.22-1.el10_3.x86_64.rpm   2.0 MB/s | 214 kB     00:00    
+(61/83): libvmaf-3.0.0-2.el10_0.x86_64.rpm      2.1 MB/s | 194 kB     00:00    
+(62/83): svt-av1-libs-2.3.0-1.el10_0.x86_64.rpm  13 MB/s | 2.0 MB     00:00    
+(63/83): gd3php-2.3.3-10.el10.remi.x86_64.rpm    96 kB/s | 135 kB     00:01    
+(64/83): icu-tzdata-2026f-1.el10.remi.noarch.rp 131 kB/s | 200 kB     00:01    
+(65/83): oniguruma5php-6.9.10-1.el10.remi.x86_6 504 kB/s | 217 kB     00:00    
+(66/83): php84-php-bcmath-8.4.29-1.el10.remi.x8 172 kB/s |  49 kB     00:00    
+(67/83): libicu78-78.3-2.el10.remi.x86_64.rpm   5.1 MB/s |  11 MB     00:02    
+(68/83): php84-php-common-8.4.29-1.el10.remi.x8 1.1 MB/s | 775 kB     00:00    
+(69/83): php84-php-cli-8.4.29-1.el10.remi.x86_6 3.2 MB/s | 2.3 MB     00:00    
+(70/83): php84-php-gd-8.4.29-1.el10.remi.x86_64 346 kB/s |  51 kB     00:00    
+(71/83): php84-php-fpm-8.4.29-1.el10.remi.x86_6 4.7 MB/s | 2.0 MB     00:00    
+(72/83): php84-php-intl-8.4.29-1.el10.remi.x86_ 626 kB/s | 183 kB     00:00    
+(73/83): php84-php-mbstring-8.4.29-1.el10.remi. 1.8 MB/s | 530 kB     00:00    
+(74/83): php84-php-mysqlnd-8.4.29-1.el10.remi.x 500 kB/s | 143 kB     00:00    
+(75/83): php84-php-opcache-8.4.29-1.el10.remi.x 1.8 MB/s | 526 kB     00:00    
+(76/83): php84-php-pecl-zip-1.22.8-1.el10.remi. 422 kB/s |  61 kB     00:00    
+(77/83): php84-php-pdo-8.4.29-1.el10.remi.x86_6 328 kB/s |  94 kB     00:00    
+(78/83): php84-php-process-8.4.29-1.el10.remi.x 309 kB/s |  44 kB     00:00    
+(79/83): php84-php-sodium-8.4.29-1.el10.remi.x8 287 kB/s |  41 kB     00:00    
+(80/83): php84-php-soap-8.4.29-1.el10.remi.x86_ 532 kB/s | 153 kB     00:00    
+(81/83): php84-php-xml-8.4.29-1.el10.remi.x86_6 2.4 MB/s | 701 kB     00:00    
+(82/83): php84-runtime-8.4-3.el10.remi.x86_64.r 3.9 MB/s | 1.1 MB     00:00    
+(83/83): remi-libzip-1.12.1-1.el10.remi.x86_64. 253 kB/s |  73 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           8.0 MB/s |  48 MB     00:05     
+Extra Packages for Enterprise Linux 10 - x86_64 1.6 MB/s | 1.6 kB     00:00    
+Importing GPG key 0xE37ED158:
+ Userid     : "Fedora (epel10) <epel@fedoraproject.org>"
+ Fingerprint: 7D8D 15CB FC4E 6268 8591 FB26 33D9 8517 E37E D158
+ From       : /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-10
+Key imported successfully
+Safe Remi's RPM repository for Enterprise Linux 3.0 MB/s | 3.1 kB     00:00    
+Importing GPG key 0x2A0948E4:
+ Userid     : "Remi's RPM repository 2024 (https://rpms.remirepo.net/) <remi@remirepo.net>"
+ Fingerprint: CF1D F005 7CE8 5DFF 5B2F 2A37 C2FD 3B2C 2A09 48E4
+ From       : /etc/pki/rpm-gpg/RPM-GPG-KEY-remi.el10
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : fonts-filesystem-1:2.0.5-18.el10.noarch               1/83 
+  Installing       : libwebp-1.3.2-10.el10.x86_64                          2/83 
+  Installing       : libselinux-utils-3.11-2.el10.x86_64                   3/83 
+  Installing       : libpng-2:1.6.40-11.el10_2.1.x86_64                    4/83 
+  Installing       : cracklib-2.9.11-8.el10.x86_64                         5/83 
+  Installing       : authselect-libs-1.5.3-1.el10.x86_64                   6/83 
+  Installing       : python3-libselinux-3.11-2.el10.x86_64                 7/83 
+  Installing       : libjpeg-turbo-3.0.2-4.el10.x86_64                     8/83 
+  Installing       : python3-libsemanage-3.11-1.el10.x86_64                9/83 
+  Installing       : cracklib-dicts-2.9.11-8.el10.x86_64                  10/83 
+  Installing       : libpwquality-1.4.5-13.el10.x86_64                    11/83 
+  Installing       : redhat-text-vf-fonts-4.1.0-1.el10.noarch             12/83 
+  Installing       : libicu78-78.3-2.el10.remi.x86_64                     13/83 
+  Installing       : icu-tzdata-2026f-1.el10.remi.noarch                  14/83 
+  Installing       : remi-libzip-1.12.1-1.el10.remi.x86_64                15/83 
+  Installing       : oniguruma5php-6.9.10-1.el10.remi.x86_64              16/83 
+  Installing       : libvmaf-3.0.0-2.el10_0.x86_64                        17/83 
+  Installing       : libaom-3.15.3-1.el10_3.x86_64                        18/83 
+  Installing       : libsodium-1.0.22-1.el10_3.x86_64                     19/83 
+  Installing       : libimagequant-4.0.3-5.el10_0.x86_64                  20/83 
+  Installing       : libdav1d-1.5.5-1.el10_3.x86_64                       21/83 
+  Installing       : cpuinfo-24.09.26-1.git1e83a2f.el10_1.1.x86_64        22/83 
+  Installing       : svt-av1-libs-2.3.0-1.el10_0.x86_64                   23/83 
+  Installing       : libavif-1.0.4-7.el10_0.x86_64                        24/83 
+  Installing       : vim-filesystem-2:9.1.083-26.el10_3.noarch            25/83 
+  Installing       : tcl-1:8.6.13-4.el10.x86_64                           26/83 
+  Installing       : python3-setools-4.7.1-1.1.el10_3.x86_64              27/83 
+  Installing       : procps-ng-4.0.4-13.el10.x86_64                       28/83 
+  Running scriptlet: libutempter-1.2.1-15.el10.x86_64                     29/83 
+  Installing       : libutempter-1.2.1-15.el10.x86_64                     29/83 
+  Installing       : libpipeline-1.5.7-7.el10.x86_64                      30/83 
+  Installing       : libedit-3.1-52.20230828cvs.el10.x86_64               31/83 
+  Installing       : libbrotli-1.1.0-8.el10_2.1.x86_64                    32/83 
+  Running scriptlet: groff-base-1.23.0-10.el10.x86_64                     33/83 
+  Installing       : groff-base-1.23.0-10.el10.x86_64                     33/83 
+  Running scriptlet: groff-base-1.23.0-10.el10.x86_64                     33/83 
+  Running scriptlet: man-db-2.12.0-10.el10.x86_64                         34/83 
+  Installing       : man-db-2.12.0-10.el10.x86_64                         34/83 
+  Running scriptlet: man-db-2.12.0-10.el10.x86_64                         34/83 
+  Installing       : graphite2-1.3.14-17.el10.x86_64                      35/83 
+  Installing       : harfbuzz-8.4.0-6.el10.x86_64                         36/83 
+  Installing       : freetype-2.13.2-8.el10.x86_64                        37/83 
+  Installing       : google-noto-fonts-common-20240401-5.el10.noarch      38/83 
+  Installing       : google-noto-sans-vf-fonts-20240401-5.el10.noarch     39/83 
+  Installing       : default-fonts-core-sans-4.1-3.el10.noarch            40/83 
+  Installing       : gdbm-1:1.23-12.el10_0.x86_64                         41/83 
+  Installing       : pam-1.6.1-11.el10.x86_64                             42/83 
+  Installing       : util-linux-2.40.2-24.el10_3.24.x86_64                43/83 
+warning: /etc/adjtime created as /etc/adjtime.rpmnew
+
+  Running scriptlet: util-linux-2.40.2-24.el10_3.24.x86_64                43/83 
+Created symlink '/etc/systemd/system/timers.target.wants/fstrim.timer' → '/usr/lib/systemd/system/fstrim.timer'.
+
+  Installing       : policycoreutils-3.11-1.el10.x86_64                   44/83 
+  Running scriptlet: policycoreutils-3.11-1.el10.x86_64                   44/83 
+Created symlink '/etc/systemd/system/sysinit.target.wants/selinux-autorelabel-mark.service' → '/usr/lib/systemd/system/selinux-autorelabel-mark.service'.
+
+  Installing       : emacs-filesystem-1:29.4-19.el10_3.noarch             45/83 
+  Installing       : environment-modules-5.6.1-3.el10_3.x86_64            46/83 
+  Running scriptlet: environment-modules-5.6.1-3.el10_3.x86_64            46/83 
+  Installing       : scl-utils-1:2.0.3-5.el10.x86_64                      47/83 
+  Running scriptlet: xml-common-0.6.3-65.el10.noarch                      48/83 
+  Installing       : xml-common-0.6.3-65.el10.noarch                      48/83 
+  Installing       : fontconfig-2.15.0-7.el10.x86_64                      49/83 
+  Running scriptlet: fontconfig-2.15.0-7.el10.x86_64                      49/83 
+  Installing       : python3-distro-1.9.0-5.el10.noarch                   50/83 
+  Installing       : python3-audit-4.2.1-3.el10.x86_64                    51/83 
+  Installing       : libxslt-1.1.39-9.el10.x86_64                         52/83 
+  Installing       : liblerc-4.3.0-1.el10_3.x86_64                        53/83 
+  Installing       : libXau-1.0.11-8.el10.x86_64                          54/83 
+  Installing       : libxcb-1.17.0-3.el10.x86_64                          55/83 
+  Installing       : libX11-common-1.8.13-1.el10_3.1.noarch               56/83 
+  Installing       : libX11-1.8.13-1.el10_3.1.x86_64                      57/83 
+  Installing       : libXpm-3.5.17-5.el10.x86_64                          58/83 
+  Installing       : jbigkit-libs-2.1-31.el10.x86_64                      59/83 
+  Installing       : libtiff-4.6.0-11.el10.x86_64                         60/83 
+  Installing       : gd3php-2.3.3-10.el10.remi.x86_64                     61/83 
+  Running scriptlet: httpd-filesystem-2.4.63-20.el10_3.1.noarch           62/83 
+  Installing       : httpd-filesystem-2.4.63-20.el10_3.1.noarch           62/83 
+  Installing       : checkpolicy-3.11-2.el10.x86_64                       63/83 
+  Installing       : python3-policycoreutils-3.11-1.el10.noarch           64/83 
+  Installing       : policycoreutils-python-utils-3.11-1.el10.noarch      65/83 
+  Installing       : php84-runtime-8.4-3.el10.remi.x86_64                 66/83 
+  Running scriptlet: php84-runtime-8.4-3.el10.remi.x86_64                 66/83 
+grep: /etc/selinux/targeted/contexts/files/file_contexts.subs: No such file or directory
+/var/tmp/rpm-tmp.sQdQRg: line 6: /etc/selinux/targeted/contexts/files/file_contexts.subs: No such file or directory
+
+  Installing       : php84-php-common-8.4.29-1.el10.remi.x86_64           67/83 
+  Installing       : php84-php-pdo-8.4.29-1.el10.remi.x86_64              68/83 
+  Installing       : capstone-5.0.1-8.el10_2.x86_64                       69/83 
+  Installing       : php84-php-opcache-8.4.29-1.el10.remi.x86_64          70/83 
+  Installing       : php84-php-mysqlnd-8.4.29-1.el10.remi.x86_64          71/83 
+  Installing       : php84-php-bcmath-8.4.29-1.el10.remi.x86_64           72/83 
+  Installing       : php84-php-cli-8.4.29-1.el10.remi.x86_64              73/83 
+  Installing       : php84-php-fpm-8.4.29-1.el10.remi.x86_64              74/83 
+  Running scriptlet: php84-php-fpm-8.4.29-1.el10.remi.x86_64              74/83 
+  Installing       : php84-php-gd-8.4.29-1.el10.remi.x86_64               75/83 
+  Installing       : php84-php-intl-8.4.29-1.el10.remi.x86_64             76/83 
+  Installing       : php84-php-mbstring-8.4.29-1.el10.remi.x86_64         77/83 
+  Installing       : php84-php-pecl-zip-1.22.8-1.el10.remi.x86_64         78/83 
+  Installing       : php84-php-process-8.4.29-1.el10.remi.x86_64          79/83 
+  Installing       : php84-php-soap-8.4.29-1.el10.remi.x86_64             80/83 
+  Installing       : php84-php-sodium-8.4.29-1.el10.remi.x86_64           81/83 
+  Installing       : php84-php-xml-8.4.29-1.el10.remi.x86_64              82/83 
+  Installing       : authselect-1.5.3-1.el10.x86_64                       83/83 
+  Running scriptlet: authselect-libs-1.5.3-1.el10.x86_64                  83/83 
+  Running scriptlet: fontconfig-2.15.0-7.el10.x86_64                      83/83 
+  Running scriptlet: authselect-1.5.3-1.el10.x86_64                       83/83 
+
+Installed:
+  authselect-1.5.3-1.el10.x86_64                                                
+  authselect-libs-1.5.3-1.el10.x86_64                                           
+  capstone-5.0.1-8.el10_2.x86_64                                                
+  checkpolicy-3.11-2.el10.x86_64                                                
+  cpuinfo-24.09.26-1.git1e83a2f.el10_1.1.x86_64                                 
+  cracklib-2.9.11-8.el10.x86_64                                                 
+  cracklib-dicts-2.9.11-8.el10.x86_64                                           
+  default-fonts-core-sans-4.1-3.el10.noarch                                     
+  emacs-filesystem-1:29.4-19.el10_3.noarch                                      
+  environment-modules-5.6.1-3.el10_3.x86_64                                     
+  fontconfig-2.15.0-7.el10.x86_64                                               
+  fonts-filesystem-1:2.0.5-18.el10.noarch                                       
+  freetype-2.13.2-8.el10.x86_64                                                 
+  gd3php-2.3.3-10.el10.remi.x86_64                                              
+  gdbm-1:1.23-12.el10_0.x86_64                                                  
+  google-noto-fonts-common-20240401-5.el10.noarch                               
+  google-noto-sans-vf-fonts-20240401-5.el10.noarch                              
+  graphite2-1.3.14-17.el10.x86_64                                               
+  groff-base-1.23.0-10.el10.x86_64                                              
+  harfbuzz-8.4.0-6.el10.x86_64                                                  
+  httpd-filesystem-2.4.63-20.el10_3.1.noarch                                    
+  icu-tzdata-2026f-1.el10.remi.noarch                                           
+  jbigkit-libs-2.1-31.el10.x86_64                                               
+  libX11-1.8.13-1.el10_3.1.x86_64                                               
+  libX11-common-1.8.13-1.el10_3.1.noarch                                        
+  libXau-1.0.11-8.el10.x86_64                                                   
+  libXpm-3.5.17-5.el10.x86_64                                                   
+  libaom-3.15.3-1.el10_3.x86_64                                                 
+  libavif-1.0.4-7.el10_0.x86_64                                                 
+  libbrotli-1.1.0-8.el10_2.1.x86_64                                             
+  libdav1d-1.5.5-1.el10_3.x86_64                                                
+  libedit-3.1-52.20230828cvs.el10.x86_64                                        
+  libicu78-78.3-2.el10.remi.x86_64                                              
+  libimagequant-4.0.3-5.el10_0.x86_64                                           
+  libjpeg-turbo-3.0.2-4.el10.x86_64                                             
+  liblerc-4.3.0-1.el10_3.x86_64                                                 
+  libpipeline-1.5.7-7.el10.x86_64                                               
+  libpng-2:1.6.40-11.el10_2.1.x86_64                                            
+  libpwquality-1.4.5-13.el10.x86_64                                             
+  libselinux-utils-3.11-2.el10.x86_64                                           
+  libsodium-1.0.22-1.el10_3.x86_64                                              
+  libtiff-4.6.0-11.el10.x86_64                                                  
+  libutempter-1.2.1-15.el10.x86_64                                              
+  libvmaf-3.0.0-2.el10_0.x86_64                                                 
+  libwebp-1.3.2-10.el10.x86_64                                                  
+  libxcb-1.17.0-3.el10.x86_64                                                   
+  libxslt-1.1.39-9.el10.x86_64                                                  
+  man-db-2.12.0-10.el10.x86_64                                                  
+  oniguruma5php-6.9.10-1.el10.remi.x86_64                                       
+  pam-1.6.1-11.el10.x86_64                                                      
+  php84-php-bcmath-8.4.29-1.el10.remi.x86_64                                    
+  php84-php-cli-8.4.29-1.el10.remi.x86_64                                       
+  php84-php-common-8.4.29-1.el10.remi.x86_64                                    
+  php84-php-fpm-8.4.29-1.el10.remi.x86_64                                       
+  php84-php-gd-8.4.29-1.el10.remi.x86_64                                        
+  php84-php-intl-8.4.29-1.el10.remi.x86_64                                      
+  php84-php-mbstring-8.4.29-1.el10.remi.x86_64                                  
+  php84-php-mysqlnd-8.4.29-1.el10.remi.x86_64                                   
+  php84-php-opcache-8.4.29-1.el10.remi.x86_64                                   
+  php84-php-pdo-8.4.29-1.el10.remi.x86_64                                       
+  php84-php-pecl-zip-1.22.8-1.el10.remi.x86_64                                  
+  php84-php-process-8.4.29-1.el10.remi.x86_64                                   
+  php84-php-soap-8.4.29-1.el10.remi.x86_64                                      
+  php84-php-sodium-8.4.29-1.el10.remi.x86_64                                    
+  php84-php-xml-8.4.29-1.el10.remi.x86_64                                       
+  php84-runtime-8.4-3.el10.remi.x86_64                                          
+  policycoreutils-3.11-1.el10.x86_64                                            
+  policycoreutils-python-utils-3.11-1.el10.noarch                               
+  procps-ng-4.0.4-13.el10.x86_64                                                
+  python3-audit-4.2.1-3.el10.x86_64                                             
+  python3-distro-1.9.0-5.el10.noarch                                            
+  python3-libselinux-3.11-2.el10.x86_64                                         
+  python3-libsemanage-3.11-1.el10.x86_64                                        
+  python3-policycoreutils-3.11-1.el10.noarch                                    
+  python3-setools-4.7.1-1.1.el10_3.x86_64                                       
+  redhat-text-vf-fonts-4.1.0-1.el10.noarch                                      
+  remi-libzip-1.12.1-1.el10.remi.x86_64                                         
+  scl-utils-1:2.0.3-5.el10.x86_64                                               
+  svt-av1-libs-2.3.0-1.el10_0.x86_64                                            
+  tcl-1:8.6.13-4.el10.x86_64                                                    
+  util-linux-2.40.2-24.el10_3.24.x86_64                                         
+  vim-filesystem-2:9.1.083-26.el10_3.noarch                                     
+  xml-common-0.6.3-65.el10.noarch                                               
+
+Complete!

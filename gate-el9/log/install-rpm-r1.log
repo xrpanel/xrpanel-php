@@ -1,0 +1,150 @@
+Last metadata expiration check: 0:00:02 ago on Tue Dec 22 02:39:52 2026.
+Dependencies resolved.
+================================================================================
+ Package               Arch       Version                Repository        Size
+================================================================================
+Installing:
+ xr-lib-libsodium      x86_64     1.0.22-1.el9           @commandline     200 k
+ xr-php84              x86_64     8.4.29-1.el9           @commandline     5.5 M
+ xr-php84-bcmath       x86_64     8.4.29-1.el9           @commandline      32 k
+ xr-php84-devel        x86_64     8.4.29-1.el9           @commandline     812 k
+ xr-php84-gd           x86_64     8.4.29-1.el9           @commandline     126 k
+ xr-php84-intl         x86_64     8.4.29-1.el9           @commandline     172 k
+ xr-php84-mbstring     x86_64     8.4.29-1.el9           @commandline     513 k
+ xr-php84-mysqlnd      x86_64     8.4.29-1.el9           @commandline     133 k
+ xr-php84-opcache      x86_64     8.4.29-1.el9           @commandline     487 k
+ xr-php84-pdo          x86_64     8.4.29-1.el9           @commandline      84 k
+ xr-php84-soap         x86_64     8.4.29-1.el9           @commandline     139 k
+ xr-php84-sodium       x86_64     8.4.29-1.el9           @commandline      34 k
+ xr-php84-xml          x86_64     8.4.29-1.el9           @commandline     673 k
+ xr-php84-zip          x86_64     8.4.29-1.el9           @commandline      36 k
+Installing dependencies:
+ freetype              x86_64     2.10.4-10.el9_5        baseos           385 k
+ graphite2             x86_64     1.3.14-9.el9           baseos            94 k
+ harfbuzz              x86_64     2.7.4-10.el9           baseos           623 k
+ libX11                x86_64     1.8.12-1.el9_9.1       appstream        647 k
+ libX11-common         noarch     1.8.12-1.el9_9.1       appstream        144 k
+ libXau                x86_64     1.0.9-8.el9            appstream         30 k
+ libXpm                x86_64     3.5.13-10.el9          appstream         57 k
+ libbrotli             x86_64     1.0.9-10.el9_8.1       baseos           312 k
+ libicu                x86_64     67.1-10.el9_6          baseos           9.6 M
+ libjpeg-turbo         x86_64     2.0.90-7.el9           appstream        174 k
+ libpng                x86_64     2:1.6.37-17.el9        baseos           116 k
+ libwebp               x86_64     1.2.0-8.el9_3          appstream        276 k
+ libxcb                x86_64     1.13.1-9.el9           appstream        225 k
+ libxslt               x86_64     1.1.34-16.el9          appstream        240 k
+ libzip                x86_64     1.7.3-8.el9            appstream         61 k
+ oniguruma             x86_64     6.9.6-1.el9.6          baseos           217 k
+
+Transaction Summary
+================================================================================
+Install  30 Packages
+
+Total size: 22 M
+Total download size: 13 M
+Installed size: 97 M
+Downloading Packages:
+(1/16): libXau-1.0.9-8.el9.x86_64.rpm           456 kB/s |  30 kB     00:00    
+(2/16): libXpm-3.5.13-10.el9.x86_64.rpm         878 kB/s |  57 kB     00:00    
+(3/16): libX11-common-1.8.12-1.el9_9.1.noarch.r 636 kB/s | 144 kB     00:00    
+(4/16): libX11-1.8.12-1.el9_9.1.x86_64.rpm      2.6 MB/s | 647 kB     00:00    
+(5/16): libjpeg-turbo-2.0.90-7.el9.x86_64.rpm   1.0 MB/s | 174 kB     00:00    
+(6/16): libxcb-1.13.1-9.el9.x86_64.rpm          3.1 MB/s | 225 kB     00:00    
+(7/16): libwebp-1.2.0-8.el9_3.x86_64.rpm        852 kB/s | 276 kB     00:00    
+(8/16): libxslt-1.1.34-16.el9.x86_64.rpm        866 kB/s | 240 kB     00:00    
+(9/16): libzip-1.7.3-8.el9.x86_64.rpm           216 kB/s |  61 kB     00:00    
+(10/16): graphite2-1.3.14-9.el9.x86_64.rpm      477 kB/s |  94 kB     00:00    
+(11/16): libbrotli-1.0.9-10.el9_8.1.x86_64.rpm  1.1 MB/s | 312 kB     00:00    
+(12/16): harfbuzz-2.7.4-10.el9.x86_64.rpm       1.1 MB/s | 623 kB     00:00    
+(13/16): freetype-2.10.4-10.el9_5.x86_64.rpm    590 kB/s | 385 kB     00:00    
+(14/16): oniguruma-6.9.6-1.el9.6.x86_64.rpm     1.2 MB/s | 217 kB     00:00    
+(15/16): libpng-1.6.37-17.el9.x86_64.rpm        426 kB/s | 116 kB     00:00    
+(16/16): libicu-67.1-10.el9_6.x86_64.rpm        1.2 MB/s | 9.6 MB     00:08    
+--------------------------------------------------------------------------------
+Total                                           1.4 MB/s |  13 MB     00:09     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : xr-php84-8.4.29-1.el9.x86_64                          1/30 
+  Installing       : libpng-2:1.6.37-17.el9.x86_64                         2/30 
+  Installing       : xr-php84-pdo-8.4.29-1.el9.x86_64                      3/30 
+  Installing       : xr-lib-libsodium-1.0.22-1.el9.x86_64                  4/30 
+  Installing       : oniguruma-6.9.6-1.el9.6.x86_64                        5/30 
+  Installing       : libicu-67.1-10.el9_6.x86_64                           6/30 
+  Installing       : libbrotli-1.0.9-10.el9_8.1.x86_64                     7/30 
+  Installing       : graphite2-1.3.14-9.el9.x86_64                         8/30 
+  Installing       : harfbuzz-2.7.4-10.el9.x86_64                          9/30 
+  Installing       : freetype-2.10.4-10.el9_5.x86_64                      10/30 
+  Installing       : libzip-1.7.3-8.el9.x86_64                            11/30 
+  Installing       : libxslt-1.1.34-16.el9.x86_64                         12/30 
+  Installing       : libwebp-1.2.0-8.el9_3.x86_64                         13/30 
+  Installing       : libjpeg-turbo-2.0.90-7.el9.x86_64                    14/30 
+  Installing       : libXau-1.0.9-8.el9.x86_64                            15/30 
+  Installing       : libxcb-1.13.1-9.el9.x86_64                           16/30 
+  Installing       : libX11-common-1.8.12-1.el9_9.1.noarch                17/30 
+  Installing       : libX11-1.8.12-1.el9_9.1.x86_64                       18/30 
+  Installing       : libXpm-3.5.13-10.el9.x86_64                          19/30 
+  Installing       : xr-php84-gd-8.4.29-1.el9.x86_64                      20/30 
+  Installing       : xr-php84-xml-8.4.29-1.el9.x86_64                     21/30 
+  Installing       : xr-php84-zip-8.4.29-1.el9.x86_64                     22/30 
+  Installing       : xr-php84-intl-8.4.29-1.el9.x86_64                    23/30 
+  Installing       : xr-php84-mbstring-8.4.29-1.el9.x86_64                24/30 
+  Installing       : xr-php84-sodium-8.4.29-1.el9.x86_64                  25/30 
+  Installing       : xr-php84-mysqlnd-8.4.29-1.el9.x86_64                 26/30 
+  Installing       : xr-php84-bcmath-8.4.29-1.el9.x86_64                  27/30 
+  Installing       : xr-php84-devel-8.4.29-1.el9.x86_64                   28/30 
+  Installing       : xr-php84-opcache-8.4.29-1.el9.x86_64                 29/30 
+  Installing       : xr-php84-soap-8.4.29-1.el9.x86_64                    30/30 
+  Running scriptlet: xr-php84-soap-8.4.29-1.el9.x86_64                    30/30 
+  Verifying        : libX11-1.8.12-1.el9_9.1.x86_64                        1/30 
+  Verifying        : libX11-common-1.8.12-1.el9_9.1.noarch                 2/30 
+  Verifying        : libXau-1.0.9-8.el9.x86_64                             3/30 
+  Verifying        : libXpm-3.5.13-10.el9.x86_64                           4/30 
+  Verifying        : libjpeg-turbo-2.0.90-7.el9.x86_64                     5/30 
+  Verifying        : libwebp-1.2.0-8.el9_3.x86_64                          6/30 
+  Verifying        : libxcb-1.13.1-9.el9.x86_64                            7/30 
+  Verifying        : libxslt-1.1.34-16.el9.x86_64                          8/30 
+  Verifying        : libzip-1.7.3-8.el9.x86_64                             9/30 
+  Verifying        : freetype-2.10.4-10.el9_5.x86_64                      10/30 
+  Verifying        : graphite2-1.3.14-9.el9.x86_64                        11/30 
+  Verifying        : harfbuzz-2.7.4-10.el9.x86_64                         12/30 
+  Verifying        : libbrotli-1.0.9-10.el9_8.1.x86_64                    13/30 
+  Verifying        : libicu-67.1-10.el9_6.x86_64                          14/30 
+  Verifying        : libpng-2:1.6.37-17.el9.x86_64                        15/30 
+  Verifying        : oniguruma-6.9.6-1.el9.6.x86_64                       16/30 
+  Verifying        : xr-lib-libsodium-1.0.22-1.el9.x86_64                 17/30 
+  Verifying        : xr-php84-8.4.29-1.el9.x86_64                         18/30 
+  Verifying        : xr-php84-bcmath-8.4.29-1.el9.x86_64                  19/30 
+  Verifying        : xr-php84-devel-8.4.29-1.el9.x86_64                   20/30 
+  Verifying        : xr-php84-gd-8.4.29-1.el9.x86_64                      21/30 
+  Verifying        : xr-php84-intl-8.4.29-1.el9.x86_64                    22/30 
+  Verifying        : xr-php84-mbstring-8.4.29-1.el9.x86_64                23/30 
+  Verifying        : xr-php84-mysqlnd-8.4.29-1.el9.x86_64                 24/30 
+  Verifying        : xr-php84-opcache-8.4.29-1.el9.x86_64                 25/30 
+  Verifying        : xr-php84-pdo-8.4.29-1.el9.x86_64                     26/30 
+  Verifying        : xr-php84-soap-8.4.29-1.el9.x86_64                    27/30 
+  Verifying        : xr-php84-sodium-8.4.29-1.el9.x86_64                  28/30 
+  Verifying        : xr-php84-xml-8.4.29-1.el9.x86_64                     29/30 
+  Verifying        : xr-php84-zip-8.4.29-1.el9.x86_64                     30/30 
+
+Installed:
+  freetype-2.10.4-10.el9_5.x86_64         graphite2-1.3.14-9.el9.x86_64         
+  harfbuzz-2.7.4-10.el9.x86_64            libX11-1.8.12-1.el9_9.1.x86_64        
+  libX11-common-1.8.12-1.el9_9.1.noarch   libXau-1.0.9-8.el9.x86_64             
+  libXpm-3.5.13-10.el9.x86_64             libbrotli-1.0.9-10.el9_8.1.x86_64     
+  libicu-67.1-10.el9_6.x86_64             libjpeg-turbo-2.0.90-7.el9.x86_64     
+  libpng-2:1.6.37-17.el9.x86_64           libwebp-1.2.0-8.el9_3.x86_64          
+  libxcb-1.13.1-9.el9.x86_64              libxslt-1.1.34-16.el9.x86_64          
+  libzip-1.7.3-8.el9.x86_64               oniguruma-6.9.6-1.el9.6.x86_64        
+  xr-lib-libsodium-1.0.22-1.el9.x86_64    xr-php84-8.4.29-1.el9.x86_64          
+  xr-php84-bcmath-8.4.29-1.el9.x86_64     xr-php84-devel-8.4.29-1.el9.x86_64    
+  xr-php84-gd-8.4.29-1.el9.x86_64         xr-php84-intl-8.4.29-1.el9.x86_64     
+  xr-php84-mbstring-8.4.29-1.el9.x86_64   xr-php84-mysqlnd-8.4.29-1.el9.x86_64  
+  xr-php84-opcache-8.4.29-1.el9.x86_64    xr-php84-pdo-8.4.29-1.el9.x86_64      
+  xr-php84-soap-8.4.29-1.el9.x86_64       xr-php84-sodium-8.4.29-1.el9.x86_64   
+  xr-php84-xml-8.4.29-1.el9.x86_64        xr-php84-zip-8.4.29-1.el9.x86_64      
+
+Complete!

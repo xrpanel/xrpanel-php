@@ -1,0 +1,120 @@
+Last metadata expiration check: 0:00:01 ago on Tue Dec 22 02:41:40 2026.
+Dependencies resolved.
+================================================================================
+ Package              Arch      Version                   Repository       Size
+================================================================================
+Installing:
+ xr-lib-libsodium     x86_64    1.0.22-1.el10             @commandline    232 k
+ xr-php84             x86_64    8.4.29-1.el10             @commandline    7.0 M
+ xr-php84-bcmath      x86_64    8.4.29-1.el10             @commandline     31 k
+ xr-php84-devel       x86_64    8.4.29-1.el10             @commandline    1.2 M
+ xr-php84-gd          x86_64    8.4.29-1.el10             @commandline    148 k
+ xr-php84-intl        x86_64    8.4.29-1.el10             @commandline    214 k
+ xr-php84-mbstring    x86_64    8.4.29-1.el10             @commandline    699 k
+ xr-php84-mysqlnd     x86_64    8.4.29-1.el10             @commandline    159 k
+ xr-php84-opcache     x86_64    8.4.29-1.el10             @commandline    579 k
+ xr-php84-pdo         x86_64    8.4.29-1.el10             @commandline    103 k
+ xr-php84-soap        x86_64    8.4.29-1.el10             @commandline    163 k
+ xr-php84-sodium      x86_64    8.4.29-1.el10             @commandline     37 k
+ xr-php84-xml         x86_64    8.4.29-1.el10             @commandline    880 k
+ xr-php84-zip         x86_64    8.4.29-1.el10             @commandline     39 k
+Installing dependencies:
+ freetype             x86_64    2.13.2-8.el10             baseos          412 k
+ graphite2            x86_64    1.3.14-17.el10            baseos           95 k
+ harfbuzz             x86_64    8.4.0-6.el10              baseos          1.0 M
+ libX11               x86_64    1.8.13-1.el10_3.1         appstream       651 k
+ libX11-common        noarch    1.8.13-1.el10_3.1         appstream       187 k
+ libXau               x86_64    1.0.11-8.el10             appstream        32 k
+ libXpm               x86_64    3.5.17-5.el10             appstream        66 k
+ libbrotli            x86_64    1.1.0-8.el10_2.1          baseos          343 k
+ libicu               x86_64    74.2-5.el10_0             baseos           10 M
+ libjpeg-turbo        x86_64    3.0.2-4.el10              appstream       253 k
+ libpng               x86_64    2:1.6.40-11.el10_2.1      baseos          120 k
+ libwebp              x86_64    1.3.2-10.el10             appstream       287 k
+ libxcb               x86_64    1.17.0-3.el10             appstream       238 k
+ libxslt              x86_64    1.1.39-9.el10             appstream       188 k
+ libzip               x86_64    1.10.1-5.el10             appstream        68 k
+ oniguruma            x86_64    6.9.9-7.el10              baseos          216 k
+
+Transaction Summary
+================================================================================
+Install  30 Packages
+
+Total size: 26 M
+Total download size: 15 M
+Installed size: 101 M
+Downloading Packages:
+(1/16): libXau-1.0.11-8.el10.x86_64.rpm         1.0 MB/s |  32 kB     00:00    
+(2/16): libX11-common-1.8.13-1.el10_3.1.noarch. 3.8 MB/s | 187 kB     00:00    
+(3/16): libXpm-3.5.17-5.el10.x86_64.rpm         3.5 MB/s |  66 kB     00:00    
+(4/16): libX11-1.8.13-1.el10_3.1.x86_64.rpm     9.6 MB/s | 651 kB     00:00    
+(5/16): libjpeg-turbo-3.0.2-4.el10.x86_64.rpm    12 MB/s | 253 kB     00:00    
+(6/16): libwebp-1.3.2-10.el10.x86_64.rpm        9.8 MB/s | 287 kB     00:00    
+(7/16): libxcb-1.17.0-3.el10.x86_64.rpm          18 MB/s | 238 kB     00:00    
+(8/16): libxslt-1.1.39-9.el10.x86_64.rpm         17 MB/s | 188 kB     00:00    
+(9/16): libzip-1.10.1-5.el10.x86_64.rpm         6.5 MB/s |  68 kB     00:00    
+(10/16): graphite2-1.3.14-17.el10.x86_64.rpm    8.1 MB/s |  95 kB     00:00    
+(11/16): freetype-2.13.2-8.el10.x86_64.rpm       21 MB/s | 412 kB     00:00    
+(12/16): libbrotli-1.1.0-8.el10_2.1.x86_64.rpm   21 MB/s | 343 kB     00:00    
+(13/16): harfbuzz-8.4.0-6.el10.x86_64.rpm        38 MB/s | 1.0 MB     00:00    
+(14/16): libpng-1.6.40-11.el10_2.1.x86_64.rpm   9.4 MB/s | 120 kB     00:00    
+(15/16): oniguruma-6.9.9-7.el10.x86_64.rpm       15 MB/s | 216 kB     00:00    
+(16/16): libicu-74.2-5.el10_0.x86_64.rpm         84 MB/s |  10 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                            21 MB/s |  15 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : xr-php84-8.4.29-1.el10.x86_64                         1/30 
+  Installing       : libpng-2:1.6.40-11.el10_2.1.x86_64                    2/30 
+  Installing       : xr-php84-pdo-8.4.29-1.el10.x86_64                     3/30 
+  Installing       : xr-lib-libsodium-1.0.22-1.el10.x86_64                 4/30 
+  Installing       : oniguruma-6.9.9-7.el10.x86_64                         5/30 
+  Installing       : libicu-74.2-5.el10_0.x86_64                           6/30 
+  Installing       : libbrotli-1.1.0-8.el10_2.1.x86_64                     7/30 
+  Installing       : graphite2-1.3.14-17.el10.x86_64                       8/30 
+  Installing       : harfbuzz-8.4.0-6.el10.x86_64                          9/30 
+  Installing       : freetype-2.13.2-8.el10.x86_64                        10/30 
+  Installing       : libzip-1.10.1-5.el10.x86_64                          11/30 
+  Installing       : libxslt-1.1.39-9.el10.x86_64                         12/30 
+  Installing       : libwebp-1.3.2-10.el10.x86_64                         13/30 
+  Installing       : libjpeg-turbo-3.0.2-4.el10.x86_64                    14/30 
+  Installing       : libXau-1.0.11-8.el10.x86_64                          15/30 
+  Installing       : libxcb-1.17.0-3.el10.x86_64                          16/30 
+  Installing       : libX11-common-1.8.13-1.el10_3.1.noarch               17/30 
+  Installing       : libX11-1.8.13-1.el10_3.1.x86_64                      18/30 
+  Installing       : libXpm-3.5.17-5.el10.x86_64                          19/30 
+  Installing       : xr-php84-gd-8.4.29-1.el10.x86_64                     20/30 
+  Installing       : xr-php84-xml-8.4.29-1.el10.x86_64                    21/30 
+  Installing       : xr-php84-zip-8.4.29-1.el10.x86_64                    22/30 
+  Installing       : xr-php84-intl-8.4.29-1.el10.x86_64                   23/30 
+  Installing       : xr-php84-mbstring-8.4.29-1.el10.x86_64               24/30 
+  Installing       : xr-php84-sodium-8.4.29-1.el10.x86_64                 25/30 
+  Installing       : xr-php84-mysqlnd-8.4.29-1.el10.x86_64                26/30 
+  Installing       : xr-php84-bcmath-8.4.29-1.el10.x86_64                 27/30 
+  Installing       : xr-php84-devel-8.4.29-1.el10.x86_64                  28/30 
+  Installing       : xr-php84-opcache-8.4.29-1.el10.x86_64                29/30 
+  Installing       : xr-php84-soap-8.4.29-1.el10.x86_64                   30/30 
+  Running scriptlet: xr-php84-soap-8.4.29-1.el10.x86_64                   30/30 
+
+Installed:
+  freetype-2.13.2-8.el10.x86_64           graphite2-1.3.14-17.el10.x86_64       
+  harfbuzz-8.4.0-6.el10.x86_64            libX11-1.8.13-1.el10_3.1.x86_64       
+  libX11-common-1.8.13-1.el10_3.1.noarch  libXau-1.0.11-8.el10.x86_64           
+  libXpm-3.5.17-5.el10.x86_64             libbrotli-1.1.0-8.el10_2.1.x86_64     
+  libicu-74.2-5.el10_0.x86_64             libjpeg-turbo-3.0.2-4.el10.x86_64     
+  libpng-2:1.6.40-11.el10_2.1.x86_64      libwebp-1.3.2-10.el10.x86_64          
+  libxcb-1.17.0-3.el10.x86_64             libxslt-1.1.39-9.el10.x86_64          
+  libzip-1.10.1-5.el10.x86_64             oniguruma-6.9.9-7.el10.x86_64         
+  xr-lib-libsodium-1.0.22-1.el10.x86_64   xr-php84-8.4.29-1.el10.x86_64         
+  xr-php84-bcmath-8.4.29-1.el10.x86_64    xr-php84-devel-8.4.29-1.el10.x86_64   
+  xr-php84-gd-8.4.29-1.el10.x86_64        xr-php84-intl-8.4.29-1.el10.x86_64    
+  xr-php84-mbstring-8.4.29-1.el10.x86_64  xr-php84-mysqlnd-8.4.29-1.el10.x86_64 
+  xr-php84-opcache-8.4.29-1.el10.x86_64   xr-php84-pdo-8.4.29-1.el10.x86_64     
+  xr-php84-soap-8.4.29-1.el10.x86_64      xr-php84-sodium-8.4.29-1.el10.x86_64  
+  xr-php84-xml-8.4.29-1.el10.x86_64       xr-php84-zip-8.4.29-1.el10.x86_64     
+
+Complete!

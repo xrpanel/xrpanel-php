@@ -1,0 +1,4 @@
+function gd: imageavif
+function gd: imagecreatefromavif
+function standard: chroot
+gd AVIF Support

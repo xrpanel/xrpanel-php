@@ -1,0 +1,523 @@
+Last metadata expiration check: 0:00:02 ago on Tue Dec 22 02:41:42 2026.
+Dependencies resolved.
+================================================================================
+ Package                 Architecture  Version              Repository     Size
+================================================================================
+Installing:
+ dnf-plugins-core        noarch        4.3.0-27.el9         baseos         35 k
+ epel-release            noarch        9-9.el9              extras         18 k
+
+Transaction Summary
+================================================================================
+Install  2 Packages
+
+Total download size: 53 k
+Installed size: 48 k
+Downloading Packages:
+(1/2): epel-release-9-9.el9.noarch.rpm          379 kB/s |  18 kB     00:00    
+(2/2): dnf-plugins-core-4.3.0-27.el9.noarch.rpm 687 kB/s |  35 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           124 kB/s |  53 kB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : dnf-plugins-core-4.3.0-27.el9.noarch                   1/2 
+  Installing       : epel-release-9-9.el9.noarch                            2/2 
+  Running scriptlet: epel-release-9-9.el9.noarch                            2/2 
+Many EPEL packages require the CodeReady Builder (CRB) repository.
+It is recommended that you run /usr/bin/crb enable to enable the CRB repository.
+
+  Verifying        : dnf-plugins-core-4.3.0-27.el9.noarch                   1/2 
+  Verifying        : epel-release-9-9.el9.noarch                            2/2 
+
+Installed:
+  dnf-plugins-core-4.3.0-27.el9.noarch        epel-release-9-9.el9.noarch       
+
+Complete!
+AlmaLinux 9 - CRB                               6.4 MB/s | 4.1 MB     00:00    
+Extra Packages for Enterprise Linux 9 - x86_64   13 MB/s |  20 MB     00:01    
+Extra Packages for Enterprise Linux 9 openh264  3.9 kB/s | 2.5 kB     00:00    
+Last metadata expiration check: 0:00:01 ago on Tue Dec 22 02:41:53 2026.
+remi-release-9.rpm                               49 kB/s |  33 kB     00:00    
+Dependencies resolved.
+================================================================================
+ Package            Architecture Version               Repository          Size
+================================================================================
+Installing:
+ remi-release       noarch       9.9-1.el9.remi        @commandline        33 k
+
+Transaction Summary
+================================================================================
+Install  1 Package
+
+Total size: 33 k
+Installed size: 35 k
+Downloading Packages:
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : remi-release-9.9-1.el9.remi.noarch                     1/1 
+  Verifying        : remi-release-9.9-1.el9.remi.noarch                     1/1 
+
+Installed:
+  remi-release-9.9-1.el9.remi.noarch                                            
+
+Complete!
+Remi's Modular repository for Enterprise Linux  372 kB/s | 824 kB     00:02    
+Safe Remi's RPM repository for Enterprise Linux 246 kB/s | 992 kB     00:04    
+Dependencies resolved.
+======================================================================================
+ Package                        Arch    Version                       Repo        Size
+======================================================================================
+Installing:
+ php84-php-bcmath               x86_64  8.4.29-1.el9.remi             remi-safe   49 k
+ php84-php-cli                  x86_64  8.4.29-1.el9.remi             remi-safe  3.9 M
+ php84-php-fpm                  x86_64  8.4.29-1.el9.remi             remi-safe  2.0 M
+ php84-php-gd                   x86_64  8.4.29-1.el9.remi             remi-safe   51 k
+ php84-php-intl                 x86_64  8.4.29-1.el9.remi             remi-safe  188 k
+ php84-php-mbstring             x86_64  8.4.29-1.el9.remi             remi-safe  535 k
+ php84-php-mysqlnd              x86_64  8.4.29-1.el9.remi             remi-safe  149 k
+ php84-php-opcache              x86_64  8.4.29-1.el9.remi             remi-safe  517 k
+ php84-php-pdo                  x86_64  8.4.29-1.el9.remi             remi-safe   95 k
+ php84-php-pecl-zip             x86_64  1.22.8-1.el9.remi             remi-safe   61 k
+ php84-php-process              x86_64  8.4.29-1.el9.remi             remi-safe   46 k
+ php84-php-soap                 x86_64  8.4.29-1.el9.remi             remi-safe  148 k
+ php84-php-sodium               x86_64  8.4.29-1.el9.remi             remi-safe   42 k
+ php84-php-xml                  x86_64  8.4.29-1.el9.remi             remi-safe  725 k
+Installing dependencies:
+ capstone                       x86_64  4.0.2-13.el9_8                appstream  755 k
+ checkpolicy                    x86_64  3.6-1.el9                     appstream  351 k
+ dejavu-sans-fonts              noarch  2.37-18.el9                   baseos     1.3 M
+ environment-modules            x86_64  5.3.0-3.el9_9                 baseos     574 k
+ fontconfig                     x86_64  2.14.0-2.el9_1                appstream  274 k
+ fonts-filesystem               noarch  1:2.0.5-7.el9.1               baseos     9.0 k
+ freetype                       x86_64  2.10.4-10.el9_5               baseos     385 k
+ fribidi                        x86_64  1.0.10-6.el9.2                appstream   84 k
+ gd3php                         x86_64  2.3.3-11.el9.remi             remi-safe  133 k
+ gdk-pixbuf2                    x86_64  2.42.6-6.el9_8.1              appstream  465 k
+ graphite2                      x86_64  1.3.14-9.el9                  baseos      94 k
+ groff-base                     x86_64  1.22.4-10.el9                 baseos     1.0 M
+ harfbuzz                       x86_64  2.7.4-10.el9                  baseos     623 k
+ highway                        x86_64  1.3.0-1.el9                   epel       553 k
+ httpd-filesystem               noarch  2.4.62-13.el9_9.10            appstream   15 k
+ jbigkit-libs                   x86_64  2.1-23.el9                    appstream   52 k
+ langpacks-core-font-en         noarch  3.0-16.el9                    appstream  9.4 k
+ libX11                         x86_64  1.8.12-1.el9_9.1              appstream  647 k
+ libX11-common                  noarch  1.8.12-1.el9_9.1              appstream  144 k
+ libXau                         x86_64  1.0.9-8.el9                   appstream   30 k
+ libXpm                         x86_64  3.5.13-10.el9                 appstream   57 k
+ libaom                         x86_64  3.15.3-1.el9                  epel       1.8 M
+ libavif                        x86_64  1.1.1-3.el9                   epel        94 k
+ libbrotli                      x86_64  1.0.9-10.el9_8.1              baseos     312 k
+ libdav1d                       x86_64  1.5.5-1.el9                   epel       635 k
+ libedit                        x86_64  3.1-39.20210216cvs.el9        baseos     103 k
+ libicu78                       x86_64  78.3-2.el9.remi               remi-safe   11 M
+ libimagequant                  x86_64  2.17.0-1.el9                  epel        62 k
+ libjpeg-turbo                  x86_64  2.0.90-7.el9                  appstream  174 k
+ libjxl                         x86_64  0.7.2-2.el9                   epel       982 k
+ libpipeline                    x86_64  1.5.3-4.el9                   baseos      48 k
+ libpng                         x86_64  2:1.6.37-17.el9               baseos     116 k
+ libraqm                        x86_64  0.8.0-1.el9                   epel        19 k
+ libselinux-utils               x86_64  3.6-4.el9                     baseos     161 k
+ libsodium                      x86_64  1.0.18-9.el9                  epel       160 k
+ libtiff                        x86_64  4.4.0-18.el9_8.1              appstream  196 k
+ libvmaf                        x86_64  2.3.0-2.el9                   epel       177 k
+ libwebp                        x86_64  1.2.0-8.el9_3                 appstream  276 k
+ libxcb                         x86_64  1.13.1-9.el9                  appstream  225 k
+ libxslt                        x86_64  1.1.34-16.el9                 appstream  240 k
+ libyuv                         x86_64  0-0.45.20201024git19d71f6.el9 epel       139 k
+ man-db                         x86_64  2.9.3-9.el9                   baseos     1.1 M
+ oniguruma5php                  x86_64  6.9.10-1.el9.remi             remi-safe  222 k
+ php84-php-common               x86_64  8.4.29-1.el9.remi             remi-safe  780 k
+ php84-runtime                  x86_64  8.4-1.el9.remi                remi-safe  1.1 M
+ policycoreutils                x86_64  3.6-9.el9                     baseos     205 k
+ policycoreutils-python-utils   noarch  3.6-9.el9                     appstream   70 k
+ procps-ng                      x86_64  3.3.17-15.el9                 baseos     329 k
+ python3-audit                  x86_64  3.1.5-9.el9                   appstream   82 k
+ python3-distro                 noarch  1.5.0-7.el9                   appstream   36 k
+ python3-libselinux             x86_64  3.6-4.el9                     appstream  186 k
+ python3-libsemanage            x86_64  3.6-5.el9_6                   appstream   78 k
+ python3-policycoreutils        noarch  3.6-9.el9                     appstream  2.0 M
+ python3-setools                x86_64  4.4.4-1.el9                   baseos     551 k
+ python3-setuptools             noarch  53.0.0-15.el9                 baseos     831 k
+ rav1e-libs                     x86_64  0.8.1-2.el9                   epel       1.1 M
+ remi-libzip                    x86_64  1.12.1-1.el9.remi             remi-safe   73 k
+ scl-utils                      x86_64  1:2.0.3-4.el9                 appstream   36 k
+ shared-mime-info               x86_64  2.1-5.el9                     baseos     372 k
+ svt-av1-libs                   x86_64  2.3.0-3.el9                   epel       1.8 M
+ tcl                            x86_64  1:8.6.10-7.el9                baseos     1.1 M
+ vim-filesystem                 noarch  2:8.2.2637-44.el9_9           baseos      13 k
+ xml-common                     noarch  0.6.3-58.el9                  appstream   31 k
+Installing weak dependencies:
+ icu-tzdata                     noarch  2026f-1.el9.remi              remi-safe  200 k
+ jxl-pixbuf-loader              x86_64  0.7.2-2.el9                   epel        52 k
+
+Transaction Summary
+======================================================================================
+Install  79 Packages
+
+Total download size: 45 M
+Installed size: 173 M
+Downloading Packages:
+(1/79): fontconfig-2.14.0-2.el9_1.x86_64.rpm    2.5 MB/s | 274 kB     00:00    
+(2/79): fribidi-1.0.10-6.el9.2.x86_64.rpm       3.8 MB/s |  84 kB     00:00    
+(3/79): checkpolicy-3.6-1.el9.x86_64.rpm        2.5 MB/s | 351 kB     00:00    
+(4/79): httpd-filesystem-2.4.62-13.el9_9.10.noa 915 kB/s |  15 kB     00:00    
+(5/79): capstone-4.0.2-13.el9_8.x86_64.rpm      4.0 MB/s | 755 kB     00:00    
+(6/79): jbigkit-libs-2.1-23.el9.x86_64.rpm      1.6 MB/s |  52 kB     00:00    
+(7/79): langpacks-core-font-en-3.0-16.el9.noarc  60 kB/s | 9.4 kB     00:00    
+(8/79): gdk-pixbuf2-2.42.6-6.el9_8.1.x86_64.rpm 2.1 MB/s | 465 kB     00:00    
+(9/79): libXau-1.0.9-8.el9.x86_64.rpm           1.6 MB/s |  30 kB     00:00    
+(10/79): libXpm-3.5.13-10.el9.x86_64.rpm        3.0 MB/s |  57 kB     00:00    
+(11/79): libX11-common-1.8.12-1.el9_9.1.noarch. 3.3 MB/s | 144 kB     00:00    
+(12/79): libjpeg-turbo-2.0.90-7.el9.x86_64.rpm  5.5 MB/s | 174 kB     00:00    
+(13/79): libtiff-4.4.0-18.el9_8.1.x86_64.rpm    3.5 MB/s | 196 kB     00:00    
+(14/79): libwebp-1.2.0-8.el9_3.x86_64.rpm       1.5 MB/s | 276 kB     00:00    
+(15/79): libX11-1.8.12-1.el9_9.1.x86_64.rpm     1.5 MB/s | 647 kB     00:00    
+(16/79): libxcb-1.13.1-9.el9.x86_64.rpm         1.4 MB/s | 225 kB     00:00    
+(17/79): policycoreutils-python-utils-3.6-9.el9 307 kB/s |  70 kB     00:00    
+(18/79): python3-audit-3.1.5-9.el9.x86_64.rpm   360 kB/s |  82 kB     00:00    
+(19/79): libxslt-1.1.34-16.el9.x86_64.rpm       1.0 MB/s | 240 kB     00:00    
+(20/79): python3-distro-1.5.0-7.el9.noarch.rpm  2.0 MB/s |  36 kB     00:00    
+(21/79): python3-libsemanage-3.6-5.el9_6.x86_64 2.2 MB/s |  78 kB     00:00    
+(22/79): python3-libselinux-3.6-4.el9.x86_64.rp 1.9 MB/s | 186 kB     00:00    
+(23/79): scl-utils-2.0.3-4.el9.x86_64.rpm       498 kB/s |  36 kB     00:00    
+(24/79): xml-common-0.6.3-58.el9.noarch.rpm     1.9 MB/s |  31 kB     00:00    
+(25/79): environment-modules-5.3.0-3.el9_9.x86_ 3.3 MB/s | 574 kB     00:00    
+(26/79): fonts-filesystem-2.0.5-7.el9.1.noarch. 612 kB/s | 9.0 kB     00:00    
+(27/79): python3-policycoreutils-3.6-9.el9.noar 2.9 MB/s | 2.0 MB     00:00    
+(28/79): freetype-2.10.4-10.el9_5.x86_64.rpm    891 kB/s | 385 kB     00:00    
+(29/79): graphite2-1.3.14-9.el9.x86_64.rpm      2.0 MB/s |  94 kB     00:00    
+(30/79): dejavu-sans-fonts-2.37-18.el9.noarch.r 1.6 MB/s | 1.3 MB     00:00    
+(31/79): libbrotli-1.0.9-10.el9_8.1.x86_64.rpm  777 kB/s | 312 kB     00:00    
+(32/79): harfbuzz-2.7.4-10.el9.x86_64.rpm       1.1 MB/s | 623 kB     00:00    
+(33/79): libpipeline-1.5.3-4.el9.x86_64.rpm     1.5 MB/s |  48 kB     00:00    
+(34/79): libedit-3.1-39.20210216cvs.el9.x86_64. 2.3 MB/s | 103 kB     00:00    
+(35/79): libselinux-utils-3.6-4.el9.x86_64.rpm  2.9 MB/s | 161 kB     00:00    
+(36/79): libpng-1.6.37-17.el9.x86_64.rpm        1.6 MB/s | 116 kB     00:00    
+(37/79): groff-base-1.22.4-10.el9.x86_64.rpm    1.4 MB/s | 1.0 MB     00:00    
+(38/79): policycoreutils-3.6-9.el9.x86_64.rpm   1.2 MB/s | 205 kB     00:00    
+(39/79): procps-ng-3.3.17-15.el9.x86_64.rpm     2.0 MB/s | 329 kB     00:00    
+(40/79): man-db-2.9.3-9.el9.x86_64.rpm          3.2 MB/s | 1.1 MB     00:00    
+(41/79): python3-setools-4.4.4-1.el9.x86_64.rpm 1.5 MB/s | 551 kB     00:00    
+(42/79): shared-mime-info-2.1-5.el9.x86_64.rpm  1.9 MB/s | 372 kB     00:00    
+(43/79): vim-filesystem-8.2.2637-44.el9_9.noarc 823 kB/s |  13 kB     00:00    
+(44/79): python3-setuptools-53.0.0-15.el9.noarc 1.5 MB/s | 831 kB     00:00    
+(45/79): jxl-pixbuf-loader-0.7.2-2.el9.x86_64.r 196 kB/s |  52 kB     00:00    
+(46/79): tcl-8.6.10-7.el9.x86_64.rpm            1.9 MB/s | 1.1 MB     00:00    
+(47/79): highway-1.3.0-1.el9.x86_64.rpm         862 kB/s | 553 kB     00:00    
+(48/79): libdav1d-1.5.5-1.el9.x86_64.rpm        4.9 MB/s | 635 kB     00:00    
+(49/79): libaom-3.15.3-1.el9.x86_64.rpm         4.8 MB/s | 1.8 MB     00:00    
+(50/79): libavif-1.1.1-3.el9.x86_64.rpm         287 kB/s |  94 kB     00:00    
+(51/79): libimagequant-2.17.0-1.el9.x86_64.rpm  666 kB/s |  62 kB     00:00    
+(52/79): libraqm-0.8.0-1.el9.x86_64.rpm         300 kB/s |  19 kB     00:00    
+(53/79): libjxl-0.7.2-2.el9.x86_64.rpm          9.4 MB/s | 982 kB     00:00    
+(54/79): libvmaf-2.3.0-2.el9.x86_64.rpm         2.9 MB/s | 177 kB     00:00    
+(55/79): libyuv-0-0.45.20201024git19d71f6.el9.x 2.2 MB/s | 139 kB     00:00    
+(56/79): libsodium-1.0.18-9.el9.x86_64.rpm      901 kB/s | 160 kB     00:00    
+(57/79): rav1e-libs-0.8.1-2.el9.x86_64.rpm       12 MB/s | 1.1 MB     00:00    
+(58/79): svt-av1-libs-2.3.0-3.el9.x86_64.rpm     13 MB/s | 1.8 MB     00:00    
+(59/79): gd3php-2.3.3-11.el9.remi.x86_64.rpm     80 kB/s | 133 kB     00:01    
+(60/79): icu-tzdata-2026f-1.el9.remi.noarch.rpm 122 kB/s | 200 kB     00:01    
+(61/79): oniguruma5php-6.9.10-1.el9.remi.x86_64 547 kB/s | 222 kB     00:00    
+(62/79): php84-php-bcmath-8.4.29-1.el9.remi.x86 121 kB/s |  49 kB     00:00    
+(63/79): libicu78-78.3-2.el9.remi.x86_64.rpm    4.2 MB/s |  11 MB     00:02    
+(64/79): php84-php-cli-8.4.29-1.el9.remi.x86_64 5.6 MB/s | 3.9 MB     00:00    
+(65/79): php84-php-common-8.4.29-1.el9.remi.x86 1.1 MB/s | 780 kB     00:00    
+(66/79): php84-php-fpm-8.4.29-1.el9.remi.x86_64  13 MB/s | 2.0 MB     00:00    
+(67/79): php84-php-gd-8.4.29-1.el9.remi.x86_64. 375 kB/s |  51 kB     00:00    
+(68/79): php84-php-intl-8.4.29-1.el9.remi.x86_6 1.2 MB/s | 188 kB     00:00    
+(69/79): php84-php-mbstring-8.4.29-1.el9.remi.x 3.7 MB/s | 535 kB     00:00    
+(70/79): php84-php-mysqlnd-8.4.29-1.el9.remi.x8 1.1 MB/s | 149 kB     00:00    
+(71/79): php84-php-opcache-8.4.29-1.el9.remi.x8 3.6 MB/s | 517 kB     00:00    
+(72/79): php84-php-pdo-8.4.29-1.el9.remi.x86_64 693 kB/s |  95 kB     00:00    
+(73/79): php84-php-pecl-zip-1.22.8-1.el9.remi.x 441 kB/s |  61 kB     00:00    
+(74/79): php84-php-process-8.4.29-1.el9.remi.x8 333 kB/s |  46 kB     00:00    
+(75/79): php84-php-soap-8.4.29-1.el9.remi.x86_6 960 kB/s | 148 kB     00:00    
+(76/79): php84-php-sodium-8.4.29-1.el9.remi.x86 304 kB/s |  42 kB     00:00    
+(77/79): php84-php-xml-8.4.29-1.el9.remi.x86_64 4.7 MB/s | 725 kB     00:00    
+(78/79): php84-runtime-8.4-1.el9.remi.x86_64.rp 7.9 MB/s | 1.1 MB     00:00    
+(79/79): remi-libzip-1.12.1-1.el9.remi.x86_64.r 529 kB/s |  73 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                           5.3 MB/s |  45 MB     00:08     
+Extra Packages for Enterprise Linux 9 - x86_64  1.6 MB/s | 1.6 kB     00:00    
+Importing GPG key 0x3228467C:
+ Userid     : "Fedora (epel9) <epel@fedoraproject.org>"
+ Fingerprint: FF8A D134 4597 106E CE81 3B91 8A38 72BF 3228 467C
+ From       : /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-9
+Key imported successfully
+Safe Remi's RPM repository for Enterprise Linux 3.0 MB/s | 3.1 kB     00:00    
+Importing GPG key 0x478F8947:
+ Userid     : "Remi's RPM repository (https://rpms.remirepo.net/) <remi@remirepo.net>"
+ Fingerprint: B1AB F71E 14C9 D748 97E1 98A8 B195 27F1 478F 8947
+ From       : /etc/pki/rpm-gpg/RPM-GPG-KEY-remi.el9
+Key imported successfully
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : libjpeg-turbo-2.0.90-7.el9.x86_64                     1/79 
+  Installing       : libpng-2:1.6.37-17.el9.x86_64                         2/79 
+  Installing       : shared-mime-info-2.1-5.el9.x86_64                     3/79 
+  Running scriptlet: shared-mime-info-2.1-5.el9.x86_64                     3/79 
+  Installing       : python3-setuptools-53.0.0-15.el9.noarch               4/79 
+  Installing       : libselinux-utils-3.6-4.el9.x86_64                     5/79 
+  Installing       : libbrotli-1.0.9-10.el9_8.1.x86_64                     6/79 
+  Installing       : fonts-filesystem-1:2.0.5-7.el9.1.noarch               7/79 
+  Installing       : dejavu-sans-fonts-2.37-18.el9.noarch                  8/79 
+  Installing       : python3-libselinux-3.6-4.el9.x86_64                   9/79 
+  Installing       : libwebp-1.2.0-8.el9_3.x86_64                         10/79 
+  Installing       : python3-libsemanage-3.6-5.el9_6.x86_64               11/79 
+  Installing       : langpacks-core-font-en-3.0-16.el9.noarch             12/79 
+  Installing       : policycoreutils-3.6-9.el9.x86_64                     13/79 
+  Running scriptlet: policycoreutils-3.6-9.el9.x86_64                     13/79 
+Created symlink /etc/systemd/system/sysinit.target.wants/selinux-autorelabel-mark.service → /usr/lib/systemd/system/selinux-autorelabel-mark.service.
+
+  Installing       : python3-distro-1.5.0-7.el9.noarch                    14/79 
+  Installing       : python3-setools-4.4.4-1.el9.x86_64                   15/79 
+  Installing       : gdk-pixbuf2-2.42.6-6.el9_8.1.x86_64                  16/79 
+  Installing       : libyuv-0-0.45.20201024git19d71f6.el9.x86_64          17/79 
+  Installing       : libicu78-78.3-2.el9.remi.x86_64                      18/79 
+  Installing       : icu-tzdata-2026f-1.el9.remi.noarch                   19/79 
+  Installing       : remi-libzip-1.12.1-1.el9.remi.x86_64                 20/79 
+  Installing       : oniguruma5php-6.9.10-1.el9.remi.x86_64               21/79 
+  Installing       : svt-av1-libs-2.3.0-3.el9.x86_64                      22/79 
+  Installing       : rav1e-libs-0.8.1-2.el9.x86_64                        23/79 
+  Installing       : libvmaf-2.3.0-2.el9.x86_64                           24/79 
+  Installing       : libsodium-1.0.18-9.el9.x86_64                        25/79 
+  Installing       : libimagequant-2.17.0-1.el9.x86_64                    26/79 
+  Installing       : libdav1d-1.5.5-1.el9.x86_64                          27/79 
+  Installing       : highway-1.3.0-1.el9.x86_64                           28/79 
+  Installing       : libjxl-0.7.2-2.el9.x86_64                            29/79 
+  Installing       : jxl-pixbuf-loader-0.7.2-2.el9.x86_64                 30/79 
+  Installing       : libaom-3.15.3-1.el9.x86_64                           31/79 
+  Installing       : libavif-1.1.1-3.el9.x86_64                           32/79 
+  Installing       : vim-filesystem-2:8.2.2637-44.el9_9.noarch            33/79 
+  Installing       : tcl-1:8.6.10-7.el9.x86_64                            34/79 
+  Installing       : procps-ng-3.3.17-15.el9.x86_64                       35/79 
+  Installing       : libpipeline-1.5.3-4.el9.x86_64                       36/79 
+  Installing       : libedit-3.1-39.20210216cvs.el9.x86_64                37/79 
+  Running scriptlet: groff-base-1.22.4-10.el9.x86_64                      38/79 
+  Installing       : groff-base-1.22.4-10.el9.x86_64                      38/79 
+  Running scriptlet: groff-base-1.22.4-10.el9.x86_64                      38/79 
+  Running scriptlet: man-db-2.9.3-9.el9.x86_64                            39/79 
+  Installing       : man-db-2.9.3-9.el9.x86_64                            39/79 
+  Running scriptlet: man-db-2.9.3-9.el9.x86_64                            39/79 
+  Installing       : environment-modules-5.3.0-3.el9_9.x86_64             40/79 
+  Running scriptlet: environment-modules-5.3.0-3.el9_9.x86_64             40/79 
+  Installing       : scl-utils-1:2.0.3-4.el9.x86_64                       41/79 
+  Installing       : graphite2-1.3.14-9.el9.x86_64                        42/79 
+  Installing       : harfbuzz-2.7.4-10.el9.x86_64                         43/79 
+  Installing       : freetype-2.10.4-10.el9_5.x86_64                      44/79 
+  Running scriptlet: xml-common-0.6.3-58.el9.noarch                       45/79 
+  Installing       : xml-common-0.6.3-58.el9.noarch                       45/79 
+  Installing       : fontconfig-2.14.0-2.el9_1.x86_64                     46/79 
+  Running scriptlet: fontconfig-2.14.0-2.el9_1.x86_64                     46/79 
+  Installing       : python3-audit-3.1.5-9.el9.x86_64                     47/79 
+  Installing       : libxslt-1.1.34-16.el9.x86_64                         48/79 
+  Installing       : libXau-1.0.9-8.el9.x86_64                            49/79 
+  Installing       : libxcb-1.13.1-9.el9.x86_64                           50/79 
+  Installing       : libX11-common-1.8.12-1.el9_9.1.noarch                51/79 
+  Installing       : libX11-1.8.12-1.el9_9.1.x86_64                       52/79 
+  Installing       : libXpm-3.5.13-10.el9.x86_64                          53/79 
+  Installing       : jbigkit-libs-2.1-23.el9.x86_64                       54/79 
+  Installing       : libtiff-4.4.0-18.el9_8.1.x86_64                      55/79 
+  Running scriptlet: httpd-filesystem-2.4.62-13.el9_9.10.noarch           56/79 
+  Installing       : httpd-filesystem-2.4.62-13.el9_9.10.noarch           56/79 
+  Installing       : fribidi-1.0.10-6.el9.2.x86_64                        57/79 
+  Installing       : libraqm-0.8.0-1.el9.x86_64                           58/79 
+  Installing       : gd3php-2.3.3-11.el9.remi.x86_64                      59/79 
+  Installing       : checkpolicy-3.6-1.el9.x86_64                         60/79 
+  Installing       : python3-policycoreutils-3.6-9.el9.noarch             61/79 
+  Installing       : policycoreutils-python-utils-3.6-9.el9.noarch        62/79 
+  Installing       : php84-runtime-8.4-1.el9.remi.x86_64                  63/79 
+  Running scriptlet: php84-runtime-8.4-1.el9.remi.x86_64                  63/79 
+  Installing       : php84-php-common-8.4.29-1.el9.remi.x86_64            64/79 
+  Installing       : php84-php-pdo-8.4.29-1.el9.remi.x86_64               65/79 
+  Installing       : capstone-4.0.2-13.el9_8.x86_64                       66/79 
+  Installing       : php84-php-opcache-8.4.29-1.el9.remi.x86_64           67/79 
+  Installing       : php84-php-mysqlnd-8.4.29-1.el9.remi.x86_64           68/79 
+  Installing       : php84-php-bcmath-8.4.29-1.el9.remi.x86_64            69/79 
+  Installing       : php84-php-cli-8.4.29-1.el9.remi.x86_64               70/79 
+  Installing       : php84-php-fpm-8.4.29-1.el9.remi.x86_64               71/79 
+  Running scriptlet: php84-php-fpm-8.4.29-1.el9.remi.x86_64               71/79 
+  Installing       : php84-php-gd-8.4.29-1.el9.remi.x86_64                72/79 
+  Installing       : php84-php-intl-8.4.29-1.el9.remi.x86_64              73/79 
+  Installing       : php84-php-mbstring-8.4.29-1.el9.remi.x86_64          74/79 
+  Installing       : php84-php-pecl-zip-1.22.8-1.el9.remi.x86_64          75/79 
+  Installing       : php84-php-process-8.4.29-1.el9.remi.x86_64           76/79 
+  Installing       : php84-php-soap-8.4.29-1.el9.remi.x86_64              77/79 
+  Installing       : php84-php-sodium-8.4.29-1.el9.remi.x86_64            78/79 
+  Installing       : php84-php-xml-8.4.29-1.el9.remi.x86_64               79/79 
+  Running scriptlet: fontconfig-2.14.0-2.el9_1.x86_64                     79/79 
+  Running scriptlet: php84-php-xml-8.4.29-1.el9.remi.x86_64               79/79 
+  Verifying        : capstone-4.0.2-13.el9_8.x86_64                        1/79 
+  Verifying        : checkpolicy-3.6-1.el9.x86_64                          2/79 
+  Verifying        : fontconfig-2.14.0-2.el9_1.x86_64                      3/79 
+  Verifying        : fribidi-1.0.10-6.el9.2.x86_64                         4/79 
+  Verifying        : gdk-pixbuf2-2.42.6-6.el9_8.1.x86_64                   5/79 
+  Verifying        : httpd-filesystem-2.4.62-13.el9_9.10.noarch            6/79 
+  Verifying        : jbigkit-libs-2.1-23.el9.x86_64                        7/79 
+  Verifying        : langpacks-core-font-en-3.0-16.el9.noarch              8/79 
+  Verifying        : libX11-1.8.12-1.el9_9.1.x86_64                        9/79 
+  Verifying        : libX11-common-1.8.12-1.el9_9.1.noarch                10/79 
+  Verifying        : libXau-1.0.9-8.el9.x86_64                            11/79 
+  Verifying        : libXpm-3.5.13-10.el9.x86_64                          12/79 
+  Verifying        : libjpeg-turbo-2.0.90-7.el9.x86_64                    13/79 
+  Verifying        : libtiff-4.4.0-18.el9_8.1.x86_64                      14/79 
+  Verifying        : libwebp-1.2.0-8.el9_3.x86_64                         15/79 
+  Verifying        : libxcb-1.13.1-9.el9.x86_64                           16/79 
+  Verifying        : libxslt-1.1.34-16.el9.x86_64                         17/79 
+  Verifying        : policycoreutils-python-utils-3.6-9.el9.noarch        18/79 
+  Verifying        : python3-audit-3.1.5-9.el9.x86_64                     19/79 
+  Verifying        : python3-distro-1.5.0-7.el9.noarch                    20/79 
+  Verifying        : python3-libselinux-3.6-4.el9.x86_64                  21/79 
+  Verifying        : python3-libsemanage-3.6-5.el9_6.x86_64               22/79 
+  Verifying        : python3-policycoreutils-3.6-9.el9.noarch             23/79 
+  Verifying        : scl-utils-1:2.0.3-4.el9.x86_64                       24/79 
+  Verifying        : xml-common-0.6.3-58.el9.noarch                       25/79 
+  Verifying        : dejavu-sans-fonts-2.37-18.el9.noarch                 26/79 
+  Verifying        : environment-modules-5.3.0-3.el9_9.x86_64             27/79 
+  Verifying        : fonts-filesystem-1:2.0.5-7.el9.1.noarch              28/79 
+  Verifying        : freetype-2.10.4-10.el9_5.x86_64                      29/79 
+  Verifying        : graphite2-1.3.14-9.el9.x86_64                        30/79 
+  Verifying        : groff-base-1.22.4-10.el9.x86_64                      31/79 
+  Verifying        : harfbuzz-2.7.4-10.el9.x86_64                         32/79 
+  Verifying        : libbrotli-1.0.9-10.el9_8.1.x86_64                    33/79 
+  Verifying        : libedit-3.1-39.20210216cvs.el9.x86_64                34/79 
+  Verifying        : libpipeline-1.5.3-4.el9.x86_64                       35/79 
+  Verifying        : libpng-2:1.6.37-17.el9.x86_64                        36/79 
+  Verifying        : libselinux-utils-3.6-4.el9.x86_64                    37/79 
+  Verifying        : man-db-2.9.3-9.el9.x86_64                            38/79 
+  Verifying        : policycoreutils-3.6-9.el9.x86_64                     39/79 
+  Verifying        : procps-ng-3.3.17-15.el9.x86_64                       40/79 
+  Verifying        : python3-setools-4.4.4-1.el9.x86_64                   41/79 
+  Verifying        : python3-setuptools-53.0.0-15.el9.noarch              42/79 
+  Verifying        : shared-mime-info-2.1-5.el9.x86_64                    43/79 
+  Verifying        : tcl-1:8.6.10-7.el9.x86_64                            44/79 
+  Verifying        : vim-filesystem-2:8.2.2637-44.el9_9.noarch            45/79 
+  Verifying        : highway-1.3.0-1.el9.x86_64                           46/79 
+  Verifying        : jxl-pixbuf-loader-0.7.2-2.el9.x86_64                 47/79 
+  Verifying        : libaom-3.15.3-1.el9.x86_64                           48/79 
+  Verifying        : libavif-1.1.1-3.el9.x86_64                           49/79 
+  Verifying        : libdav1d-1.5.5-1.el9.x86_64                          50/79 
+  Verifying        : libimagequant-2.17.0-1.el9.x86_64                    51/79 
+  Verifying        : libjxl-0.7.2-2.el9.x86_64                            52/79 
+  Verifying        : libraqm-0.8.0-1.el9.x86_64                           53/79 
+  Verifying        : libsodium-1.0.18-9.el9.x86_64                        54/79 
+  Verifying        : libvmaf-2.3.0-2.el9.x86_64                           55/79 
+  Verifying        : libyuv-0-0.45.20201024git19d71f6.el9.x86_64          56/79 
+  Verifying        : rav1e-libs-0.8.1-2.el9.x86_64                        57/79 
+  Verifying        : svt-av1-libs-2.3.0-3.el9.x86_64                      58/79 
+  Verifying        : gd3php-2.3.3-11.el9.remi.x86_64                      59/79 
+  Verifying        : icu-tzdata-2026f-1.el9.remi.noarch                   60/79 
+  Verifying        : libicu78-78.3-2.el9.remi.x86_64                      61/79 
+  Verifying        : oniguruma5php-6.9.10-1.el9.remi.x86_64               62/79 
+  Verifying        : php84-php-bcmath-8.4.29-1.el9.remi.x86_64            63/79 
+  Verifying        : php84-php-cli-8.4.29-1.el9.remi.x86_64               64/79 
+  Verifying        : php84-php-common-8.4.29-1.el9.remi.x86_64            65/79 
+  Verifying        : php84-php-fpm-8.4.29-1.el9.remi.x86_64               66/79 
+  Verifying        : php84-php-gd-8.4.29-1.el9.remi.x86_64                67/79 
+  Verifying        : php84-php-intl-8.4.29-1.el9.remi.x86_64              68/79 
+  Verifying        : php84-php-mbstring-8.4.29-1.el9.remi.x86_64          69/79 
+  Verifying        : php84-php-mysqlnd-8.4.29-1.el9.remi.x86_64           70/79 
+  Verifying        : php84-php-opcache-8.4.29-1.el9.remi.x86_64           71/79 
+  Verifying        : php84-php-pdo-8.4.29-1.el9.remi.x86_64               72/79 
+  Verifying        : php84-php-pecl-zip-1.22.8-1.el9.remi.x86_64          73/79 
+  Verifying        : php84-php-process-8.4.29-1.el9.remi.x86_64           74/79 
+  Verifying        : php84-php-soap-8.4.29-1.el9.remi.x86_64              75/79 
+  Verifying        : php84-php-sodium-8.4.29-1.el9.remi.x86_64            76/79 
+  Verifying        : php84-php-xml-8.4.29-1.el9.remi.x86_64               77/79 
+  Verifying        : php84-runtime-8.4-1.el9.remi.x86_64                  78/79 
+  Verifying        : remi-libzip-1.12.1-1.el9.remi.x86_64                 79/79 
+
+Installed:
+  capstone-4.0.2-13.el9_8.x86_64                                                
+  checkpolicy-3.6-1.el9.x86_64                                                  
+  dejavu-sans-fonts-2.37-18.el9.noarch                                          
+  environment-modules-5.3.0-3.el9_9.x86_64                                      
+  fontconfig-2.14.0-2.el9_1.x86_64                                              
+  fonts-filesystem-1:2.0.5-7.el9.1.noarch                                       
+  freetype-2.10.4-10.el9_5.x86_64                                               
+  fribidi-1.0.10-6.el9.2.x86_64                                                 
+  gd3php-2.3.3-11.el9.remi.x86_64                                               
+  gdk-pixbuf2-2.42.6-6.el9_8.1.x86_64                                           
+  graphite2-1.3.14-9.el9.x86_64                                                 
+  groff-base-1.22.4-10.el9.x86_64                                               
+  harfbuzz-2.7.4-10.el9.x86_64                                                  
+  highway-1.3.0-1.el9.x86_64                                                    
+  httpd-filesystem-2.4.62-13.el9_9.10.noarch                                    
+  icu-tzdata-2026f-1.el9.remi.noarch                                            
+  jbigkit-libs-2.1-23.el9.x86_64                                                
+  jxl-pixbuf-loader-0.7.2-2.el9.x86_64                                          
+  langpacks-core-font-en-3.0-16.el9.noarch                                      
+  libX11-1.8.12-1.el9_9.1.x86_64                                                
+  libX11-common-1.8.12-1.el9_9.1.noarch                                         
+  libXau-1.0.9-8.el9.x86_64                                                     
+  libXpm-3.5.13-10.el9.x86_64                                                   
+  libaom-3.15.3-1.el9.x86_64                                                    
+  libavif-1.1.1-3.el9.x86_64                                                    
+  libbrotli-1.0.9-10.el9_8.1.x86_64                                             
+  libdav1d-1.5.5-1.el9.x86_64                                                   
+  libedit-3.1-39.20210216cvs.el9.x86_64                                         
+  libicu78-78.3-2.el9.remi.x86_64                                               
+  libimagequant-2.17.0-1.el9.x86_64                                             
+  libjpeg-turbo-2.0.90-7.el9.x86_64                                             
+  libjxl-0.7.2-2.el9.x86_64                                                     
+  libpipeline-1.5.3-4.el9.x86_64                                                
+  libpng-2:1.6.37-17.el9.x86_64                                                 
+  libraqm-0.8.0-1.el9.x86_64                                                    
+  libselinux-utils-3.6-4.el9.x86_64                                             
+  libsodium-1.0.18-9.el9.x86_64                                                 
+  libtiff-4.4.0-18.el9_8.1.x86_64                                               
+  libvmaf-2.3.0-2.el9.x86_64                                                    
+  libwebp-1.2.0-8.el9_3.x86_64                                                  
+  libxcb-1.13.1-9.el9.x86_64                                                    
+  libxslt-1.1.34-16.el9.x86_64                                                  
+  libyuv-0-0.45.20201024git19d71f6.el9.x86_64                                   
+  man-db-2.9.3-9.el9.x86_64                                                     
+  oniguruma5php-6.9.10-1.el9.remi.x86_64                                        
+  php84-php-bcmath-8.4.29-1.el9.remi.x86_64                                     
+  php84-php-cli-8.4.29-1.el9.remi.x86_64                                        
+  php84-php-common-8.4.29-1.el9.remi.x86_64                                     
+  php84-php-fpm-8.4.29-1.el9.remi.x86_64                                        
+  php84-php-gd-8.4.29-1.el9.remi.x86_64                                         
+  php84-php-intl-8.4.29-1.el9.remi.x86_64                                       
+  php84-php-mbstring-8.4.29-1.el9.remi.x86_64                                   
+  php84-php-mysqlnd-8.4.29-1.el9.remi.x86_64                                    
+  php84-php-opcache-8.4.29-1.el9.remi.x86_64                                    
+  php84-php-pdo-8.4.29-1.el9.remi.x86_64                                        
+  php84-php-pecl-zip-1.22.8-1.el9.remi.x86_64                                   
+  php84-php-process-8.4.29-1.el9.remi.x86_64                                    
+  php84-php-soap-8.4.29-1.el9.remi.x86_64                                       
+  php84-php-sodium-8.4.29-1.el9.remi.x86_64                                     
+  php84-php-xml-8.4.29-1.el9.remi.x86_64                                        
+  php84-runtime-8.4-1.el9.remi.x86_64                                           
+  policycoreutils-3.6-9.el9.x86_64                                              
+  policycoreutils-python-utils-3.6-9.el9.noarch                                 
+  procps-ng-3.3.17-15.el9.x86_64                                                
+  python3-audit-3.1.5-9.el9.x86_64                                              
+  python3-distro-1.5.0-7.el9.noarch                                             
+  python3-libselinux-3.6-4.el9.x86_64                                           
+  python3-libsemanage-3.6-5.el9_6.x86_64                                        
+  python3-policycoreutils-3.6-9.el9.noarch                                      
+  python3-setools-4.4.4-1.el9.x86_64                                            
+  python3-setuptools-53.0.0-15.el9.noarch                                       
+  rav1e-libs-0.8.1-2.el9.x86_64                                                 
+  remi-libzip-1.12.1-1.el9.remi.x86_64                                          
+  scl-utils-1:2.0.3-4.el9.x86_64                                                
+  shared-mime-info-2.1-5.el9.x86_64                                             
+  svt-av1-libs-2.3.0-3.el9.x86_64                                               
+  tcl-1:8.6.10-7.el9.x86_64                                                     
+  vim-filesystem-2:8.2.2637-44.el9_9.noarch                                     
+  xml-common-0.6.3-58.el9.noarch                                                
+
+Complete!

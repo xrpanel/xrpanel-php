@@ -1,0 +1,9 @@
+
+Installed:
+  diffutils-3.7-12.el9.x86_64                                                   
+  libselinux-utils-3.6-4.el9.x86_64                                             
+  policycoreutils-3.6-9.el9.x86_64                                              
+  rpm-plugin-selinux-4.16.1.3-43.el9_9.x86_64                                   
+  selinux-policy-38.1.86-1.el9.noarch                                           
+  selinux-policy-targeted-38.1.86-1.el9.noarch                                  
+

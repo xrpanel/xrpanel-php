@@ -1,0 +1,5260 @@
+class AddressInfo
+class AllowDynamicProperties
+class AppendIterator
+class ArgumentCountError
+class ArithmeticError
+class ArrayAccess
+class ArrayIterator
+class ArrayObject
+class AssertionError
+class Attribute
+class BackedEnum
+class BadFunctionCallException
+class BadMethodCallException
+class BcMath\Number
+class CURLFile
+class CURLStringFile
+class CachingIterator
+class CallbackFilterIterator
+class ClosedGeneratorException
+class Closure
+class Collator
+class CompileError
+class Countable
+class CurlHandle
+class CurlMultiHandle
+class CurlShareHandle
+class DOMAttr
+class DOMCdataSection
+class DOMCharacterData
+class DOMChildNode
+class DOMComment
+class DOMDocument
+class DOMDocumentFragment
+class DOMDocumentType
+class DOMElement
+class DOMEntity
+class DOMEntityReference
+class DOMException
+class DOMImplementation
+class DOMNameSpaceNode
+class DOMNamedNodeMap
+class DOMNode
+class DOMNodeList
+class DOMNotation
+class DOMParentNode
+class DOMProcessingInstruction
+class DOMText
+class DOMXPath
+class DateError
+class DateException
+class DateInterval
+class DateInvalidOperationException
+class DateInvalidTimeZoneException
+class DateMalformedIntervalStringException
+class DateMalformedPeriodStringException
+class DateMalformedStringException
+class DateObjectError
+class DatePeriod
+class DateRangeError
+class DateTime
+class DateTimeImmutable
+class DateTimeInterface
+class DateTimeZone
+class DeflateContext
+class Deprecated
+class Directory
+class DirectoryIterator
+class DivisionByZeroError
+class Dom\AdjacentPosition
+class Dom\Attr
+class Dom\CDATASection
+class Dom\CharacterData
+class Dom\ChildNode
+class Dom\Comment
+class Dom\Document
+class Dom\DocumentFragment
+class Dom\DocumentType
+class Dom\DtdNamedNodeMap
+class Dom\Element
+class Dom\Entity
+class Dom\EntityReference
+class Dom\HTMLCollection
+class Dom\HTMLDocument
+class Dom\HTMLElement
+class Dom\Implementation
+class Dom\NamedNodeMap
+class Dom\NamespaceInfo
+class Dom\Node
+class Dom\NodeList
+class Dom\Notation
+class Dom\ParentNode
+class Dom\ProcessingInstruction
+class Dom\Text
+class Dom\TokenList
+class Dom\XMLDocument
+class Dom\XPath
+class DomainException
+class EmptyIterator
+class Error
+class ErrorException
+class Exception
+class FTP\Connection
+class Fiber
+class FiberError
+class FilesystemIterator
+class FilterIterator
+class GdFont
+class GdImage
+class Generator
+class GlobIterator
+class HashContext
+class InfiniteIterator
+class InflateContext
+class InternalIterator
+class IntlBreakIterator
+class IntlCalendar
+class IntlChar
+class IntlCodePointBreakIterator
+class IntlDateFormatter
+class IntlDatePatternGenerator
+class IntlException
+class IntlGregorianCalendar
+class IntlIterator
+class IntlPartsIterator
+class IntlRuleBasedBreakIterator
+class IntlTimeZone
+class InvalidArgumentException
+class Iterator
+class IteratorAggregate
+class IteratorIterator
+class JsonException
+class JsonSerializable
+class LengthException
+class LibXMLError
+class LimitIterator
+class Locale
+class LogicException
+class MessageFormatter
+class MultipleIterator
+class NoRewindIterator
+class Normalizer
+class NumberFormatter
+class OpenSSLAsymmetricKey
+class OpenSSLCertificate
+class OpenSSLCertificateSigningRequest
+class OutOfBoundsException
+class OutOfRangeException
+class OuterIterator
+class OverflowException
+class Override
+class PDO
+class PDOException
+class PDORow
+class PDOStatement
+class ParentIterator
+class ParseError
+class Pcntl\QosClass
+class Pdo\Mysql
+class Pdo\Sqlite
+class Phar
+class PharData
+class PharException
+class PharFileInfo
+class PhpToken
+class PropertyHookType
+class Random\BrokenRandomEngineError
+class Random\CryptoSafeEngine
+class Random\Engine
+class Random\Engine\Mt19937
+class Random\Engine\PcgOneseq128XslRr64
+class Random\Engine\Secure
+class Random\Engine\Xoshiro256StarStar
+class Random\IntervalBoundary
+class Random\RandomError
+class Random\RandomException
+class Random\Randomizer
+class RangeException
+class RecursiveArrayIterator
+class RecursiveCachingIterator
+class RecursiveCallbackFilterIterator
+class RecursiveDirectoryIterator
+class RecursiveFilterIterator
+class RecursiveIterator
+class RecursiveIteratorIterator
+class RecursiveRegexIterator
+class RecursiveTreeIterator
+class Reflection
+class ReflectionAttribute
+class ReflectionClass
+class ReflectionClassConstant
+class ReflectionConstant
+class ReflectionEnum
+class ReflectionEnumBackedCase
+class ReflectionEnumUnitCase
+class ReflectionException
+class ReflectionExtension
+class ReflectionFiber
+class ReflectionFunction
+class ReflectionFunctionAbstract
+class ReflectionGenerator
+class ReflectionIntersectionType
+class ReflectionMethod
+class ReflectionNamedType
+class ReflectionObject
+class ReflectionParameter
+class ReflectionProperty
+class ReflectionReference
+class ReflectionType
+class ReflectionUnionType
+class ReflectionZendExtension
+class Reflector
+class RegexIterator
+class RequestParseBodyException
+class ResourceBundle
+class ReturnTypeWillChange
+class RoundingMode
+class RuntimeException
+class SQLite3
+class SQLite3Exception
+class SQLite3Result
+class SQLite3Stmt
+class SeekableIterator
+class SensitiveParameter
+class SensitiveParameterValue
+class Serializable
+class SessionHandler
+class SessionHandlerInterface
+class SessionIdInterface
+class SessionUpdateTimestampHandlerInterface
+class Shmop
+class SimpleXMLElement
+class SimpleXMLIterator
+class SoapClient
+class SoapFault
+class SoapHeader
+class SoapParam
+class SoapServer
+class SoapVar
+class Soap\Sdl
+class Soap\Url
+class Socket
+class SodiumException
+class SplDoublyLinkedList
+class SplFileInfo
+class SplFileObject
+class SplFixedArray
+class SplHeap
+class SplMaxHeap
+class SplMinHeap
+class SplObjectStorage
+class SplObserver
+class SplPriorityQueue
+class SplQueue
+class SplStack
+class SplSubject
+class SplTempFileObject
+class Spoofchecker
+class StreamBucket
+class Stringable
+class SysvMessageQueue
+class SysvSemaphore
+class SysvSharedMemory
+class Throwable
+class Transliterator
+class Traversable
+class TypeError
+class UConverter
+class UnderflowException
+class UnexpectedValueException
+class UnhandledMatchError
+class UnitEnum
+class ValueError
+class WeakMap
+class WeakReference
+class XMLParser
+class XMLReader
+class XMLWriter
+class XSLTProcessor
+class ZipArchive
+class __PHP_Incomplete_Class
+class dom\domexception
+class finfo
+class mysqli
+class mysqli_driver
+class mysqli_result
+class mysqli_sql_exception
+class mysqli_stmt
+class mysqli_warning
+class php_user_filter
+class stdClass
+constant Core: DEBUG_BACKTRACE_IGNORE_ARGS
+constant Core: DEBUG_BACKTRACE_PROVIDE_OBJECT
+constant Core: DEFAULT_INCLUDE_PATH
+constant Core: E_ALL
+constant Core: E_COMPILE_ERROR
+constant Core: E_COMPILE_WARNING
+constant Core: E_CORE_ERROR
+constant Core: E_CORE_WARNING
+constant Core: E_DEPRECATED
+constant Core: E_ERROR
+constant Core: E_NOTICE
+constant Core: E_PARSE
+constant Core: E_RECOVERABLE_ERROR
+constant Core: E_STRICT
+constant Core: E_USER_DEPRECATED
+constant Core: E_USER_ERROR
+constant Core: E_USER_NOTICE
+constant Core: E_USER_WARNING
+constant Core: E_WARNING
+constant Core: FALSE
+constant Core: NULL
+constant Core: PEAR_EXTENSION_DIR
+constant Core: PEAR_INSTALL_DIR
+constant Core: PHP_BINARY
+constant Core: PHP_BINDIR
+constant Core: PHP_CLI_PROCESS_TITLE
+constant Core: PHP_CONFIG_FILE_PATH
+constant Core: PHP_CONFIG_FILE_SCAN_DIR
+constant Core: PHP_DATADIR
+constant Core: PHP_DEBUG
+constant Core: PHP_EOL
+constant Core: PHP_EXTENSION_DIR
+constant Core: PHP_EXTRA_VERSION
+constant Core: PHP_FD_SETSIZE
+constant Core: PHP_FLOAT_DIG
+constant Core: PHP_FLOAT_EPSILON
+constant Core: PHP_FLOAT_MAX
+constant Core: PHP_FLOAT_MIN
+constant Core: PHP_INT_MAX
+constant Core: PHP_INT_MIN
+constant Core: PHP_INT_SIZE
+constant Core: PHP_LIBDIR
+constant Core: PHP_LOCALSTATEDIR
+constant Core: PHP_MAJOR_VERSION
+constant Core: PHP_MANDIR
+constant Core: PHP_MAXPATHLEN
+constant Core: PHP_MINOR_VERSION
+constant Core: PHP_OS
+constant Core: PHP_OS_FAMILY
+constant Core: PHP_OUTPUT_HANDLER_CLEAN
+constant Core: PHP_OUTPUT_HANDLER_CLEANABLE
+constant Core: PHP_OUTPUT_HANDLER_CONT
+constant Core: PHP_OUTPUT_HANDLER_DISABLED
+constant Core: PHP_OUTPUT_HANDLER_END
+constant Core: PHP_OUTPUT_HANDLER_FINAL
+constant Core: PHP_OUTPUT_HANDLER_FLUSH
+constant Core: PHP_OUTPUT_HANDLER_FLUSHABLE
+constant Core: PHP_OUTPUT_HANDLER_PROCESSED
+constant Core: PHP_OUTPUT_HANDLER_REMOVABLE
+constant Core: PHP_OUTPUT_HANDLER_START
+constant Core: PHP_OUTPUT_HANDLER_STARTED
+constant Core: PHP_OUTPUT_HANDLER_STDFLAGS
+constant Core: PHP_OUTPUT_HANDLER_WRITE
+constant Core: PHP_PREFIX
+constant Core: PHP_RELEASE_VERSION
+constant Core: PHP_SAPI
+constant Core: PHP_SBINDIR
+constant Core: PHP_SHLIB_SUFFIX
+constant Core: PHP_SYSCONFDIR
+constant Core: PHP_VERSION
+constant Core: PHP_VERSION_ID
+constant Core: PHP_ZTS
+constant Core: STDERR
+constant Core: STDIN
+constant Core: STDOUT
+constant Core: TRUE
+constant Core: UPLOAD_ERR_CANT_WRITE
+constant Core: UPLOAD_ERR_EXTENSION
+constant Core: UPLOAD_ERR_FORM_SIZE
+constant Core: UPLOAD_ERR_INI_SIZE
+constant Core: UPLOAD_ERR_NO_FILE
+constant Core: UPLOAD_ERR_NO_TMP_DIR
+constant Core: UPLOAD_ERR_OK
+constant Core: UPLOAD_ERR_PARTIAL
+constant Core: ZEND_DEBUG_BUILD
+constant Core: ZEND_THREAD_SAFE
+constant calendar: CAL_DOW_DAYNO
+constant calendar: CAL_DOW_LONG
+constant calendar: CAL_DOW_SHORT
+constant calendar: CAL_EASTER_ALWAYS_GREGORIAN
+constant calendar: CAL_EASTER_ALWAYS_JULIAN
+constant calendar: CAL_EASTER_DEFAULT
+constant calendar: CAL_EASTER_ROMAN
+constant calendar: CAL_FRENCH
+constant calendar: CAL_GREGORIAN
+constant calendar: CAL_JEWISH
+constant calendar: CAL_JEWISH_ADD_ALAFIM
+constant calendar: CAL_JEWISH_ADD_ALAFIM_GERESH
+constant calendar: CAL_JEWISH_ADD_GERESHAYIM
+constant calendar: CAL_JULIAN
+constant calendar: CAL_MONTH_FRENCH
+constant calendar: CAL_MONTH_GREGORIAN_LONG
+constant calendar: CAL_MONTH_GREGORIAN_SHORT
+constant calendar: CAL_MONTH_JEWISH
+constant calendar: CAL_MONTH_JULIAN_LONG
+constant calendar: CAL_MONTH_JULIAN_SHORT
+constant calendar: CAL_NUM_CALS
+constant curl: CURLALTSVC_H1
+constant curl: CURLALTSVC_H2
+constant curl: CURLALTSVC_H3
+constant curl: CURLALTSVC_READONLYFILE
+constant curl: CURLAUTH_ANY
+constant curl: CURLAUTH_ANYSAFE
+constant curl: CURLAUTH_AWS_SIGV4
+constant curl: CURLAUTH_BASIC
+constant curl: CURLAUTH_BEARER
+constant curl: CURLAUTH_DIGEST
+constant curl: CURLAUTH_DIGEST_IE
+constant curl: CURLAUTH_GSSAPI
+constant curl: CURLAUTH_GSSNEGOTIATE
+constant curl: CURLAUTH_NEGOTIATE
+constant curl: CURLAUTH_NONE
+constant curl: CURLAUTH_NTLM
+constant curl: CURLAUTH_NTLM_WB
+constant curl: CURLAUTH_ONLY
+constant curl: CURLE_ABORTED_BY_CALLBACK
+constant curl: CURLE_BAD_CALLING_ORDER
+constant curl: CURLE_BAD_CONTENT_ENCODING
+constant curl: CURLE_BAD_DOWNLOAD_RESUME
+constant curl: CURLE_BAD_FUNCTION_ARGUMENT
+constant curl: CURLE_BAD_PASSWORD_ENTERED
+constant curl: CURLE_COULDNT_CONNECT
+constant curl: CURLE_COULDNT_RESOLVE_HOST
+constant curl: CURLE_COULDNT_RESOLVE_PROXY
+constant curl: CURLE_FAILED_INIT
+constant curl: CURLE_FILESIZE_EXCEEDED
+constant curl: CURLE_FILE_COULDNT_READ_FILE
+constant curl: CURLE_FTP_ACCESS_DENIED
+constant curl: CURLE_FTP_BAD_DOWNLOAD_RESUME
+constant curl: CURLE_FTP_CANT_GET_HOST
+constant curl: CURLE_FTP_CANT_RECONNECT
+constant curl: CURLE_FTP_COULDNT_GET_SIZE
+constant curl: CURLE_FTP_COULDNT_RETR_FILE
+constant curl: CURLE_FTP_COULDNT_SET_ASCII
+constant curl: CURLE_FTP_COULDNT_SET_BINARY
+constant curl: CURLE_FTP_COULDNT_STOR_FILE
+constant curl: CURLE_FTP_COULDNT_USE_REST
+constant curl: CURLE_FTP_PARTIAL_FILE
+constant curl: CURLE_FTP_PORT_FAILED
+constant curl: CURLE_FTP_QUOTE_ERROR
+constant curl: CURLE_FTP_SSL_FAILED
+constant curl: CURLE_FTP_USER_PASSWORD_INCORRECT
+constant curl: CURLE_FTP_WEIRD_227_FORMAT
+constant curl: CURLE_FTP_WEIRD_PASS_REPLY
+constant curl: CURLE_FTP_WEIRD_PASV_REPLY
+constant curl: CURLE_FTP_WEIRD_SERVER_REPLY
+constant curl: CURLE_FTP_WEIRD_USER_REPLY
+constant curl: CURLE_FTP_WRITE_ERROR
+constant curl: CURLE_FUNCTION_NOT_FOUND
+constant curl: CURLE_GOT_NOTHING
+constant curl: CURLE_HTTP_NOT_FOUND
+constant curl: CURLE_HTTP_PORT_FAILED
+constant curl: CURLE_HTTP_POST_ERROR
+constant curl: CURLE_HTTP_RANGE_ERROR
+constant curl: CURLE_HTTP_RETURNED_ERROR
+constant curl: CURLE_LDAP_CANNOT_BIND
+constant curl: CURLE_LDAP_INVALID_URL
+constant curl: CURLE_LDAP_SEARCH_FAILED
+constant curl: CURLE_LIBRARY_NOT_FOUND
+constant curl: CURLE_MALFORMAT_USER
+constant curl: CURLE_OBSOLETE
+constant curl: CURLE_OK
+constant curl: CURLE_OPERATION_TIMEDOUT
+constant curl: CURLE_OPERATION_TIMEOUTED
+constant curl: CURLE_OUT_OF_MEMORY
+constant curl: CURLE_PARTIAL_FILE
+constant curl: CURLE_PROXY
+constant curl: CURLE_READ_ERROR
+constant curl: CURLE_RECV_ERROR
+constant curl: CURLE_SEND_ERROR
+constant curl: CURLE_SHARE_IN_USE
+constant curl: CURLE_SSH
+constant curl: CURLE_SSL_CACERT
+constant curl: CURLE_SSL_CACERT_BADFILE
+constant curl: CURLE_SSL_CERTPROBLEM
+constant curl: CURLE_SSL_CIPHER
+constant curl: CURLE_SSL_CONNECT_ERROR
+constant curl: CURLE_SSL_ENGINE_NOTFOUND
+constant curl: CURLE_SSL_ENGINE_SETFAILED
+constant curl: CURLE_SSL_PEER_CERTIFICATE
+constant curl: CURLE_SSL_PINNEDPUBKEYNOTMATCH
+constant curl: CURLE_TELNET_OPTION_SYNTAX
+constant curl: CURLE_TOO_MANY_REDIRECTS
+constant curl: CURLE_UNKNOWN_TELNET_OPTION
+constant curl: CURLE_UNSUPPORTED_PROTOCOL
+constant curl: CURLE_URL_MALFORMAT
+constant curl: CURLE_URL_MALFORMAT_USER
+constant curl: CURLE_WEIRD_SERVER_REPLY
+constant curl: CURLE_WRITE_ERROR
+constant curl: CURLFTPAUTH_DEFAULT
+constant curl: CURLFTPAUTH_SSL
+constant curl: CURLFTPAUTH_TLS
+constant curl: CURLFTPMETHOD_DEFAULT
+constant curl: CURLFTPMETHOD_MULTICWD
+constant curl: CURLFTPMETHOD_NOCWD
+constant curl: CURLFTPMETHOD_SINGLECWD
+constant curl: CURLFTPSSL_ALL
+constant curl: CURLFTPSSL_CCC_ACTIVE
+constant curl: CURLFTPSSL_CCC_NONE
+constant curl: CURLFTPSSL_CCC_PASSIVE
+constant curl: CURLFTPSSL_CONTROL
+constant curl: CURLFTPSSL_NONE
+constant curl: CURLFTPSSL_TRY
+constant curl: CURLFTP_CREATE_DIR
+constant curl: CURLFTP_CREATE_DIR_NONE
+constant curl: CURLFTP_CREATE_DIR_RETRY
+constant curl: CURLGSSAPI_DELEGATION_FLAG
+constant curl: CURLGSSAPI_DELEGATION_POLICY_FLAG
+constant curl: CURLHEADER_SEPARATE
+constant curl: CURLHEADER_UNIFIED
+constant curl: CURLHSTS_ENABLE
+constant curl: CURLHSTS_READONLYFILE
+constant curl: CURLINFO_APPCONNECT_TIME
+constant curl: CURLINFO_APPCONNECT_TIME_T
+constant curl: CURLINFO_CAINFO
+constant curl: CURLINFO_CAPATH
+constant curl: CURLINFO_CERTINFO
+constant curl: CURLINFO_CONDITION_UNMET
+constant curl: CURLINFO_CONNECT_TIME
+constant curl: CURLINFO_CONNECT_TIME_T
+constant curl: CURLINFO_CONTENT_LENGTH_DOWNLOAD
+constant curl: CURLINFO_CONTENT_LENGTH_DOWNLOAD_T
+constant curl: CURLINFO_CONTENT_LENGTH_UPLOAD
+constant curl: CURLINFO_CONTENT_LENGTH_UPLOAD_T
+constant curl: CURLINFO_CONTENT_TYPE
+constant curl: CURLINFO_COOKIELIST
+constant curl: CURLINFO_DATA_IN
+constant curl: CURLINFO_DATA_OUT
+constant curl: CURLINFO_EFFECTIVE_METHOD
+constant curl: CURLINFO_EFFECTIVE_URL
+constant curl: CURLINFO_FILETIME
+constant curl: CURLINFO_FILETIME_T
+constant curl: CURLINFO_FTP_ENTRY_PATH
+constant curl: CURLINFO_HEADER_IN
+constant curl: CURLINFO_HEADER_OUT
+constant curl: CURLINFO_HEADER_SIZE
+constant curl: CURLINFO_HTTPAUTH_AVAIL
+constant curl: CURLINFO_HTTP_CODE
+constant curl: CURLINFO_HTTP_CONNECTCODE
+constant curl: CURLINFO_HTTP_VERSION
+constant curl: CURLINFO_LASTONE
+constant curl: CURLINFO_LOCAL_IP
+constant curl: CURLINFO_LOCAL_PORT
+constant curl: CURLINFO_NAMELOOKUP_TIME
+constant curl: CURLINFO_NAMELOOKUP_TIME_T
+constant curl: CURLINFO_NUM_CONNECTS
+constant curl: CURLINFO_OS_ERRNO
+constant curl: CURLINFO_POSTTRANSFER_TIME_T
+constant curl: CURLINFO_PRETRANSFER_TIME
+constant curl: CURLINFO_PRETRANSFER_TIME_T
+constant curl: CURLINFO_PRIMARY_IP
+constant curl: CURLINFO_PRIMARY_PORT
+constant curl: CURLINFO_PRIVATE
+constant curl: CURLINFO_PROTOCOL
+constant curl: CURLINFO_PROXYAUTH_AVAIL
+constant curl: CURLINFO_PROXY_ERROR
+constant curl: CURLINFO_PROXY_SSL_VERIFYRESULT
+constant curl: CURLINFO_REDIRECT_COUNT
+constant curl: CURLINFO_REDIRECT_TIME
+constant curl: CURLINFO_REDIRECT_TIME_T
+constant curl: CURLINFO_REDIRECT_URL
+constant curl: CURLINFO_REFERER
+constant curl: CURLINFO_REQUEST_SIZE
+constant curl: CURLINFO_RESPONSE_CODE
+constant curl: CURLINFO_RETRY_AFTER
+constant curl: CURLINFO_RTSP_CLIENT_CSEQ
+constant curl: CURLINFO_RTSP_CSEQ_RECV
+constant curl: CURLINFO_RTSP_SERVER_CSEQ
+constant curl: CURLINFO_RTSP_SESSION_ID
+constant curl: CURLINFO_SCHEME
+constant curl: CURLINFO_SIZE_DOWNLOAD
+constant curl: CURLINFO_SIZE_DOWNLOAD_T
+constant curl: CURLINFO_SIZE_UPLOAD
+constant curl: CURLINFO_SIZE_UPLOAD_T
+constant curl: CURLINFO_SPEED_DOWNLOAD
+constant curl: CURLINFO_SPEED_DOWNLOAD_T
+constant curl: CURLINFO_SPEED_UPLOAD
+constant curl: CURLINFO_SPEED_UPLOAD_T
+constant curl: CURLINFO_SSL_DATA_IN
+constant curl: CURLINFO_SSL_DATA_OUT
+constant curl: CURLINFO_SSL_ENGINES
+constant curl: CURLINFO_SSL_VERIFYRESULT
+constant curl: CURLINFO_STARTTRANSFER_TIME
+constant curl: CURLINFO_STARTTRANSFER_TIME_T
+constant curl: CURLINFO_TEXT
+constant curl: CURLINFO_TOTAL_TIME
+constant curl: CURLINFO_TOTAL_TIME_T
+constant curl: CURLKHMATCH_LAST
+constant curl: CURLKHMATCH_MISMATCH
+constant curl: CURLKHMATCH_MISSING
+constant curl: CURLKHMATCH_OK
+constant curl: CURLMIMEOPT_FORMESCAPE
+constant curl: CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE
+constant curl: CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE
+constant curl: CURLMOPT_MAXCONNECTS
+constant curl: CURLMOPT_MAX_CONCURRENT_STREAMS
+constant curl: CURLMOPT_MAX_HOST_CONNECTIONS
+constant curl: CURLMOPT_MAX_PIPELINE_LENGTH
+constant curl: CURLMOPT_MAX_TOTAL_CONNECTIONS
+constant curl: CURLMOPT_PIPELINING
+constant curl: CURLMOPT_PUSHFUNCTION
+constant curl: CURLMSG_DONE
+constant curl: CURLM_ADDED_ALREADY
+constant curl: CURLM_BAD_EASY_HANDLE
+constant curl: CURLM_BAD_HANDLE
+constant curl: CURLM_CALL_MULTI_PERFORM
+constant curl: CURLM_INTERNAL_ERROR
+constant curl: CURLM_OK
+constant curl: CURLM_OUT_OF_MEMORY
+constant curl: CURLOPT_ABSTRACT_UNIX_SOCKET
+constant curl: CURLOPT_ACCEPTTIMEOUT_MS
+constant curl: CURLOPT_ACCEPT_ENCODING
+constant curl: CURLOPT_ADDRESS_SCOPE
+constant curl: CURLOPT_ALTSVC
+constant curl: CURLOPT_ALTSVC_CTRL
+constant curl: CURLOPT_APPEND
+constant curl: CURLOPT_AUTOREFERER
+constant curl: CURLOPT_AWS_SIGV4
+constant curl: CURLOPT_BINARYTRANSFER
+constant curl: CURLOPT_BUFFERSIZE
+constant curl: CURLOPT_CAINFO
+constant curl: CURLOPT_CAINFO_BLOB
+constant curl: CURLOPT_CAPATH
+constant curl: CURLOPT_CA_CACHE_TIMEOUT
+constant curl: CURLOPT_CERTINFO
+constant curl: CURLOPT_CONNECTTIMEOUT
+constant curl: CURLOPT_CONNECTTIMEOUT_MS
+constant curl: CURLOPT_CONNECT_ONLY
+constant curl: CURLOPT_CONNECT_TO
+constant curl: CURLOPT_COOKIE
+constant curl: CURLOPT_COOKIEFILE
+constant curl: CURLOPT_COOKIEJAR
+constant curl: CURLOPT_COOKIELIST
+constant curl: CURLOPT_COOKIESESSION
+constant curl: CURLOPT_CRLF
+constant curl: CURLOPT_CRLFILE
+constant curl: CURLOPT_CUSTOMREQUEST
+constant curl: CURLOPT_DEBUGFUNCTION
+constant curl: CURLOPT_DEFAULT_PROTOCOL
+constant curl: CURLOPT_DIRLISTONLY
+constant curl: CURLOPT_DISALLOW_USERNAME_IN_URL
+constant curl: CURLOPT_DNS_CACHE_TIMEOUT
+constant curl: CURLOPT_DNS_INTERFACE
+constant curl: CURLOPT_DNS_LOCAL_IP4
+constant curl: CURLOPT_DNS_LOCAL_IP6
+constant curl: CURLOPT_DNS_SERVERS
+constant curl: CURLOPT_DNS_SHUFFLE_ADDRESSES
+constant curl: CURLOPT_DNS_USE_GLOBAL_CACHE
+constant curl: CURLOPT_DOH_SSL_VERIFYHOST
+constant curl: CURLOPT_DOH_SSL_VERIFYPEER
+constant curl: CURLOPT_DOH_SSL_VERIFYSTATUS
+constant curl: CURLOPT_DOH_URL
+constant curl: CURLOPT_EGDSOCKET
+constant curl: CURLOPT_ENCODING
+constant curl: CURLOPT_EXPECT_100_TIMEOUT_MS
+constant curl: CURLOPT_FAILONERROR
+constant curl: CURLOPT_FILE
+constant curl: CURLOPT_FILETIME
+constant curl: CURLOPT_FNMATCH_FUNCTION
+constant curl: CURLOPT_FOLLOWLOCATION
+constant curl: CURLOPT_FORBID_REUSE
+constant curl: CURLOPT_FRESH_CONNECT
+constant curl: CURLOPT_FTPAPPEND
+constant curl: CURLOPT_FTPLISTONLY
+constant curl: CURLOPT_FTPPORT
+constant curl: CURLOPT_FTPSSLAUTH
+constant curl: CURLOPT_FTP_ACCOUNT
+constant curl: CURLOPT_FTP_ALTERNATIVE_TO_USER
+constant curl: CURLOPT_FTP_CREATE_MISSING_DIRS
+constant curl: CURLOPT_FTP_FILEMETHOD
+constant curl: CURLOPT_FTP_RESPONSE_TIMEOUT
+constant curl: CURLOPT_FTP_SKIP_PASV_IP
+constant curl: CURLOPT_FTP_SSL
+constant curl: CURLOPT_FTP_SSL_CCC
+constant curl: CURLOPT_FTP_USE_EPRT
+constant curl: CURLOPT_FTP_USE_EPSV
+constant curl: CURLOPT_FTP_USE_PRET
+constant curl: CURLOPT_GSSAPI_DELEGATION
+constant curl: CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS
+constant curl: CURLOPT_HAPROXYPROTOCOL
+constant curl: CURLOPT_HEADER
+constant curl: CURLOPT_HEADERFUNCTION
+constant curl: CURLOPT_HEADEROPT
+constant curl: CURLOPT_HSTS
+constant curl: CURLOPT_HSTS_CTRL
+constant curl: CURLOPT_HTTP09_ALLOWED
+constant curl: CURLOPT_HTTP200ALIASES
+constant curl: CURLOPT_HTTPAUTH
+constant curl: CURLOPT_HTTPGET
+constant curl: CURLOPT_HTTPHEADER
+constant curl: CURLOPT_HTTPPROXYTUNNEL
+constant curl: CURLOPT_HTTP_CONTENT_DECODING
+constant curl: CURLOPT_HTTP_TRANSFER_DECODING
+constant curl: CURLOPT_HTTP_VERSION
+constant curl: CURLOPT_IGNORE_CONTENT_LENGTH
+constant curl: CURLOPT_INFILE
+constant curl: CURLOPT_INFILESIZE
+constant curl: CURLOPT_INTERFACE
+constant curl: CURLOPT_IPRESOLVE
+constant curl: CURLOPT_ISSUERCERT
+constant curl: CURLOPT_ISSUERCERT_BLOB
+constant curl: CURLOPT_KEEP_SENDING_ON_ERROR
+constant curl: CURLOPT_KEYPASSWD
+constant curl: CURLOPT_KRB4LEVEL
+constant curl: CURLOPT_KRBLEVEL
+constant curl: CURLOPT_LOCALPORT
+constant curl: CURLOPT_LOCALPORTRANGE
+constant curl: CURLOPT_LOGIN_OPTIONS
+constant curl: CURLOPT_LOW_SPEED_LIMIT
+constant curl: CURLOPT_LOW_SPEED_TIME
+constant curl: CURLOPT_MAIL_AUTH
+constant curl: CURLOPT_MAIL_FROM
+constant curl: CURLOPT_MAIL_RCPT
+constant curl: CURLOPT_MAIL_RCPT_ALLLOWFAILS
+constant curl: CURLOPT_MAXAGE_CONN
+constant curl: CURLOPT_MAXCONNECTS
+constant curl: CURLOPT_MAXFILESIZE
+constant curl: CURLOPT_MAXFILESIZE_LARGE
+constant curl: CURLOPT_MAXLIFETIME_CONN
+constant curl: CURLOPT_MAXREDIRS
+constant curl: CURLOPT_MAX_RECV_SPEED_LARGE
+constant curl: CURLOPT_MAX_SEND_SPEED_LARGE
+constant curl: CURLOPT_MIME_OPTIONS
+constant curl: CURLOPT_NETRC
+constant curl: CURLOPT_NETRC_FILE
+constant curl: CURLOPT_NEW_DIRECTORY_PERMS
+constant curl: CURLOPT_NEW_FILE_PERMS
+constant curl: CURLOPT_NOBODY
+constant curl: CURLOPT_NOPROGRESS
+constant curl: CURLOPT_NOPROXY
+constant curl: CURLOPT_NOSIGNAL
+constant curl: CURLOPT_PASSWORD
+constant curl: CURLOPT_PATH_AS_IS
+constant curl: CURLOPT_PINNEDPUBLICKEY
+constant curl: CURLOPT_PIPEWAIT
+constant curl: CURLOPT_PORT
+constant curl: CURLOPT_POST
+constant curl: CURLOPT_POSTFIELDS
+constant curl: CURLOPT_POSTQUOTE
+constant curl: CURLOPT_POSTREDIR
+constant curl: CURLOPT_PREQUOTE
+constant curl: CURLOPT_PREREQFUNCTION
+constant curl: CURLOPT_PRE_PROXY
+constant curl: CURLOPT_PRIVATE
+constant curl: CURLOPT_PROGRESSFUNCTION
+constant curl: CURLOPT_PROTOCOLS
+constant curl: CURLOPT_PROTOCOLS_STR
+constant curl: CURLOPT_PROXY
+constant curl: CURLOPT_PROXYAUTH
+constant curl: CURLOPT_PROXYHEADER
+constant curl: CURLOPT_PROXYPASSWORD
+constant curl: CURLOPT_PROXYPORT
+constant curl: CURLOPT_PROXYTYPE
+constant curl: CURLOPT_PROXYUSERNAME
+constant curl: CURLOPT_PROXYUSERPWD
+constant curl: CURLOPT_PROXY_CAINFO
+constant curl: CURLOPT_PROXY_CAINFO_BLOB
+constant curl: CURLOPT_PROXY_CAPATH
+constant curl: CURLOPT_PROXY_CRLFILE
+constant curl: CURLOPT_PROXY_ISSUERCERT
+constant curl: CURLOPT_PROXY_ISSUERCERT_BLOB
+constant curl: CURLOPT_PROXY_KEYPASSWD
+constant curl: CURLOPT_PROXY_PINNEDPUBLICKEY
+constant curl: CURLOPT_PROXY_SERVICE_NAME
+constant curl: CURLOPT_PROXY_SSLCERT
+constant curl: CURLOPT_PROXY_SSLCERTTYPE
+constant curl: CURLOPT_PROXY_SSLCERT_BLOB
+constant curl: CURLOPT_PROXY_SSLKEY
+constant curl: CURLOPT_PROXY_SSLKEYTYPE
+constant curl: CURLOPT_PROXY_SSLKEY_BLOB
+constant curl: CURLOPT_PROXY_SSLVERSION
+constant curl: CURLOPT_PROXY_SSL_CIPHER_LIST
+constant curl: CURLOPT_PROXY_SSL_OPTIONS
+constant curl: CURLOPT_PROXY_SSL_VERIFYHOST
+constant curl: CURLOPT_PROXY_SSL_VERIFYPEER
+constant curl: CURLOPT_PROXY_TLS13_CIPHERS
+constant curl: CURLOPT_PROXY_TLSAUTH_PASSWORD
+constant curl: CURLOPT_PROXY_TLSAUTH_TYPE
+constant curl: CURLOPT_PROXY_TLSAUTH_USERNAME
+constant curl: CURLOPT_PROXY_TRANSFER_MODE
+constant curl: CURLOPT_PUT
+constant curl: CURLOPT_QUICK_EXIT
+constant curl: CURLOPT_QUOTE
+constant curl: CURLOPT_RANDOM_FILE
+constant curl: CURLOPT_RANGE
+constant curl: CURLOPT_READDATA
+constant curl: CURLOPT_READFUNCTION
+constant curl: CURLOPT_REDIR_PROTOCOLS
+constant curl: CURLOPT_REDIR_PROTOCOLS_STR
+constant curl: CURLOPT_REFERER
+constant curl: CURLOPT_REQUEST_TARGET
+constant curl: CURLOPT_RESOLVE
+constant curl: CURLOPT_RESUME_FROM
+constant curl: CURLOPT_RETURNTRANSFER
+constant curl: CURLOPT_RTSP_CLIENT_CSEQ
+constant curl: CURLOPT_RTSP_REQUEST
+constant curl: CURLOPT_RTSP_SERVER_CSEQ
+constant curl: CURLOPT_RTSP_SESSION_ID
+constant curl: CURLOPT_RTSP_STREAM_URI
+constant curl: CURLOPT_RTSP_TRANSPORT
+constant curl: CURLOPT_SAFE_UPLOAD
+constant curl: CURLOPT_SASL_AUTHZID
+constant curl: CURLOPT_SASL_IR
+constant curl: CURLOPT_SERVER_RESPONSE_TIMEOUT
+constant curl: CURLOPT_SERVICE_NAME
+constant curl: CURLOPT_SHARE
+constant curl: CURLOPT_SOCKS5_AUTH
+constant curl: CURLOPT_SOCKS5_GSSAPI_NEC
+constant curl: CURLOPT_SOCKS5_GSSAPI_SERVICE
+constant curl: CURLOPT_SSH_AUTH_TYPES
+constant curl: CURLOPT_SSH_COMPRESSION
+constant curl: CURLOPT_SSH_HOSTKEYFUNCTION
+constant curl: CURLOPT_SSH_HOST_PUBLIC_KEY_MD5
+constant curl: CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256
+constant curl: CURLOPT_SSH_KNOWNHOSTS
+constant curl: CURLOPT_SSH_PRIVATE_KEYFILE
+constant curl: CURLOPT_SSH_PUBLIC_KEYFILE
+constant curl: CURLOPT_SSLCERT
+constant curl: CURLOPT_SSLCERTPASSWD
+constant curl: CURLOPT_SSLCERTTYPE
+constant curl: CURLOPT_SSLCERT_BLOB
+constant curl: CURLOPT_SSLENGINE
+constant curl: CURLOPT_SSLENGINE_DEFAULT
+constant curl: CURLOPT_SSLKEY
+constant curl: CURLOPT_SSLKEYPASSWD
+constant curl: CURLOPT_SSLKEYTYPE
+constant curl: CURLOPT_SSLKEY_BLOB
+constant curl: CURLOPT_SSLVERSION
+constant curl: CURLOPT_SSL_CIPHER_LIST
+constant curl: CURLOPT_SSL_EC_CURVES
+constant curl: CURLOPT_SSL_ENABLE_ALPN
+constant curl: CURLOPT_SSL_ENABLE_NPN
+constant curl: CURLOPT_SSL_FALSESTART
+constant curl: CURLOPT_SSL_OPTIONS
+constant curl: CURLOPT_SSL_SESSIONID_CACHE
+constant curl: CURLOPT_SSL_VERIFYHOST
+constant curl: CURLOPT_SSL_VERIFYPEER
+constant curl: CURLOPT_SSL_VERIFYSTATUS
+constant curl: CURLOPT_STDERR
+constant curl: CURLOPT_STREAM_WEIGHT
+constant curl: CURLOPT_SUPPRESS_CONNECT_HEADERS
+constant curl: CURLOPT_TCP_FASTOPEN
+constant curl: CURLOPT_TCP_KEEPALIVE
+constant curl: CURLOPT_TCP_KEEPCNT
+constant curl: CURLOPT_TCP_KEEPIDLE
+constant curl: CURLOPT_TCP_KEEPINTVL
+constant curl: CURLOPT_TCP_NODELAY
+constant curl: CURLOPT_TELNETOPTIONS
+constant curl: CURLOPT_TFTP_BLKSIZE
+constant curl: CURLOPT_TFTP_NO_OPTIONS
+constant curl: CURLOPT_TIMECONDITION
+constant curl: CURLOPT_TIMEOUT
+constant curl: CURLOPT_TIMEOUT_MS
+constant curl: CURLOPT_TIMEVALUE
+constant curl: CURLOPT_TIMEVALUE_LARGE
+constant curl: CURLOPT_TLS13_CIPHERS
+constant curl: CURLOPT_TLSAUTH_PASSWORD
+constant curl: CURLOPT_TLSAUTH_TYPE
+constant curl: CURLOPT_TLSAUTH_USERNAME
+constant curl: CURLOPT_TRANSFERTEXT
+constant curl: CURLOPT_TRANSFER_ENCODING
+constant curl: CURLOPT_UNIX_SOCKET_PATH
+constant curl: CURLOPT_UNRESTRICTED_AUTH
+constant curl: CURLOPT_UPKEEP_INTERVAL_MS
+constant curl: CURLOPT_UPLOAD
+constant curl: CURLOPT_UPLOAD_BUFFERSIZE
+constant curl: CURLOPT_URL
+constant curl: CURLOPT_USERAGENT
+constant curl: CURLOPT_USERNAME
+constant curl: CURLOPT_USERPWD
+constant curl: CURLOPT_USE_SSL
+constant curl: CURLOPT_VERBOSE
+constant curl: CURLOPT_WILDCARDMATCH
+constant curl: CURLOPT_WRITEFUNCTION
+constant curl: CURLOPT_WRITEHEADER
+constant curl: CURLOPT_WS_OPTIONS
+constant curl: CURLOPT_XFERINFOFUNCTION
+constant curl: CURLOPT_XOAUTH2_BEARER
+constant curl: CURLPAUSE_ALL
+constant curl: CURLPAUSE_CONT
+constant curl: CURLPAUSE_RECV
+constant curl: CURLPAUSE_RECV_CONT
+constant curl: CURLPAUSE_SEND
+constant curl: CURLPAUSE_SEND_CONT
+constant curl: CURLPIPE_HTTP1
+constant curl: CURLPIPE_MULTIPLEX
+constant curl: CURLPIPE_NOTHING
+constant curl: CURLPROTO_ALL
+constant curl: CURLPROTO_DICT
+constant curl: CURLPROTO_FILE
+constant curl: CURLPROTO_FTP
+constant curl: CURLPROTO_FTPS
+constant curl: CURLPROTO_GOPHER
+constant curl: CURLPROTO_HTTP
+constant curl: CURLPROTO_HTTPS
+constant curl: CURLPROTO_IMAP
+constant curl: CURLPROTO_IMAPS
+constant curl: CURLPROTO_LDAP
+constant curl: CURLPROTO_LDAPS
+constant curl: CURLPROTO_MQTT
+constant curl: CURLPROTO_POP3
+constant curl: CURLPROTO_POP3S
+constant curl: CURLPROTO_RTMP
+constant curl: CURLPROTO_RTMPE
+constant curl: CURLPROTO_RTMPS
+constant curl: CURLPROTO_RTMPT
+constant curl: CURLPROTO_RTMPTE
+constant curl: CURLPROTO_RTMPTS
+constant curl: CURLPROTO_RTSP
+constant curl: CURLPROTO_SCP
+constant curl: CURLPROTO_SFTP
+constant curl: CURLPROTO_SMB
+constant curl: CURLPROTO_SMBS
+constant curl: CURLPROTO_SMTP
+constant curl: CURLPROTO_SMTPS
+constant curl: CURLPROTO_TELNET
+constant curl: CURLPROTO_TFTP
+constant curl: CURLPROXY_HTTP
+constant curl: CURLPROXY_HTTPS
+constant curl: CURLPROXY_HTTP_1_0
+constant curl: CURLPROXY_SOCKS4
+constant curl: CURLPROXY_SOCKS4A
+constant curl: CURLPROXY_SOCKS5
+constant curl: CURLPROXY_SOCKS5_HOSTNAME
+constant curl: CURLPX_BAD_ADDRESS_TYPE
+constant curl: CURLPX_BAD_VERSION
+constant curl: CURLPX_CLOSED
+constant curl: CURLPX_GSSAPI
+constant curl: CURLPX_GSSAPI_PERMSG
+constant curl: CURLPX_GSSAPI_PROTECTION
+constant curl: CURLPX_IDENTD
+constant curl: CURLPX_IDENTD_DIFFER
+constant curl: CURLPX_LONG_HOSTNAME
+constant curl: CURLPX_LONG_PASSWD
+constant curl: CURLPX_LONG_USER
+constant curl: CURLPX_NO_AUTH
+constant curl: CURLPX_OK
+constant curl: CURLPX_RECV_ADDRESS
+constant curl: CURLPX_RECV_AUTH
+constant curl: CURLPX_RECV_CONNECT
+constant curl: CURLPX_RECV_REQACK
+constant curl: CURLPX_REPLY_ADDRESS_TYPE_NOT_SUPPORTED
+constant curl: CURLPX_REPLY_COMMAND_NOT_SUPPORTED
+constant curl: CURLPX_REPLY_CONNECTION_REFUSED
+constant curl: CURLPX_REPLY_GENERAL_SERVER_FAILURE
+constant curl: CURLPX_REPLY_HOST_UNREACHABLE
+constant curl: CURLPX_REPLY_NETWORK_UNREACHABLE
+constant curl: CURLPX_REPLY_NOT_ALLOWED
+constant curl: CURLPX_REPLY_TTL_EXPIRED
+constant curl: CURLPX_REPLY_UNASSIGNED
+constant curl: CURLPX_REQUEST_FAILED
+constant curl: CURLPX_RESOLVE_HOST
+constant curl: CURLPX_SEND_AUTH
+constant curl: CURLPX_SEND_CONNECT
+constant curl: CURLPX_SEND_REQUEST
+constant curl: CURLPX_UNKNOWN_FAIL
+constant curl: CURLPX_UNKNOWN_MODE
+constant curl: CURLPX_USER_REJECTED
+constant curl: CURLSHOPT_NONE
+constant curl: CURLSHOPT_SHARE
+constant curl: CURLSHOPT_UNSHARE
+constant curl: CURLSSH_AUTH_AGENT
+constant curl: CURLSSH_AUTH_ANY
+constant curl: CURLSSH_AUTH_DEFAULT
+constant curl: CURLSSH_AUTH_GSSAPI
+constant curl: CURLSSH_AUTH_HOST
+constant curl: CURLSSH_AUTH_KEYBOARD
+constant curl: CURLSSH_AUTH_NONE
+constant curl: CURLSSH_AUTH_PASSWORD
+constant curl: CURLSSH_AUTH_PUBLICKEY
+constant curl: CURLSSLOPT_ALLOW_BEAST
+constant curl: CURLSSLOPT_AUTO_CLIENT_CERT
+constant curl: CURLSSLOPT_NATIVE_CA
+constant curl: CURLSSLOPT_NO_PARTIALCHAIN
+constant curl: CURLSSLOPT_NO_REVOKE
+constant curl: CURLSSLOPT_REVOKE_BEST_EFFORT
+constant curl: CURLUSESSL_ALL
+constant curl: CURLUSESSL_CONTROL
+constant curl: CURLUSESSL_NONE
+constant curl: CURLUSESSL_TRY
+constant curl: CURLVERSION_NOW
+constant curl: CURLWS_RAW_MODE
+constant curl: CURL_FNMATCHFUNC_FAIL
+constant curl: CURL_FNMATCHFUNC_MATCH
+constant curl: CURL_FNMATCHFUNC_NOMATCH
+constant curl: CURL_HTTP_VERSION_1_0
+constant curl: CURL_HTTP_VERSION_1_1
+constant curl: CURL_HTTP_VERSION_2
+constant curl: CURL_HTTP_VERSION_2TLS
+constant curl: CURL_HTTP_VERSION_2_0
+constant curl: CURL_HTTP_VERSION_2_PRIOR_KNOWLEDGE
+constant curl: CURL_HTTP_VERSION_3
+constant curl: CURL_HTTP_VERSION_3ONLY
+constant curl: CURL_HTTP_VERSION_NONE
+constant curl: CURL_IPRESOLVE_V4
+constant curl: CURL_IPRESOLVE_V6
+constant curl: CURL_IPRESOLVE_WHATEVER
+constant curl: CURL_LOCK_DATA_CONNECT
+constant curl: CURL_LOCK_DATA_COOKIE
+constant curl: CURL_LOCK_DATA_DNS
+constant curl: CURL_LOCK_DATA_PSL
+constant curl: CURL_LOCK_DATA_SSL_SESSION
+constant curl: CURL_MAX_READ_SIZE
+constant curl: CURL_NETRC_IGNORED
+constant curl: CURL_NETRC_OPTIONAL
+constant curl: CURL_NETRC_REQUIRED
+constant curl: CURL_PREREQFUNC_ABORT
+constant curl: CURL_PREREQFUNC_OK
+constant curl: CURL_PUSH_DENY
+constant curl: CURL_PUSH_OK
+constant curl: CURL_READFUNC_PAUSE
+constant curl: CURL_REDIR_POST_301
+constant curl: CURL_REDIR_POST_302
+constant curl: CURL_REDIR_POST_303
+constant curl: CURL_REDIR_POST_ALL
+constant curl: CURL_RTSPREQ_ANNOUNCE
+constant curl: CURL_RTSPREQ_DESCRIBE
+constant curl: CURL_RTSPREQ_GET_PARAMETER
+constant curl: CURL_RTSPREQ_OPTIONS
+constant curl: CURL_RTSPREQ_PAUSE
+constant curl: CURL_RTSPREQ_PLAY
+constant curl: CURL_RTSPREQ_RECEIVE
+constant curl: CURL_RTSPREQ_RECORD
+constant curl: CURL_RTSPREQ_SETUP
+constant curl: CURL_RTSPREQ_SET_PARAMETER
+constant curl: CURL_RTSPREQ_TEARDOWN
+constant curl: CURL_SSLVERSION_DEFAULT
+constant curl: CURL_SSLVERSION_MAX_DEFAULT
+constant curl: CURL_SSLVERSION_MAX_NONE
+constant curl: CURL_SSLVERSION_MAX_TLSv1_0
+constant curl: CURL_SSLVERSION_MAX_TLSv1_1
+constant curl: CURL_SSLVERSION_MAX_TLSv1_2
+constant curl: CURL_SSLVERSION_MAX_TLSv1_3
+constant curl: CURL_SSLVERSION_SSLv2
+constant curl: CURL_SSLVERSION_SSLv3
+constant curl: CURL_SSLVERSION_TLSv1
+constant curl: CURL_SSLVERSION_TLSv1_0
+constant curl: CURL_SSLVERSION_TLSv1_1
+constant curl: CURL_SSLVERSION_TLSv1_2
+constant curl: CURL_SSLVERSION_TLSv1_3
+constant curl: CURL_TIMECOND_IFMODSINCE
+constant curl: CURL_TIMECOND_IFUNMODSINCE
+constant curl: CURL_TIMECOND_LASTMOD
+constant curl: CURL_TIMECOND_NONE
+constant curl: CURL_TLSAUTH_SRP
+constant curl: CURL_VERSION_ALTSVC
+constant curl: CURL_VERSION_ASYNCHDNS
+constant curl: CURL_VERSION_BROTLI
+constant curl: CURL_VERSION_CONV
+constant curl: CURL_VERSION_CURLDEBUG
+constant curl: CURL_VERSION_DEBUG
+constant curl: CURL_VERSION_GSASL
+constant curl: CURL_VERSION_GSSAPI
+constant curl: CURL_VERSION_GSSNEGOTIATE
+constant curl: CURL_VERSION_HSTS
+constant curl: CURL_VERSION_HTTP2
+constant curl: CURL_VERSION_HTTP3
+constant curl: CURL_VERSION_HTTPS_PROXY
+constant curl: CURL_VERSION_IDN
+constant curl: CURL_VERSION_IPV6
+constant curl: CURL_VERSION_KERBEROS4
+constant curl: CURL_VERSION_KERBEROS5
+constant curl: CURL_VERSION_LARGEFILE
+constant curl: CURL_VERSION_LIBZ
+constant curl: CURL_VERSION_MULTI_SSL
+constant curl: CURL_VERSION_NTLM
+constant curl: CURL_VERSION_NTLM_WB
+constant curl: CURL_VERSION_PSL
+constant curl: CURL_VERSION_SPNEGO
+constant curl: CURL_VERSION_SSL
+constant curl: CURL_VERSION_SSPI
+constant curl: CURL_VERSION_TLSAUTH_SRP
+constant curl: CURL_VERSION_UNICODE
+constant curl: CURL_VERSION_UNIX_SOCKETS
+constant curl: CURL_VERSION_ZSTD
+constant curl: CURL_WRITEFUNC_PAUSE
+constant date: DATE_ATOM
+constant date: DATE_COOKIE
+constant date: DATE_ISO8601
+constant date: DATE_ISO8601_EXPANDED
+constant date: DATE_RFC1036
+constant date: DATE_RFC1123
+constant date: DATE_RFC2822
+constant date: DATE_RFC3339
+constant date: DATE_RFC3339_EXTENDED
+constant date: DATE_RFC7231
+constant date: DATE_RFC822
+constant date: DATE_RFC850
+constant date: DATE_RSS
+constant date: DATE_W3C
+constant date: SUNFUNCS_RET_DOUBLE
+constant date: SUNFUNCS_RET_STRING
+constant date: SUNFUNCS_RET_TIMESTAMP
+constant dom: DOMSTRING_SIZE_ERR
+constant dom: DOM_HIERARCHY_REQUEST_ERR
+constant dom: DOM_INDEX_SIZE_ERR
+constant dom: DOM_INUSE_ATTRIBUTE_ERR
+constant dom: DOM_INVALID_ACCESS_ERR
+constant dom: DOM_INVALID_CHARACTER_ERR
+constant dom: DOM_INVALID_MODIFICATION_ERR
+constant dom: DOM_INVALID_STATE_ERR
+constant dom: DOM_NAMESPACE_ERR
+constant dom: DOM_NOT_FOUND_ERR
+constant dom: DOM_NOT_SUPPORTED_ERR
+constant dom: DOM_NO_DATA_ALLOWED_ERR
+constant dom: DOM_NO_MODIFICATION_ALLOWED_ERR
+constant dom: DOM_PHP_ERR
+constant dom: DOM_SYNTAX_ERR
+constant dom: DOM_VALIDATION_ERR
+constant dom: DOM_WRONG_DOCUMENT_ERR
+constant dom: Dom\HIERARCHY_REQUEST_ERR
+constant dom: Dom\HTML_NO_DEFAULT_NS
+constant dom: Dom\INDEX_SIZE_ERR
+constant dom: Dom\INUSE_ATTRIBUTE_ERR
+constant dom: Dom\INVALID_CHARACTER_ERR
+constant dom: Dom\INVALID_MODIFICATION_ERR
+constant dom: Dom\INVALID_STATE_ERR
+constant dom: Dom\NAMESPACE_ERR
+constant dom: Dom\NOT_FOUND_ERR
+constant dom: Dom\NOT_SUPPORTED_ERR
+constant dom: Dom\NO_DATA_ALLOWED_ERR
+constant dom: Dom\NO_MODIFICATION_ALLOWED_ERR
+constant dom: Dom\STRING_SIZE_ERR
+constant dom: Dom\SYNTAX_ERR
+constant dom: Dom\VALIDATION_ERR
+constant dom: Dom\WRONG_DOCUMENT_ERR
+constant dom: XML_ATTRIBUTE_CDATA
+constant dom: XML_ATTRIBUTE_DECL_NODE
+constant dom: XML_ATTRIBUTE_ENTITY
+constant dom: XML_ATTRIBUTE_ENUMERATION
+constant dom: XML_ATTRIBUTE_ID
+constant dom: XML_ATTRIBUTE_IDREF
+constant dom: XML_ATTRIBUTE_IDREFS
+constant dom: XML_ATTRIBUTE_NMTOKEN
+constant dom: XML_ATTRIBUTE_NMTOKENS
+constant dom: XML_ATTRIBUTE_NODE
+constant dom: XML_ATTRIBUTE_NOTATION
+constant dom: XML_CDATA_SECTION_NODE
+constant dom: XML_COMMENT_NODE
+constant dom: XML_DOCUMENT_FRAG_NODE
+constant dom: XML_DOCUMENT_NODE
+constant dom: XML_DOCUMENT_TYPE_NODE
+constant dom: XML_DTD_NODE
+constant dom: XML_ELEMENT_DECL_NODE
+constant dom: XML_ELEMENT_NODE
+constant dom: XML_ENTITY_DECL_NODE
+constant dom: XML_ENTITY_NODE
+constant dom: XML_ENTITY_REF_NODE
+constant dom: XML_HTML_DOCUMENT_NODE
+constant dom: XML_LOCAL_NAMESPACE
+constant dom: XML_NAMESPACE_DECL_NODE
+constant dom: XML_NOTATION_NODE
+constant dom: XML_PI_NODE
+constant dom: XML_TEXT_NODE
+constant exif: EXIF_USE_MBSTRING
+constant fileinfo: FILEINFO_APPLE
+constant fileinfo: FILEINFO_CONTINUE
+constant fileinfo: FILEINFO_DEVICES
+constant fileinfo: FILEINFO_EXTENSION
+constant fileinfo: FILEINFO_MIME
+constant fileinfo: FILEINFO_MIME_ENCODING
+constant fileinfo: FILEINFO_MIME_TYPE
+constant fileinfo: FILEINFO_NONE
+constant fileinfo: FILEINFO_PRESERVE_ATIME
+constant fileinfo: FILEINFO_RAW
+constant fileinfo: FILEINFO_SYMLINK
+constant filter: FILTER_CALLBACK
+constant filter: FILTER_DEFAULT
+constant filter: FILTER_FLAG_ALLOW_FRACTION
+constant filter: FILTER_FLAG_ALLOW_HEX
+constant filter: FILTER_FLAG_ALLOW_OCTAL
+constant filter: FILTER_FLAG_ALLOW_SCIENTIFIC
+constant filter: FILTER_FLAG_ALLOW_THOUSAND
+constant filter: FILTER_FLAG_EMAIL_UNICODE
+constant filter: FILTER_FLAG_EMPTY_STRING_NULL
+constant filter: FILTER_FLAG_ENCODE_AMP
+constant filter: FILTER_FLAG_ENCODE_HIGH
+constant filter: FILTER_FLAG_ENCODE_LOW
+constant filter: FILTER_FLAG_GLOBAL_RANGE
+constant filter: FILTER_FLAG_HOSTNAME
+constant filter: FILTER_FLAG_IPV4
+constant filter: FILTER_FLAG_IPV6
+constant filter: FILTER_FLAG_NONE
+constant filter: FILTER_FLAG_NO_ENCODE_QUOTES
+constant filter: FILTER_FLAG_NO_PRIV_RANGE
+constant filter: FILTER_FLAG_NO_RES_RANGE
+constant filter: FILTER_FLAG_PATH_REQUIRED
+constant filter: FILTER_FLAG_QUERY_REQUIRED
+constant filter: FILTER_FLAG_STRIP_BACKTICK
+constant filter: FILTER_FLAG_STRIP_HIGH
+constant filter: FILTER_FLAG_STRIP_LOW
+constant filter: FILTER_FORCE_ARRAY
+constant filter: FILTER_NULL_ON_FAILURE
+constant filter: FILTER_REQUIRE_ARRAY
+constant filter: FILTER_REQUIRE_SCALAR
+constant filter: FILTER_SANITIZE_ADD_SLASHES
+constant filter: FILTER_SANITIZE_EMAIL
+constant filter: FILTER_SANITIZE_ENCODED
+constant filter: FILTER_SANITIZE_FULL_SPECIAL_CHARS
+constant filter: FILTER_SANITIZE_NUMBER_FLOAT
+constant filter: FILTER_SANITIZE_NUMBER_INT
+constant filter: FILTER_SANITIZE_SPECIAL_CHARS
+constant filter: FILTER_SANITIZE_STRING
+constant filter: FILTER_SANITIZE_STRIPPED
+constant filter: FILTER_SANITIZE_URL
+constant filter: FILTER_UNSAFE_RAW
+constant filter: FILTER_VALIDATE_BOOL
+constant filter: FILTER_VALIDATE_BOOLEAN
+constant filter: FILTER_VALIDATE_DOMAIN
+constant filter: FILTER_VALIDATE_EMAIL
+constant filter: FILTER_VALIDATE_FLOAT
+constant filter: FILTER_VALIDATE_INT
+constant filter: FILTER_VALIDATE_IP
+constant filter: FILTER_VALIDATE_MAC
+constant filter: FILTER_VALIDATE_REGEXP
+constant filter: FILTER_VALIDATE_URL
+constant filter: INPUT_COOKIE
+constant filter: INPUT_ENV
+constant filter: INPUT_GET
+constant filter: INPUT_POST
+constant filter: INPUT_SERVER
+constant ftp: FTP_ASCII
+constant ftp: FTP_AUTORESUME
+constant ftp: FTP_AUTOSEEK
+constant ftp: FTP_BINARY
+constant ftp: FTP_FAILED
+constant ftp: FTP_FINISHED
+constant ftp: FTP_IMAGE
+constant ftp: FTP_MOREDATA
+constant ftp: FTP_TEXT
+constant ftp: FTP_TIMEOUT_SEC
+constant ftp: FTP_USEPASVADDRESS
+constant gd: GD_BUNDLED
+constant gd: GD_EXTRA_VERSION
+constant gd: GD_MAJOR_VERSION
+constant gd: GD_MINOR_VERSION
+constant gd: GD_RELEASE_VERSION
+constant gd: GD_VERSION
+constant gd: IMG_AFFINE_ROTATE
+constant gd: IMG_AFFINE_SCALE
+constant gd: IMG_AFFINE_SHEAR_HORIZONTAL
+constant gd: IMG_AFFINE_SHEAR_VERTICAL
+constant gd: IMG_AFFINE_TRANSLATE
+constant gd: IMG_ARC_CHORD
+constant gd: IMG_ARC_EDGED
+constant gd: IMG_ARC_NOFILL
+constant gd: IMG_ARC_PIE
+constant gd: IMG_ARC_ROUNDED
+constant gd: IMG_AVIF
+constant gd: IMG_BELL
+constant gd: IMG_BESSEL
+constant gd: IMG_BICUBIC
+constant gd: IMG_BICUBIC_FIXED
+constant gd: IMG_BILINEAR_FIXED
+constant gd: IMG_BLACKMAN
+constant gd: IMG_BMP
+constant gd: IMG_BOX
+constant gd: IMG_BSPLINE
+constant gd: IMG_CATMULLROM
+constant gd: IMG_COLOR_BRUSHED
+constant gd: IMG_COLOR_STYLED
+constant gd: IMG_COLOR_STYLEDBRUSHED
+constant gd: IMG_COLOR_TILED
+constant gd: IMG_COLOR_TRANSPARENT
+constant gd: IMG_CROP_BLACK
+constant gd: IMG_CROP_DEFAULT
+constant gd: IMG_CROP_SIDES
+constant gd: IMG_CROP_THRESHOLD
+constant gd: IMG_CROP_TRANSPARENT
+constant gd: IMG_CROP_WHITE
+constant gd: IMG_EFFECT_ALPHABLEND
+constant gd: IMG_EFFECT_MULTIPLY
+constant gd: IMG_EFFECT_NORMAL
+constant gd: IMG_EFFECT_OVERLAY
+constant gd: IMG_EFFECT_REPLACE
+constant gd: IMG_FILTER_BRIGHTNESS
+constant gd: IMG_FILTER_COLORIZE
+constant gd: IMG_FILTER_CONTRAST
+constant gd: IMG_FILTER_EDGEDETECT
+constant gd: IMG_FILTER_EMBOSS
+constant gd: IMG_FILTER_GAUSSIAN_BLUR
+constant gd: IMG_FILTER_GRAYSCALE
+constant gd: IMG_FILTER_MEAN_REMOVAL
+constant gd: IMG_FILTER_NEGATE
+constant gd: IMG_FILTER_PIXELATE
+constant gd: IMG_FILTER_SCATTER
+constant gd: IMG_FILTER_SELECTIVE_BLUR
+constant gd: IMG_FILTER_SMOOTH
+constant gd: IMG_FLIP_BOTH
+constant gd: IMG_FLIP_HORIZONTAL
+constant gd: IMG_FLIP_VERTICAL
+constant gd: IMG_GAUSSIAN
+constant gd: IMG_GD2_COMPRESSED
+constant gd: IMG_GD2_RAW
+constant gd: IMG_GENERALIZED_CUBIC
+constant gd: IMG_GIF
+constant gd: IMG_HAMMING
+constant gd: IMG_HANNING
+constant gd: IMG_HERMITE
+constant gd: IMG_JPEG
+constant gd: IMG_JPG
+constant gd: IMG_MITCHELL
+constant gd: IMG_NEAREST_NEIGHBOUR
+constant gd: IMG_PNG
+constant gd: IMG_POWER
+constant gd: IMG_QUADRATIC
+constant gd: IMG_SINC
+constant gd: IMG_TGA
+constant gd: IMG_TRIANGLE
+constant gd: IMG_WBMP
+constant gd: IMG_WEBP
+constant gd: IMG_WEBP_LOSSLESS
+constant gd: IMG_WEIGHTED4
+constant gd: IMG_XPM
+constant gd: PNG_ALL_FILTERS
+constant gd: PNG_FILTER_AVG
+constant gd: PNG_FILTER_NONE
+constant gd: PNG_FILTER_PAETH
+constant gd: PNG_FILTER_SUB
+constant gd: PNG_FILTER_UP
+constant gd: PNG_NO_FILTER
+constant hash: HASH_HMAC
+constant hash: MHASH_ADLER32
+constant hash: MHASH_CRC32
+constant hash: MHASH_CRC32B
+constant hash: MHASH_CRC32C
+constant hash: MHASH_FNV132
+constant hash: MHASH_FNV164
+constant hash: MHASH_FNV1A32
+constant hash: MHASH_FNV1A64
+constant hash: MHASH_GOST
+constant hash: MHASH_HAVAL128
+constant hash: MHASH_HAVAL160
+constant hash: MHASH_HAVAL192
+constant hash: MHASH_HAVAL224
+constant hash: MHASH_HAVAL256
+constant hash: MHASH_JOAAT
+constant hash: MHASH_MD2
+constant hash: MHASH_MD4
+constant hash: MHASH_MD5
+constant hash: MHASH_MURMUR3A
+constant hash: MHASH_MURMUR3C
+constant hash: MHASH_MURMUR3F
+constant hash: MHASH_RIPEMD128
+constant hash: MHASH_RIPEMD160
+constant hash: MHASH_RIPEMD256
+constant hash: MHASH_RIPEMD320
+constant hash: MHASH_SHA1
+constant hash: MHASH_SHA224
+constant hash: MHASH_SHA256
+constant hash: MHASH_SHA384
+constant hash: MHASH_SHA512
+constant hash: MHASH_SNEFRU256
+constant hash: MHASH_TIGER
+constant hash: MHASH_TIGER128
+constant hash: MHASH_TIGER160
+constant hash: MHASH_WHIRLPOOL
+constant hash: MHASH_XXH128
+constant hash: MHASH_XXH3
+constant hash: MHASH_XXH32
+constant hash: MHASH_XXH64
+constant iconv: ICONV_IMPL
+constant iconv: ICONV_MIME_DECODE_CONTINUE_ON_ERROR
+constant iconv: ICONV_MIME_DECODE_STRICT
+constant iconv: ICONV_VERSION
+constant intl: GRAPHEME_EXTR_COUNT
+constant intl: GRAPHEME_EXTR_MAXBYTES
+constant intl: GRAPHEME_EXTR_MAXCHARS
+constant intl: IDNA_ALLOW_UNASSIGNED
+constant intl: IDNA_CHECK_BIDI
+constant intl: IDNA_CHECK_CONTEXTJ
+constant intl: IDNA_DEFAULT
+constant intl: IDNA_ERROR_BIDI
+constant intl: IDNA_ERROR_CONTEXTJ
+constant intl: IDNA_ERROR_DISALLOWED
+constant intl: IDNA_ERROR_DOMAIN_NAME_TOO_LONG
+constant intl: IDNA_ERROR_EMPTY_LABEL
+constant intl: IDNA_ERROR_HYPHEN_3_4
+constant intl: IDNA_ERROR_INVALID_ACE_LABEL
+constant intl: IDNA_ERROR_LABEL_HAS_DOT
+constant intl: IDNA_ERROR_LABEL_TOO_LONG
+constant intl: IDNA_ERROR_LEADING_COMBINING_MARK
+constant intl: IDNA_ERROR_LEADING_HYPHEN
+constant intl: IDNA_ERROR_PUNYCODE
+constant intl: IDNA_ERROR_TRAILING_HYPHEN
+constant intl: IDNA_NONTRANSITIONAL_TO_ASCII
+constant intl: IDNA_NONTRANSITIONAL_TO_UNICODE
+constant intl: IDNA_USE_STD3_RULES
+constant intl: INTL_ICU_DATA_VERSION
+constant intl: INTL_ICU_VERSION
+constant intl: INTL_IDNA_VARIANT_UTS46
+constant intl: INTL_MAX_LOCALE_LEN
+constant intl: ULOC_ACTUAL_LOCALE
+constant intl: ULOC_VALID_LOCALE
+constant intl: U_AMBIGUOUS_ALIAS_WARNING
+constant intl: U_BAD_VARIABLE_DEFINITION
+constant intl: U_BRK_ASSIGN_ERROR
+constant intl: U_BRK_ERROR_LIMIT
+constant intl: U_BRK_ERROR_START
+constant intl: U_BRK_HEX_DIGITS_EXPECTED
+constant intl: U_BRK_INIT_ERROR
+constant intl: U_BRK_INTERNAL_ERROR
+constant intl: U_BRK_MALFORMED_RULE_TAG
+constant intl: U_BRK_MISMATCHED_PAREN
+constant intl: U_BRK_NEW_LINE_IN_QUOTED_STRING
+constant intl: U_BRK_RULE_EMPTY_SET
+constant intl: U_BRK_RULE_SYNTAX
+constant intl: U_BRK_SEMICOLON_EXPECTED
+constant intl: U_BRK_UNCLOSED_SET
+constant intl: U_BRK_UNDEFINED_VARIABLE
+constant intl: U_BRK_UNRECOGNIZED_OPTION
+constant intl: U_BRK_VARIABLE_REDFINITION
+constant intl: U_BUFFER_OVERFLOW_ERROR
+constant intl: U_CE_NOT_FOUND_ERROR
+constant intl: U_COLLATOR_VERSION_MISMATCH
+constant intl: U_DIFFERENT_UCA_VERSION
+constant intl: U_ENUM_OUT_OF_SYNC_ERROR
+constant intl: U_ERROR_LIMIT
+constant intl: U_ERROR_WARNING_LIMIT
+constant intl: U_ERROR_WARNING_START
+constant intl: U_FILE_ACCESS_ERROR
+constant intl: U_FMT_PARSE_ERROR_LIMIT
+constant intl: U_FMT_PARSE_ERROR_START
+constant intl: U_IDNA_ACE_PREFIX_ERROR
+constant intl: U_IDNA_CHECK_BIDI_ERROR
+constant intl: U_IDNA_DOMAIN_NAME_TOO_LONG_ERROR
+constant intl: U_IDNA_ERROR_LIMIT
+constant intl: U_IDNA_ERROR_START
+constant intl: U_IDNA_LABEL_TOO_LONG_ERROR
+constant intl: U_IDNA_PROHIBITED_ERROR
+constant intl: U_IDNA_STD3_ASCII_RULES_ERROR
+constant intl: U_IDNA_UNASSIGNED_ERROR
+constant intl: U_IDNA_VERIFICATION_ERROR
+constant intl: U_IDNA_ZERO_LENGTH_LABEL_ERROR
+constant intl: U_ILLEGAL_ARGUMENT_ERROR
+constant intl: U_ILLEGAL_CHARACTER
+constant intl: U_ILLEGAL_CHAR_FOUND
+constant intl: U_ILLEGAL_CHAR_IN_SEGMENT
+constant intl: U_ILLEGAL_ESCAPE_SEQUENCE
+constant intl: U_ILLEGAL_PAD_POSITION
+constant intl: U_INDEX_OUTOFBOUNDS_ERROR
+constant intl: U_INTERNAL_PROGRAM_ERROR
+constant intl: U_INTERNAL_TRANSLITERATOR_ERROR
+constant intl: U_INVALID_CHAR_FOUND
+constant intl: U_INVALID_FORMAT_ERROR
+constant intl: U_INVALID_FUNCTION
+constant intl: U_INVALID_ID
+constant intl: U_INVALID_PROPERTY_PATTERN
+constant intl: U_INVALID_RBT_SYNTAX
+constant intl: U_INVALID_STATE_ERROR
+constant intl: U_INVALID_TABLE_FILE
+constant intl: U_INVALID_TABLE_FORMAT
+constant intl: U_INVARIANT_CONVERSION_ERROR
+constant intl: U_MALFORMED_EXPONENTIAL_PATTERN
+constant intl: U_MALFORMED_PRAGMA
+constant intl: U_MALFORMED_RULE
+constant intl: U_MALFORMED_SET
+constant intl: U_MALFORMED_SYMBOL_REFERENCE
+constant intl: U_MALFORMED_UNICODE_ESCAPE
+constant intl: U_MALFORMED_VARIABLE_DEFINITION
+constant intl: U_MALFORMED_VARIABLE_REFERENCE
+constant intl: U_MEMORY_ALLOCATION_ERROR
+constant intl: U_MESSAGE_PARSE_ERROR
+constant intl: U_MISMATCHED_SEGMENT_DELIMITERS
+constant intl: U_MISPLACED_ANCHOR_START
+constant intl: U_MISPLACED_COMPOUND_FILTER
+constant intl: U_MISPLACED_CURSOR_OFFSET
+constant intl: U_MISPLACED_QUANTIFIER
+constant intl: U_MISSING_OPERATOR
+constant intl: U_MISSING_RESOURCE_ERROR
+constant intl: U_MISSING_SEGMENT_CLOSE
+constant intl: U_MULTIPLE_ANTE_CONTEXTS
+constant intl: U_MULTIPLE_COMPOUND_FILTERS
+constant intl: U_MULTIPLE_CURSORS
+constant intl: U_MULTIPLE_DECIMAL_SEPARATORS
+constant intl: U_MULTIPLE_DECIMAL_SEPERATORS
+constant intl: U_MULTIPLE_EXPONENTIAL_SYMBOLS
+constant intl: U_MULTIPLE_PAD_SPECIFIERS
+constant intl: U_MULTIPLE_PERCENT_SYMBOLS
+constant intl: U_MULTIPLE_PERMILL_SYMBOLS
+constant intl: U_MULTIPLE_POST_CONTEXTS
+constant intl: U_NO_SPACE_AVAILABLE
+constant intl: U_NO_WRITE_PERMISSION
+constant intl: U_PARSE_ERROR
+constant intl: U_PARSE_ERROR_LIMIT
+constant intl: U_PARSE_ERROR_START
+constant intl: U_PATTERN_SYNTAX_ERROR
+constant intl: U_PRIMARY_TOO_LONG_ERROR
+constant intl: U_REGEX_BAD_ESCAPE_SEQUENCE
+constant intl: U_REGEX_BAD_INTERVAL
+constant intl: U_REGEX_ERROR_LIMIT
+constant intl: U_REGEX_ERROR_START
+constant intl: U_REGEX_INTERNAL_ERROR
+constant intl: U_REGEX_INVALID_BACK_REF
+constant intl: U_REGEX_INVALID_FLAG
+constant intl: U_REGEX_INVALID_STATE
+constant intl: U_REGEX_LOOK_BEHIND_LIMIT
+constant intl: U_REGEX_MAX_LT_MIN
+constant intl: U_REGEX_MISMATCHED_PAREN
+constant intl: U_REGEX_NUMBER_TOO_BIG
+constant intl: U_REGEX_PROPERTY_SYNTAX
+constant intl: U_REGEX_RULE_SYNTAX
+constant intl: U_REGEX_SET_CONTAINS_STRING
+constant intl: U_REGEX_UNIMPLEMENTED
+constant intl: U_RESOURCE_TYPE_MISMATCH
+constant intl: U_RULE_MASK_ERROR
+constant intl: U_SAFECLONE_ALLOCATED_WARNING
+constant intl: U_SORT_KEY_TOO_SHORT_WARNING
+constant intl: U_STANDARD_ERROR_LIMIT
+constant intl: U_STATE_OLD_WARNING
+constant intl: U_STATE_TOO_OLD_ERROR
+constant intl: U_STRINGPREP_CHECK_BIDI_ERROR
+constant intl: U_STRINGPREP_PROHIBITED_ERROR
+constant intl: U_STRINGPREP_UNASSIGNED_ERROR
+constant intl: U_STRING_NOT_TERMINATED_WARNING
+constant intl: U_TOO_MANY_ALIASES_ERROR
+constant intl: U_TRAILING_BACKSLASH
+constant intl: U_TRUNCATED_CHAR_FOUND
+constant intl: U_UNCLOSED_SEGMENT
+constant intl: U_UNDEFINED_SEGMENT_REFERENCE
+constant intl: U_UNDEFINED_VARIABLE
+constant intl: U_UNEXPECTED_TOKEN
+constant intl: U_UNMATCHED_BRACES
+constant intl: U_UNQUOTED_SPECIAL
+constant intl: U_UNSUPPORTED_ATTRIBUTE
+constant intl: U_UNSUPPORTED_ERROR
+constant intl: U_UNSUPPORTED_ESCAPE_SEQUENCE
+constant intl: U_UNSUPPORTED_PROPERTY
+constant intl: U_UNTERMINATED_QUOTE
+constant intl: U_USELESS_COLLATOR_ERROR
+constant intl: U_USING_DEFAULT_WARNING
+constant intl: U_USING_FALLBACK_WARNING
+constant intl: U_VARIABLE_RANGE_EXHAUSTED
+constant intl: U_VARIABLE_RANGE_OVERLAP
+constant intl: U_ZERO_ERROR
+constant json: JSON_BIGINT_AS_STRING
+constant json: JSON_ERROR_CTRL_CHAR
+constant json: JSON_ERROR_DEPTH
+constant json: JSON_ERROR_INF_OR_NAN
+constant json: JSON_ERROR_INVALID_PROPERTY_NAME
+constant json: JSON_ERROR_NONE
+constant json: JSON_ERROR_NON_BACKED_ENUM
+constant json: JSON_ERROR_RECURSION
+constant json: JSON_ERROR_STATE_MISMATCH
+constant json: JSON_ERROR_SYNTAX
+constant json: JSON_ERROR_UNSUPPORTED_TYPE
+constant json: JSON_ERROR_UTF16
+constant json: JSON_ERROR_UTF8
+constant json: JSON_FORCE_OBJECT
+constant json: JSON_HEX_AMP
+constant json: JSON_HEX_APOS
+constant json: JSON_HEX_QUOT
+constant json: JSON_HEX_TAG
+constant json: JSON_INVALID_UTF8_IGNORE
+constant json: JSON_INVALID_UTF8_SUBSTITUTE
+constant json: JSON_NUMERIC_CHECK
+constant json: JSON_OBJECT_AS_ARRAY
+constant json: JSON_PARTIAL_OUTPUT_ON_ERROR
+constant json: JSON_PRESERVE_ZERO_FRACTION
+constant json: JSON_PRETTY_PRINT
+constant json: JSON_THROW_ON_ERROR
+constant json: JSON_UNESCAPED_LINE_TERMINATORS
+constant json: JSON_UNESCAPED_SLASHES
+constant json: JSON_UNESCAPED_UNICODE
+constant libxml: LIBXML_BIGLINES
+constant libxml: LIBXML_COMPACT
+constant libxml: LIBXML_DOTTED_VERSION
+constant libxml: LIBXML_DTDATTR
+constant libxml: LIBXML_DTDLOAD
+constant libxml: LIBXML_DTDVALID
+constant libxml: LIBXML_ERR_ERROR
+constant libxml: LIBXML_ERR_FATAL
+constant libxml: LIBXML_ERR_NONE
+constant libxml: LIBXML_ERR_WARNING
+constant libxml: LIBXML_HTML_NODEFDTD
+constant libxml: LIBXML_HTML_NOIMPLIED
+constant libxml: LIBXML_LOADED_VERSION
+constant libxml: LIBXML_NOBLANKS
+constant libxml: LIBXML_NOCDATA
+constant libxml: LIBXML_NOEMPTYTAG
+constant libxml: LIBXML_NOENT
+constant libxml: LIBXML_NOERROR
+constant libxml: LIBXML_NONET
+constant libxml: LIBXML_NOWARNING
+constant libxml: LIBXML_NOXMLDECL
+constant libxml: LIBXML_NSCLEAN
+constant libxml: LIBXML_PARSEHUGE
+constant libxml: LIBXML_PEDANTIC
+constant libxml: LIBXML_RECOVER
+constant libxml: LIBXML_SCHEMA_CREATE
+constant libxml: LIBXML_VERSION
+constant libxml: LIBXML_XINCLUDE
+constant mbstring: MB_CASE_FOLD
+constant mbstring: MB_CASE_FOLD_SIMPLE
+constant mbstring: MB_CASE_LOWER
+constant mbstring: MB_CASE_LOWER_SIMPLE
+constant mbstring: MB_CASE_TITLE
+constant mbstring: MB_CASE_TITLE_SIMPLE
+constant mbstring: MB_CASE_UPPER
+constant mbstring: MB_CASE_UPPER_SIMPLE
+constant mbstring: MB_ONIGURUMA_VERSION
+constant mysqli: MYSQLI_ASSOC
+constant mysqli: MYSQLI_ASYNC
+constant mysqli: MYSQLI_AUTO_INCREMENT_FLAG
+constant mysqli: MYSQLI_BINARY_FLAG
+constant mysqli: MYSQLI_BLOB_FLAG
+constant mysqli: MYSQLI_BOTH
+constant mysqli: MYSQLI_CLIENT_CAN_HANDLE_EXPIRED_PASSWORDS
+constant mysqli: MYSQLI_CLIENT_COMPRESS
+constant mysqli: MYSQLI_CLIENT_FOUND_ROWS
+constant mysqli: MYSQLI_CLIENT_IGNORE_SPACE
+constant mysqli: MYSQLI_CLIENT_INTERACTIVE
+constant mysqli: MYSQLI_CLIENT_NO_SCHEMA
+constant mysqli: MYSQLI_CLIENT_SSL
+constant mysqli: MYSQLI_CLIENT_SSL_DONT_VERIFY_SERVER_CERT
+constant mysqli: MYSQLI_CLIENT_SSL_VERIFY_SERVER_CERT
+constant mysqli: MYSQLI_CURSOR_TYPE_NO_CURSOR
+constant mysqli: MYSQLI_CURSOR_TYPE_READ_ONLY
+constant mysqli: MYSQLI_DATA_TRUNCATED
+constant mysqli: MYSQLI_DEBUG_TRACE_ENABLED
+constant mysqli: MYSQLI_ENUM_FLAG
+constant mysqli: MYSQLI_GROUP_FLAG
+constant mysqli: MYSQLI_INIT_COMMAND
+constant mysqli: MYSQLI_IS_MARIADB
+constant mysqli: MYSQLI_MULTIPLE_KEY_FLAG
+constant mysqli: MYSQLI_NOT_NULL_FLAG
+constant mysqli: MYSQLI_NO_DATA
+constant mysqli: MYSQLI_NO_DEFAULT_VALUE_FLAG
+constant mysqli: MYSQLI_NUM
+constant mysqli: MYSQLI_NUM_FLAG
+constant mysqli: MYSQLI_ON_UPDATE_NOW_FLAG
+constant mysqli: MYSQLI_OPT_CAN_HANDLE_EXPIRED_PASSWORDS
+constant mysqli: MYSQLI_OPT_CONNECT_TIMEOUT
+constant mysqli: MYSQLI_OPT_INT_AND_FLOAT_NATIVE
+constant mysqli: MYSQLI_OPT_LOAD_DATA_LOCAL_DIR
+constant mysqli: MYSQLI_OPT_LOCAL_INFILE
+constant mysqli: MYSQLI_OPT_NET_CMD_BUFFER_SIZE
+constant mysqli: MYSQLI_OPT_NET_READ_BUFFER_SIZE
+constant mysqli: MYSQLI_OPT_READ_TIMEOUT
+constant mysqli: MYSQLI_OPT_SSL_VERIFY_SERVER_CERT
+constant mysqli: MYSQLI_PART_KEY_FLAG
+constant mysqli: MYSQLI_PRI_KEY_FLAG
+constant mysqli: MYSQLI_READ_DEFAULT_FILE
+constant mysqli: MYSQLI_READ_DEFAULT_GROUP
+constant mysqli: MYSQLI_REFRESH_BACKUP_LOG
+constant mysqli: MYSQLI_REFRESH_GRANT
+constant mysqli: MYSQLI_REFRESH_HOSTS
+constant mysqli: MYSQLI_REFRESH_LOG
+constant mysqli: MYSQLI_REFRESH_MASTER
+constant mysqli: MYSQLI_REFRESH_REPLICA
+constant mysqli: MYSQLI_REFRESH_SLAVE
+constant mysqli: MYSQLI_REFRESH_STATUS
+constant mysqli: MYSQLI_REFRESH_TABLES
+constant mysqli: MYSQLI_REFRESH_THREADS
+constant mysqli: MYSQLI_REPORT_ALL
+constant mysqli: MYSQLI_REPORT_ERROR
+constant mysqli: MYSQLI_REPORT_INDEX
+constant mysqli: MYSQLI_REPORT_OFF
+constant mysqli: MYSQLI_REPORT_STRICT
+constant mysqli: MYSQLI_SERVER_PS_OUT_PARAMS
+constant mysqli: MYSQLI_SERVER_PUBLIC_KEY
+constant mysqli: MYSQLI_SERVER_QUERY_NO_GOOD_INDEX_USED
+constant mysqli: MYSQLI_SERVER_QUERY_NO_INDEX_USED
+constant mysqli: MYSQLI_SERVER_QUERY_WAS_SLOW
+constant mysqli: MYSQLI_SET_CHARSET_NAME
+constant mysqli: MYSQLI_SET_FLAG
+constant mysqli: MYSQLI_STMT_ATTR_CURSOR_TYPE
+constant mysqli: MYSQLI_STMT_ATTR_UPDATE_MAX_LENGTH
+constant mysqli: MYSQLI_STORE_RESULT
+constant mysqli: MYSQLI_STORE_RESULT_COPY_DATA
+constant mysqli: MYSQLI_TIMESTAMP_FLAG
+constant mysqli: MYSQLI_TRANS_COR_AND_CHAIN
+constant mysqli: MYSQLI_TRANS_COR_AND_NO_CHAIN
+constant mysqli: MYSQLI_TRANS_COR_NO_RELEASE
+constant mysqli: MYSQLI_TRANS_COR_RELEASE
+constant mysqli: MYSQLI_TRANS_START_READ_ONLY
+constant mysqli: MYSQLI_TRANS_START_READ_WRITE
+constant mysqli: MYSQLI_TRANS_START_WITH_CONSISTENT_SNAPSHOT
+constant mysqli: MYSQLI_TYPE_BIT
+constant mysqli: MYSQLI_TYPE_BLOB
+constant mysqli: MYSQLI_TYPE_CHAR
+constant mysqli: MYSQLI_TYPE_DATE
+constant mysqli: MYSQLI_TYPE_DATETIME
+constant mysqli: MYSQLI_TYPE_DECIMAL
+constant mysqli: MYSQLI_TYPE_DOUBLE
+constant mysqli: MYSQLI_TYPE_ENUM
+constant mysqli: MYSQLI_TYPE_FLOAT
+constant mysqli: MYSQLI_TYPE_GEOMETRY
+constant mysqli: MYSQLI_TYPE_INT24
+constant mysqli: MYSQLI_TYPE_JSON
+constant mysqli: MYSQLI_TYPE_LONG
+constant mysqli: MYSQLI_TYPE_LONGLONG
+constant mysqli: MYSQLI_TYPE_LONG_BLOB
+constant mysqli: MYSQLI_TYPE_MEDIUM_BLOB
+constant mysqli: MYSQLI_TYPE_NEWDATE
+constant mysqli: MYSQLI_TYPE_NEWDECIMAL
+constant mysqli: MYSQLI_TYPE_NULL
+constant mysqli: MYSQLI_TYPE_SET
+constant mysqli: MYSQLI_TYPE_SHORT
+constant mysqli: MYSQLI_TYPE_STRING
+constant mysqli: MYSQLI_TYPE_TIME
+constant mysqli: MYSQLI_TYPE_TIMESTAMP
+constant mysqli: MYSQLI_TYPE_TINY
+constant mysqli: MYSQLI_TYPE_TINY_BLOB
+constant mysqli: MYSQLI_TYPE_VAR_STRING
+constant mysqli: MYSQLI_TYPE_VECTOR
+constant mysqli: MYSQLI_TYPE_YEAR
+constant mysqli: MYSQLI_UNIQUE_KEY_FLAG
+constant mysqli: MYSQLI_UNSIGNED_FLAG
+constant mysqli: MYSQLI_USE_RESULT
+constant mysqli: MYSQLI_ZEROFILL_FLAG
+constant openssl: OPENSSL_ALGO_MD2
+constant openssl: OPENSSL_ALGO_MD4
+constant openssl: OPENSSL_ALGO_MD5
+constant openssl: OPENSSL_ALGO_RMD160
+constant openssl: OPENSSL_ALGO_SHA1
+constant openssl: OPENSSL_ALGO_SHA224
+constant openssl: OPENSSL_ALGO_SHA256
+constant openssl: OPENSSL_ALGO_SHA384
+constant openssl: OPENSSL_ALGO_SHA512
+constant openssl: OPENSSL_CIPHER_3DES
+constant openssl: OPENSSL_CIPHER_AES_128_CBC
+constant openssl: OPENSSL_CIPHER_AES_192_CBC
+constant openssl: OPENSSL_CIPHER_AES_256_CBC
+constant openssl: OPENSSL_CIPHER_DES
+constant openssl: OPENSSL_CIPHER_RC2_128
+constant openssl: OPENSSL_CIPHER_RC2_40
+constant openssl: OPENSSL_CIPHER_RC2_64
+constant openssl: OPENSSL_CMS_BINARY
+constant openssl: OPENSSL_CMS_DETACHED
+constant openssl: OPENSSL_CMS_NOATTR
+constant openssl: OPENSSL_CMS_NOCERTS
+constant openssl: OPENSSL_CMS_NOINTERN
+constant openssl: OPENSSL_CMS_NOSIGS
+constant openssl: OPENSSL_CMS_NOVERIFY
+constant openssl: OPENSSL_CMS_OLDMIMETYPE
+constant openssl: OPENSSL_CMS_TEXT
+constant openssl: OPENSSL_DEFAULT_STREAM_CIPHERS
+constant openssl: OPENSSL_DONT_ZERO_PAD_KEY
+constant openssl: OPENSSL_ENCODING_DER
+constant openssl: OPENSSL_ENCODING_PEM
+constant openssl: OPENSSL_ENCODING_SMIME
+constant openssl: OPENSSL_KEYTYPE_DH
+constant openssl: OPENSSL_KEYTYPE_DSA
+constant openssl: OPENSSL_KEYTYPE_EC
+constant openssl: OPENSSL_KEYTYPE_ED25519
+constant openssl: OPENSSL_KEYTYPE_ED448
+constant openssl: OPENSSL_KEYTYPE_RSA
+constant openssl: OPENSSL_KEYTYPE_X25519
+constant openssl: OPENSSL_KEYTYPE_X448
+constant openssl: OPENSSL_NO_PADDING
+constant openssl: OPENSSL_PKCS1_OAEP_PADDING
+constant openssl: OPENSSL_PKCS1_PADDING
+constant openssl: OPENSSL_RAW_DATA
+constant openssl: OPENSSL_TLSEXT_SERVER_NAME
+constant openssl: OPENSSL_VERSION_NUMBER
+constant openssl: OPENSSL_VERSION_TEXT
+constant openssl: OPENSSL_ZERO_PADDING
+constant openssl: PASSWORD_ARGON2I
+constant openssl: PASSWORD_ARGON2ID
+constant openssl: PASSWORD_ARGON2_DEFAULT_MEMORY_COST
+constant openssl: PASSWORD_ARGON2_DEFAULT_THREADS
+constant openssl: PASSWORD_ARGON2_DEFAULT_TIME_COST
+constant openssl: PASSWORD_ARGON2_PROVIDER
+constant openssl: PKCS7_BINARY
+constant openssl: PKCS7_DETACHED
+constant openssl: PKCS7_NOATTR
+constant openssl: PKCS7_NOCERTS
+constant openssl: PKCS7_NOCHAIN
+constant openssl: PKCS7_NOINTERN
+constant openssl: PKCS7_NOOLDMIMETYPE
+constant openssl: PKCS7_NOSIGS
+constant openssl: PKCS7_NOVERIFY
+constant openssl: PKCS7_TEXT
+constant openssl: X509_PURPOSE_ANY
+constant openssl: X509_PURPOSE_CRL_SIGN
+constant openssl: X509_PURPOSE_NS_SSL_SERVER
+constant openssl: X509_PURPOSE_OCSP_HELPER
+constant openssl: X509_PURPOSE_SMIME_ENCRYPT
+constant openssl: X509_PURPOSE_SMIME_SIGN
+constant openssl: X509_PURPOSE_SSL_CLIENT
+constant openssl: X509_PURPOSE_SSL_SERVER
+constant openssl: X509_PURPOSE_TIMESTAMP_SIGN
+constant pcntl: BUS_ADRALN
+constant pcntl: BUS_ADRERR
+constant pcntl: BUS_OBJERR
+constant pcntl: CLD_CONTINUED
+constant pcntl: CLD_DUMPED
+constant pcntl: CLD_EXITED
+constant pcntl: CLD_KILLED
+constant pcntl: CLD_STOPPED
+constant pcntl: CLD_TRAPPED
+constant pcntl: CLONE_NEWCGROUP
+constant pcntl: CLONE_NEWIPC
+constant pcntl: CLONE_NEWNET
+constant pcntl: CLONE_NEWNS
+constant pcntl: CLONE_NEWPID
+constant pcntl: CLONE_NEWUSER
+constant pcntl: CLONE_NEWUTS
+constant pcntl: FPE_FLTDIV
+constant pcntl: FPE_FLTINV
+constant pcntl: FPE_FLTOVF
+constant pcntl: FPE_FLTRES
+constant pcntl: FPE_FLTSUB
+constant pcntl: FPE_FLTUND
+constant pcntl: FPE_INTDIV
+constant pcntl: FPE_INTOVF
+constant pcntl: ILL_BADSTK
+constant pcntl: ILL_COPROC
+constant pcntl: ILL_ILLADR
+constant pcntl: ILL_ILLOPC
+constant pcntl: ILL_ILLOPN
+constant pcntl: ILL_ILLTRP
+constant pcntl: ILL_PRVOPC
+constant pcntl: ILL_PRVREG
+constant pcntl: PCNTL_E2BIG
+constant pcntl: PCNTL_EACCES
+constant pcntl: PCNTL_EAGAIN
+constant pcntl: PCNTL_ECHILD
+constant pcntl: PCNTL_EFAULT
+constant pcntl: PCNTL_EINTR
+constant pcntl: PCNTL_EINVAL
+constant pcntl: PCNTL_EIO
+constant pcntl: PCNTL_EISDIR
+constant pcntl: PCNTL_ELIBBAD
+constant pcntl: PCNTL_ELOOP
+constant pcntl: PCNTL_EMFILE
+constant pcntl: PCNTL_ENAMETOOLONG
+constant pcntl: PCNTL_ENFILE
+constant pcntl: PCNTL_ENOENT
+constant pcntl: PCNTL_ENOEXEC
+constant pcntl: PCNTL_ENOMEM
+constant pcntl: PCNTL_ENOSPC
+constant pcntl: PCNTL_ENOTDIR
+constant pcntl: PCNTL_EPERM
+constant pcntl: PCNTL_ESRCH
+constant pcntl: PCNTL_ETXTBSY
+constant pcntl: PCNTL_EUSERS
+constant pcntl: POLL_ERR
+constant pcntl: POLL_HUP
+constant pcntl: POLL_IN
+constant pcntl: POLL_MSG
+constant pcntl: POLL_OUT
+constant pcntl: POLL_PRI
+constant pcntl: PRIO_PGRP
+constant pcntl: PRIO_PROCESS
+constant pcntl: PRIO_USER
+constant pcntl: P_ALL
+constant pcntl: P_PGID
+constant pcntl: P_PID
+constant pcntl: P_PIDFD
+constant pcntl: SEGV_ACCERR
+constant pcntl: SEGV_MAPERR
+constant pcntl: SIGABRT
+constant pcntl: SIGALRM
+constant pcntl: SIGBABY
+constant pcntl: SIGBUS
+constant pcntl: SIGCHLD
+constant pcntl: SIGCLD
+constant pcntl: SIGCONT
+constant pcntl: SIGFPE
+constant pcntl: SIGHUP
+constant pcntl: SIGILL
+constant pcntl: SIGINT
+constant pcntl: SIGIO
+constant pcntl: SIGIOT
+constant pcntl: SIGKILL
+constant pcntl: SIGPIPE
+constant pcntl: SIGPOLL
+constant pcntl: SIGPROF
+constant pcntl: SIGPWR
+constant pcntl: SIGQUIT
+constant pcntl: SIGRTMAX
+constant pcntl: SIGRTMIN
+constant pcntl: SIGSEGV
+constant pcntl: SIGSTKFLT
+constant pcntl: SIGSTOP
+constant pcntl: SIGSYS
+constant pcntl: SIGTERM
+constant pcntl: SIGTRAP
+constant pcntl: SIGTSTP
+constant pcntl: SIGTTIN
+constant pcntl: SIGTTOU
+constant pcntl: SIGURG
+constant pcntl: SIGUSR1
+constant pcntl: SIGUSR2
+constant pcntl: SIGVTALRM
+constant pcntl: SIGWINCH
+constant pcntl: SIGXCPU
+constant pcntl: SIGXFSZ
+constant pcntl: SIG_BLOCK
+constant pcntl: SIG_DFL
+constant pcntl: SIG_ERR
+constant pcntl: SIG_IGN
+constant pcntl: SIG_SETMASK
+constant pcntl: SIG_UNBLOCK
+constant pcntl: SI_ASYNCIO
+constant pcntl: SI_KERNEL
+constant pcntl: SI_MESGQ
+constant pcntl: SI_QUEUE
+constant pcntl: SI_SIGIO
+constant pcntl: SI_TIMER
+constant pcntl: SI_TKILL
+constant pcntl: SI_USER
+constant pcntl: TRAP_BRKPT
+constant pcntl: TRAP_TRACE
+constant pcntl: WCONTINUED
+constant pcntl: WEXITED
+constant pcntl: WNOHANG
+constant pcntl: WNOWAIT
+constant pcntl: WSTOPPED
+constant pcntl: WUNTRACED
+constant pcre: PCRE_JIT_SUPPORT
+constant pcre: PCRE_VERSION
+constant pcre: PCRE_VERSION_MAJOR
+constant pcre: PCRE_VERSION_MINOR
+constant pcre: PREG_BACKTRACK_LIMIT_ERROR
+constant pcre: PREG_BAD_UTF8_ERROR
+constant pcre: PREG_BAD_UTF8_OFFSET_ERROR
+constant pcre: PREG_GREP_INVERT
+constant pcre: PREG_INTERNAL_ERROR
+constant pcre: PREG_JIT_STACKLIMIT_ERROR
+constant pcre: PREG_NO_ERROR
+constant pcre: PREG_OFFSET_CAPTURE
+constant pcre: PREG_PATTERN_ORDER
+constant pcre: PREG_RECURSION_LIMIT_ERROR
+constant pcre: PREG_SET_ORDER
+constant pcre: PREG_SPLIT_DELIM_CAPTURE
+constant pcre: PREG_SPLIT_NO_EMPTY
+constant pcre: PREG_SPLIT_OFFSET_CAPTURE
+constant pcre: PREG_UNMATCHED_AS_NULL
+constant posix: POSIX_F_OK
+constant posix: POSIX_PC_ALLOC_SIZE_MIN
+constant posix: POSIX_PC_CHOWN_RESTRICTED
+constant posix: POSIX_PC_LINK_MAX
+constant posix: POSIX_PC_MAX_CANON
+constant posix: POSIX_PC_MAX_INPUT
+constant posix: POSIX_PC_NAME_MAX
+constant posix: POSIX_PC_NO_TRUNC
+constant posix: POSIX_PC_PATH_MAX
+constant posix: POSIX_PC_PIPE_BUF
+constant posix: POSIX_PC_SYMLINK_MAX
+constant posix: POSIX_RLIMIT_AS
+constant posix: POSIX_RLIMIT_CORE
+constant posix: POSIX_RLIMIT_CPU
+constant posix: POSIX_RLIMIT_DATA
+constant posix: POSIX_RLIMIT_FSIZE
+constant posix: POSIX_RLIMIT_INFINITY
+constant posix: POSIX_RLIMIT_LOCKS
+constant posix: POSIX_RLIMIT_MEMLOCK
+constant posix: POSIX_RLIMIT_MSGQUEUE
+constant posix: POSIX_RLIMIT_NICE
+constant posix: POSIX_RLIMIT_NOFILE
+constant posix: POSIX_RLIMIT_NPROC
+constant posix: POSIX_RLIMIT_RSS
+constant posix: POSIX_RLIMIT_RTPRIO
+constant posix: POSIX_RLIMIT_RTTIME
+constant posix: POSIX_RLIMIT_SIGPENDING
+constant posix: POSIX_RLIMIT_STACK
+constant posix: POSIX_R_OK
+constant posix: POSIX_SC_ARG_MAX
+constant posix: POSIX_SC_CHILD_MAX
+constant posix: POSIX_SC_CLK_TCK
+constant posix: POSIX_SC_NPROCESSORS_CONF
+constant posix: POSIX_SC_NPROCESSORS_ONLN
+constant posix: POSIX_SC_PAGESIZE
+constant posix: POSIX_S_IFBLK
+constant posix: POSIX_S_IFCHR
+constant posix: POSIX_S_IFIFO
+constant posix: POSIX_S_IFREG
+constant posix: POSIX_S_IFSOCK
+constant posix: POSIX_W_OK
+constant posix: POSIX_X_OK
+constant random: MT_RAND_MT19937
+constant random: MT_RAND_PHP
+constant readline: READLINE_LIB
+constant session: PHP_SESSION_ACTIVE
+constant session: PHP_SESSION_DISABLED
+constant session: PHP_SESSION_NONE
+constant soap: APACHE_MAP
+constant soap: SOAP_1_1
+constant soap: SOAP_1_2
+constant soap: SOAP_ACTOR_NEXT
+constant soap: SOAP_ACTOR_NONE
+constant soap: SOAP_ACTOR_UNLIMATERECEIVER
+constant soap: SOAP_AUTHENTICATION_BASIC
+constant soap: SOAP_AUTHENTICATION_DIGEST
+constant soap: SOAP_COMPRESSION_ACCEPT
+constant soap: SOAP_COMPRESSION_DEFLATE
+constant soap: SOAP_COMPRESSION_GZIP
+constant soap: SOAP_DOCUMENT
+constant soap: SOAP_ENCODED
+constant soap: SOAP_ENC_ARRAY
+constant soap: SOAP_ENC_OBJECT
+constant soap: SOAP_FUNCTIONS_ALL
+constant soap: SOAP_LITERAL
+constant soap: SOAP_PERSISTENCE_REQUEST
+constant soap: SOAP_PERSISTENCE_SESSION
+constant soap: SOAP_RPC
+constant soap: SOAP_SINGLE_ELEMENT_ARRAYS
+constant soap: SOAP_SSL_METHOD_SSLv2
+constant soap: SOAP_SSL_METHOD_SSLv23
+constant soap: SOAP_SSL_METHOD_SSLv3
+constant soap: SOAP_SSL_METHOD_TLS
+constant soap: SOAP_USE_XSI_ARRAY_TYPE
+constant soap: SOAP_WAIT_ONE_WAY_CALLS
+constant soap: UNKNOWN_TYPE
+constant soap: WSDL_CACHE_BOTH
+constant soap: WSDL_CACHE_DISK
+constant soap: WSDL_CACHE_MEMORY
+constant soap: WSDL_CACHE_NONE
+constant soap: XSD_1999_NAMESPACE
+constant soap: XSD_1999_TIMEINSTANT
+constant soap: XSD_ANYTYPE
+constant soap: XSD_ANYURI
+constant soap: XSD_ANYXML
+constant soap: XSD_BASE64BINARY
+constant soap: XSD_BOOLEAN
+constant soap: XSD_BYTE
+constant soap: XSD_DATE
+constant soap: XSD_DATETIME
+constant soap: XSD_DECIMAL
+constant soap: XSD_DOUBLE
+constant soap: XSD_DURATION
+constant soap: XSD_ENTITIES
+constant soap: XSD_ENTITY
+constant soap: XSD_FLOAT
+constant soap: XSD_GDAY
+constant soap: XSD_GMONTH
+constant soap: XSD_GMONTHDAY
+constant soap: XSD_GYEAR
+constant soap: XSD_GYEARMONTH
+constant soap: XSD_HEXBINARY
+constant soap: XSD_ID
+constant soap: XSD_IDREF
+constant soap: XSD_IDREFS
+constant soap: XSD_INT
+constant soap: XSD_INTEGER
+constant soap: XSD_LANGUAGE
+constant soap: XSD_LONG
+constant soap: XSD_NAME
+constant soap: XSD_NAMESPACE
+constant soap: XSD_NCNAME
+constant soap: XSD_NEGATIVEINTEGER
+constant soap: XSD_NMTOKEN
+constant soap: XSD_NMTOKENS
+constant soap: XSD_NONNEGATIVEINTEGER
+constant soap: XSD_NONPOSITIVEINTEGER
+constant soap: XSD_NORMALIZEDSTRING
+constant soap: XSD_NOTATION
+constant soap: XSD_POSITIVEINTEGER
+constant soap: XSD_QNAME
+constant soap: XSD_SHORT
+constant soap: XSD_STRING
+constant soap: XSD_TIME
+constant soap: XSD_TOKEN
+constant soap: XSD_UNSIGNEDBYTE
+constant soap: XSD_UNSIGNEDINT
+constant soap: XSD_UNSIGNEDLONG
+constant soap: XSD_UNSIGNEDSHORT
+constant sockets: AF_INET
+constant sockets: AF_INET6
+constant sockets: AF_UNIX
+constant sockets: AI_ADDRCONFIG
+constant sockets: AI_ALL
+constant sockets: AI_CANONIDN
+constant sockets: AI_CANONNAME
+constant sockets: AI_IDN
+constant sockets: AI_NUMERICHOST
+constant sockets: AI_NUMERICSERV
+constant sockets: AI_PASSIVE
+constant sockets: AI_V4MAPPED
+constant sockets: IPPROTO_IP
+constant sockets: IPPROTO_IPV6
+constant sockets: IPV6_HOPLIMIT
+constant sockets: IPV6_MULTICAST_HOPS
+constant sockets: IPV6_MULTICAST_IF
+constant sockets: IPV6_MULTICAST_LOOP
+constant sockets: IPV6_PKTINFO
+constant sockets: IPV6_RECVHOPLIMIT
+constant sockets: IPV6_RECVPKTINFO
+constant sockets: IPV6_RECVTCLASS
+constant sockets: IPV6_TCLASS
+constant sockets: IPV6_UNICAST_HOPS
+constant sockets: IPV6_V6ONLY
+constant sockets: IP_BIND_ADDRESS_NO_PORT
+constant sockets: IP_MTU_DISCOVER
+constant sockets: IP_MULTICAST_IF
+constant sockets: IP_MULTICAST_LOOP
+constant sockets: IP_MULTICAST_TTL
+constant sockets: IP_PMTUDISC_DO
+constant sockets: IP_PMTUDISC_DONT
+constant sockets: IP_PMTUDISC_INTERFACE
+constant sockets: IP_PMTUDISC_OMIT
+constant sockets: IP_PMTUDISC_PROBE
+constant sockets: IP_PMTUDISC_WANT
+constant sockets: MCAST_BLOCK_SOURCE
+constant sockets: MCAST_JOIN_GROUP
+constant sockets: MCAST_JOIN_SOURCE_GROUP
+constant sockets: MCAST_LEAVE_GROUP
+constant sockets: MCAST_LEAVE_SOURCE_GROUP
+constant sockets: MCAST_UNBLOCK_SOURCE
+constant sockets: MSG_CMSG_CLOEXEC
+constant sockets: MSG_CONFIRM
+constant sockets: MSG_CTRUNC
+constant sockets: MSG_DONTROUTE
+constant sockets: MSG_DONTWAIT
+constant sockets: MSG_EOF
+constant sockets: MSG_EOR
+constant sockets: MSG_ERRQUEUE
+constant sockets: MSG_MORE
+constant sockets: MSG_NOSIGNAL
+constant sockets: MSG_OOB
+constant sockets: MSG_PEEK
+constant sockets: MSG_TRUNC
+constant sockets: MSG_WAITALL
+constant sockets: MSG_WAITFORONE
+constant sockets: MSG_ZEROCOPY
+constant sockets: PHP_BINARY_READ
+constant sockets: PHP_NORMAL_READ
+constant sockets: SCM_CREDENTIALS
+constant sockets: SCM_RIGHTS
+constant sockets: SKF_AD_ALU_XOR_X
+constant sockets: SKF_AD_CPU
+constant sockets: SKF_AD_HATYPE
+constant sockets: SKF_AD_IFINDEX
+constant sockets: SKF_AD_MARK
+constant sockets: SKF_AD_MAX
+constant sockets: SKF_AD_NLATTR
+constant sockets: SKF_AD_NLATTR_NEST
+constant sockets: SKF_AD_OFF
+constant sockets: SKF_AD_PAY_OFFSET
+constant sockets: SKF_AD_PKTTYPE
+constant sockets: SKF_AD_PROTOCOL
+constant sockets: SKF_AD_QUEUE
+constant sockets: SKF_AD_RANDOM
+constant sockets: SKF_AD_RXHASH
+constant sockets: SKF_AD_VLAN_TAG
+constant sockets: SKF_AD_VLAN_TAG_PRESENT
+constant sockets: SKF_AD_VLAN_TPID
+constant sockets: SOCKET_E2BIG
+constant sockets: SOCKET_EACCES
+constant sockets: SOCKET_EADDRINUSE
+constant sockets: SOCKET_EADDRNOTAVAIL
+constant sockets: SOCKET_EADV
+constant sockets: SOCKET_EAFNOSUPPORT
+constant sockets: SOCKET_EAGAIN
+constant sockets: SOCKET_EALREADY
+constant sockets: SOCKET_EBADE
+constant sockets: SOCKET_EBADF
+constant sockets: SOCKET_EBADFD
+constant sockets: SOCKET_EBADMSG
+constant sockets: SOCKET_EBADR
+constant sockets: SOCKET_EBADRQC
+constant sockets: SOCKET_EBADSLT
+constant sockets: SOCKET_EBUSY
+constant sockets: SOCKET_ECHRNG
+constant sockets: SOCKET_ECOMM
+constant sockets: SOCKET_ECONNABORTED
+constant sockets: SOCKET_ECONNREFUSED
+constant sockets: SOCKET_ECONNRESET
+constant sockets: SOCKET_EDESTADDRREQ
+constant sockets: SOCKET_EDQUOT
+constant sockets: SOCKET_EEXIST
+constant sockets: SOCKET_EFAULT
+constant sockets: SOCKET_EHOSTDOWN
+constant sockets: SOCKET_EHOSTUNREACH
+constant sockets: SOCKET_EIDRM
+constant sockets: SOCKET_EINPROGRESS
+constant sockets: SOCKET_EINTR
+constant sockets: SOCKET_EINVAL
+constant sockets: SOCKET_EIO
+constant sockets: SOCKET_EISCONN
+constant sockets: SOCKET_EISDIR
+constant sockets: SOCKET_EISNAM
+constant sockets: SOCKET_EL2HLT
+constant sockets: SOCKET_EL2NSYNC
+constant sockets: SOCKET_EL3HLT
+constant sockets: SOCKET_EL3RST
+constant sockets: SOCKET_ELNRNG
+constant sockets: SOCKET_ELOOP
+constant sockets: SOCKET_EMEDIUMTYPE
+constant sockets: SOCKET_EMFILE
+constant sockets: SOCKET_EMLINK
+constant sockets: SOCKET_EMSGSIZE
+constant sockets: SOCKET_EMULTIHOP
+constant sockets: SOCKET_ENAMETOOLONG
+constant sockets: SOCKET_ENETDOWN
+constant sockets: SOCKET_ENETRESET
+constant sockets: SOCKET_ENETUNREACH
+constant sockets: SOCKET_ENFILE
+constant sockets: SOCKET_ENOANO
+constant sockets: SOCKET_ENOBUFS
+constant sockets: SOCKET_ENOCSI
+constant sockets: SOCKET_ENODATA
+constant sockets: SOCKET_ENODEV
+constant sockets: SOCKET_ENOENT
+constant sockets: SOCKET_ENOLCK
+constant sockets: SOCKET_ENOLINK
+constant sockets: SOCKET_ENOMEDIUM
+constant sockets: SOCKET_ENOMEM
+constant sockets: SOCKET_ENOMSG
+constant sockets: SOCKET_ENONET
+constant sockets: SOCKET_ENOPROTOOPT
+constant sockets: SOCKET_ENOSPC
+constant sockets: SOCKET_ENOSR
+constant sockets: SOCKET_ENOSTR
+constant sockets: SOCKET_ENOSYS
+constant sockets: SOCKET_ENOTBLK
+constant sockets: SOCKET_ENOTCONN
+constant sockets: SOCKET_ENOTDIR
+constant sockets: SOCKET_ENOTEMPTY
+constant sockets: SOCKET_ENOTSOCK
+constant sockets: SOCKET_ENOTTY
+constant sockets: SOCKET_ENOTUNIQ
+constant sockets: SOCKET_ENXIO
+constant sockets: SOCKET_EOPNOTSUPP
+constant sockets: SOCKET_EPERM
+constant sockets: SOCKET_EPFNOSUPPORT
+constant sockets: SOCKET_EPIPE
+constant sockets: SOCKET_EPROTO
+constant sockets: SOCKET_EPROTONOSUPPORT
+constant sockets: SOCKET_EPROTOTYPE
+constant sockets: SOCKET_EREMCHG
+constant sockets: SOCKET_EREMOTE
+constant sockets: SOCKET_EREMOTEIO
+constant sockets: SOCKET_ERESTART
+constant sockets: SOCKET_EROFS
+constant sockets: SOCKET_ESHUTDOWN
+constant sockets: SOCKET_ESOCKTNOSUPPORT
+constant sockets: SOCKET_ESPIPE
+constant sockets: SOCKET_ESRMNT
+constant sockets: SOCKET_ESTRPIPE
+constant sockets: SOCKET_ETIME
+constant sockets: SOCKET_ETIMEDOUT
+constant sockets: SOCKET_ETOOMANYREFS
+constant sockets: SOCKET_EUNATCH
+constant sockets: SOCKET_EUSERS
+constant sockets: SOCKET_EWOULDBLOCK
+constant sockets: SOCKET_EXDEV
+constant sockets: SOCKET_EXFULL
+constant sockets: SOCK_CLOEXEC
+constant sockets: SOCK_DCCP
+constant sockets: SOCK_DGRAM
+constant sockets: SOCK_NONBLOCK
+constant sockets: SOCK_RAW
+constant sockets: SOCK_RDM
+constant sockets: SOCK_SEQPACKET
+constant sockets: SOCK_STREAM
+constant sockets: SOL_SOCKET
+constant sockets: SOL_TCP
+constant sockets: SOL_UDP
+constant sockets: SOL_UDPLITE
+constant sockets: SOMAXCONN
+constant sockets: SO_ATTACH_REUSEPORT_CBPF
+constant sockets: SO_BINDTODEVICE
+constant sockets: SO_BINDTOIFINDEX
+constant sockets: SO_BPF_EXTENSIONS
+constant sockets: SO_BROADCAST
+constant sockets: SO_DEBUG
+constant sockets: SO_DETACH_BPF
+constant sockets: SO_DETACH_FILTER
+constant sockets: SO_DONTROUTE
+constant sockets: SO_ERROR
+constant sockets: SO_INCOMING_CPU
+constant sockets: SO_KEEPALIVE
+constant sockets: SO_LINGER
+constant sockets: SO_MARK
+constant sockets: SO_MEMINFO
+constant sockets: SO_OOBINLINE
+constant sockets: SO_PASSCRED
+constant sockets: SO_RCVBUF
+constant sockets: SO_RCVLOWAT
+constant sockets: SO_RCVTIMEO
+constant sockets: SO_REUSEADDR
+constant sockets: SO_REUSEPORT
+constant sockets: SO_SNDBUF
+constant sockets: SO_SNDLOWAT
+constant sockets: SO_SNDTIMEO
+constant sockets: SO_TYPE
+constant sockets: SO_ZEROCOPY
+constant sockets: TCP_CONGESTION
+constant sockets: TCP_DEFER_ACCEPT
+constant sockets: TCP_KEEPCNT
+constant sockets: TCP_KEEPIDLE
+constant sockets: TCP_KEEPINTVL
+constant sockets: TCP_NODELAY
+constant sockets: TCP_NOTSENT_LOWAT
+constant sockets: TCP_QUICKACK
+constant sockets: TCP_REPAIR
+constant sockets: TCP_SYNCNT
+constant sodium: SODIUM_BASE64_VARIANT_ORIGINAL
+constant sodium: SODIUM_BASE64_VARIANT_ORIGINAL_NO_PADDING
+constant sodium: SODIUM_BASE64_VARIANT_URLSAFE
+constant sodium: SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AES256GCM_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AES256GCM_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AES256GCM_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AES256GCM_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AUTH_BYTES
+constant sodium: SODIUM_CRYPTO_AUTH_KEYBYTES
+constant sodium: SODIUM_CRYPTO_BOX_KEYPAIRBYTES
+constant sodium: SODIUM_CRYPTO_BOX_MACBYTES
+constant sodium: SODIUM_CRYPTO_BOX_NONCEBYTES
+constant sodium: SODIUM_CRYPTO_BOX_PUBLICKEYBYTES
+constant sodium: SODIUM_CRYPTO_BOX_SEALBYTES
+constant sodium: SODIUM_CRYPTO_BOX_SECRETKEYBYTES
+constant sodium: SODIUM_CRYPTO_BOX_SEEDBYTES
+constant sodium: SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES
+constant sodium: SODIUM_CRYPTO_CORE_RISTRETTO255_HASHBYTES
+constant sodium: SODIUM_CRYPTO_CORE_RISTRETTO255_NONREDUCEDSCALARBYTES
+constant sodium: SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES
+constant sodium: SODIUM_CRYPTO_GENERICHASH_BYTES
+constant sodium: SODIUM_CRYPTO_GENERICHASH_BYTES_MAX
+constant sodium: SODIUM_CRYPTO_GENERICHASH_BYTES_MIN
+constant sodium: SODIUM_CRYPTO_GENERICHASH_KEYBYTES
+constant sodium: SODIUM_CRYPTO_GENERICHASH_KEYBYTES_MAX
+constant sodium: SODIUM_CRYPTO_GENERICHASH_KEYBYTES_MIN
+constant sodium: SODIUM_CRYPTO_KDF_BYTES_MAX
+constant sodium: SODIUM_CRYPTO_KDF_BYTES_MIN
+constant sodium: SODIUM_CRYPTO_KDF_CONTEXTBYTES
+constant sodium: SODIUM_CRYPTO_KDF_KEYBYTES
+constant sodium: SODIUM_CRYPTO_KX_KEYPAIRBYTES
+constant sodium: SODIUM_CRYPTO_KX_PUBLICKEYBYTES
+constant sodium: SODIUM_CRYPTO_KX_SECRETKEYBYTES
+constant sodium: SODIUM_CRYPTO_KX_SEEDBYTES
+constant sodium: SODIUM_CRYPTO_KX_SESSIONKEYBYTES
+constant sodium: SODIUM_CRYPTO_PWHASH_ALG_ARGON2I13
+constant sodium: SODIUM_CRYPTO_PWHASH_ALG_ARGON2ID13
+constant sodium: SODIUM_CRYPTO_PWHASH_ALG_DEFAULT
+constant sodium: SODIUM_CRYPTO_PWHASH_MEMLIMIT_INTERACTIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_MEMLIMIT_MODERATE
+constant sodium: SODIUM_CRYPTO_PWHASH_MEMLIMIT_SENSITIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_OPSLIMIT_INTERACTIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_OPSLIMIT_MODERATE
+constant sodium: SODIUM_CRYPTO_PWHASH_OPSLIMIT_SENSITIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_SALTBYTES
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_MEMLIMIT_INTERACTIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_MEMLIMIT_SENSITIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_OPSLIMIT_INTERACTIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_OPSLIMIT_SENSITIVE
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_SALTBYTES
+constant sodium: SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_STRPREFIX
+constant sodium: SODIUM_CRYPTO_PWHASH_STRPREFIX
+constant sodium: SODIUM_CRYPTO_SCALARMULT_BYTES
+constant sodium: SODIUM_CRYPTO_SCALARMULT_RISTRETTO255_BYTES
+constant sodium: SODIUM_CRYPTO_SCALARMULT_RISTRETTO255_SCALARBYTES
+constant sodium: SODIUM_CRYPTO_SCALARMULT_SCALARBYTES
+constant sodium: SODIUM_CRYPTO_SECRETBOX_KEYBYTES
+constant sodium: SODIUM_CRYPTO_SECRETBOX_MACBYTES
+constant sodium: SODIUM_CRYPTO_SECRETBOX_NONCEBYTES
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_ABYTES
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_KEYBYTES
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_MESSAGEBYTES_MAX
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_PUSH
+constant sodium: SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_REKEY
+constant sodium: SODIUM_CRYPTO_SHORTHASH_BYTES
+constant sodium: SODIUM_CRYPTO_SHORTHASH_KEYBYTES
+constant sodium: SODIUM_CRYPTO_SIGN_BYTES
+constant sodium: SODIUM_CRYPTO_SIGN_KEYPAIRBYTES
+constant sodium: SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES
+constant sodium: SODIUM_CRYPTO_SIGN_SECRETKEYBYTES
+constant sodium: SODIUM_CRYPTO_SIGN_SEEDBYTES
+constant sodium: SODIUM_CRYPTO_STREAM_KEYBYTES
+constant sodium: SODIUM_CRYPTO_STREAM_NONCEBYTES
+constant sodium: SODIUM_CRYPTO_STREAM_XCHACHA20_KEYBYTES
+constant sodium: SODIUM_CRYPTO_STREAM_XCHACHA20_NONCEBYTES
+constant sodium: SODIUM_LIBRARY_MAJOR_VERSION
+constant sodium: SODIUM_LIBRARY_MINOR_VERSION
+constant sodium: SODIUM_LIBRARY_VERSION
+constant sqlite3: SQLITE3_ASSOC
+constant sqlite3: SQLITE3_BLOB
+constant sqlite3: SQLITE3_BOTH
+constant sqlite3: SQLITE3_DETERMINISTIC
+constant sqlite3: SQLITE3_FLOAT
+constant sqlite3: SQLITE3_INTEGER
+constant sqlite3: SQLITE3_NULL
+constant sqlite3: SQLITE3_NUM
+constant sqlite3: SQLITE3_OPEN_CREATE
+constant sqlite3: SQLITE3_OPEN_READONLY
+constant sqlite3: SQLITE3_OPEN_READWRITE
+constant sqlite3: SQLITE3_TEXT
+constant standard: ABDAY_1
+constant standard: ABDAY_2
+constant standard: ABDAY_3
+constant standard: ABDAY_4
+constant standard: ABDAY_5
+constant standard: ABDAY_6
+constant standard: ABDAY_7
+constant standard: ABMON_1
+constant standard: ABMON_10
+constant standard: ABMON_11
+constant standard: ABMON_12
+constant standard: ABMON_2
+constant standard: ABMON_3
+constant standard: ABMON_4
+constant standard: ABMON_5
+constant standard: ABMON_6
+constant standard: ABMON_7
+constant standard: ABMON_8
+constant standard: ABMON_9
+constant standard: ALT_DIGITS
+constant standard: AM_STR
+constant standard: ARRAY_FILTER_USE_BOTH
+constant standard: ARRAY_FILTER_USE_KEY
+constant standard: ASSERT_ACTIVE
+constant standard: ASSERT_BAIL
+constant standard: ASSERT_CALLBACK
+constant standard: ASSERT_EXCEPTION
+constant standard: ASSERT_WARNING
+constant standard: CASE_LOWER
+constant standard: CASE_UPPER
+constant standard: CHAR_MAX
+constant standard: CODESET
+constant standard: CONNECTION_ABORTED
+constant standard: CONNECTION_NORMAL
+constant standard: CONNECTION_TIMEOUT
+constant standard: COUNT_NORMAL
+constant standard: COUNT_RECURSIVE
+constant standard: CREDITS_ALL
+constant standard: CREDITS_DOCS
+constant standard: CREDITS_FULLPAGE
+constant standard: CREDITS_GENERAL
+constant standard: CREDITS_GROUP
+constant standard: CREDITS_MODULES
+constant standard: CREDITS_QA
+constant standard: CREDITS_SAPI
+constant standard: CRNCYSTR
+constant standard: CRYPT_BLOWFISH
+constant standard: CRYPT_EXT_DES
+constant standard: CRYPT_MD5
+constant standard: CRYPT_SALT_LENGTH
+constant standard: CRYPT_SHA256
+constant standard: CRYPT_SHA512
+constant standard: CRYPT_STD_DES
+constant standard: CURRENCY_SYMBOL
+constant standard: DAY_1
+constant standard: DAY_2
+constant standard: DAY_3
+constant standard: DAY_4
+constant standard: DAY_5
+constant standard: DAY_6
+constant standard: DAY_7
+constant standard: DECIMAL_POINT
+constant standard: DIRECTORY_SEPARATOR
+constant standard: DNS_A
+constant standard: DNS_A6
+constant standard: DNS_AAAA
+constant standard: DNS_ALL
+constant standard: DNS_ANY
+constant standard: DNS_CAA
+constant standard: DNS_CNAME
+constant standard: DNS_HINFO
+constant standard: DNS_MX
+constant standard: DNS_NAPTR
+constant standard: DNS_NS
+constant standard: DNS_PTR
+constant standard: DNS_SOA
+constant standard: DNS_SRV
+constant standard: DNS_TXT
+constant standard: D_FMT
+constant standard: D_T_FMT
+constant standard: ENT_COMPAT
+constant standard: ENT_DISALLOWED
+constant standard: ENT_HTML401
+constant standard: ENT_HTML5
+constant standard: ENT_IGNORE
+constant standard: ENT_NOQUOTES
+constant standard: ENT_QUOTES
+constant standard: ENT_SUBSTITUTE
+constant standard: ENT_XHTML
+constant standard: ENT_XML1
+constant standard: ERA
+constant standard: ERA_D_FMT
+constant standard: ERA_D_T_FMT
+constant standard: ERA_T_FMT
+constant standard: ERA_YEAR
+constant standard: EXTR_IF_EXISTS
+constant standard: EXTR_OVERWRITE
+constant standard: EXTR_PREFIX_ALL
+constant standard: EXTR_PREFIX_IF_EXISTS
+constant standard: EXTR_PREFIX_INVALID
+constant standard: EXTR_PREFIX_SAME
+constant standard: EXTR_REFS
+constant standard: EXTR_SKIP
+constant standard: FILE_APPEND
+constant standard: FILE_BINARY
+constant standard: FILE_IGNORE_NEW_LINES
+constant standard: FILE_NO_DEFAULT_CONTEXT
+constant standard: FILE_SKIP_EMPTY_LINES
+constant standard: FILE_TEXT
+constant standard: FILE_USE_INCLUDE_PATH
+constant standard: FNM_CASEFOLD
+constant standard: FNM_NOESCAPE
+constant standard: FNM_PATHNAME
+constant standard: FNM_PERIOD
+constant standard: FRAC_DIGITS
+constant standard: GLOB_AVAILABLE_FLAGS
+constant standard: GLOB_BRACE
+constant standard: GLOB_ERR
+constant standard: GLOB_MARK
+constant standard: GLOB_NOCHECK
+constant standard: GLOB_NOESCAPE
+constant standard: GLOB_NOSORT
+constant standard: GLOB_ONLYDIR
+constant standard: GROUPING
+constant standard: HTML_ENTITIES
+constant standard: HTML_SPECIALCHARS
+constant standard: IMAGETYPE_AVIF
+constant standard: IMAGETYPE_BMP
+constant standard: IMAGETYPE_COUNT
+constant standard: IMAGETYPE_GIF
+constant standard: IMAGETYPE_ICO
+constant standard: IMAGETYPE_IFF
+constant standard: IMAGETYPE_JB2
+constant standard: IMAGETYPE_JP2
+constant standard: IMAGETYPE_JPC
+constant standard: IMAGETYPE_JPEG
+constant standard: IMAGETYPE_JPEG2000
+constant standard: IMAGETYPE_JPX
+constant standard: IMAGETYPE_PNG
+constant standard: IMAGETYPE_PSD
+constant standard: IMAGETYPE_SWC
+constant standard: IMAGETYPE_SWF
+constant standard: IMAGETYPE_TIFF_II
+constant standard: IMAGETYPE_TIFF_MM
+constant standard: IMAGETYPE_UNKNOWN
+constant standard: IMAGETYPE_WBMP
+constant standard: IMAGETYPE_WEBP
+constant standard: IMAGETYPE_XBM
+constant standard: INF
+constant standard: INFO_ALL
+constant standard: INFO_CONFIGURATION
+constant standard: INFO_CREDITS
+constant standard: INFO_ENVIRONMENT
+constant standard: INFO_GENERAL
+constant standard: INFO_LICENSE
+constant standard: INFO_MODULES
+constant standard: INFO_VARIABLES
+constant standard: INI_ALL
+constant standard: INI_PERDIR
+constant standard: INI_SCANNER_NORMAL
+constant standard: INI_SCANNER_RAW
+constant standard: INI_SCANNER_TYPED
+constant standard: INI_SYSTEM
+constant standard: INI_USER
+constant standard: INT_CURR_SYMBOL
+constant standard: INT_FRAC_DIGITS
+constant standard: LC_ALL
+constant standard: LC_COLLATE
+constant standard: LC_CTYPE
+constant standard: LC_MESSAGES
+constant standard: LC_MONETARY
+constant standard: LC_NUMERIC
+constant standard: LC_TIME
+constant standard: LOCK_EX
+constant standard: LOCK_NB
+constant standard: LOCK_SH
+constant standard: LOCK_UN
+constant standard: LOG_ALERT
+constant standard: LOG_AUTH
+constant standard: LOG_AUTHPRIV
+constant standard: LOG_CONS
+constant standard: LOG_CRIT
+constant standard: LOG_CRON
+constant standard: LOG_DAEMON
+constant standard: LOG_DEBUG
+constant standard: LOG_EMERG
+constant standard: LOG_ERR
+constant standard: LOG_INFO
+constant standard: LOG_KERN
+constant standard: LOG_LOCAL0
+constant standard: LOG_LOCAL1
+constant standard: LOG_LOCAL2
+constant standard: LOG_LOCAL3
+constant standard: LOG_LOCAL4
+constant standard: LOG_LOCAL5
+constant standard: LOG_LOCAL6
+constant standard: LOG_LOCAL7
+constant standard: LOG_LPR
+constant standard: LOG_MAIL
+constant standard: LOG_NDELAY
+constant standard: LOG_NEWS
+constant standard: LOG_NOTICE
+constant standard: LOG_NOWAIT
+constant standard: LOG_ODELAY
+constant standard: LOG_PERROR
+constant standard: LOG_PID
+constant standard: LOG_SYSLOG
+constant standard: LOG_USER
+constant standard: LOG_UUCP
+constant standard: LOG_WARNING
+constant standard: MON_1
+constant standard: MON_10
+constant standard: MON_11
+constant standard: MON_12
+constant standard: MON_2
+constant standard: MON_3
+constant standard: MON_4
+constant standard: MON_5
+constant standard: MON_6
+constant standard: MON_7
+constant standard: MON_8
+constant standard: MON_9
+constant standard: MON_DECIMAL_POINT
+constant standard: MON_GROUPING
+constant standard: MON_THOUSANDS_SEP
+constant standard: M_1_PI
+constant standard: M_2_PI
+constant standard: M_2_SQRTPI
+constant standard: M_E
+constant standard: M_EULER
+constant standard: M_LN10
+constant standard: M_LN2
+constant standard: M_LNPI
+constant standard: M_LOG10E
+constant standard: M_LOG2E
+constant standard: M_PI
+constant standard: M_PI_2
+constant standard: M_PI_4
+constant standard: M_SQRT1_2
+constant standard: M_SQRT2
+constant standard: M_SQRT3
+constant standard: M_SQRTPI
+constant standard: NAN
+constant standard: NEGATIVE_SIGN
+constant standard: NOEXPR
+constant standard: NOSTR
+constant standard: N_CS_PRECEDES
+constant standard: N_SEP_BY_SPACE
+constant standard: N_SIGN_POSN
+constant standard: PASSWORD_BCRYPT
+constant standard: PASSWORD_BCRYPT_DEFAULT_COST
+constant standard: PASSWORD_DEFAULT
+constant standard: PATHINFO_ALL
+constant standard: PATHINFO_BASENAME
+constant standard: PATHINFO_DIRNAME
+constant standard: PATHINFO_EXTENSION
+constant standard: PATHINFO_FILENAME
+constant standard: PATH_SEPARATOR
+constant standard: PHP_QUERY_RFC1738
+constant standard: PHP_QUERY_RFC3986
+constant standard: PHP_ROUND_HALF_DOWN
+constant standard: PHP_ROUND_HALF_EVEN
+constant standard: PHP_ROUND_HALF_ODD
+constant standard: PHP_ROUND_HALF_UP
+constant standard: PHP_URL_FRAGMENT
+constant standard: PHP_URL_HOST
+constant standard: PHP_URL_PASS
+constant standard: PHP_URL_PATH
+constant standard: PHP_URL_PORT
+constant standard: PHP_URL_QUERY
+constant standard: PHP_URL_SCHEME
+constant standard: PHP_URL_USER
+constant standard: PM_STR
+constant standard: POSITIVE_SIGN
+constant standard: PSFS_ERR_FATAL
+constant standard: PSFS_FEED_ME
+constant standard: PSFS_FLAG_FLUSH_CLOSE
+constant standard: PSFS_FLAG_FLUSH_INC
+constant standard: PSFS_FLAG_NORMAL
+constant standard: PSFS_PASS_ON
+constant standard: P_CS_PRECEDES
+constant standard: P_SEP_BY_SPACE
+constant standard: P_SIGN_POSN
+constant standard: RADIXCHAR
+constant standard: SCANDIR_SORT_ASCENDING
+constant standard: SCANDIR_SORT_DESCENDING
+constant standard: SCANDIR_SORT_NONE
+constant standard: SEEK_CUR
+constant standard: SEEK_END
+constant standard: SEEK_SET
+constant standard: SORT_ASC
+constant standard: SORT_DESC
+constant standard: SORT_FLAG_CASE
+constant standard: SORT_LOCALE_STRING
+constant standard: SORT_NATURAL
+constant standard: SORT_NUMERIC
+constant standard: SORT_REGULAR
+constant standard: SORT_STRING
+constant standard: STREAM_BUFFER_FULL
+constant standard: STREAM_BUFFER_LINE
+constant standard: STREAM_BUFFER_NONE
+constant standard: STREAM_CAST_AS_STREAM
+constant standard: STREAM_CAST_FOR_SELECT
+constant standard: STREAM_CLIENT_ASYNC_CONNECT
+constant standard: STREAM_CLIENT_CONNECT
+constant standard: STREAM_CLIENT_PERSISTENT
+constant standard: STREAM_CRYPTO_METHOD_ANY_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_ANY_SERVER
+constant standard: STREAM_CRYPTO_METHOD_SSLv23_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_SSLv23_SERVER
+constant standard: STREAM_CRYPTO_METHOD_SSLv2_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_SSLv2_SERVER
+constant standard: STREAM_CRYPTO_METHOD_SSLv3_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_SSLv3_SERVER
+constant standard: STREAM_CRYPTO_METHOD_TLS_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_TLS_SERVER
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_0_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_0_SERVER
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_1_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_1_SERVER
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_2_SERVER
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT
+constant standard: STREAM_CRYPTO_METHOD_TLSv1_3_SERVER
+constant standard: STREAM_CRYPTO_PROTO_SSLv3
+constant standard: STREAM_CRYPTO_PROTO_TLSv1_0
+constant standard: STREAM_CRYPTO_PROTO_TLSv1_1
+constant standard: STREAM_CRYPTO_PROTO_TLSv1_2
+constant standard: STREAM_CRYPTO_PROTO_TLSv1_3
+constant standard: STREAM_FILTER_ALL
+constant standard: STREAM_FILTER_READ
+constant standard: STREAM_FILTER_WRITE
+constant standard: STREAM_IGNORE_URL
+constant standard: STREAM_IPPROTO_ICMP
+constant standard: STREAM_IPPROTO_IP
+constant standard: STREAM_IPPROTO_RAW
+constant standard: STREAM_IPPROTO_TCP
+constant standard: STREAM_IPPROTO_UDP
+constant standard: STREAM_IS_URL
+constant standard: STREAM_META_ACCESS
+constant standard: STREAM_META_GROUP
+constant standard: STREAM_META_GROUP_NAME
+constant standard: STREAM_META_OWNER
+constant standard: STREAM_META_OWNER_NAME
+constant standard: STREAM_META_TOUCH
+constant standard: STREAM_MKDIR_RECURSIVE
+constant standard: STREAM_MUST_SEEK
+constant standard: STREAM_NOTIFY_AUTH_REQUIRED
+constant standard: STREAM_NOTIFY_AUTH_RESULT
+constant standard: STREAM_NOTIFY_COMPLETED
+constant standard: STREAM_NOTIFY_CONNECT
+constant standard: STREAM_NOTIFY_FAILURE
+constant standard: STREAM_NOTIFY_FILE_SIZE_IS
+constant standard: STREAM_NOTIFY_MIME_TYPE_IS
+constant standard: STREAM_NOTIFY_PROGRESS
+constant standard: STREAM_NOTIFY_REDIRECTED
+constant standard: STREAM_NOTIFY_RESOLVE
+constant standard: STREAM_NOTIFY_SEVERITY_ERR
+constant standard: STREAM_NOTIFY_SEVERITY_INFO
+constant standard: STREAM_NOTIFY_SEVERITY_WARN
+constant standard: STREAM_OOB
+constant standard: STREAM_OPTION_BLOCKING
+constant standard: STREAM_OPTION_READ_BUFFER
+constant standard: STREAM_OPTION_READ_TIMEOUT
+constant standard: STREAM_OPTION_WRITE_BUFFER
+constant standard: STREAM_PEEK
+constant standard: STREAM_PF_INET
+constant standard: STREAM_PF_INET6
+constant standard: STREAM_PF_UNIX
+constant standard: STREAM_REPORT_ERRORS
+constant standard: STREAM_SERVER_BIND
+constant standard: STREAM_SERVER_LISTEN
+constant standard: STREAM_SHUT_RD
+constant standard: STREAM_SHUT_RDWR
+constant standard: STREAM_SHUT_WR
+constant standard: STREAM_SOCK_DGRAM
+constant standard: STREAM_SOCK_RAW
+constant standard: STREAM_SOCK_RDM
+constant standard: STREAM_SOCK_SEQPACKET
+constant standard: STREAM_SOCK_STREAM
+constant standard: STREAM_URL_STAT_LINK
+constant standard: STREAM_URL_STAT_QUIET
+constant standard: STREAM_USE_PATH
+constant standard: STR_PAD_BOTH
+constant standard: STR_PAD_LEFT
+constant standard: STR_PAD_RIGHT
+constant standard: THOUSANDS_SEP
+constant standard: THOUSEP
+constant standard: T_FMT
+constant standard: T_FMT_AMPM
+constant standard: YESEXPR
+constant standard: YESSTR
+constant sysvmsg: MSG_EAGAIN
+constant sysvmsg: MSG_ENOMSG
+constant sysvmsg: MSG_EXCEPT
+constant sysvmsg: MSG_IPC_NOWAIT
+constant sysvmsg: MSG_NOERROR
+constant tokenizer: TOKEN_PARSE
+constant tokenizer: T_ABSTRACT
+constant tokenizer: T_AMPERSAND_FOLLOWED_BY_VAR_OR_VARARG
+constant tokenizer: T_AMPERSAND_NOT_FOLLOWED_BY_VAR_OR_VARARG
+constant tokenizer: T_AND_EQUAL
+constant tokenizer: T_ARRAY
+constant tokenizer: T_ARRAY_CAST
+constant tokenizer: T_AS
+constant tokenizer: T_ATTRIBUTE
+constant tokenizer: T_BAD_CHARACTER
+constant tokenizer: T_BOOLEAN_AND
+constant tokenizer: T_BOOLEAN_OR
+constant tokenizer: T_BOOL_CAST
+constant tokenizer: T_BREAK
+constant tokenizer: T_CALLABLE
+constant tokenizer: T_CASE
+constant tokenizer: T_CATCH
+constant tokenizer: T_CLASS
+constant tokenizer: T_CLASS_C
+constant tokenizer: T_CLONE
+constant tokenizer: T_CLOSE_TAG
+constant tokenizer: T_COALESCE
+constant tokenizer: T_COALESCE_EQUAL
+constant tokenizer: T_COMMENT
+constant tokenizer: T_CONCAT_EQUAL
+constant tokenizer: T_CONST
+constant tokenizer: T_CONSTANT_ENCAPSED_STRING
+constant tokenizer: T_CONTINUE
+constant tokenizer: T_CURLY_OPEN
+constant tokenizer: T_DEC
+constant tokenizer: T_DECLARE
+constant tokenizer: T_DEFAULT
+constant tokenizer: T_DIR
+constant tokenizer: T_DIV_EQUAL
+constant tokenizer: T_DNUMBER
+constant tokenizer: T_DO
+constant tokenizer: T_DOC_COMMENT
+constant tokenizer: T_DOLLAR_OPEN_CURLY_BRACES
+constant tokenizer: T_DOUBLE_ARROW
+constant tokenizer: T_DOUBLE_CAST
+constant tokenizer: T_DOUBLE_COLON
+constant tokenizer: T_ECHO
+constant tokenizer: T_ELLIPSIS
+constant tokenizer: T_ELSE
+constant tokenizer: T_ELSEIF
+constant tokenizer: T_EMPTY
+constant tokenizer: T_ENCAPSED_AND_WHITESPACE
+constant tokenizer: T_ENDDECLARE
+constant tokenizer: T_ENDFOR
+constant tokenizer: T_ENDFOREACH
+constant tokenizer: T_ENDIF
+constant tokenizer: T_ENDSWITCH
+constant tokenizer: T_ENDWHILE
+constant tokenizer: T_END_HEREDOC
+constant tokenizer: T_ENUM
+constant tokenizer: T_EVAL
+constant tokenizer: T_EXIT
+constant tokenizer: T_EXTENDS
+constant tokenizer: T_FILE
+constant tokenizer: T_FINAL
+constant tokenizer: T_FINALLY
+constant tokenizer: T_FN
+constant tokenizer: T_FOR
+constant tokenizer: T_FOREACH
+constant tokenizer: T_FUNCTION
+constant tokenizer: T_FUNC_C
+constant tokenizer: T_GLOBAL
+constant tokenizer: T_GOTO
+constant tokenizer: T_HALT_COMPILER
+constant tokenizer: T_IF
+constant tokenizer: T_IMPLEMENTS
+constant tokenizer: T_INC
+constant tokenizer: T_INCLUDE
+constant tokenizer: T_INCLUDE_ONCE
+constant tokenizer: T_INLINE_HTML
+constant tokenizer: T_INSTANCEOF
+constant tokenizer: T_INSTEADOF
+constant tokenizer: T_INTERFACE
+constant tokenizer: T_INT_CAST
+constant tokenizer: T_ISSET
+constant tokenizer: T_IS_EQUAL
+constant tokenizer: T_IS_GREATER_OR_EQUAL
+constant tokenizer: T_IS_IDENTICAL
+constant tokenizer: T_IS_NOT_EQUAL
+constant tokenizer: T_IS_NOT_IDENTICAL
+constant tokenizer: T_IS_SMALLER_OR_EQUAL
+constant tokenizer: T_LINE
+constant tokenizer: T_LIST
+constant tokenizer: T_LNUMBER
+constant tokenizer: T_LOGICAL_AND
+constant tokenizer: T_LOGICAL_OR
+constant tokenizer: T_LOGICAL_XOR
+constant tokenizer: T_MATCH
+constant tokenizer: T_METHOD_C
+constant tokenizer: T_MINUS_EQUAL
+constant tokenizer: T_MOD_EQUAL
+constant tokenizer: T_MUL_EQUAL
+constant tokenizer: T_NAMESPACE
+constant tokenizer: T_NAME_FULLY_QUALIFIED
+constant tokenizer: T_NAME_QUALIFIED
+constant tokenizer: T_NAME_RELATIVE
+constant tokenizer: T_NEW
+constant tokenizer: T_NS_C
+constant tokenizer: T_NS_SEPARATOR
+constant tokenizer: T_NULLSAFE_OBJECT_OPERATOR
+constant tokenizer: T_NUM_STRING
+constant tokenizer: T_OBJECT_CAST
+constant tokenizer: T_OBJECT_OPERATOR
+constant tokenizer: T_OPEN_TAG
+constant tokenizer: T_OPEN_TAG_WITH_ECHO
+constant tokenizer: T_OR_EQUAL
+constant tokenizer: T_PAAMAYIM_NEKUDOTAYIM
+constant tokenizer: T_PLUS_EQUAL
+constant tokenizer: T_POW
+constant tokenizer: T_POW_EQUAL
+constant tokenizer: T_PRINT
+constant tokenizer: T_PRIVATE
+constant tokenizer: T_PRIVATE_SET
+constant tokenizer: T_PROPERTY_C
+constant tokenizer: T_PROTECTED
+constant tokenizer: T_PROTECTED_SET
+constant tokenizer: T_PUBLIC
+constant tokenizer: T_PUBLIC_SET
+constant tokenizer: T_READONLY
+constant tokenizer: T_REQUIRE
+constant tokenizer: T_REQUIRE_ONCE
+constant tokenizer: T_RETURN
+constant tokenizer: T_SL
+constant tokenizer: T_SL_EQUAL
+constant tokenizer: T_SPACESHIP
+constant tokenizer: T_SR
+constant tokenizer: T_SR_EQUAL
+constant tokenizer: T_START_HEREDOC
+constant tokenizer: T_STATIC
+constant tokenizer: T_STRING
+constant tokenizer: T_STRING_CAST
+constant tokenizer: T_STRING_VARNAME
+constant tokenizer: T_SWITCH
+constant tokenizer: T_THROW
+constant tokenizer: T_TRAIT
+constant tokenizer: T_TRAIT_C
+constant tokenizer: T_TRY
+constant tokenizer: T_UNSET
+constant tokenizer: T_UNSET_CAST
+constant tokenizer: T_USE
+constant tokenizer: T_VAR
+constant tokenizer: T_VARIABLE
+constant tokenizer: T_WHILE
+constant tokenizer: T_WHITESPACE
+constant tokenizer: T_XOR_EQUAL
+constant tokenizer: T_YIELD
+constant tokenizer: T_YIELD_FROM
+constant xml: XML_ERROR_ASYNC_ENTITY
+constant xml: XML_ERROR_ATTRIBUTE_EXTERNAL_ENTITY_REF
+constant xml: XML_ERROR_BAD_CHAR_REF
+constant xml: XML_ERROR_BINARY_ENTITY_REF
+constant xml: XML_ERROR_DUPLICATE_ATTRIBUTE
+constant xml: XML_ERROR_EXTERNAL_ENTITY_HANDLING
+constant xml: XML_ERROR_INCORRECT_ENCODING
+constant xml: XML_ERROR_INVALID_TOKEN
+constant xml: XML_ERROR_JUNK_AFTER_DOC_ELEMENT
+constant xml: XML_ERROR_MISPLACED_XML_PI
+constant xml: XML_ERROR_NONE
+constant xml: XML_ERROR_NO_ELEMENTS
+constant xml: XML_ERROR_NO_MEMORY
+constant xml: XML_ERROR_PARAM_ENTITY_REF
+constant xml: XML_ERROR_PARTIAL_CHAR
+constant xml: XML_ERROR_RECURSIVE_ENTITY_REF
+constant xml: XML_ERROR_SYNTAX
+constant xml: XML_ERROR_TAG_MISMATCH
+constant xml: XML_ERROR_UNCLOSED_CDATA_SECTION
+constant xml: XML_ERROR_UNCLOSED_TOKEN
+constant xml: XML_ERROR_UNDEFINED_ENTITY
+constant xml: XML_ERROR_UNKNOWN_ENCODING
+constant xml: XML_OPTION_CASE_FOLDING
+constant xml: XML_OPTION_PARSE_HUGE
+constant xml: XML_OPTION_SKIP_TAGSTART
+constant xml: XML_OPTION_SKIP_WHITE
+constant xml: XML_OPTION_TARGET_ENCODING
+constant xml: XML_SAX_IMPL
+constant xsl: LIBEXSLT_DOTTED_VERSION
+constant xsl: LIBEXSLT_VERSION
+constant xsl: LIBXSLT_DOTTED_VERSION
+constant xsl: LIBXSLT_VERSION
+constant xsl: XSL_CLONE_ALWAYS
+constant xsl: XSL_CLONE_AUTO
+constant xsl: XSL_CLONE_NEVER
+constant xsl: XSL_SECPREF_CREATE_DIRECTORY
+constant xsl: XSL_SECPREF_DEFAULT
+constant xsl: XSL_SECPREF_NONE
+constant xsl: XSL_SECPREF_READ_FILE
+constant xsl: XSL_SECPREF_READ_NETWORK
+constant xsl: XSL_SECPREF_WRITE_FILE
+constant xsl: XSL_SECPREF_WRITE_NETWORK
+constant zlib: FORCE_DEFLATE
+constant zlib: FORCE_GZIP
+constant zlib: ZLIB_BLOCK
+constant zlib: ZLIB_BUF_ERROR
+constant zlib: ZLIB_DATA_ERROR
+constant zlib: ZLIB_DEFAULT_STRATEGY
+constant zlib: ZLIB_ENCODING_DEFLATE
+constant zlib: ZLIB_ENCODING_GZIP
+constant zlib: ZLIB_ENCODING_RAW
+constant zlib: ZLIB_ERRNO
+constant zlib: ZLIB_FILTERED
+constant zlib: ZLIB_FINISH
+constant zlib: ZLIB_FIXED
+constant zlib: ZLIB_FULL_FLUSH
+constant zlib: ZLIB_HUFFMAN_ONLY
+constant zlib: ZLIB_MEM_ERROR
+constant zlib: ZLIB_NEED_DICT
+constant zlib: ZLIB_NO_FLUSH
+constant zlib: ZLIB_OK
+constant zlib: ZLIB_PARTIAL_FLUSH
+constant zlib: ZLIB_RLE
+constant zlib: ZLIB_STREAM_END
+constant zlib: ZLIB_STREAM_ERROR
+constant zlib: ZLIB_SYNC_FLUSH
+constant zlib: ZLIB_VERNUM
+constant zlib: ZLIB_VERSION
+constant zlib: ZLIB_VERSION_ERROR
+curl protocol file
+curl protocol ftp
+curl protocol ftps
+curl protocol http
+curl protocol https
+extension Core
+extension PDO
+extension Phar
+extension Reflection
+extension SPL
+extension SimpleXML
+extension Zend OPcache
+extension bcmath
+extension bz2
+extension calendar
+extension ctype
+extension curl
+extension date
+extension dom
+extension exif
+extension fileinfo
+extension filter
+extension ftp
+extension gd
+extension gettext
+extension hash
+extension iconv
+extension intl
+extension json
+extension libxml
+extension mbstring
+extension mysqli
+extension mysqlnd
+extension openssl
+extension pcntl
+extension pcre
+extension pdo_mysql
+extension pdo_sqlite
+extension posix
+extension random
+extension readline
+extension session
+extension shmop
+extension soap
+extension sockets
+extension sodium
+extension sqlite3
+extension standard
+extension sysvmsg
+extension sysvsem
+extension sysvshm
+extension tokenizer
+extension xml
+extension xmlreader
+extension xmlwriter
+extension xsl
+extension zip
+extension zlib
+function Core: class_alias
+function Core: class_exists
+function Core: debug_backtrace
+function Core: debug_print_backtrace
+function Core: define
+function Core: defined
+function Core: die
+function Core: enum_exists
+function Core: error_reporting
+function Core: exit
+function Core: extension_loaded
+function Core: func_get_arg
+function Core: func_get_args
+function Core: func_num_args
+function Core: function_exists
+function Core: gc_collect_cycles
+function Core: gc_disable
+function Core: gc_enable
+function Core: gc_enabled
+function Core: gc_mem_caches
+function Core: gc_status
+function Core: get_called_class
+function Core: get_class
+function Core: get_class_methods
+function Core: get_class_vars
+function Core: get_declared_classes
+function Core: get_declared_interfaces
+function Core: get_declared_traits
+function Core: get_defined_constants
+function Core: get_defined_functions
+function Core: get_defined_vars
+function Core: get_extension_funcs
+function Core: get_included_files
+function Core: get_loaded_extensions
+function Core: get_mangled_object_vars
+function Core: get_object_vars
+function Core: get_parent_class
+function Core: get_required_files
+function Core: get_resource_id
+function Core: get_resource_type
+function Core: get_resources
+function Core: interface_exists
+function Core: is_a
+function Core: is_subclass_of
+function Core: method_exists
+function Core: property_exists
+function Core: restore_error_handler
+function Core: restore_exception_handler
+function Core: set_error_handler
+function Core: set_exception_handler
+function Core: strcasecmp
+function Core: strcmp
+function Core: strlen
+function Core: strncasecmp
+function Core: strncmp
+function Core: trait_exists
+function Core: trigger_error
+function Core: user_error
+function Core: zend_version
+function PDO: pdo_drivers
+function SPL: class_implements
+function SPL: class_parents
+function SPL: class_uses
+function SPL: iterator_apply
+function SPL: iterator_count
+function SPL: iterator_to_array
+function SPL: spl_autoload
+function SPL: spl_autoload_call
+function SPL: spl_autoload_extensions
+function SPL: spl_autoload_functions
+function SPL: spl_autoload_register
+function SPL: spl_autoload_unregister
+function SPL: spl_classes
+function SPL: spl_object_hash
+function SPL: spl_object_id
+function SimpleXML: simplexml_import_dom
+function SimpleXML: simplexml_load_file
+function SimpleXML: simplexml_load_string
+function Zend OPcache: opcache_compile_file
+function Zend OPcache: opcache_get_configuration
+function Zend OPcache: opcache_get_status
+function Zend OPcache: opcache_invalidate
+function Zend OPcache: opcache_is_script_cached
+function Zend OPcache: opcache_jit_blacklist
+function Zend OPcache: opcache_reset
+function bcmath: bcadd
+function bcmath: bcceil
+function bcmath: bccomp
+function bcmath: bcdiv
+function bcmath: bcdivmod
+function bcmath: bcfloor
+function bcmath: bcmod
+function bcmath: bcmul
+function bcmath: bcpow
+function bcmath: bcpowmod
+function bcmath: bcround
+function bcmath: bcscale
+function bcmath: bcsqrt
+function bcmath: bcsub
+function bz2: bzclose
+function bz2: bzcompress
+function bz2: bzdecompress
+function bz2: bzerrno
+function bz2: bzerror
+function bz2: bzerrstr
+function bz2: bzflush
+function bz2: bzopen
+function bz2: bzread
+function bz2: bzwrite
+function calendar: cal_days_in_month
+function calendar: cal_from_jd
+function calendar: cal_info
+function calendar: cal_to_jd
+function calendar: easter_date
+function calendar: easter_days
+function calendar: frenchtojd
+function calendar: gregoriantojd
+function calendar: jddayofweek
+function calendar: jdmonthname
+function calendar: jdtofrench
+function calendar: jdtogregorian
+function calendar: jdtojewish
+function calendar: jdtojulian
+function calendar: jdtounix
+function calendar: jewishtojd
+function calendar: juliantojd
+function calendar: unixtojd
+function ctype: ctype_alnum
+function ctype: ctype_alpha
+function ctype: ctype_cntrl
+function ctype: ctype_digit
+function ctype: ctype_graph
+function ctype: ctype_lower
+function ctype: ctype_print
+function ctype: ctype_punct
+function ctype: ctype_space
+function ctype: ctype_upper
+function ctype: ctype_xdigit
+function curl: curl_close
+function curl: curl_copy_handle
+function curl: curl_errno
+function curl: curl_error
+function curl: curl_escape
+function curl: curl_exec
+function curl: curl_file_create
+function curl: curl_getinfo
+function curl: curl_init
+function curl: curl_multi_add_handle
+function curl: curl_multi_close
+function curl: curl_multi_errno
+function curl: curl_multi_exec
+function curl: curl_multi_getcontent
+function curl: curl_multi_info_read
+function curl: curl_multi_init
+function curl: curl_multi_remove_handle
+function curl: curl_multi_select
+function curl: curl_multi_setopt
+function curl: curl_multi_strerror
+function curl: curl_pause
+function curl: curl_reset
+function curl: curl_setopt
+function curl: curl_setopt_array
+function curl: curl_share_close
+function curl: curl_share_errno
+function curl: curl_share_init
+function curl: curl_share_setopt
+function curl: curl_share_strerror
+function curl: curl_strerror
+function curl: curl_unescape
+function curl: curl_upkeep
+function curl: curl_version
+function date: checkdate
+function date: date
+function date: date_add
+function date: date_create
+function date: date_create_from_format
+function date: date_create_immutable
+function date: date_create_immutable_from_format
+function date: date_date_set
+function date: date_default_timezone_get
+function date: date_default_timezone_set
+function date: date_diff
+function date: date_format
+function date: date_get_last_errors
+function date: date_interval_create_from_date_string
+function date: date_interval_format
+function date: date_isodate_set
+function date: date_modify
+function date: date_offset_get
+function date: date_parse
+function date: date_parse_from_format
+function date: date_sub
+function date: date_sun_info
+function date: date_sunrise
+function date: date_sunset
+function date: date_time_set
+function date: date_timestamp_get
+function date: date_timestamp_set
+function date: date_timezone_get
+function date: date_timezone_set
+function date: getdate
+function date: gmdate
+function date: gmmktime
+function date: gmstrftime
+function date: idate
+function date: localtime
+function date: mktime
+function date: strftime
+function date: strtotime
+function date: time
+function date: timezone_abbreviations_list
+function date: timezone_identifiers_list
+function date: timezone_location_get
+function date: timezone_name_from_abbr
+function date: timezone_name_get
+function date: timezone_offset_get
+function date: timezone_open
+function date: timezone_transitions_get
+function date: timezone_version_get
+function dom: Dom\import_simplexml
+function dom: dom_import_simplexml
+function exif: exif_imagetype
+function exif: exif_read_data
+function exif: exif_tagname
+function exif: exif_thumbnail
+function fileinfo: finfo_buffer
+function fileinfo: finfo_close
+function fileinfo: finfo_file
+function fileinfo: finfo_open
+function fileinfo: finfo_set_flags
+function fileinfo: mime_content_type
+function filter: filter_has_var
+function filter: filter_id
+function filter: filter_input
+function filter: filter_input_array
+function filter: filter_list
+function filter: filter_var
+function filter: filter_var_array
+function ftp: ftp_alloc
+function ftp: ftp_append
+function ftp: ftp_cdup
+function ftp: ftp_chdir
+function ftp: ftp_chmod
+function ftp: ftp_close
+function ftp: ftp_connect
+function ftp: ftp_delete
+function ftp: ftp_exec
+function ftp: ftp_fget
+function ftp: ftp_fput
+function ftp: ftp_get
+function ftp: ftp_get_option
+function ftp: ftp_login
+function ftp: ftp_mdtm
+function ftp: ftp_mkdir
+function ftp: ftp_mlsd
+function ftp: ftp_nb_continue
+function ftp: ftp_nb_fget
+function ftp: ftp_nb_fput
+function ftp: ftp_nb_get
+function ftp: ftp_nb_put
+function ftp: ftp_nlist
+function ftp: ftp_pasv
+function ftp: ftp_put
+function ftp: ftp_pwd
+function ftp: ftp_quit
+function ftp: ftp_raw
+function ftp: ftp_rawlist
+function ftp: ftp_rename
+function ftp: ftp_rmdir
+function ftp: ftp_set_option
+function ftp: ftp_site
+function ftp: ftp_size
+function ftp: ftp_ssl_connect
+function ftp: ftp_systype
+function gd: gd_info
+function gd: imageaffine
+function gd: imageaffinematrixconcat
+function gd: imageaffinematrixget
+function gd: imagealphablending
+function gd: imageantialias
+function gd: imagearc
+function gd: imageavif
+function gd: imagebmp
+function gd: imagechar
+function gd: imagecharup
+function gd: imagecolorallocate
+function gd: imagecolorallocatealpha
+function gd: imagecolorat
+function gd: imagecolorclosest
+function gd: imagecolorclosestalpha
+function gd: imagecolorclosesthwb
+function gd: imagecolordeallocate
+function gd: imagecolorexact
+function gd: imagecolorexactalpha
+function gd: imagecolormatch
+function gd: imagecolorresolve
+function gd: imagecolorresolvealpha
+function gd: imagecolorset
+function gd: imagecolorsforindex
+function gd: imagecolorstotal
+function gd: imagecolortransparent
+function gd: imageconvolution
+function gd: imagecopy
+function gd: imagecopymerge
+function gd: imagecopymergegray
+function gd: imagecopyresampled
+function gd: imagecopyresized
+function gd: imagecreate
+function gd: imagecreatefromavif
+function gd: imagecreatefrombmp
+function gd: imagecreatefromgd
+function gd: imagecreatefromgd2
+function gd: imagecreatefromgd2part
+function gd: imagecreatefromgif
+function gd: imagecreatefromjpeg
+function gd: imagecreatefrompng
+function gd: imagecreatefromstring
+function gd: imagecreatefromtga
+function gd: imagecreatefromwbmp
+function gd: imagecreatefromwebp
+function gd: imagecreatefromxbm
+function gd: imagecreatefromxpm
+function gd: imagecreatetruecolor
+function gd: imagecrop
+function gd: imagecropauto
+function gd: imagedashedline
+function gd: imagedestroy
+function gd: imageellipse
+function gd: imagefill
+function gd: imagefilledarc
+function gd: imagefilledellipse
+function gd: imagefilledpolygon
+function gd: imagefilledrectangle
+function gd: imagefilltoborder
+function gd: imagefilter
+function gd: imageflip
+function gd: imagefontheight
+function gd: imagefontwidth
+function gd: imageftbbox
+function gd: imagefttext
+function gd: imagegammacorrect
+function gd: imagegd
+function gd: imagegd2
+function gd: imagegetclip
+function gd: imagegetinterpolation
+function gd: imagegif
+function gd: imageinterlace
+function gd: imageistruecolor
+function gd: imagejpeg
+function gd: imagelayereffect
+function gd: imageline
+function gd: imageloadfont
+function gd: imageopenpolygon
+function gd: imagepalettecopy
+function gd: imagepalettetotruecolor
+function gd: imagepng
+function gd: imagepolygon
+function gd: imagerectangle
+function gd: imageresolution
+function gd: imagerotate
+function gd: imagesavealpha
+function gd: imagescale
+function gd: imagesetbrush
+function gd: imagesetclip
+function gd: imagesetinterpolation
+function gd: imagesetpixel
+function gd: imagesetstyle
+function gd: imagesetthickness
+function gd: imagesettile
+function gd: imagestring
+function gd: imagestringup
+function gd: imagesx
+function gd: imagesy
+function gd: imagetruecolortopalette
+function gd: imagettfbbox
+function gd: imagettftext
+function gd: imagetypes
+function gd: imagewbmp
+function gd: imagewebp
+function gd: imagexbm
+function gettext: _
+function gettext: bind_textdomain_codeset
+function gettext: bindtextdomain
+function gettext: dcgettext
+function gettext: dcngettext
+function gettext: dgettext
+function gettext: dngettext
+function gettext: gettext
+function gettext: ngettext
+function gettext: textdomain
+function hash: hash
+function hash: hash_algos
+function hash: hash_copy
+function hash: hash_equals
+function hash: hash_file
+function hash: hash_final
+function hash: hash_hkdf
+function hash: hash_hmac
+function hash: hash_hmac_algos
+function hash: hash_hmac_file
+function hash: hash_init
+function hash: hash_pbkdf2
+function hash: hash_update
+function hash: hash_update_file
+function hash: hash_update_stream
+function hash: mhash
+function hash: mhash_count
+function hash: mhash_get_block_size
+function hash: mhash_get_hash_name
+function hash: mhash_keygen_s2k
+function iconv: iconv
+function iconv: iconv_get_encoding
+function iconv: iconv_mime_decode
+function iconv: iconv_mime_decode_headers
+function iconv: iconv_mime_encode
+function iconv: iconv_set_encoding
+function iconv: iconv_strlen
+function iconv: iconv_strpos
+function iconv: iconv_strrpos
+function iconv: iconv_substr
+function intl: collator_asort
+function intl: collator_compare
+function intl: collator_create
+function intl: collator_get_attribute
+function intl: collator_get_error_code
+function intl: collator_get_error_message
+function intl: collator_get_locale
+function intl: collator_get_sort_key
+function intl: collator_get_strength
+function intl: collator_set_attribute
+function intl: collator_set_strength
+function intl: collator_sort
+function intl: collator_sort_with_sort_keys
+function intl: datefmt_create
+function intl: datefmt_format
+function intl: datefmt_format_object
+function intl: datefmt_get_calendar
+function intl: datefmt_get_calendar_object
+function intl: datefmt_get_datetype
+function intl: datefmt_get_error_code
+function intl: datefmt_get_error_message
+function intl: datefmt_get_locale
+function intl: datefmt_get_pattern
+function intl: datefmt_get_timetype
+function intl: datefmt_get_timezone
+function intl: datefmt_get_timezone_id
+function intl: datefmt_is_lenient
+function intl: datefmt_localtime
+function intl: datefmt_parse
+function intl: datefmt_set_calendar
+function intl: datefmt_set_lenient
+function intl: datefmt_set_pattern
+function intl: datefmt_set_timezone
+function intl: grapheme_extract
+function intl: grapheme_str_split
+function intl: grapheme_stripos
+function intl: grapheme_stristr
+function intl: grapheme_strlen
+function intl: grapheme_strpos
+function intl: grapheme_strripos
+function intl: grapheme_strrpos
+function intl: grapheme_strstr
+function intl: grapheme_substr
+function intl: idn_to_ascii
+function intl: idn_to_utf8
+function intl: intl_error_name
+function intl: intl_get_error_code
+function intl: intl_get_error_message
+function intl: intl_is_failure
+function intl: intlcal_add
+function intl: intlcal_after
+function intl: intlcal_before
+function intl: intlcal_clear
+function intl: intlcal_create_instance
+function intl: intlcal_equals
+function intl: intlcal_field_difference
+function intl: intlcal_from_date_time
+function intl: intlcal_get
+function intl: intlcal_get_actual_maximum
+function intl: intlcal_get_actual_minimum
+function intl: intlcal_get_available_locales
+function intl: intlcal_get_day_of_week_type
+function intl: intlcal_get_error_code
+function intl: intlcal_get_error_message
+function intl: intlcal_get_first_day_of_week
+function intl: intlcal_get_greatest_minimum
+function intl: intlcal_get_keyword_values_for_locale
+function intl: intlcal_get_least_maximum
+function intl: intlcal_get_locale
+function intl: intlcal_get_maximum
+function intl: intlcal_get_minimal_days_in_first_week
+function intl: intlcal_get_minimum
+function intl: intlcal_get_now
+function intl: intlcal_get_repeated_wall_time_option
+function intl: intlcal_get_skipped_wall_time_option
+function intl: intlcal_get_time
+function intl: intlcal_get_time_zone
+function intl: intlcal_get_type
+function intl: intlcal_get_weekend_transition
+function intl: intlcal_in_daylight_time
+function intl: intlcal_is_equivalent_to
+function intl: intlcal_is_lenient
+function intl: intlcal_is_set
+function intl: intlcal_is_weekend
+function intl: intlcal_roll
+function intl: intlcal_set
+function intl: intlcal_set_first_day_of_week
+function intl: intlcal_set_lenient
+function intl: intlcal_set_minimal_days_in_first_week
+function intl: intlcal_set_repeated_wall_time_option
+function intl: intlcal_set_skipped_wall_time_option
+function intl: intlcal_set_time
+function intl: intlcal_set_time_zone
+function intl: intlcal_to_date_time
+function intl: intlgregcal_create_instance
+function intl: intlgregcal_get_gregorian_change
+function intl: intlgregcal_is_leap_year
+function intl: intlgregcal_set_gregorian_change
+function intl: intltz_count_equivalent_ids
+function intl: intltz_create_default
+function intl: intltz_create_enumeration
+function intl: intltz_create_time_zone
+function intl: intltz_create_time_zone_id_enumeration
+function intl: intltz_from_date_time_zone
+function intl: intltz_get_canonical_id
+function intl: intltz_get_display_name
+function intl: intltz_get_dst_savings
+function intl: intltz_get_equivalent_id
+function intl: intltz_get_error_code
+function intl: intltz_get_error_message
+function intl: intltz_get_gmt
+function intl: intltz_get_iana_id
+function intl: intltz_get_id
+function intl: intltz_get_id_for_windows_id
+function intl: intltz_get_offset
+function intl: intltz_get_raw_offset
+function intl: intltz_get_region
+function intl: intltz_get_tz_data_version
+function intl: intltz_get_unknown
+function intl: intltz_get_windows_id
+function intl: intltz_has_same_rules
+function intl: intltz_to_date_time_zone
+function intl: intltz_use_daylight_time
+function intl: locale_accept_from_http
+function intl: locale_canonicalize
+function intl: locale_compose
+function intl: locale_filter_matches
+function intl: locale_get_all_variants
+function intl: locale_get_default
+function intl: locale_get_display_language
+function intl: locale_get_display_name
+function intl: locale_get_display_region
+function intl: locale_get_display_script
+function intl: locale_get_display_variant
+function intl: locale_get_keywords
+function intl: locale_get_primary_language
+function intl: locale_get_region
+function intl: locale_get_script
+function intl: locale_lookup
+function intl: locale_parse
+function intl: locale_set_default
+function intl: msgfmt_create
+function intl: msgfmt_format
+function intl: msgfmt_format_message
+function intl: msgfmt_get_error_code
+function intl: msgfmt_get_error_message
+function intl: msgfmt_get_locale
+function intl: msgfmt_get_pattern
+function intl: msgfmt_parse
+function intl: msgfmt_parse_message
+function intl: msgfmt_set_pattern
+function intl: normalizer_get_raw_decomposition
+function intl: normalizer_is_normalized
+function intl: normalizer_normalize
+function intl: numfmt_create
+function intl: numfmt_format
+function intl: numfmt_format_currency
+function intl: numfmt_get_attribute
+function intl: numfmt_get_error_code
+function intl: numfmt_get_error_message
+function intl: numfmt_get_locale
+function intl: numfmt_get_pattern
+function intl: numfmt_get_symbol
+function intl: numfmt_get_text_attribute
+function intl: numfmt_parse
+function intl: numfmt_parse_currency
+function intl: numfmt_set_attribute
+function intl: numfmt_set_pattern
+function intl: numfmt_set_symbol
+function intl: numfmt_set_text_attribute
+function intl: resourcebundle_count
+function intl: resourcebundle_create
+function intl: resourcebundle_get
+function intl: resourcebundle_get_error_code
+function intl: resourcebundle_get_error_message
+function intl: resourcebundle_locales
+function intl: transliterator_create
+function intl: transliterator_create_from_rules
+function intl: transliterator_create_inverse
+function intl: transliterator_get_error_code
+function intl: transliterator_get_error_message
+function intl: transliterator_list_ids
+function intl: transliterator_transliterate
+function json: json_decode
+function json: json_encode
+function json: json_last_error
+function json: json_last_error_msg
+function json: json_validate
+function libxml: libxml_clear_errors
+function libxml: libxml_disable_entity_loader
+function libxml: libxml_get_errors
+function libxml: libxml_get_external_entity_loader
+function libxml: libxml_get_last_error
+function libxml: libxml_set_external_entity_loader
+function libxml: libxml_set_streams_context
+function libxml: libxml_use_internal_errors
+function mbstring: mb_check_encoding
+function mbstring: mb_chr
+function mbstring: mb_convert_case
+function mbstring: mb_convert_encoding
+function mbstring: mb_convert_kana
+function mbstring: mb_convert_variables
+function mbstring: mb_decode_mimeheader
+function mbstring: mb_decode_numericentity
+function mbstring: mb_detect_encoding
+function mbstring: mb_detect_order
+function mbstring: mb_encode_mimeheader
+function mbstring: mb_encode_numericentity
+function mbstring: mb_encoding_aliases
+function mbstring: mb_ereg
+function mbstring: mb_ereg_match
+function mbstring: mb_ereg_replace
+function mbstring: mb_ereg_replace_callback
+function mbstring: mb_ereg_search
+function mbstring: mb_ereg_search_getpos
+function mbstring: mb_ereg_search_getregs
+function mbstring: mb_ereg_search_init
+function mbstring: mb_ereg_search_pos
+function mbstring: mb_ereg_search_regs
+function mbstring: mb_ereg_search_setpos
+function mbstring: mb_eregi
+function mbstring: mb_eregi_replace
+function mbstring: mb_get_info
+function mbstring: mb_http_input
+function mbstring: mb_http_output
+function mbstring: mb_internal_encoding
+function mbstring: mb_language
+function mbstring: mb_lcfirst
+function mbstring: mb_list_encodings
+function mbstring: mb_ltrim
+function mbstring: mb_ord
+function mbstring: mb_output_handler
+function mbstring: mb_parse_str
+function mbstring: mb_preferred_mime_name
+function mbstring: mb_regex_encoding
+function mbstring: mb_regex_set_options
+function mbstring: mb_rtrim
+function mbstring: mb_scrub
+function mbstring: mb_send_mail
+function mbstring: mb_split
+function mbstring: mb_str_pad
+function mbstring: mb_str_split
+function mbstring: mb_strcut
+function mbstring: mb_strimwidth
+function mbstring: mb_stripos
+function mbstring: mb_stristr
+function mbstring: mb_strlen
+function mbstring: mb_strpos
+function mbstring: mb_strrchr
+function mbstring: mb_strrichr
+function mbstring: mb_strripos
+function mbstring: mb_strrpos
+function mbstring: mb_strstr
+function mbstring: mb_strtolower
+function mbstring: mb_strtoupper
+function mbstring: mb_strwidth
+function mbstring: mb_substitute_character
+function mbstring: mb_substr
+function mbstring: mb_substr_count
+function mbstring: mb_trim
+function mbstring: mb_ucfirst
+function mysqli: mysqli_affected_rows
+function mysqli: mysqli_autocommit
+function mysqli: mysqli_begin_transaction
+function mysqli: mysqli_change_user
+function mysqli: mysqli_character_set_name
+function mysqli: mysqli_close
+function mysqli: mysqli_commit
+function mysqli: mysqli_connect
+function mysqli: mysqli_connect_errno
+function mysqli: mysqli_connect_error
+function mysqli: mysqli_data_seek
+function mysqli: mysqli_debug
+function mysqli: mysqli_dump_debug_info
+function mysqli: mysqli_errno
+function mysqli: mysqli_error
+function mysqli: mysqli_error_list
+function mysqli: mysqli_escape_string
+function mysqli: mysqli_execute
+function mysqli: mysqli_execute_query
+function mysqli: mysqli_fetch_all
+function mysqli: mysqli_fetch_array
+function mysqli: mysqli_fetch_assoc
+function mysqli: mysqli_fetch_column
+function mysqli: mysqli_fetch_field
+function mysqli: mysqli_fetch_field_direct
+function mysqli: mysqli_fetch_fields
+function mysqli: mysqli_fetch_lengths
+function mysqli: mysqli_fetch_object
+function mysqli: mysqli_fetch_row
+function mysqli: mysqli_field_count
+function mysqli: mysqli_field_seek
+function mysqli: mysqli_field_tell
+function mysqli: mysqli_free_result
+function mysqli: mysqli_get_charset
+function mysqli: mysqli_get_client_info
+function mysqli: mysqli_get_client_stats
+function mysqli: mysqli_get_client_version
+function mysqli: mysqli_get_connection_stats
+function mysqli: mysqli_get_host_info
+function mysqli: mysqli_get_links_stats
+function mysqli: mysqli_get_proto_info
+function mysqli: mysqli_get_server_info
+function mysqli: mysqli_get_server_version
+function mysqli: mysqli_get_warnings
+function mysqli: mysqli_info
+function mysqli: mysqli_init
+function mysqli: mysqli_insert_id
+function mysqli: mysqli_kill
+function mysqli: mysqli_more_results
+function mysqli: mysqli_multi_query
+function mysqli: mysqli_next_result
+function mysqli: mysqli_num_fields
+function mysqli: mysqli_num_rows
+function mysqli: mysqli_options
+function mysqli: mysqli_ping
+function mysqli: mysqli_poll
+function mysqli: mysqli_prepare
+function mysqli: mysqli_query
+function mysqli: mysqli_real_connect
+function mysqli: mysqli_real_escape_string
+function mysqli: mysqli_real_query
+function mysqli: mysqli_reap_async_query
+function mysqli: mysqli_refresh
+function mysqli: mysqli_release_savepoint
+function mysqli: mysqli_report
+function mysqli: mysqli_rollback
+function mysqli: mysqli_savepoint
+function mysqli: mysqli_select_db
+function mysqli: mysqli_set_charset
+function mysqli: mysqli_set_opt
+function mysqli: mysqli_sqlstate
+function mysqli: mysqli_ssl_set
+function mysqli: mysqli_stat
+function mysqli: mysqli_stmt_affected_rows
+function mysqli: mysqli_stmt_attr_get
+function mysqli: mysqli_stmt_attr_set
+function mysqli: mysqli_stmt_bind_param
+function mysqli: mysqli_stmt_bind_result
+function mysqli: mysqli_stmt_close
+function mysqli: mysqli_stmt_data_seek
+function mysqli: mysqli_stmt_errno
+function mysqli: mysqli_stmt_error
+function mysqli: mysqli_stmt_error_list
+function mysqli: mysqli_stmt_execute
+function mysqli: mysqli_stmt_fetch
+function mysqli: mysqli_stmt_field_count
+function mysqli: mysqli_stmt_free_result
+function mysqli: mysqli_stmt_get_result
+function mysqli: mysqli_stmt_get_warnings
+function mysqli: mysqli_stmt_init
+function mysqli: mysqli_stmt_insert_id
+function mysqli: mysqli_stmt_more_results
+function mysqli: mysqli_stmt_next_result
+function mysqli: mysqli_stmt_num_rows
+function mysqli: mysqli_stmt_param_count
+function mysqli: mysqli_stmt_prepare
+function mysqli: mysqli_stmt_reset
+function mysqli: mysqli_stmt_result_metadata
+function mysqli: mysqli_stmt_send_long_data
+function mysqli: mysqli_stmt_sqlstate
+function mysqli: mysqli_stmt_store_result
+function mysqli: mysqli_store_result
+function mysqli: mysqli_thread_id
+function mysqli: mysqli_thread_safe
+function mysqli: mysqli_use_result
+function mysqli: mysqli_warning_count
+function openssl: openssl_cipher_iv_length
+function openssl: openssl_cipher_key_length
+function openssl: openssl_cms_decrypt
+function openssl: openssl_cms_encrypt
+function openssl: openssl_cms_read
+function openssl: openssl_cms_sign
+function openssl: openssl_cms_verify
+function openssl: openssl_csr_export
+function openssl: openssl_csr_export_to_file
+function openssl: openssl_csr_get_public_key
+function openssl: openssl_csr_get_subject
+function openssl: openssl_csr_new
+function openssl: openssl_csr_sign
+function openssl: openssl_decrypt
+function openssl: openssl_dh_compute_key
+function openssl: openssl_digest
+function openssl: openssl_encrypt
+function openssl: openssl_error_string
+function openssl: openssl_free_key
+function openssl: openssl_get_cert_locations
+function openssl: openssl_get_cipher_methods
+function openssl: openssl_get_curve_names
+function openssl: openssl_get_md_methods
+function openssl: openssl_get_privatekey
+function openssl: openssl_get_publickey
+function openssl: openssl_open
+function openssl: openssl_password_hash
+function openssl: openssl_password_verify
+function openssl: openssl_pbkdf2
+function openssl: openssl_pkcs12_export
+function openssl: openssl_pkcs12_export_to_file
+function openssl: openssl_pkcs12_read
+function openssl: openssl_pkcs7_decrypt
+function openssl: openssl_pkcs7_encrypt
+function openssl: openssl_pkcs7_read
+function openssl: openssl_pkcs7_sign
+function openssl: openssl_pkcs7_verify
+function openssl: openssl_pkey_derive
+function openssl: openssl_pkey_export
+function openssl: openssl_pkey_export_to_file
+function openssl: openssl_pkey_free
+function openssl: openssl_pkey_get_details
+function openssl: openssl_pkey_get_private
+function openssl: openssl_pkey_get_public
+function openssl: openssl_pkey_new
+function openssl: openssl_private_decrypt
+function openssl: openssl_private_encrypt
+function openssl: openssl_public_decrypt
+function openssl: openssl_public_encrypt
+function openssl: openssl_random_pseudo_bytes
+function openssl: openssl_seal
+function openssl: openssl_sign
+function openssl: openssl_spki_export
+function openssl: openssl_spki_export_challenge
+function openssl: openssl_spki_new
+function openssl: openssl_spki_verify
+function openssl: openssl_verify
+function openssl: openssl_x509_check_private_key
+function openssl: openssl_x509_checkpurpose
+function openssl: openssl_x509_export
+function openssl: openssl_x509_export_to_file
+function openssl: openssl_x509_fingerprint
+function openssl: openssl_x509_free
+function openssl: openssl_x509_parse
+function openssl: openssl_x509_read
+function openssl: openssl_x509_verify
+function pcntl: pcntl_alarm
+function pcntl: pcntl_async_signals
+function pcntl: pcntl_errno
+function pcntl: pcntl_exec
+function pcntl: pcntl_fork
+function pcntl: pcntl_get_last_error
+function pcntl: pcntl_getcpu
+function pcntl: pcntl_getcpuaffinity
+function pcntl: pcntl_getpriority
+function pcntl: pcntl_setcpuaffinity
+function pcntl: pcntl_setns
+function pcntl: pcntl_setpriority
+function pcntl: pcntl_signal
+function pcntl: pcntl_signal_dispatch
+function pcntl: pcntl_signal_get_handler
+function pcntl: pcntl_sigprocmask
+function pcntl: pcntl_sigtimedwait
+function pcntl: pcntl_sigwaitinfo
+function pcntl: pcntl_strerror
+function pcntl: pcntl_unshare
+function pcntl: pcntl_wait
+function pcntl: pcntl_waitid
+function pcntl: pcntl_waitpid
+function pcntl: pcntl_wexitstatus
+function pcntl: pcntl_wifcontinued
+function pcntl: pcntl_wifexited
+function pcntl: pcntl_wifsignaled
+function pcntl: pcntl_wifstopped
+function pcntl: pcntl_wstopsig
+function pcntl: pcntl_wtermsig
+function pcre: preg_filter
+function pcre: preg_grep
+function pcre: preg_last_error
+function pcre: preg_last_error_msg
+function pcre: preg_match
+function pcre: preg_match_all
+function pcre: preg_quote
+function pcre: preg_replace
+function pcre: preg_replace_callback
+function pcre: preg_replace_callback_array
+function pcre: preg_split
+function posix: posix_access
+function posix: posix_ctermid
+function posix: posix_eaccess
+function posix: posix_errno
+function posix: posix_fpathconf
+function posix: posix_get_last_error
+function posix: posix_getcwd
+function posix: posix_getegid
+function posix: posix_geteuid
+function posix: posix_getgid
+function posix: posix_getgrgid
+function posix: posix_getgrnam
+function posix: posix_getgroups
+function posix: posix_getlogin
+function posix: posix_getpgid
+function posix: posix_getpgrp
+function posix: posix_getpid
+function posix: posix_getppid
+function posix: posix_getpwnam
+function posix: posix_getpwuid
+function posix: posix_getrlimit
+function posix: posix_getsid
+function posix: posix_getuid
+function posix: posix_initgroups
+function posix: posix_isatty
+function posix: posix_kill
+function posix: posix_mkfifo
+function posix: posix_mknod
+function posix: posix_pathconf
+function posix: posix_setegid
+function posix: posix_seteuid
+function posix: posix_setgid
+function posix: posix_setpgid
+function posix: posix_setrlimit
+function posix: posix_setsid
+function posix: posix_setuid
+function posix: posix_strerror
+function posix: posix_sysconf
+function posix: posix_times
+function posix: posix_ttyname
+function posix: posix_uname
+function random: getrandmax
+function random: lcg_value
+function random: mt_getrandmax
+function random: mt_rand
+function random: mt_srand
+function random: rand
+function random: random_bytes
+function random: random_int
+function random: srand
+function readline: readline
+function readline: readline_add_history
+function readline: readline_callback_handler_install
+function readline: readline_callback_handler_remove
+function readline: readline_callback_read_char
+function readline: readline_clear_history
+function readline: readline_completion_function
+function readline: readline_info
+function readline: readline_list_history
+function readline: readline_on_new_line
+function readline: readline_read_history
+function readline: readline_redisplay
+function readline: readline_write_history
+function session: session_abort
+function session: session_cache_expire
+function session: session_cache_limiter
+function session: session_commit
+function session: session_create_id
+function session: session_decode
+function session: session_destroy
+function session: session_encode
+function session: session_gc
+function session: session_get_cookie_params
+function session: session_id
+function session: session_module_name
+function session: session_name
+function session: session_regenerate_id
+function session: session_register_shutdown
+function session: session_reset
+function session: session_save_path
+function session: session_set_cookie_params
+function session: session_set_save_handler
+function session: session_start
+function session: session_status
+function session: session_unset
+function session: session_write_close
+function shmop: shmop_close
+function shmop: shmop_delete
+function shmop: shmop_open
+function shmop: shmop_read
+function shmop: shmop_size
+function shmop: shmop_write
+function soap: is_soap_fault
+function soap: use_soap_error_handler
+function sockets: socket_accept
+function sockets: socket_addrinfo_bind
+function sockets: socket_addrinfo_connect
+function sockets: socket_addrinfo_explain
+function sockets: socket_addrinfo_lookup
+function sockets: socket_atmark
+function sockets: socket_bind
+function sockets: socket_clear_error
+function sockets: socket_close
+function sockets: socket_cmsg_space
+function sockets: socket_connect
+function sockets: socket_create
+function sockets: socket_create_listen
+function sockets: socket_create_pair
+function sockets: socket_export_stream
+function sockets: socket_get_option
+function sockets: socket_getopt
+function sockets: socket_getpeername
+function sockets: socket_getsockname
+function sockets: socket_import_stream
+function sockets: socket_last_error
+function sockets: socket_listen
+function sockets: socket_read
+function sockets: socket_recv
+function sockets: socket_recvfrom
+function sockets: socket_recvmsg
+function sockets: socket_select
+function sockets: socket_send
+function sockets: socket_sendmsg
+function sockets: socket_sendto
+function sockets: socket_set_block
+function sockets: socket_set_nonblock
+function sockets: socket_set_option
+function sockets: socket_setopt
+function sockets: socket_shutdown
+function sockets: socket_strerror
+function sockets: socket_write
+function sodium: sodium_add
+function sodium: sodium_base642bin
+function sodium: sodium_bin2base64
+function sodium: sodium_bin2hex
+function sodium: sodium_compare
+function sodium: sodium_crypto_aead_aegis128l_decrypt
+function sodium: sodium_crypto_aead_aegis128l_encrypt
+function sodium: sodium_crypto_aead_aegis128l_keygen
+function sodium: sodium_crypto_aead_aegis256_decrypt
+function sodium: sodium_crypto_aead_aegis256_encrypt
+function sodium: sodium_crypto_aead_aegis256_keygen
+function sodium: sodium_crypto_aead_aes256gcm_decrypt
+function sodium: sodium_crypto_aead_aes256gcm_encrypt
+function sodium: sodium_crypto_aead_aes256gcm_is_available
+function sodium: sodium_crypto_aead_aes256gcm_keygen
+function sodium: sodium_crypto_aead_chacha20poly1305_decrypt
+function sodium: sodium_crypto_aead_chacha20poly1305_encrypt
+function sodium: sodium_crypto_aead_chacha20poly1305_ietf_decrypt
+function sodium: sodium_crypto_aead_chacha20poly1305_ietf_encrypt
+function sodium: sodium_crypto_aead_chacha20poly1305_ietf_keygen
+function sodium: sodium_crypto_aead_chacha20poly1305_keygen
+function sodium: sodium_crypto_aead_xchacha20poly1305_ietf_decrypt
+function sodium: sodium_crypto_aead_xchacha20poly1305_ietf_encrypt
+function sodium: sodium_crypto_aead_xchacha20poly1305_ietf_keygen
+function sodium: sodium_crypto_auth
+function sodium: sodium_crypto_auth_keygen
+function sodium: sodium_crypto_auth_verify
+function sodium: sodium_crypto_box
+function sodium: sodium_crypto_box_keypair
+function sodium: sodium_crypto_box_keypair_from_secretkey_and_publickey
+function sodium: sodium_crypto_box_open
+function sodium: sodium_crypto_box_publickey
+function sodium: sodium_crypto_box_publickey_from_secretkey
+function sodium: sodium_crypto_box_seal
+function sodium: sodium_crypto_box_seal_open
+function sodium: sodium_crypto_box_secretkey
+function sodium: sodium_crypto_box_seed_keypair
+function sodium: sodium_crypto_core_ristretto255_add
+function sodium: sodium_crypto_core_ristretto255_from_hash
+function sodium: sodium_crypto_core_ristretto255_is_valid_point
+function sodium: sodium_crypto_core_ristretto255_random
+function sodium: sodium_crypto_core_ristretto255_scalar_add
+function sodium: sodium_crypto_core_ristretto255_scalar_complement
+function sodium: sodium_crypto_core_ristretto255_scalar_invert
+function sodium: sodium_crypto_core_ristretto255_scalar_mul
+function sodium: sodium_crypto_core_ristretto255_scalar_negate
+function sodium: sodium_crypto_core_ristretto255_scalar_random
+function sodium: sodium_crypto_core_ristretto255_scalar_reduce
+function sodium: sodium_crypto_core_ristretto255_scalar_sub
+function sodium: sodium_crypto_core_ristretto255_sub
+function sodium: sodium_crypto_generichash
+function sodium: sodium_crypto_generichash_final
+function sodium: sodium_crypto_generichash_init
+function sodium: sodium_crypto_generichash_keygen
+function sodium: sodium_crypto_generichash_update
+function sodium: sodium_crypto_kdf_derive_from_key
+function sodium: sodium_crypto_kdf_keygen
+function sodium: sodium_crypto_kx_client_session_keys
+function sodium: sodium_crypto_kx_keypair
+function sodium: sodium_crypto_kx_publickey
+function sodium: sodium_crypto_kx_secretkey
+function sodium: sodium_crypto_kx_seed_keypair
+function sodium: sodium_crypto_kx_server_session_keys
+function sodium: sodium_crypto_pwhash
+function sodium: sodium_crypto_pwhash_scryptsalsa208sha256
+function sodium: sodium_crypto_pwhash_scryptsalsa208sha256_str
+function sodium: sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
+function sodium: sodium_crypto_pwhash_str
+function sodium: sodium_crypto_pwhash_str_needs_rehash
+function sodium: sodium_crypto_pwhash_str_verify
+function sodium: sodium_crypto_scalarmult
+function sodium: sodium_crypto_scalarmult_base
+function sodium: sodium_crypto_scalarmult_ristretto255
+function sodium: sodium_crypto_scalarmult_ristretto255_base
+function sodium: sodium_crypto_secretbox
+function sodium: sodium_crypto_secretbox_keygen
+function sodium: sodium_crypto_secretbox_open
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_init_pull
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_init_push
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_keygen
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_pull
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_push
+function sodium: sodium_crypto_secretstream_xchacha20poly1305_rekey
+function sodium: sodium_crypto_shorthash
+function sodium: sodium_crypto_shorthash_keygen
+function sodium: sodium_crypto_sign
+function sodium: sodium_crypto_sign_detached
+function sodium: sodium_crypto_sign_ed25519_pk_to_curve25519
+function sodium: sodium_crypto_sign_ed25519_sk_to_curve25519
+function sodium: sodium_crypto_sign_keypair
+function sodium: sodium_crypto_sign_keypair_from_secretkey_and_publickey
+function sodium: sodium_crypto_sign_open
+function sodium: sodium_crypto_sign_publickey
+function sodium: sodium_crypto_sign_publickey_from_secretkey
+function sodium: sodium_crypto_sign_secretkey
+function sodium: sodium_crypto_sign_seed_keypair
+function sodium: sodium_crypto_sign_verify_detached
+function sodium: sodium_crypto_stream
+function sodium: sodium_crypto_stream_keygen
+function sodium: sodium_crypto_stream_xchacha20
+function sodium: sodium_crypto_stream_xchacha20_keygen
+function sodium: sodium_crypto_stream_xchacha20_xor
+function sodium: sodium_crypto_stream_xchacha20_xor_ic
+function sodium: sodium_crypto_stream_xor
+function sodium: sodium_hex2bin
+function sodium: sodium_increment
+function sodium: sodium_memcmp
+function sodium: sodium_memzero
+function sodium: sodium_pad
+function sodium: sodium_unpad
+function standard: abs
+function standard: acos
+function standard: acosh
+function standard: addcslashes
+function standard: addslashes
+function standard: array_all
+function standard: array_any
+function standard: array_change_key_case
+function standard: array_chunk
+function standard: array_column
+function standard: array_combine
+function standard: array_count_values
+function standard: array_diff
+function standard: array_diff_assoc
+function standard: array_diff_key
+function standard: array_diff_uassoc
+function standard: array_diff_ukey
+function standard: array_fill
+function standard: array_fill_keys
+function standard: array_filter
+function standard: array_find
+function standard: array_find_key
+function standard: array_flip
+function standard: array_intersect
+function standard: array_intersect_assoc
+function standard: array_intersect_key
+function standard: array_intersect_uassoc
+function standard: array_intersect_ukey
+function standard: array_is_list
+function standard: array_key_exists
+function standard: array_key_first
+function standard: array_key_last
+function standard: array_keys
+function standard: array_map
+function standard: array_merge
+function standard: array_merge_recursive
+function standard: array_multisort
+function standard: array_pad
+function standard: array_pop
+function standard: array_product
+function standard: array_push
+function standard: array_rand
+function standard: array_reduce
+function standard: array_replace
+function standard: array_replace_recursive
+function standard: array_reverse
+function standard: array_search
+function standard: array_shift
+function standard: array_slice
+function standard: array_splice
+function standard: array_sum
+function standard: array_udiff
+function standard: array_udiff_assoc
+function standard: array_udiff_uassoc
+function standard: array_uintersect
+function standard: array_uintersect_assoc
+function standard: array_uintersect_uassoc
+function standard: array_unique
+function standard: array_unshift
+function standard: array_values
+function standard: array_walk
+function standard: array_walk_recursive
+function standard: arsort
+function standard: asin
+function standard: asinh
+function standard: asort
+function standard: assert
+function standard: assert_options
+function standard: atan
+function standard: atan2
+function standard: atanh
+function standard: base64_decode
+function standard: base64_encode
+function standard: base_convert
+function standard: basename
+function standard: bin2hex
+function standard: bindec
+function standard: boolval
+function standard: call_user_func
+function standard: call_user_func_array
+function standard: ceil
+function standard: chdir
+function standard: checkdnsrr
+function standard: chgrp
+function standard: chmod
+function standard: chop
+function standard: chown
+function standard: chr
+function standard: chroot
+function standard: chunk_split
+function standard: clearstatcache
+function standard: cli_get_process_title
+function standard: cli_set_process_title
+function standard: closedir
+function standard: closelog
+function standard: compact
+function standard: connection_aborted
+function standard: connection_status
+function standard: constant
+function standard: convert_uudecode
+function standard: convert_uuencode
+function standard: copy
+function standard: cos
+function standard: cosh
+function standard: count
+function standard: count_chars
+function standard: crc32
+function standard: crypt
+function standard: current
+function standard: debug_zval_dump
+function standard: decbin
+function standard: dechex
+function standard: decoct
+function standard: deg2rad
+function standard: dir
+function standard: dirname
+function standard: disk_free_space
+function standard: disk_total_space
+function standard: diskfreespace
+function standard: dl
+function standard: dns_check_record
+function standard: dns_get_mx
+function standard: dns_get_record
+function standard: doubleval
+function standard: end
+function standard: error_clear_last
+function standard: error_get_last
+function standard: error_log
+function standard: escapeshellarg
+function standard: escapeshellcmd
+function standard: exec
+function standard: exp
+function standard: explode
+function standard: expm1
+function standard: extract
+function standard: fclose
+function standard: fdatasync
+function standard: fdiv
+function standard: feof
+function standard: fflush
+function standard: fgetc
+function standard: fgetcsv
+function standard: fgets
+function standard: file
+function standard: file_exists
+function standard: file_get_contents
+function standard: file_put_contents
+function standard: fileatime
+function standard: filectime
+function standard: filegroup
+function standard: fileinode
+function standard: filemtime
+function standard: fileowner
+function standard: fileperms
+function standard: filesize
+function standard: filetype
+function standard: floatval
+function standard: flock
+function standard: floor
+function standard: flush
+function standard: fmod
+function standard: fnmatch
+function standard: fopen
+function standard: forward_static_call
+function standard: forward_static_call_array
+function standard: fpassthru
+function standard: fpow
+function standard: fprintf
+function standard: fputcsv
+function standard: fputs
+function standard: fread
+function standard: fscanf
+function standard: fseek
+function standard: fsockopen
+function standard: fstat
+function standard: fsync
+function standard: ftell
+function standard: ftok
+function standard: ftruncate
+function standard: fwrite
+function standard: get_browser
+function standard: get_cfg_var
+function standard: get_current_user
+function standard: get_debug_type
+function standard: get_headers
+function standard: get_html_translation_table
+function standard: get_include_path
+function standard: get_meta_tags
+function standard: getcwd
+function standard: getenv
+function standard: gethostbyaddr
+function standard: gethostbyname
+function standard: gethostbynamel
+function standard: gethostname
+function standard: getimagesize
+function standard: getimagesizefromstring
+function standard: getlastmod
+function standard: getmxrr
+function standard: getmygid
+function standard: getmyinode
+function standard: getmypid
+function standard: getmyuid
+function standard: getopt
+function standard: getprotobyname
+function standard: getprotobynumber
+function standard: getrusage
+function standard: getservbyname
+function standard: getservbyport
+function standard: gettimeofday
+function standard: gettype
+function standard: glob
+function standard: header
+function standard: header_register_callback
+function standard: header_remove
+function standard: headers_list
+function standard: headers_sent
+function standard: hebrev
+function standard: hex2bin
+function standard: hexdec
+function standard: highlight_file
+function standard: highlight_string
+function standard: hrtime
+function standard: html_entity_decode
+function standard: htmlentities
+function standard: htmlspecialchars
+function standard: htmlspecialchars_decode
+function standard: http_build_query
+function standard: http_clear_last_response_headers
+function standard: http_get_last_response_headers
+function standard: http_response_code
+function standard: hypot
+function standard: ignore_user_abort
+function standard: image_type_to_extension
+function standard: image_type_to_mime_type
+function standard: implode
+function standard: in_array
+function standard: inet_ntop
+function standard: inet_pton
+function standard: ini_alter
+function standard: ini_get
+function standard: ini_get_all
+function standard: ini_parse_quantity
+function standard: ini_restore
+function standard: ini_set
+function standard: intdiv
+function standard: intval
+function standard: ip2long
+function standard: iptcembed
+function standard: iptcparse
+function standard: is_array
+function standard: is_bool
+function standard: is_callable
+function standard: is_countable
+function standard: is_dir
+function standard: is_double
+function standard: is_executable
+function standard: is_file
+function standard: is_finite
+function standard: is_float
+function standard: is_infinite
+function standard: is_int
+function standard: is_integer
+function standard: is_iterable
+function standard: is_link
+function standard: is_long
+function standard: is_nan
+function standard: is_null
+function standard: is_numeric
+function standard: is_object
+function standard: is_readable
+function standard: is_resource
+function standard: is_scalar
+function standard: is_string
+function standard: is_uploaded_file
+function standard: is_writable
+function standard: is_writeable
+function standard: join
+function standard: key
+function standard: key_exists
+function standard: krsort
+function standard: ksort
+function standard: lcfirst
+function standard: lchgrp
+function standard: lchown
+function standard: levenshtein
+function standard: link
+function standard: linkinfo
+function standard: localeconv
+function standard: log
+function standard: log10
+function standard: log1p
+function standard: long2ip
+function standard: lstat
+function standard: ltrim
+function standard: mail
+function standard: max
+function standard: md5
+function standard: md5_file
+function standard: memory_get_peak_usage
+function standard: memory_get_usage
+function standard: memory_reset_peak_usage
+function standard: metaphone
+function standard: microtime
+function standard: min
+function standard: mkdir
+function standard: move_uploaded_file
+function standard: natcasesort
+function standard: natsort
+function standard: net_get_interfaces
+function standard: next
+function standard: nl2br
+function standard: nl_langinfo
+function standard: number_format
+function standard: ob_clean
+function standard: ob_end_clean
+function standard: ob_end_flush
+function standard: ob_flush
+function standard: ob_get_clean
+function standard: ob_get_contents
+function standard: ob_get_flush
+function standard: ob_get_length
+function standard: ob_get_level
+function standard: ob_get_status
+function standard: ob_implicit_flush
+function standard: ob_list_handlers
+function standard: ob_start
+function standard: octdec
+function standard: opendir
+function standard: openlog
+function standard: ord
+function standard: output_add_rewrite_var
+function standard: output_reset_rewrite_vars
+function standard: pack
+function standard: parse_ini_file
+function standard: parse_ini_string
+function standard: parse_str
+function standard: parse_url
+function standard: passthru
+function standard: password_algos
+function standard: password_get_info
+function standard: password_hash
+function standard: password_needs_rehash
+function standard: password_verify
+function standard: pathinfo
+function standard: pclose
+function standard: pfsockopen
+function standard: php_ini_loaded_file
+function standard: php_ini_scanned_files
+function standard: php_sapi_name
+function standard: php_strip_whitespace
+function standard: php_uname
+function standard: phpcredits
+function standard: phpinfo
+function standard: phpversion
+function standard: pi
+function standard: popen
+function standard: pos
+function standard: pow
+function standard: prev
+function standard: print_r
+function standard: printf
+function standard: proc_close
+function standard: proc_get_status
+function standard: proc_nice
+function standard: proc_open
+function standard: proc_terminate
+function standard: putenv
+function standard: quoted_printable_decode
+function standard: quoted_printable_encode
+function standard: quotemeta
+function standard: rad2deg
+function standard: range
+function standard: rawurldecode
+function standard: rawurlencode
+function standard: readdir
+function standard: readfile
+function standard: readlink
+function standard: realpath
+function standard: realpath_cache_get
+function standard: realpath_cache_size
+function standard: register_shutdown_function
+function standard: register_tick_function
+function standard: rename
+function standard: request_parse_body
+function standard: reset
+function standard: rewind
+function standard: rewinddir
+function standard: rmdir
+function standard: round
+function standard: rsort
+function standard: rtrim
+function standard: scandir
+function standard: serialize
+function standard: set_file_buffer
+function standard: set_include_path
+function standard: set_time_limit
+function standard: setcookie
+function standard: setlocale
+function standard: setrawcookie
+function standard: settype
+function standard: sha1
+function standard: sha1_file
+function standard: shell_exec
+function standard: show_source
+function standard: shuffle
+function standard: similar_text
+function standard: sin
+function standard: sinh
+function standard: sizeof
+function standard: sleep
+function standard: socket_get_status
+function standard: socket_set_blocking
+function standard: socket_set_timeout
+function standard: sort
+function standard: soundex
+function standard: sprintf
+function standard: sqrt
+function standard: sscanf
+function standard: stat
+function standard: str_contains
+function standard: str_decrement
+function standard: str_ends_with
+function standard: str_getcsv
+function standard: str_increment
+function standard: str_ireplace
+function standard: str_pad
+function standard: str_repeat
+function standard: str_replace
+function standard: str_rot13
+function standard: str_shuffle
+function standard: str_split
+function standard: str_starts_with
+function standard: str_word_count
+function standard: strchr
+function standard: strcoll
+function standard: strcspn
+function standard: stream_bucket_append
+function standard: stream_bucket_make_writeable
+function standard: stream_bucket_new
+function standard: stream_bucket_prepend
+function standard: stream_context_create
+function standard: stream_context_get_default
+function standard: stream_context_get_options
+function standard: stream_context_get_params
+function standard: stream_context_set_default
+function standard: stream_context_set_option
+function standard: stream_context_set_options
+function standard: stream_context_set_params
+function standard: stream_copy_to_stream
+function standard: stream_filter_append
+function standard: stream_filter_prepend
+function standard: stream_filter_register
+function standard: stream_filter_remove
+function standard: stream_get_contents
+function standard: stream_get_filters
+function standard: stream_get_line
+function standard: stream_get_meta_data
+function standard: stream_get_transports
+function standard: stream_get_wrappers
+function standard: stream_is_local
+function standard: stream_isatty
+function standard: stream_register_wrapper
+function standard: stream_resolve_include_path
+function standard: stream_select
+function standard: stream_set_blocking
+function standard: stream_set_chunk_size
+function standard: stream_set_read_buffer
+function standard: stream_set_timeout
+function standard: stream_set_write_buffer
+function standard: stream_socket_accept
+function standard: stream_socket_client
+function standard: stream_socket_enable_crypto
+function standard: stream_socket_get_name
+function standard: stream_socket_pair
+function standard: stream_socket_recvfrom
+function standard: stream_socket_sendto
+function standard: stream_socket_server
+function standard: stream_socket_shutdown
+function standard: stream_supports_lock
+function standard: stream_wrapper_register
+function standard: stream_wrapper_restore
+function standard: stream_wrapper_unregister
+function standard: strip_tags
+function standard: stripcslashes
+function standard: stripos
+function standard: stripslashes
+function standard: stristr
+function standard: strnatcasecmp
+function standard: strnatcmp
+function standard: strpbrk
+function standard: strpos
+function standard: strptime
+function standard: strrchr
+function standard: strrev
+function standard: strripos
+function standard: strrpos
+function standard: strspn
+function standard: strstr
+function standard: strtok
+function standard: strtolower
+function standard: strtoupper
+function standard: strtr
+function standard: strval
+function standard: substr
+function standard: substr_compare
+function standard: substr_count
+function standard: substr_replace
+function standard: symlink
+function standard: sys_get_temp_dir
+function standard: sys_getloadavg
+function standard: syslog
+function standard: system
+function standard: tan
+function standard: tanh
+function standard: tempnam
+function standard: time_nanosleep
+function standard: time_sleep_until
+function standard: tmpfile
+function standard: touch
+function standard: trim
+function standard: uasort
+function standard: ucfirst
+function standard: ucwords
+function standard: uksort
+function standard: umask
+function standard: uniqid
+function standard: unlink
+function standard: unpack
+function standard: unregister_tick_function
+function standard: unserialize
+function standard: urldecode
+function standard: urlencode
+function standard: usleep
+function standard: usort
+function standard: utf8_decode
+function standard: utf8_encode
+function standard: var_dump
+function standard: var_export
+function standard: version_compare
+function standard: vfprintf
+function standard: vprintf
+function standard: vsprintf
+function standard: wordwrap
+function sysvmsg: msg_get_queue
+function sysvmsg: msg_queue_exists
+function sysvmsg: msg_receive
+function sysvmsg: msg_remove_queue
+function sysvmsg: msg_send
+function sysvmsg: msg_set_queue
+function sysvmsg: msg_stat_queue
+function sysvsem: sem_acquire
+function sysvsem: sem_get
+function sysvsem: sem_release
+function sysvsem: sem_remove
+function sysvshm: shm_attach
+function sysvshm: shm_detach
+function sysvshm: shm_get_var
+function sysvshm: shm_has_var
+function sysvshm: shm_put_var
+function sysvshm: shm_remove
+function sysvshm: shm_remove_var
+function tokenizer: token_get_all
+function tokenizer: token_name
+function xml: xml_error_string
+function xml: xml_get_current_byte_index
+function xml: xml_get_current_column_number
+function xml: xml_get_current_line_number
+function xml: xml_get_error_code
+function xml: xml_parse
+function xml: xml_parse_into_struct
+function xml: xml_parser_create
+function xml: xml_parser_create_ns
+function xml: xml_parser_free
+function xml: xml_parser_get_option
+function xml: xml_parser_set_option
+function xml: xml_set_character_data_handler
+function xml: xml_set_default_handler
+function xml: xml_set_element_handler
+function xml: xml_set_end_namespace_decl_handler
+function xml: xml_set_external_entity_ref_handler
+function xml: xml_set_notation_decl_handler
+function xml: xml_set_object
+function xml: xml_set_processing_instruction_handler
+function xml: xml_set_start_namespace_decl_handler
+function xml: xml_set_unparsed_entity_decl_handler
+function xmlwriter: xmlwriter_end_attribute
+function xmlwriter: xmlwriter_end_cdata
+function xmlwriter: xmlwriter_end_comment
+function xmlwriter: xmlwriter_end_document
+function xmlwriter: xmlwriter_end_dtd
+function xmlwriter: xmlwriter_end_dtd_attlist
+function xmlwriter: xmlwriter_end_dtd_element
+function xmlwriter: xmlwriter_end_dtd_entity
+function xmlwriter: xmlwriter_end_element
+function xmlwriter: xmlwriter_end_pi
+function xmlwriter: xmlwriter_flush
+function xmlwriter: xmlwriter_full_end_element
+function xmlwriter: xmlwriter_open_memory
+function xmlwriter: xmlwriter_open_uri
+function xmlwriter: xmlwriter_output_memory
+function xmlwriter: xmlwriter_set_indent
+function xmlwriter: xmlwriter_set_indent_string
+function xmlwriter: xmlwriter_start_attribute
+function xmlwriter: xmlwriter_start_attribute_ns
+function xmlwriter: xmlwriter_start_cdata
+function xmlwriter: xmlwriter_start_comment
+function xmlwriter: xmlwriter_start_document
+function xmlwriter: xmlwriter_start_dtd
+function xmlwriter: xmlwriter_start_dtd_attlist
+function xmlwriter: xmlwriter_start_dtd_element
+function xmlwriter: xmlwriter_start_dtd_entity
+function xmlwriter: xmlwriter_start_element
+function xmlwriter: xmlwriter_start_element_ns
+function xmlwriter: xmlwriter_start_pi
+function xmlwriter: xmlwriter_text
+function xmlwriter: xmlwriter_write_attribute
+function xmlwriter: xmlwriter_write_attribute_ns
+function xmlwriter: xmlwriter_write_cdata
+function xmlwriter: xmlwriter_write_comment
+function xmlwriter: xmlwriter_write_dtd
+function xmlwriter: xmlwriter_write_dtd_attlist
+function xmlwriter: xmlwriter_write_dtd_element
+function xmlwriter: xmlwriter_write_dtd_entity
+function xmlwriter: xmlwriter_write_element
+function xmlwriter: xmlwriter_write_element_ns
+function xmlwriter: xmlwriter_write_pi
+function xmlwriter: xmlwriter_write_raw
+function zip: zip_close
+function zip: zip_entry_close
+function zip: zip_entry_compressedsize
+function zip: zip_entry_compressionmethod
+function zip: zip_entry_filesize
+function zip: zip_entry_name
+function zip: zip_entry_open
+function zip: zip_entry_read
+function zip: zip_open
+function zip: zip_read
+function zlib: deflate_add
+function zlib: deflate_init
+function zlib: gzclose
+function zlib: gzcompress
+function zlib: gzdecode
+function zlib: gzdeflate
+function zlib: gzencode
+function zlib: gzeof
+function zlib: gzfile
+function zlib: gzgetc
+function zlib: gzgets
+function zlib: gzinflate
+function zlib: gzopen
+function zlib: gzpassthru
+function zlib: gzputs
+function zlib: gzread
+function zlib: gzrewind
+function zlib: gzseek
+function zlib: gztell
+function zlib: gzuncompress
+function zlib: gzwrite
+function zlib: inflate_add
+function zlib: inflate_get_read_len
+function zlib: inflate_get_status
+function zlib: inflate_init
+function zlib: ob_gzhandler
+function zlib: readgzfile
+function zlib: zlib_decode
+function zlib: zlib_encode
+function zlib: zlib_get_coding_type
+gd AVIF Support
+gd BMP Support
+gd FreeType Support
+gd GIF Create Support
+gd GIF Read Support
+gd JPEG Support
+gd PNG Support
+gd TGA Read Support
+gd WBMP Support
+gd WebP Support
+gd XBM Support
+gd XPM Support
+hash algorithm adler32
+hash algorithm crc32
+hash algorithm crc32b
+hash algorithm crc32c
+hash algorithm fnv132
+hash algorithm fnv164
+hash algorithm fnv1a32
+hash algorithm fnv1a64
+hash algorithm gost
+hash algorithm gost-crypto
+hash algorithm haval128,3
+hash algorithm haval128,4
+hash algorithm haval128,5
+hash algorithm haval160,3
+hash algorithm haval160,4
+hash algorithm haval160,5
+hash algorithm haval192,3
+hash algorithm haval192,4
+hash algorithm haval192,5
+hash algorithm haval224,3
+hash algorithm haval224,4
+hash algorithm haval224,5
+hash algorithm haval256,3
+hash algorithm haval256,4
+hash algorithm haval256,5
+hash algorithm joaat
+hash algorithm md2
+hash algorithm md4
+hash algorithm md5
+hash algorithm murmur3a
+hash algorithm murmur3c
+hash algorithm murmur3f
+hash algorithm ripemd128
+hash algorithm ripemd160
+hash algorithm ripemd256
+hash algorithm ripemd320
+hash algorithm sha1
+hash algorithm sha224
+hash algorithm sha256
+hash algorithm sha3-224
+hash algorithm sha3-256
+hash algorithm sha3-384
+hash algorithm sha3-512
+hash algorithm sha384
+hash algorithm sha512
+hash algorithm sha512/224
+hash algorithm sha512/256
+hash algorithm snefru
+hash algorithm snefru256
+hash algorithm tiger128,3
+hash algorithm tiger128,4
+hash algorithm tiger160,3
+hash algorithm tiger160,4
+hash algorithm tiger192,3
+hash algorithm tiger192,4
+hash algorithm whirlpool
+hash algorithm xxh128
+hash algorithm xxh3
+hash algorithm xxh32
+hash algorithm xxh64
+password algorithm 2y
+password algorithm argon2i
+password algorithm argon2id
+pdo driver mysql
+pdo driver sqlite
+setting SMTP
+setting allow_url_fopen
+setting allow_url_include
+setting arg_separator.input
+setting arg_separator.output
+setting assert.active
+setting assert.bail
+setting assert.callback
+setting assert.exception
+setting assert.warning
+setting auto_append_file
+setting auto_detect_line_endings
+setting auto_globals_jit
+setting auto_prepend_file
+setting bcmath.scale
+setting browscap
+setting cli.pager
+setting cli.prompt
+setting curl.cainfo
+setting date.default_latitude
+setting date.default_longitude
+setting date.sunrise_zenith
+setting date.sunset_zenith
+setting date.timezone
+setting default_charset
+setting default_mimetype
+setting default_socket_timeout
+setting disable_classes
+setting disable_functions
+setting display_errors
+setting display_startup_errors
+setting doc_root
+setting docref_ext
+setting docref_root
+setting enable_dl
+setting enable_post_data_reading
+setting error_append_string
+setting error_log
+setting error_log_mode
+setting error_prepend_string
+setting error_reporting
+setting exif.decode_jis_intel
+setting exif.decode_jis_motorola
+setting exif.decode_unicode_intel
+setting exif.decode_unicode_motorola
+setting exif.encode_jis
+setting exif.encode_unicode
+setting expose_php
+setting extension_dir
+setting fiber.stack_size
+setting file_uploads
+setting filter.default
+setting filter.default_flags
+setting from
+setting gd.jpeg_ignore_warning
+setting hard_timeout
+setting highlight.comment
+setting highlight.default
+setting highlight.html
+setting highlight.keyword
+setting highlight.string
+setting html_errors
+setting iconv.input_encoding
+setting iconv.internal_encoding
+setting iconv.output_encoding
+setting ignore_repeated_errors
+setting ignore_repeated_source
+setting ignore_user_abort
+setting implicit_flush
+setting include_path
+setting input_encoding
+setting internal_encoding
+setting intl.default_locale
+setting intl.error_level
+setting intl.use_exceptions
+setting log_errors
+setting mail.add_x_header
+setting mail.force_extra_parameters
+setting mail.log
+setting mail.mixed_lf_and_crlf
+setting max_execution_time
+setting max_file_uploads
+setting max_input_nesting_level
+setting max_input_time
+setting max_input_vars
+setting max_multipart_body_parts
+setting mbstring.detect_order
+setting mbstring.encoding_translation
+setting mbstring.http_input
+setting mbstring.http_output
+setting mbstring.http_output_conv_mimetypes
+setting mbstring.internal_encoding
+setting mbstring.language
+setting mbstring.regex_retry_limit
+setting mbstring.regex_stack_limit
+setting mbstring.strict_detection
+setting mbstring.substitute_character
+setting memory_hard_limit_percent
+setting memory_limit
+setting mysqli.allow_local_infile
+setting mysqli.allow_persistent
+setting mysqli.default_host
+setting mysqli.default_port
+setting mysqli.default_pw
+setting mysqli.default_socket
+setting mysqli.default_user
+setting mysqli.local_infile_directory
+setting mysqli.max_links
+setting mysqli.max_persistent
+setting mysqli.rollback_on_cached_plink
+setting mysqlnd.collect_memory_statistics
+setting mysqlnd.collect_statistics
+setting mysqlnd.debug
+setting mysqlnd.log_mask
+setting mysqlnd.mempool_default_size
+setting mysqlnd.net_cmd_buffer_size
+setting mysqlnd.net_read_buffer_size
+setting mysqlnd.net_read_timeout
+setting mysqlnd.sha256_server_public_key
+setting mysqlnd.trace_alloc
+setting opcache.blacklist_filename
+setting opcache.dups_fix
+setting opcache.enable
+setting opcache.enable_cli
+setting opcache.enable_file_override
+setting opcache.error_log
+setting opcache.file_cache
+setting opcache.file_cache_consistency_checks
+setting opcache.file_cache_only
+setting opcache.file_update_protection
+setting opcache.force_restart_timeout
+setting opcache.huge_code_pages
+setting opcache.interned_strings_buffer
+setting opcache.jit
+setting opcache.jit_bisect_limit
+setting opcache.jit_blacklist_root_trace
+setting opcache.jit_blacklist_side_trace
+setting opcache.jit_buffer_size
+setting opcache.jit_debug
+setting opcache.jit_hot_func
+setting opcache.jit_hot_loop
+setting opcache.jit_hot_return
+setting opcache.jit_hot_side_exit
+setting opcache.jit_max_exit_counters
+setting opcache.jit_max_loop_unrolls
+setting opcache.jit_max_polymorphic_calls
+setting opcache.jit_max_recursive_calls
+setting opcache.jit_max_recursive_returns
+setting opcache.jit_max_root_traces
+setting opcache.jit_max_side_traces
+setting opcache.jit_max_trace_length
+setting opcache.jit_prof_threshold
+setting opcache.lockfile_path
+setting opcache.log_verbosity_level
+setting opcache.max_accelerated_files
+setting opcache.max_file_size
+setting opcache.max_wasted_percentage
+setting opcache.memory_consumption
+setting opcache.opt_debug_level
+setting opcache.optimization_level
+setting opcache.preferred_memory_model
+setting opcache.preload
+setting opcache.preload_user
+setting opcache.protect_memory
+setting opcache.record_warnings
+setting opcache.restrict_api
+setting opcache.revalidate_freq
+setting opcache.revalidate_path
+setting opcache.save_comments
+setting opcache.use_cwd
+setting opcache.validate_permission
+setting opcache.validate_root
+setting opcache.validate_timestamps
+setting open_basedir
+setting openssl.cafile
+setting openssl.capath
+setting output_buffering
+setting output_encoding
+setting output_handler
+setting pcre.backtrack_limit
+setting pcre.jit
+setting pcre.recursion_limit
+setting pdo_mysql.default_socket
+setting phar.cache_list
+setting phar.readonly
+setting phar.require_hash
+setting post_max_size
+setting precision
+setting realpath_cache_size
+setting realpath_cache_ttl
+setting register_argc_argv
+setting report_memleaks
+setting report_zend_debug
+setting request_order
+setting sendmail_from
+setting sendmail_path
+setting serialize_precision
+setting session.auto_start
+setting session.cache_expire
+setting session.cache_limiter
+setting session.cookie_domain
+setting session.cookie_httponly
+setting session.cookie_lifetime
+setting session.cookie_path
+setting session.cookie_samesite
+setting session.cookie_secure
+setting session.gc_divisor
+setting session.gc_maxlifetime
+setting session.gc_probability
+setting session.lazy_write
+setting session.name
+setting session.referer_check
+setting session.save_handler
+setting session.save_path
+setting session.serialize_handler
+setting session.sid_bits_per_character
+setting session.sid_length
+setting session.trans_sid_hosts
+setting session.trans_sid_tags
+setting session.upload_progress.cleanup
+setting session.upload_progress.enabled
+setting session.upload_progress.freq
+setting session.upload_progress.min_freq
+setting session.upload_progress.name
+setting session.upload_progress.prefix
+setting session.use_cookies
+setting session.use_only_cookies
+setting session.use_strict_mode
+setting session.use_trans_sid
+setting short_open_tag
+setting smtp_port
+setting soap.wsdl_cache
+setting soap.wsdl_cache_dir
+setting soap.wsdl_cache_enabled
+setting soap.wsdl_cache_limit
+setting soap.wsdl_cache_ttl
+setting sqlite3.defensive
+setting sqlite3.extension_dir
+setting sys_temp_dir
+setting syslog.facility
+setting syslog.filter
+setting syslog.ident
+setting unserialize_callback_func
+setting unserialize_max_depth
+setting upload_max_filesize
+setting upload_tmp_dir
+setting url_rewriter.hosts
+setting url_rewriter.tags
+setting user_agent
+setting user_dir
+setting user_ini.cache_ttl
+setting user_ini.filename
+setting variables_order
+setting xmlrpc_error_number
+setting xmlrpc_errors
+setting zend.assertions
+setting zend.detect_unicode
+setting zend.enable_gc
+setting zend.exception_ignore_args
+setting zend.exception_string_param_max_len
+setting zend.max_allowed_stack_size
+setting zend.multibyte
+setting zend.reserved_stack_size
+setting zend.script_encoding
+setting zend.signal_check
+setting zlib.output_compression
+setting zlib.output_compression_level
+setting zlib.output_handler
+stream filter bzip2.*
+stream filter consumed
+stream filter convert.*
+stream filter convert.iconv.*
+stream filter dechunk
+stream filter string.rot13
+stream filter string.tolower
+stream filter string.toupper
+stream filter zlib.*
+stream transport ssl
+stream transport tcp
+stream transport tls
+stream transport tlsv1.0
+stream transport tlsv1.1
+stream transport tlsv1.2
+stream transport tlsv1.3
+stream transport udg
+stream transport udp
+stream transport unix
+stream wrapper compress.bzip2
+stream wrapper compress.zlib
+stream wrapper data
+stream wrapper file
+stream wrapper ftp
+stream wrapper ftps
+stream wrapper glob
+stream wrapper http
+stream wrapper https
+stream wrapper phar
+stream wrapper php
+stream wrapper zip
+zend extension Zend OPcache

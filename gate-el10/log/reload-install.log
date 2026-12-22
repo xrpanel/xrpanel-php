@@ -1,0 +1,50 @@
+
+Upgraded:
+  shadow-utils-2:4.15.0-13.el10_3.1.x86_64                                      
+Installed:
+  almalinux-logos-httpd-100.4-1.el10_2.noarch                                   
+  authselect-1.5.3-1.el10.x86_64                                                
+  authselect-libs-1.5.3-1.el10.x86_64                                           
+  cracklib-2.9.11-8.el10.x86_64                                                 
+  cracklib-dicts-2.9.11-8.el10.x86_64                                           
+  freetype-2.13.2-8.el10.x86_64                                                 
+  gdbm-1:1.23-12.el10_0.x86_64                                                  
+  graphite2-1.3.14-17.el10.x86_64                                               
+  harfbuzz-8.4.0-6.el10.x86_64                                                  
+  libX11-1.8.13-1.el10_3.1.x86_64                                               
+  libX11-common-1.8.13-1.el10_3.1.noarch                                        
+  libXau-1.0.11-8.el10.x86_64                                                   
+  libXpm-3.5.17-5.el10.x86_64                                                   
+  libbrotli-1.1.0-8.el10_2.1.x86_64                                             
+  libicu-74.2-5.el10_0.x86_64                                                   
+  libjpeg-turbo-3.0.2-4.el10.x86_64                                             
+  libpng-2:1.6.40-11.el10_2.1.x86_64                                            
+  libpwquality-1.4.5-13.el10.x86_64                                             
+  libutempter-1.2.1-15.el10.x86_64                                              
+  libwebp-1.3.2-10.el10.x86_64                                                  
+  libxcb-1.17.0-3.el10.x86_64                                                   
+  libxslt-1.1.39-9.el10.x86_64                                                  
+  libzip-1.10.1-5.el10.x86_64                                                   
+  logrotate-3.22.0-5.el10.x86_64                                                
+  nginx-2:1.26.3-16.el10_3.3.alma.1.x86_64                                      
+  nginx-core-2:1.26.3-16.el10_3.3.alma.1.x86_64                                 
+  nginx-filesystem-2:1.26.3-16.el10_3.3.alma.1.noarch                           
+  oniguruma-6.9.9-7.el10.x86_64                                                 
+  pam-1.6.1-11.el10.x86_64                                                      
+  procps-ng-4.0.4-13.el10.x86_64                                                
+  util-linux-2.40.2-24.el10_3.24.x86_64                                         
+  xr-lib-libsodium-1.0.22-1.el10.x86_64                                         
+  xr-php84-8.4.29-1.el10.x86_64                                                 
+  xr-php84-bcmath-8.4.29-1.el10.x86_64                                          
+  xr-php84-devel-8.4.29-1.el10.x86_64                                           
+  xr-php84-gd-8.4.29-1.el10.x86_64                                              
+  xr-php84-intl-8.4.29-1.el10.x86_64                                            
+  xr-php84-mbstring-8.4.29-1.el10.x86_64                                        
+  xr-php84-mysqlnd-8.4.29-1.el10.x86_64                                         
+  xr-php84-opcache-8.4.29-1.el10.x86_64                                         
+  xr-php84-pdo-8.4.29-1.el10.x86_64                                             
+  xr-php84-soap-8.4.29-1.el10.x86_64                                            
+  xr-php84-sodium-8.4.29-1.el10.x86_64                                          
+  xr-php84-xml-8.4.29-1.el10.x86_64                                             
+  xr-php84-zip-8.4.29-1.el10.x86_64                                             
+

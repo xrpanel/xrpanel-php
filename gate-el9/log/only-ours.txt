@@ -1,0 +1,14 @@
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS128L_NSECBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_ABYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_KEYBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_NPUBBYTES
+constant sodium: SODIUM_CRYPTO_AEAD_AEGIS256_NSECBYTES
+function sodium: sodium_crypto_aead_aegis128l_decrypt
+function sodium: sodium_crypto_aead_aegis128l_encrypt
+function sodium: sodium_crypto_aead_aegis128l_keygen
+function sodium: sodium_crypto_aead_aegis256_decrypt
+function sodium: sodium_crypto_aead_aegis256_encrypt
+function sodium: sodium_crypto_aead_aegis256_keygen

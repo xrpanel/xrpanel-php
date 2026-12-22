@@ -1,0 +1,18 @@
+
+Installed:
+  authselect-1.5.3-1.el10.x86_64                                                
+  authselect-libs-1.5.3-1.el10.x86_64                                           
+  cracklib-2.9.11-8.el10.x86_64                                                 
+  cracklib-dicts-2.9.11-8.el10.x86_64                                           
+  diffutils-3.10-8.el10.x86_64                                                  
+  gdbm-1:1.23-12.el10_0.x86_64                                                  
+  libpwquality-1.4.5-13.el10.x86_64                                             
+  libselinux-utils-3.11-2.el10.x86_64                                           
+  libutempter-1.2.1-15.el10.x86_64                                              
+  pam-1.6.1-11.el10.x86_64                                                      
+  policycoreutils-3.11-1.el10.x86_64                                            
+  rpm-plugin-selinux-4.19.1.1-29.el10_3.alma.1.x86_64                           
+  selinux-policy-42.1.27-2.el10_3.2.noarch                                      
+  selinux-policy-targeted-42.1.27-2.el10_3.2.noarch                             
+  util-linux-2.40.2-24.el10_3.24.x86_64                                         
+

@@ -1,0 +1,94 @@
+Building target platforms: x86_64
+Building for target x86_64
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.kEONln
++ umask 022
++ cd /build/rpmbuild-1/BUILD
++ '[' /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64 '!=' / ']'
++ rm -rf /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
+++ dirname /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
++ mkdir -p /build/rpmbuild-1/BUILDROOT
++ mkdir /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
++ mkdir -p /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
++ cp -a /build/stage/. /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64/
++ /usr/lib/rpm/check-buildroot
+Processing files: xr-php84-8.4.29-1.el9.x86_64
+Provides: config(xr-php84) = 8.4.29-1.el9 xr-php84 = 8.4.29-1.el9 xr-php84(api) = 20240924 xr-php84(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /opt/xrpanel/php/84/bin/php libacl.so.1()(64bit) libacl.so.1(ACL_1.0)(64bit) libbz2.so.1()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.11)(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.15)(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.25)(64bit) libc.so.6(GLIBC_2.27)(64bit) libc.so.6(GLIBC_2.29)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.3.2)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.30)(64bit) libc.so.6(GLIBC_2.32)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.6)(64bit) libc.so.6(GLIBC_2.7)(64bit) libc.so.6(GLIBC_2.8)(64bit) libcrypto.so.3()(64bit) libcrypto.so.3(OPENSSL_3.0.0)(64bit) libcrypto.so.3(OPENSSL_3.2.0)(64bit) libcurl.so.4()(64bit) libm.so.6()(64bit) libm.so.6(GLIBC_2.2.5)(64bit) libm.so.6(GLIBC_2.27)(64bit) libm.so.6(GLIBC_2.29)(64bit) libncurses.so.6()(64bit) libreadline.so.8()(64bit) libssl.so.3()(64bit) libssl.so.3(OPENSSL_3.0.0)(64bit) libstdc++.so.6()(64bit) libtinfo.so.6()(64bit) libxml2.so.2()(64bit) libxml2.so.2(LIBXML2_2.4.30)(64bit) libxml2.so.2(LIBXML2_2.5.2)(64bit) libxml2.so.2(LIBXML2_2.6.0)(64bit) libxml2.so.2(LIBXML2_2.6.11)(64bit) libxml2.so.2(LIBXML2_2.6.8)(64bit) libz.so.1()(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-bcmath-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-bcmath) = 8.4.29-1.el9 xr-php84-bcmath = 8.4.29-1.el9 xr-php84-bcmath(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.4)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-devel-8.4.29-1.el9.x86_64
+Provides: xr-php84-devel = 8.4.29-1.el9 xr-php84-devel(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: /bin/sh
+Processing files: xr-php84-gd-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-gd) = 8.4.29-1.el9 xr-php84-gd = 8.4.29-1.el9 xr-php84-gd(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libX11.so.6()(64bit) libXpm.so.4()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.11)(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.7)(64bit) libfreetype.so.6()(64bit) libjpeg.so.62()(64bit) libjpeg.so.62(LIBJPEG_6.2)(64bit) libpng16.so.16()(64bit) libpng16.so.16(PNG16_0)(64bit) libwebp.so.7()(64bit) libz.so.1()(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-intl-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-intl) = 8.4.29-1.el9 xr-php84-intl = 8.4.29-1.el9 xr-php84-intl(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.4)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.0)(64bit) libicudata.so.67()(64bit) libicui18n.so.67()(64bit) libicuio.so.67()(64bit) libicuuc.so.67()(64bit) libm.so.6()(64bit) libstdc++.so.6()(64bit) libstdc++.so.6(CXXABI_1.3)(64bit) libstdc++.so.6(CXXABI_1.3.8)(64bit) libstdc++.so.6(GLIBCXX_3.4)(64bit) rtld(GNU_HASH)
+Processing files: xr-lib-libsodium-1.0.22-1.el9.x86_64
+Provides: xr-lib-libsodium = 1.0.22-1.el9 xr-lib-libsodium(x86-64) = 1.0.22-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: ld-linux-x86-64.so.2()(64bit) ld-linux-x86-64.so.2(GLIBC_2.3)(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.25)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.4)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-mbstring-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-mbstring) = 8.4.29-1.el9 xr-php84-mbstring = 8.4.29-1.el9 xr-php84-mbstring(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.4)(64bit) libonig.so.5()(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-mysqlnd-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-mysqlnd) = 8.4.29-1.el9 xr-php84-mysqlnd = 8.4.29-1.el9 xr-php84-mysqlnd(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.15)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.4)(64bit) libcrypto.so.3()(64bit) libcrypto.so.3(OPENSSL_3.0.0)(64bit) libssl.so.3()(64bit) libz.so.1()(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-opcache-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-opcache) = 8.4.29-1.el9 xr-php84-opcache = 8.4.29-1.el9 xr-php84-opcache(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.11)(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.27)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.7)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.3)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-pdo-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-pdo) = 8.4.29-1.el9 xr-php84-pdo = 8.4.29-1.el9 xr-php84-pdo(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3)(64bit) libc.so.6(GLIBC_2.4)(64bit) libsqlite3.so.0()(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-soap-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-soap) = 8.4.29-1.el9 xr-php84-soap = 8.4.29-1.el9 xr-php84-soap(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.7)(64bit) libxml2.so.2()(64bit) libxml2.so.2(LIBXML2_2.4.30)(64bit) libxml2.so.2(LIBXML2_2.5.7)(64bit) libxml2.so.2(LIBXML2_2.6.0)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-sodium-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-sodium) = 8.4.29-1.el9 xr-php84-sodium = 8.4.29-1.el9 xr-php84-sodium(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.4)(64bit) libc.so.6(GLIBC_2.7)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-xml-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-xml) = 8.4.29-1.el9 xr-php84-xml = 8.4.29-1.el9 xr-php84-xml(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.4)(64bit) libexslt.so.0()(64bit) libxml2.so.2()(64bit) libxml2.so.2(LIBXML2_2.4.30)(64bit) libxml2.so.2(LIBXML2_2.5.0)(64bit) libxml2.so.2(LIBXML2_2.5.2)(64bit) libxml2.so.2(LIBXML2_2.5.4)(64bit) libxml2.so.2(LIBXML2_2.5.7)(64bit) libxml2.so.2(LIBXML2_2.5.8)(64bit) libxml2.so.2(LIBXML2_2.5.9)(64bit) libxml2.so.2(LIBXML2_2.6.0)(64bit) libxml2.so.2(LIBXML2_2.6.14)(64bit) libxml2.so.2(LIBXML2_2.6.15)(64bit) libxml2.so.2(LIBXML2_2.6.17)(64bit) libxml2.so.2(LIBXML2_2.6.20)(64bit) libxml2.so.2(LIBXML2_2.6.23)(64bit) libxml2.so.2(LIBXML2_2.6.27)(64bit) libxml2.so.2(LIBXML2_2.6.28)(64bit) libxml2.so.2(LIBXML2_2.6.3)(64bit) libxml2.so.2(LIBXML2_2.6.5)(64bit) libxml2.so.2(LIBXML2_2.6.7)(64bit) libxml2.so.2(LIBXML2_2.6.8)(64bit) libxml2.so.2(LIBXML2_2.9.0)(64bit) libxslt.so.1()(64bit) libxslt.so.1(LIBXML2_1.0.11)(64bit) libxslt.so.1(LIBXML2_1.0.13)(64bit) libxslt.so.1(LIBXML2_1.0.18)(64bit) libxslt.so.1(LIBXML2_1.0.22)(64bit) libxslt.so.1(LIBXML2_1.0.24)(64bit) rtld(GNU_HASH)
+Processing files: xr-php84-zip-8.4.29-1.el9.x86_64
+Provides: config(xr-php84-zip) = 8.4.29-1.el9 xr-php84-zip = 8.4.29-1.el9 xr-php84-zip(x86-64) = 8.4.29-1.el9
+Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.27)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.33)(64bit) libc.so.6(GLIBC_2.4)(64bit) libzip.so.5()(64bit) rtld(GNU_HASH)
+Checking for unpackaged file(s): /usr/lib/rpm/check-files /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
+warning: Installed (but unpackaged) file(s) found:
+   /opt/xrpanel/php/84/etc/php-fpm.conf.default
+   /opt/xrpanel/php/84/etc/php-fpm.d/www.conf.default
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-mbstring-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-opcache-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-xml-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-lib-libsodium-1.0.22-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-intl-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-mysqlnd-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-gd-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-pdo-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-soap-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-zip-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-sodium-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-bcmath-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-devel-8.4.29-1.el9.x86_64.rpm
+Wrote: /build/rpmbuild-1/RPMS/x86_64/xr-php84-8.4.29-1.el9.x86_64.rpm
+Executing(%clean): /bin/sh -e /var/tmp/rpm-tmp.SGOWnb
++ umask 022
++ cd /build/rpmbuild-1/BUILD
++ /usr/bin/rm -rf /build/rpmbuild-1/BUILDROOT/xr-php84-8.4.29-1.el9.x86_64
++ RPM_EC=0
+++ jobs -p
++ exit 0
