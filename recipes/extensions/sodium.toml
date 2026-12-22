@@ -1,0 +1,11 @@
+name = "sodium"
+summary = "Modern cryptography"
+group = "security"
+default = true
+php = ["8.4"]
+configure = ["--with-sodium=shared"]
+modules = [{ name = "sodium", priority = 20 }]
+libraries = ["libsodium"]
+
+[build]
+almalinux = []

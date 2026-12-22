@@ -1,0 +1,10 @@
+name = "zip"
+summary = "Zip files"
+group = "files"
+default = true
+php = ["8.4"]
+configure = ["--with-zip=shared"]
+modules = [{ name = "zip", priority = 20 }]
+
+[build]
+almalinux = ["libzip-devel"]

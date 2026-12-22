@@ -1,0 +1,10 @@
+name = "bcmath"
+summary = "Numbers with as many digits as needed"
+group = "math"
+default = true
+php = ["8.4"]
+configure = ["--enable-bcmath=shared"]
+modules = [{ name = "bcmath", priority = 20 }]
+
+[build]
+almalinux = []

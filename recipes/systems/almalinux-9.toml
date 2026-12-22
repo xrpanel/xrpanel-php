@@ -1,0 +1,12 @@
+id = "almalinux-9"
+family = "almalinux"
+release = "9"
+tag = "el9"
+arch = "x86_64"
+processor = "x86-64-v2"
+libdir = "lib64"
+
+# AlmaLinux 9 runs on x86-64-v2 as it is: one image compiles and tests.
+build_image = "docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047"
+build_platform = "linux/amd64"
+test_image = "docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047"

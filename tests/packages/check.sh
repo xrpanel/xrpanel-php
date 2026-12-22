@@ -1,0 +1,56 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034  # read by the scripts that source this file
+# What the tests of the packages have in common. Each check is one line, and
+# all of them run: the script ends with an error if any failed.
+set -uo pipefail
+
+prefix="/opt/xrpanel/php/${PHP/./}"
+package="xr-php${PHP/./}"
+failed=0
+
+# check NAME COMMAND...
+check() {
+    local name="$1" output
+    shift
+    if output="$("$@" 2>&1)"; then
+        echo "ok   $name"
+    else
+        echo "FAIL $name"
+        echo "$output" | head -n 20 | sed 's/^/     /'
+        failed=1
+    fi
+}
+
+finish() {
+    if [ "$failed" -ne 0 ]; then
+        echo "FAILED"
+        exit 1
+    fi
+}
+
+not() { ! "$@"; }
+same() { [ "$1" = "$2" ] || { echo "expected: $1"; echo "found:    $2"; return 1; }; }
+# Nothing in the error output: PHP starts with a warning, and an answer of
+# success, when a module does not load.
+silent() {
+    local errors code=0
+    errors="$("$@" 2>&1 > /dev/null)" || code=$?
+    echo "$errors"
+    [ "$code" -eq 0 ] && [ -z "$errors" ]
+}
+modules() { "$1" -m 2> /dev/null | tr '[:upper:]' '[:lower:]'; }
+has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
+# "It is not there" is only an answer when there is a list to look at.
+lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
+
+# The file of a package. Without it there is nothing to test, and every "it
+# does not have this" would pass.
+package_file() {
+    local found
+    found="$(find /packages/ -name "$1")"
+    if [ -z "$found" ] || [ ! -f "$found" ]; then
+        echo "FAIL expected one package $1, found: ${found:-none}" >&2
+        exit 1
+    fi
+    echo "$found"
+}

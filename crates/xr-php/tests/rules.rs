@@ -1,0 +1,523 @@
+//! Each rule refuses what it promises, and says it in the right file. Every
+//! case starts from the real recipes, changes one thing, and expects exactly
+//! the problems listed: one more, or one less, fails.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use xr_php::{Catalogue, rules};
+
+/// A copy of the recipes, to spoil.
+struct Recipes(PathBuf);
+
+impl Recipes {
+    fn copy(name: &str) -> Self {
+        let from = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../recipes");
+        let to = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
+        if to.exists() {
+            fs::remove_dir_all(&to).expect("the old copy goes away");
+        }
+        copy_directory(&from, &to);
+        Self(to)
+    }
+
+    fn write(&self, file: &str, text: &str) -> &Self {
+        fs::write(self.0.join(file), text).expect("the file is written");
+        self
+    }
+
+    /// Changes a text that has to be there once.
+    fn change(&self, file: &str, from: &str, to: &str) -> &Self {
+        let text = fs::read_to_string(self.0.join(file)).expect("the file is read");
+        assert_eq!(text.matches(from).count(), 1, "{from:?} in {file}");
+        self.write(file, &text.replace(from, to))
+    }
+
+    fn problems(&self) -> Vec<String> {
+        let problems = match Catalogue::read(&self.0) {
+            Ok(catalogue) => rules::check(&catalogue),
+            Err(problems) => problems,
+        };
+        problems.iter().map(ToString::to_string).collect()
+    }
+}
+
+fn copy_directory(from: &Path, to: &Path) {
+    fs::create_dir_all(to).expect("the directory is made");
+    for entry in fs::read_dir(from).expect("the directory is read") {
+        let entry = entry.expect("the entry is read");
+        let target = to.join(entry.file_name());
+        if entry.path().is_dir() {
+            copy_directory(&entry.path(), &target);
+        } else {
+            fs::copy(entry.path(), target).expect("the file is copied");
+        }
+    }
+}
+
+/// One change to one file, and everything it has to cause.
+fn refuses(name: &str, file: &str, from: &str, to: &str, expected: &[&str]) {
+    let recipes = Recipes::copy(name);
+    recipes.change(file, from, to);
+    assert_eq!(recipes.problems(), expected, "{name}");
+}
+
+const PHP: &str = "versions/8.4.toml";
+const GD: &str = "extensions/gd.toml";
+
+#[test]
+fn the_copy_is_good_before_it_is_spoiled() {
+    assert_eq!(Recipes::copy("untouched").problems(), Vec::<String>::new());
+}
+
+#[test]
+fn versions() {
+    refuses(
+        "line",
+        PHP,
+        r#"line = "8.4""#,
+        r#"line = "8.5""#,
+        &[
+            "versions/8.4.toml: bcmath, one of the first twelve, is missing",
+            "versions/8.4.toml: gd, one of the first twelve, is missing",
+            "versions/8.4.toml: intl, one of the first twelve, is missing",
+            "versions/8.4.toml: line is 8.5, but the file is 8.4.toml",
+            "versions/8.4.toml: mbstring, one of the first twelve, is missing",
+            "versions/8.4.toml: mysqlnd, one of the first twelve, is missing",
+            "versions/8.4.toml: opcache, one of the first twelve, is missing",
+            "versions/8.4.toml: pdo, one of the first twelve, is missing",
+            "versions/8.4.toml: soap, one of the first twelve, is missing",
+            "versions/8.4.toml: sodium, one of the first twelve, is missing",
+            "versions/8.4.toml: version \"8.4.29\" is not a stable version of the line 8.5",
+            "versions/8.4.toml: xml, one of the first twelve, is missing",
+            "versions/8.4.toml: zip, one of the first twelve, is missing",
+        ],
+    );
+    refuses(
+        "candidate",
+        PHP,
+        r#"version = "8.4.29""#,
+        r#"version = "8.4.30RC1""#,
+        &[
+            "versions/8.4.toml: source is not https://www.php.net/distributions/php-8.4.30RC1.tar.xz",
+            "versions/8.4.toml: version \"8.4.30RC1\" is not a stable version of the line 8.4",
+        ],
+    );
+    refuses(
+        "other-site",
+        PHP,
+        "https://www.php.net/distributions",
+        "https://example.org/distributions",
+        &["versions/8.4.toml: source is not https://www.php.net/distributions/php-8.4.29.tar.xz"],
+    );
+    refuses(
+        "digest",
+        PHP,
+        r#"sha256 = "f9b"#,
+        r#"sha256 = "F9B"#,
+        &["versions/8.4.toml: sha256 is not 64 digits in small letters"],
+    );
+    refuses(
+        "release",
+        PHP,
+        "release = 1",
+        "release = 0",
+        &["versions/8.4.toml: release starts at 1"],
+    );
+    refuses(
+        "fingerprint",
+        PHP,
+        "AFD8691F",
+        "AFD8 691F",
+        &[
+            "versions/8.4.toml: signed_by \"AFD8 691FDAEDF03BDF6E460563F15A9B715376CA\" is not a \
+         fingerprint of 40 digits in capitals",
+        ],
+    );
+    refuses(
+        "dates",
+        PHP,
+        "2028-12-31",
+        "2025-12-31",
+        &["versions/8.4.toml: active_until is after security_until"],
+    );
+    refuses(
+        "not-a-date",
+        PHP,
+        "2028-12-31",
+        "2028-13-31",
+        &["versions/8.4.toml: a date is not like 2026-12-31"],
+    );
+}
+
+#[test]
+fn an_extension_built_into_php_gets_no_package() {
+    let built_in = "api = \"20240924\"\nbuilt_in = [\"opcache\"]";
+    refuses(
+        "built-in-twice",
+        PHP,
+        r#"api = "20240924""#,
+        built_in,
+        &[
+            "versions/8.4.toml: opcache is built in, and extensions/opcache.toml still makes a package",
+        ],
+    );
+    let unknown = "api = \"20240924\"\nbuilt_in = [\"nothing\"]";
+    refuses(
+        "built-in-unknown",
+        PHP,
+        r#"api = "20240924""#,
+        unknown,
+        &["versions/8.4.toml: built_in nothing has no recipe in extensions/"],
+    );
+}
+
+/// The next line, with opcache inside PHP, the way it will arrive.
+#[test]
+fn a_line_with_opcache_built_in_is_good() {
+    let recipes = Recipes::copy("next-line");
+    let text = fs::read_to_string(recipes.0.join(PHP)).expect("the recipe is read");
+    let next = text
+        .replace("8.4", "8.5")
+        .replace("active_until", "built_in = [\"opcache\"]\nactive_until");
+    recipes.write("versions/8.5.toml", &next);
+    for file in fs::read_dir(recipes.0.join("extensions")).expect("the directory is read") {
+        let name = file
+            .expect("the entry is read")
+            .file_name()
+            .into_string()
+            .expect("a name");
+        if name != "opcache.toml" {
+            let extension = format!("extensions/{name}");
+            recipes.change(&extension, r#"php = ["8.4"]"#, r#"php = ["8.4", "8.5"]"#);
+        }
+    }
+    assert_eq!(recipes.problems(), Vec::<String>::new());
+}
+
+#[test]
+fn a_name_that_is_not_the_one_of_the_file() {
+    let recipes = Recipes::copy("wrong-name");
+    recipes.change(GD, "name = \"gd\"\nsummary", "name = \"images\"\nsummary");
+    assert_eq!(
+        recipes.problems(),
+        [
+            "extensions/gd.toml: name is images, but the file is gd.toml",
+            "versions/8.4.toml: gd, one of the first twelve, is missing",
+        ]
+    );
+}
+
+#[test]
+fn a_php_line_that_does_not_exist() {
+    refuses(
+        "no-such-php",
+        GD,
+        r#"php = ["8.4"]"#,
+        r#"php = ["8.4", "9.9"]"#,
+        &["extensions/gd.toml: php 9.9 has no recipe in versions/"],
+    );
+}
+
+#[test]
+fn dependencies_that_are_missing() {
+    refuses(
+        "no-such-need",
+        "extensions/mysqlnd.toml",
+        r#"needs = ["pdo"]"#,
+        r#"needs = ["pdq"]"#,
+        &["extensions/mysqlnd.toml: needs pdq, which has no recipe"],
+    );
+    refuses(
+        "no-such-library",
+        "extensions/sodium.toml",
+        r#"libraries = ["libsodium"]"#,
+        r#"libraries = ["libsalt"]"#,
+        &[
+            "extensions/sodium.toml: uses the library libsalt, which has no recipe",
+            "libraries/libsodium.toml: no extension uses it",
+        ],
+    );
+}
+
+#[test]
+fn packages_that_need_each_other() {
+    let recipes = Recipes::copy("circle");
+    recipes.change(
+        "extensions/pdo.toml",
+        "default = true",
+        "default = true\nneeds = [\"mysqlnd\"]",
+    );
+    assert_eq!(
+        recipes.problems(),
+        [
+            "extensions/mysqlnd.toml: needs itself, directly or through others",
+            "extensions/pdo.toml: needs itself, directly or through others",
+        ]
+    );
+}
+
+#[test]
+fn the_dangerous_extensions_never_enter() {
+    let recipe = |name: &str, option: &str| {
+        format!(
+            "name = \"{name}\"\nsummary = \"x\"\ngroup = \"development\"\ndefault = false\n\
+             php = [\"8.4\"]\nconfigure = [\"{option}\"]\n\
+             modules = [{{ name = \"{name}\", priority = 20 }}]\n[build]\nalmalinux = []\n"
+        )
+    };
+    let recipes = Recipes::copy("ffi");
+    recipes.write("extensions/ffi.toml", &recipe("ffi", "--with-ffi=shared"));
+    let why = "calls functions of the system directly, past the blocked functions";
+    assert_eq!(
+        recipes.problems(),
+        [
+            format!("extensions/ffi.toml: extension ffi is forbidden: it {why}"),
+            format!("extensions/ffi.toml: module ffi is forbidden: it {why}"),
+            "extensions/ffi.toml: option --with-ffi=shared is forbidden: it brings in ffi"
+                .to_owned(),
+        ]
+    );
+
+    // Under another name, with the module hidden in a package that is allowed.
+    refuses(
+        "hidden-ffi",
+        GD,
+        r#"{ name = "gd", priority = 20 }"#,
+        r#"{ name = "gd", priority = 20 }, { name = "ffi", priority = 20 }"#,
+        &[&format!(
+            "extensions/gd.toml: module ffi is forbidden: it {why}"
+        )],
+    );
+}
+
+#[test]
+fn pcntl_belongs_to_the_command_line_only() {
+    let why = "starts and controls processes; it belongs to the command line only";
+    let recipes = Recipes::copy("pcntl");
+    recipes
+        .change(
+            "base.toml",
+            r#"cli_only = ["pcntl", "readline"]"#,
+            r#"cli_only = ["readline"]"#,
+        )
+        .change(
+            "base.toml",
+            "    \"phar\",\n",
+            "    \"pcntl\",\n    \"phar\",\n",
+        );
+    assert_eq!(
+        recipes.problems(),
+        [format!("base.toml: module pcntl is forbidden: it {why}")]
+    );
+}
+
+#[test]
+fn a_module_in_two_packages() {
+    refuses(
+        "twice",
+        GD,
+        r#"{ name = "gd", priority = 20 }"#,
+        r#"{ name = "gd", priority = 20 }, { name = "zip", priority = 20 }, { name = "curl", priority = 20 }"#,
+        &[
+            "extensions/gd.toml: module curl is already in the base",
+            "extensions/zip.toml: module zip is already in gd",
+        ],
+    );
+}
+
+#[test]
+fn options_that_are_not_plain() {
+    refuses(
+        "shell",
+        GD,
+        r#""--with-webp""#,
+        r#""--with-webp; id""#,
+        &["extensions/gd.toml: option \"--with-webp; id\" is not a plain --option"],
+    );
+    refuses(
+        "substitution",
+        GD,
+        r#""--with-webp""#,
+        r#""--with-webp=$(id)""#,
+        &["extensions/gd.toml: option \"--with-webp=$(id)\" is not a plain --option"],
+    );
+    refuses(
+        "path",
+        "base.toml",
+        r#""--with-zlib""#,
+        r#""--prefix=/usr""#,
+        &["base.toml: option --prefix=/usr is forbidden: it is decided by the layout"],
+    );
+    refuses(
+        "repeated",
+        GD,
+        r#""--with-webp""#,
+        r#""--with-jpeg""#,
+        &["extensions/gd.toml: option --with-jpeg is repeated"],
+    );
+}
+
+/// What the panel counts on: no site loads an extension by itself.
+#[test]
+fn enable_dl_stays_off() {
+    let refusal =
+        "base.toml: ini has to say enable_dl = \"Off\": no site loads an extension by itself";
+    refuses(
+        "dl-on",
+        "base.toml",
+        "enable_dl = \"Off\"",
+        "enable_dl = \"On\"",
+        &[refusal],
+    );
+    refuses(
+        "dl-gone",
+        "base.toml",
+        "enable_dl = \"Off\"\n",
+        "",
+        &[refusal],
+    );
+}
+
+#[test]
+fn settings_that_are_not_plain() {
+    refuses(
+        "ini",
+        "base.toml",
+        "enable_dl = \"Off\"\n",
+        "enable_dl = \"Off\"\nmemory_limit = \"1/; id\"\n",
+        &["base.toml: ini \"memory_limit\" = \"1/; id\" is not a plain setting"],
+    );
+}
+
+#[test]
+fn a_license_and_the_modules_of_php_itself() {
+    refuses(
+        "license",
+        PHP,
+        "license = \"PHP-3.01 AND",
+        "license = \"PHP-3.01; AND",
+        &["versions/8.4.toml: license is not an SPDX expression"],
+    );
+    refuses(
+        "always",
+        PHP,
+        "always = [\"core\",",
+        "always = [\"curl\", \"core\",",
+        &["versions/8.4.toml: module curl is in always and in base.toml"],
+    );
+}
+
+#[test]
+fn build_dependencies() {
+    refuses(
+        "family",
+        GD,
+        "almalinux = [",
+        "ubuntu = [",
+        &[
+            "extensions/gd.toml: build has a list for ubuntu, which is not in systems/",
+            "extensions/gd.toml: build has no list for almalinux",
+        ],
+    );
+    refuses(
+        "package",
+        GD,
+        r#""libpng-devel""#,
+        r#""-y --nogpgcheck""#,
+        &["extensions/gd.toml: build package \"-y --nogpgcheck\" is not a package name"],
+    );
+}
+
+#[test]
+fn priorities() {
+    refuses(
+        "priority",
+        GD,
+        "priority = 20",
+        "priority = 5",
+        &["extensions/gd.toml: the priority of gd is not between 10 and 99"],
+    );
+}
+
+/// The whole family, and not only one file: everything else stays coherent.
+#[test]
+fn a_family_nothing_knows() {
+    let recipes = Recipes::copy("unknown-family");
+    for release in ["9", "10"] {
+        let file = format!("systems/almalinux-{release}.toml");
+        recipes
+            .change(
+                &file,
+                &format!("id = \"almalinux-{release}\""),
+                &format!("id = \"beos-{release}\""),
+            )
+            .change(&file, "family = \"almalinux\"", "family = \"beos\"");
+        fs::rename(
+            recipes.0.join(&file),
+            recipes.0.join(format!("systems/beos-{release}.toml")),
+        )
+        .expect("the file changes its name");
+    }
+    for directory in ["", "extensions"] {
+        for entry in fs::read_dir(recipes.0.join(directory)).expect("the directory is read") {
+            let path = entry.expect("the entry is read").path();
+            if path.is_file() {
+                let text = fs::read_to_string(&path).expect("the file is read");
+                fs::write(&path, text.replace("almalinux = [", "beos = [")).expect("it is written");
+            }
+        }
+    }
+    assert_eq!(
+        recipes.problems(),
+        [
+            "systems/beos-10.toml: nothing knows how to prepare the family beos",
+            "systems/beos-9.toml: nothing knows how to prepare the family beos",
+        ]
+    );
+}
+
+#[test]
+fn images_are_pinned() {
+    let file = "systems/almalinux-10.toml";
+    let digest = "@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd";
+    refuses(
+        "loose-image",
+        file,
+        digest,
+        ":10",
+        &["systems/almalinux-10.toml: build_image is not pinned by its digest"],
+    );
+}
+
+#[test]
+fn a_typing_mistake_is_not_ignored() {
+    let recipes = Recipes::copy("typo");
+    recipes.change(GD, "default = true", "defualt = true");
+    let problems = recipes.problems();
+    assert_eq!(problems.len(), 1, "{problems:?}");
+    assert!(
+        problems[0].starts_with("extensions/gd.toml: "),
+        "{problems:?}"
+    );
+    assert!(
+        problems[0].contains("unknown field `defualt`"),
+        "{problems:?}"
+    );
+}
+
+#[test]
+fn every_file_that_cannot_be_read_is_said() {
+    let recipes = Recipes::copy("unreadable");
+    recipes
+        .write(GD, "name = ")
+        .write("extensions/notes.txt", "")
+        .write("extensions/.DS_Store", "");
+    let problems = recipes.problems();
+    assert_eq!(problems.len(), 2, "{problems:?}");
+    assert!(
+        problems[0].starts_with("extensions/gd.toml: "),
+        "{problems:?}"
+    );
+    assert_eq!(problems[1], "extensions/notes.txt: is not a .toml file");
+}

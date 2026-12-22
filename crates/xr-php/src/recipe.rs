@@ -1,0 +1,172 @@
+//! The recipes as they are written. A field nobody knows is an error: a typing
+//! mistake must not turn into an option that is silently ignored.
+
+use std::collections::BTreeMap;
+
+use serde::Deserialize;
+
+/// `base.toml`: what every PHP version has, always installed.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Base {
+    /// Options of `configure`.
+    pub configure: Vec<String>,
+    /// The modules the command line and the FPM must both show.
+    pub modules: Vec<String>,
+    /// The modules only the command line has.
+    pub cli_only: Vec<String>,
+    /// Settings of `php.ini` that are not the ones PHP recommends for
+    /// production.
+    pub ini: BTreeMap<String, String>,
+    /// What `devel` needs to compile an extension, for each system family.
+    pub devel: BTreeMap<String, Vec<String>>,
+    /// The compiler and the programs every build uses, for each system family.
+    pub tools: BTreeMap<String, Vec<String>>,
+    /// What has to be installed to compile it, for each system family.
+    pub build: BTreeMap<String, Vec<String>>,
+}
+
+/// `versions/<line>.toml`: one PHP line, at one exact version.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Version {
+    /// The line, `8.4`.
+    pub line: String,
+    /// The exact version, `8.4.29`.
+    pub version: String,
+    /// The number of the package, from 1. It goes up when the same PHP
+    /// version is packed again, and back to 1 with a new version.
+    pub release: u32,
+    /// The source, at php.net.
+    pub source: String,
+    /// The SHA-256 of the source.
+    pub sha256: String,
+    /// The fingerprints of the release managers who may sign it.
+    pub signed_by: Vec<String>,
+    /// The API number of the extensions.
+    pub api: String,
+    /// The licenses of the code in the source, as an SPDX expression.
+    pub license: String,
+    /// The modules that are PHP itself: nothing turns them on or off.
+    pub always: Vec<String>,
+    /// The last day of bug fixes, `2026-12-31`.
+    pub active_until: String,
+    /// The last day of security fixes.
+    pub security_until: String,
+    /// Extensions that are part of PHP itself in this line: they get no
+    /// package of their own.
+    #[serde(default)]
+    pub built_in: Vec<String>,
+}
+
+/// `extensions/<name>.toml`: one package of extensions.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Extension {
+    /// The name of the package, `gd`.
+    pub name: String,
+    /// One line about it.
+    pub summary: String,
+    /// The group it is shown in.
+    pub group: Group,
+    /// Is it installed unless someone says otherwise?
+    pub default: bool,
+    /// The PHP lines that have it.
+    pub php: Vec<String>,
+    /// Options of `configure`.
+    pub configure: Vec<String>,
+    /// The modules inside, in any order.
+    pub modules: Vec<Module>,
+    /// Other extension packages it needs.
+    #[serde(default)]
+    pub needs: Vec<String>,
+    /// Libraries of ours it needs.
+    #[serde(default)]
+    pub libraries: Vec<String>,
+    /// What has to be installed to compile it, for each system family.
+    pub build: BTreeMap<String, Vec<String>>,
+}
+
+/// The groups of extensions.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Group {
+    /// Speed.
+    Cache,
+    /// Databases.
+    Database,
+    /// Images.
+    Images,
+    /// Text and languages.
+    Text,
+    /// XML and services.
+    Xml,
+    /// Files.
+    Files,
+    /// Numbers.
+    Math,
+    /// Cryptography.
+    Security,
+    /// For developers.
+    Development,
+}
+
+/// One module of an extension package.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Module {
+    /// The name of the module, which is the name of its `.so`.
+    pub name: String,
+    /// The order it is loaded in: the number that starts its `.ini`.
+    pub priority: u8,
+    /// Is it a Zend extension?
+    #[serde(default)]
+    pub zend: bool,
+}
+
+/// `libraries/<name>.toml`: a library the base system does not have.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Library {
+    /// The name, `libsodium`.
+    pub name: String,
+    /// The exact version.
+    pub version: String,
+    /// The number of the package, from 1.
+    pub release: u32,
+    /// The source.
+    pub source: String,
+    /// The SHA-256 of the source.
+    pub sha256: String,
+    /// The license, as an SPDX expression.
+    pub license: String,
+    /// Where its security fixes are announced.
+    pub advisories: String,
+}
+
+/// `systems/<id>.toml`: a system we make packages for.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct System {
+    /// The name, `almalinux-10`.
+    pub id: String,
+    /// The family, which decides the names of the build dependencies.
+    pub family: String,
+    /// The major release, `10`.
+    pub release: String,
+    /// The mark in the version of the packages, `el10`.
+    pub tag: String,
+    /// The architecture of the packages.
+    pub arch: String,
+    /// The oldest processor the packages run on, as the compiler names it.
+    pub processor: String,
+    /// Where the libraries of the system are, `lib64`.
+    pub libdir: String,
+    /// The image the packages are compiled in, with its digest.
+    pub build_image: String,
+    /// The platform to ask for when pulling that image.
+    pub build_platform: String,
+    /// The image the packages are tested in, with its digest: the system the
+    /// servers have.
+    pub test_image: String,
+}

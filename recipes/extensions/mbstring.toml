@@ -1,0 +1,10 @@
+name = "mbstring"
+summary = "Text in any alphabet"
+group = "text"
+default = true
+php = ["8.4"]
+configure = ["--enable-mbstring=shared"]
+modules = [{ name = "mbstring", priority = 20 }]
+
+[build]
+almalinux = ["oniguruma-devel"]

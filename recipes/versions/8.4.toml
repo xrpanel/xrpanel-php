@@ -1,0 +1,18 @@
+line = "8.4"
+version = "8.4.29"
+release = 1
+source = "https://www.php.net/distributions/php-8.4.29.tar.xz"
+sha256 = "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47"
+
+# The release managers of 8.4, from https://www.php.net/gpg-keys.php
+signed_by = [
+    "AFD8691FDAEDF03BDF6E460563F15A9B715376CA", # Eric Mann
+    "9D7F99A0CB8F05C8A6958D6256A97AF7600A39A6", # Calvin Buckley
+    "0616E93D95AF471243E26761770426E17EBBB3DD", # Saki Takamachi
+]
+
+api = "20240924"
+license = "PHP-3.01 AND Zend-2.0 AND BSL-1.0 AND MIT AND Apache-1.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND OLDAP-2.8 AND TCL AND Zlib"
+always = ["core", "date", "pcre", "random", "reflection", "spl", "standard"]
+active_until = "2026-12-31"
+security_until = "2028-12-31"

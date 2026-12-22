@@ -1,0 +1,111 @@
+# What every PHP version has, in the package xr-php<version>.
+#
+# The modules are what the PHP in use today gives with its smallest
+# installation (docs/gate.md, question 7), so no site loses a function.
+
+# PHP turns some extensions on by itself. With --disable-all it turns on
+# nothing, and what is here is what there is.
+configure = [
+    "--disable-all",
+    "--disable-rpath",
+    "--without-pear",
+    "--disable-cgi",
+    "--disable-phpdbg",
+    "--enable-fpm",
+    "--with-fpm-acl",
+    "--enable-pcntl",
+    "--with-readline",
+    "--with-openssl",
+    "--with-openssl-argon2",
+    "--with-mhash",
+    "--with-libxml",
+    "--with-iconv",
+    "--with-zlib",
+    "--with-bz2",
+    "--with-curl",
+    "--with-gettext",
+    "--enable-calendar",
+    "--enable-ctype",
+    "--enable-exif",
+    "--enable-fileinfo",
+    "--enable-filter",
+    "--enable-ftp",
+    "--enable-phar",
+    "--enable-posix",
+    "--enable-session",
+    "--enable-tokenizer",
+    "--enable-sockets",
+    "--enable-shmop",
+    "--enable-sysvmsg",
+    "--enable-sysvsem",
+    "--enable-sysvshm",
+]
+
+# In the command line and in the FPM.
+modules = [
+    "bz2",
+    "calendar",
+    "ctype",
+    "curl",
+    "exif",
+    "fileinfo",
+    "filter",
+    "ftp",
+    "gettext",
+    "hash",
+    "iconv",
+    "json",
+    "libxml",
+    "openssl",
+    "phar",
+    "posix",
+    "session",
+    "shmop",
+    "sockets",
+    "sysvmsg",
+    "sysvsem",
+    "sysvshm",
+    "tokenizer",
+    "zlib",
+]
+
+# In the command line only. Sites do not control processes.
+cli_only = ["pcntl", "readline"]
+
+# The php.ini is the one PHP recommends for production, with these changes.
+[ini]
+enable_dl = "Off"
+
+# What the package to compile extensions needs.
+[devel]
+almalinux = ["autoconf", "gcc", "make"]
+
+# The compiler and the programs every build uses.
+[tools]
+almalinux = [
+    "autoconf",
+    "binutils",
+    "diffutils",
+    "file",
+    "findutils",
+    "gcc",
+    "gcc-c++",
+    "gzip",
+    "make",
+    "pkgconf-pkg-config",
+    "redhat-rpm-config",
+    "rpm-build",
+    "tar",
+    "xz",
+]
+
+[build]
+almalinux = [
+    "bzip2-devel",
+    "libacl-devel",
+    "libcurl-devel",
+    "libxml2-devel",
+    "openssl-devel",
+    "readline-devel",
+    "zlib-devel",
+]

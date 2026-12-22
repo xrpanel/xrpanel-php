@@ -1,0 +1,24 @@
+name = "xml"
+summary = "XML: DOM, SimpleXML, the readers and writers, and XSL"
+group = "xml"
+default = true
+php = ["8.4"]
+configure = [
+    "--enable-dom=shared",
+    "--enable-simplexml=shared",
+    "--enable-xml=shared",
+    "--enable-xmlreader=shared",
+    "--enable-xmlwriter=shared",
+    "--with-xsl=shared",
+]
+modules = [
+    { name = "dom", priority = 20 },
+    { name = "simplexml", priority = 20 },
+    { name = "xml", priority = 20 },
+    { name = "xmlwriter", priority = 20 },
+    { name = "xmlreader", priority = 30 },
+    { name = "xsl", priority = 30 },
+]
+
+[build]
+almalinux = ["libxslt-devel"]

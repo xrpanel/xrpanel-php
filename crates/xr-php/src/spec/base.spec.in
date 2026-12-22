@@ -1,0 +1,141 @@
+# Written by xr-php from the recipes. Do not edit.
+#
+# There are no scripts of installation, on purpose: no unit is installed and
+# nothing is started, reloaded or stopped. That is for whoever uses the package.
+
+%global debug_package %{nil}
+%global _build_id_links none
+# The files are stripped below, and rpm must not touch them again.
+%global __os_install_post %{nil}
+# The options of the compiler are below, and not the ones of the system.
+%undefine _auto_set_build_flags
+# The packages do not say in which machine they were made.
+%global _buildhost xrpanel
+# Nothing of ours is offered to the rest of the system, and nobody but us is
+# asked for our own files.
+%global __provides_exclude_from ^/opt/xrpanel/.*$
+%global __requires_exclude ^/opt/xrpanel/.*$
+
+Name: @package@
+Version: @version@
+Release: @release@
+Summary: PHP @line@, installed next to the PHP of the system
+License: @license@
+URL: https://www.php.net/
+Source0: @source@
+Provides: @package@(api) = @api@
+
+%description
+The command line, the FPM and the base extensions of PHP @line@, under
+@prefix@. The PHP of the system is not touched.
+
+%package devel
+Summary: What is needed to compile extensions for PHP @line@
+Requires: @package@ = %{version}-%{release}
+@devel_requires@
+%description devel
+The headers, phpize and php-config of PHP @line@, under @prefix@.
+
+%prep
+%setup -q -n php-@version@
+cp Zend/LICENSE ZEND_LICENSE
+
+%build
+grep -qx '#define PHP_API_VERSION @api@' main/php.h
+grep -qx '#define ZEND_MODULE_API_NO @api@' Zend/zend_modules.h
+
+# The date inside the programs is the one of the source, and not of the build.
+SOURCE_DATE_EPOCH="$(stat -c %Y main/php_version.h)"
+export SOURCE_DATE_EPOCH
+# What phpinfo() says of the build, and not the name of the machine.
+export PHP_BUILD_PROVIDER=xrpanel
+export PHP_BUILD_SYSTEM="@system@"
+export EXTENSION_DIR=@modules_directory@
+export CFLAGS="@cflags@ -fPIE"
+export CXXFLAGS="$CFLAGS"
+export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
+# For the programs only: the modules are shared objects, and cannot be linked
+# as position-independent programs. Given to configure, and not to make,
+# because configure adds the alignment for huge pages to it.
+export EXTRA_LDFLAGS_PROGRAM="-pie"
+
+./configure \
+@configure@
+
+# PHP makes two lists of static extensions: one for the command line, and one
+# without pcntl and readline, which only make sense there. It links the FPM
+# with the first. Sites must not have pcntl, so ours uses the second.
+sed -i \
+    -e '/^BUILD_FPM = /s/\$(PHP_BINARY_OBJS:\.lo=\.o)/$(PHP_SAPI_OBJS:.lo=.o)/' \
+    -e '/^\$(SAPI_FPM_PATH):/s/\$(PHP_BINARY_OBJS)/$(PHP_SAPI_OBJS)/' Makefile
+test "$(grep -cE '^(BUILD_FPM = |\$\(SAPI_FPM_PATH\):).*PHP_SAPI_OBJS' Makefile)" = 2
+
+make %{?_smp_mflags}
+
+%install
+make install INSTALL_ROOT=%{buildroot}
+
+# The samples of the FPM: whoever uses it writes the configuration.
+rm %{buildroot}@prefix@/etc/php-fpm.conf.default
+rm -r %{buildroot}@prefix@/etc/php-fpm.d
+rm -rf %{buildroot}/var
+
+mkdir -p %{buildroot}@ini_directory@ %{buildroot}@modules_directory@
+cp php.ini-production %{buildroot}@ini@
+@ini_changes@
+
+find %{buildroot} -type f | while IFS= read -r path; do
+    case "$(file -b "$path")" in
+        ELF*)
+            chmod 0755 "$path"
+            strip --strip-unneeded "$path"
+            ;;
+    esac
+done
+
+%check
+# The modules are the ones of the recipe: not one less, and not one more.
+shown() {
+    "$@" -n -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |
+        tr 'A-Z ' 'a-z_' | LC_ALL=C sort
+}
+expect() { tr ' ' '\n' | grep . | LC_ALL=C sort; }
+echo '@cli_modules@' | expect > cli.expected
+shown sapi/cli/php > cli.shown
+diff cli.expected cli.shown
+echo '@fpm_modules@ cgi-fcgi' | expect > fpm.expected
+shown sapi/fpm/php-fpm > fpm.shown
+diff fpm.expected fpm.shown
+
+%files
+%license LICENSE ZEND_LICENSE README.REDIST.BINS
+%dir /opt/xrpanel
+%dir /opt/xrpanel/php
+%dir @prefix@
+%dir @prefix@/bin
+%dir @prefix@/etc
+%dir @prefix@/etc/php.d
+%dir @prefix@/lib
+%dir @prefix@/lib/modules
+%dir @prefix@/sbin
+%dir @prefix@/share
+%dir @prefix@/share/man
+%dir @prefix@/share/man/man1
+@prefix@/bin/phar
+@prefix@/bin/phar.phar
+@prefix@/bin/php
+@prefix@/sbin/php-fpm
+@prefix@/share/man/man1/phar.1
+@prefix@/share/man/man1/phar.phar.1
+@prefix@/share/man/man1/php.1
+@prefix@/share/man/man8
+@prefix@/share/fpm
+%config(noreplace) @ini@
+
+%files devel
+@prefix@/bin/php-config
+@prefix@/bin/phpize
+@prefix@/include
+@prefix@/lib/php
+@prefix@/share/man/man1/php-config.1
+@prefix@/share/man/man1/phpize.1
