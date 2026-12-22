@@ -1,0 +1,46 @@
+name: gate
+
+on:
+  push:
+    branches: ["feat/**"]
+    paths: ["gate/**", ".github/workflows/gate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: AlmaLinux ${{ matrix.el }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        el: ["9", "10"]
+    env:
+      EL: ${{ matrix.el }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the processor emulator
+        run: sudo apt-get update -q && sudo apt-get install -y -q qemu-user-static
+      - name: Run the gate
+        run: bash gate/run.sh "$EL"
+      - name: Show the report
+        if: always()
+        run: cat "out/el$EL/gate-el$EL.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report and the logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-el${{ matrix.el }}
+          path: |
+            out/el${{ matrix.el }}/*.md
+            out/el${{ matrix.el }}/log
+          retention-days: 30
