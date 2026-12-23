@@ -39,6 +39,11 @@ The headers of @name@, to compile our own PHP packages.
 
 %prep
 %setup -q -n @name@-@version@
+# Each text under the name of where it was: several are called LICENSE.
+mkdir xr-licenses
+for path in @license_files@; do
+    cp "$path" "xr-licenses/$(echo "$path" | tr / -)"
+done
 
 %build
 export CFLAGS="@cflags@"
@@ -71,7 +76,7 @@ paths="$(find %{buildroot}@libraries@ -name '*.so.*' -type f -exec objdump -p {}
 test "$paths" = "@rpath@"
 
 %files
-%license @license_files@
+%license xr-licenses/*
 %dir /opt/xrpanel
 %dir @root@
 %dir @libraries@

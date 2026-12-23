@@ -58,7 +58,10 @@ to mix the two.
 2. Compare the digest with another source that publishes it. None of the three
    is checked by signature yet, only by this digest: it is the recipe that says
    which file is the good one.
-3. `make test`, and the CI builds and tests every PHP that uses it.
+3. Read what changed in how it is compiled. A new option is on unless the
+   recipe says otherwise: libaom 3.15 has one, `ENABLE_APPS`, for two programs
+   that are not delivered.
+4. `make test`, and the CI builds and tests every PHP that uses it.
 
 ## How they are tested
 
