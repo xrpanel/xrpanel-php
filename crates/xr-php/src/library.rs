@@ -79,6 +79,12 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
         ),
     };
     let requires: Vec<String> = needs.iter().map(|need| requires(need)).collect();
+    let devel_requires: Vec<String> = needs
+        .iter()
+        .map(|need| format!("Requires: {}-devel\n", library_package(&need.name)))
+        .collect();
+    // Its own name too: rpm asks for it because of the link in the headers.
+    let ours: Vec<&Library> = needs.iter().copied().chain([library]).collect();
     let provides: Vec<String> = library
         .sonames
         .iter()
@@ -98,7 +104,8 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
             ("advisories", &library.advisories),
             ("provides", &provides.concat()),
             ("requires", &requires.concat()),
-            ("not_asked", &not_asked(needs)),
+            ("not_asked", &not_asked(&ours)),
+            ("devel_requires", &devel_requires.concat()),
             ("cflags", &compiler_options(system)),
             ("compile", &compile),
             ("install", install),

@@ -33,7 +33,7 @@ The rest of the system does not use it.
 %package devel
 Summary: What is needed to compile with @package@
 Requires: @package@ = %{version}-%{release}
-
+@devel_requires@
 %description devel
 The headers of @name@, to compile our own PHP packages.
 

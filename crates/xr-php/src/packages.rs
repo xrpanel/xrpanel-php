@@ -62,7 +62,15 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             name: format!("{name}-devel"),
             version: version.clone(),
             default: false,
-            needs: vec![name.clone()],
+            needs: [name.clone()]
+                .into_iter()
+                .chain(
+                    library
+                        .needs
+                        .iter()
+                        .map(|need| format!("{}-devel", library_package(need))),
+                )
+                .collect(),
         });
         packages.push(Package {
             name,

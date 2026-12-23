@@ -55,8 +55,29 @@ fn it_is_offered_only_to_our_own_packages() {
         ["Provides: xr-lib-libavif(libavif.so.16) = %{version}"]
     );
     assert!(text.contains("Requires: xr-lib-libaom(libaom.so.3) >= 3.15.3\n"));
-    // rpm must not ask the system for what only we have.
-    assert!(text.contains("%global __requires_exclude ^(/opt/xrpanel/php/|libaom[.]so[.]3[(])\n"));
+    assert!(text.contains("\nRequires: xr-lib-libaom-devel\n"));
+}
+
+/// rpm reads the files and asks the system for every library it sees, even for
+/// the one that is in the package. Nobody there would answer.
+#[test]
+fn the_system_is_not_asked_for_what_only_we_have() {
+    let catalogue = catalogue();
+    let excluded = |name: &str| {
+        written(&catalogue, name)
+            .lines()
+            .find_map(|line| line.strip_prefix("%global __requires_exclude "))
+            .expect("it is there")
+            .to_owned()
+    };
+    assert_eq!(
+        excluded("libaom"),
+        "^(/opt/xrpanel/php/|libaom[.]so[.]3[(])"
+    );
+    assert_eq!(
+        excluded("libavif"),
+        "^(/opt/xrpanel/php/|libaom[.]so[.]3[(]|libavif[.]so[.]16[(])"
+    );
 }
 
 #[test]
