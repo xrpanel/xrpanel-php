@@ -1,0 +1,1245 @@
+info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.06kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+#1 DONE 0.0s
+
+#2 [auth] library/almalinux:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+#5 resolve docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047 done
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 3.15MB / 71.69MB 0.1s
+#5 sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047 4.68kB / 4.68kB done
+#5 sha256:1a53e1f464e0c45e33fa151792506425d07daed052ede38b106a3926f1a73019 1.03kB / 1.03kB done
+#5 sha256:1c8567f40c11c0102cd87b2c808a69a0d0acd43e7301b70338caf4e22e64f7fb 609B / 609B done
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 18.87MB / 71.69MB 0.2s
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 32.51MB / 71.69MB 0.4s
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 48.23MB / 71.69MB 0.5s
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 66.06MB / 71.69MB 0.7s
+#5 sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 71.69MB / 71.69MB 0.8s done
+#5 extracting sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 0.1s
+#5 extracting sha256:ef535f2a6c419bfc8c2a3ee1a899f3500431dc0b79f77f6aa1ef8426332bcd5f 1.4s done
+#5 DONE 2.3s
+
+#6 [2/2] RUN dnf -y install dnf-plugins-core     && dnf config-manager --set-enabled crb     && dnf -y install --allowerasing         autoconf         binutils         bzip2-devel         cmake         diffutils         file         findutils         freetype-devel         gcc         gcc-c++         gzip         libXpm-devel         libacl-devel         libcurl-devel         libicu-devel         libjpeg-turbo-devel         libpng-devel         libwebp-devel         libxml2-devel         libxslt-devel         libzip-devel         make         nasm         oniguruma-devel         openssl-devel         pkgconf-pkg-config         readline-devel         redhat-rpm-config         rpm-build         sqlite-devel         tar         xz         zlib-devel     && dnf clean all
+#6 0.323 AlmaLinux 9 - AppStream                         202 MB/s |  20 MB     00:00    
+#6 2.831 AlmaLinux 9 - BaseOS                            204 MB/s |  22 MB     00:00    
+#6 4.565 AlmaLinux 9 - Extras                            1.1 MB/s |  33 kB     00:00    
+#6 5.139 Dependencies resolved.
+#6 5.140 ================================================================================
+#6 5.140  Package                 Architecture  Version              Repository     Size
+#6 5.140 ================================================================================
+#6 5.140 Installing:
+#6 5.140  dnf-plugins-core        noarch        4.3.0-27.el9         baseos         35 k
+#6 5.140 
+#6 5.140 Transaction Summary
+#6 5.140 ================================================================================
+#6 5.140 Install  1 Package
+#6 5.140 
+#6 5.140 Total download size: 35 k
+#6 5.141 Installed size: 22 k
+#6 5.141 Downloading Packages:
+#6 5.170 dnf-plugins-core-4.3.0-27.el9.noarch.rpm        2.7 MB/s |  35 kB     00:00    
+#6 5.171 --------------------------------------------------------------------------------
+#6 5.171 Total                                           1.1 MB/s |  35 kB     00:00     
+#6 5.180 Running transaction check
+#6 5.182 Transaction check succeeded.
+#6 5.182 Running transaction test
+#6 5.184 Transaction test succeeded.
+#6 5.184 Running transaction
+#6 5.192   Preparing        :                                                        1/1 
+#6 5.196   Installing       : dnf-plugins-core-4.3.0-27.el9.noarch                   1/1 
+#6 7.061   Verifying        : dnf-plugins-core-4.3.0-27.el9.noarch                   1/1 
+#6 7.079 
+#6 7.079 Installed:
+#6 7.079   dnf-plugins-core-4.3.0-27.el9.noarch                                          
+#6 7.079 
+#6 7.079 Complete!
+#6 7.460 AlmaLinux 9 - CRB                                97 MB/s | 4.2 MB     00:00    
+#6 7.985 Last metadata expiration check: 0:00:01 ago on Fri Dec 25 14:06:53 2026.
+#6 8.533 Package binutils-2.35.2-72.el9.x86_64 is already installed.
+#6 8.534 Package findutils-1:4.8.0-7.el9.x86_64 is already installed.
+#6 8.535 Package gzip-1.12-2.el9_8.x86_64 is already installed.
+#6 8.538 Package tar-2:1.34-13.el9_8.x86_64 is already installed.
+#6 8.538 Package xz-5.2.5-8.el9_9.1.x86_64 is already installed.
+#6 8.558 Dependencies resolved.
+#6 8.565 ================================================================================
+#6 8.565  Package                  Arch     Version                    Repository   Size
+#6 8.565 ================================================================================
+#6 8.565 Installing:
+#6 8.565  autoconf                 noarch   2.69-41.el9                appstream   665 k
+#6 8.565  bzip2-devel              x86_64   1.0.8-11.el9               appstream   213 k
+#6 8.565  cmake                    x86_64   3.31.8-3.el9               appstream    13 M
+#6 8.565  diffutils                x86_64   3.7-12.el9                 baseos      388 k
+#6 8.565  file                     x86_64   5.39-19.el9                baseos       48 k
+#6 8.565  freetype-devel           x86_64   2.10.4-10.el9_5            appstream   1.1 M
+#6 8.565  gcc                      x86_64   11.5.0-17.el9_9.alma.1     appstream    32 M
+#6 8.565  gcc-c++                  x86_64   11.5.0-17.el9_9.alma.1     appstream    13 M
+#6 8.565  libXpm-devel             x86_64   3.5.13-10.el9              appstream    34 k
+#6 8.565  libacl-devel             x86_64   2.4.0-2.el9                appstream    71 k
+#6 8.565  libcurl-devel            x86_64   7.76.1-44.el9_9.1          appstream   849 k
+#6 8.565  libicu-devel             x86_64   67.1-10.el9_6              appstream   829 k
+#6 8.565  libjpeg-turbo-devel      x86_64   2.0.90-7.el9               appstream    98 k
+#6 8.565  libpng-devel             x86_64   2:1.6.37-17.el9            appstream   290 k
+#6 8.565  libwebp-devel            x86_64   1.2.0-8.el9_3              appstream    32 k
+#6 8.565  libxml2-devel            x86_64   2.9.13-18.el9_9.2          appstream   829 k
+#6 8.565  libxslt-devel            x86_64   1.1.34-16.el9              appstream   287 k
+#6 8.565  libzip-devel             x86_64   1.7.3-8.el9                crb         181 k
+#6 8.565  make                     x86_64   1:4.3-8.el9                baseos      530 k
+#6 8.565  nasm                     x86_64   2.15.03-7.el9              crb         435 k
+#6 8.565  oniguruma-devel          x86_64   6.9.6-1.el9.6              crb          65 k
+#6 8.565  openssl-devel            x86_64   1:3.5.10-1.el9_9           appstream   3.5 M
+#6 8.565  pkgconf-pkg-config       x86_64   1.7.3-10.el9               baseos      9.9 k
+#6 8.565  readline-devel           x86_64   8.1-4.el9                  appstream   194 k
+#6 8.565  redhat-rpm-config        noarch   211-1.el9.alma.1           appstream    64 k
+#6 8.565  rpm-build                x86_64   4.16.1.3-45.el9_9          appstream    58 k
+#6 8.565  sqlite-devel             x86_64   3.34.1-13.el9_9            appstream   134 k
+#6 8.565  zlib-devel               x86_64   1.2.11-40.el9              appstream    44 k
+#6 8.565 Upgrading:
+#6 8.565  libcurl-minimal          x86_64   7.76.1-44.el9_9.1          baseos      226 k
+#6 8.565  libxml2                  x86_64   2.9.13-18.el9_9.2          baseos      747 k
+#6 8.565  openssl                  x86_64   1:3.5.10-1.el9_9           baseos      1.4 M
+#6 8.565  openssl-fips-provider    x86_64   1:3.5.10-1.el9_9           baseos      817 k
+#6 8.565  openssl-libs             x86_64   1:3.5.10-1.el9_9           baseos      2.3 M
+#6 8.565  python3-rpm              x86_64   4.16.1.3-45.el9_9          baseos       63 k
+#6 8.565  rpm                      x86_64   4.16.1.3-45.el9_9          baseos      483 k
+#6 8.565  rpm-build-libs           x86_64   4.16.1.3-45.el9_9          baseos       87 k
+#6 8.565  rpm-libs                 x86_64   4.16.1.3-45.el9_9          baseos      306 k
+#6 8.565  rpm-sign-libs            x86_64   4.16.1.3-45.el9_9          baseos       19 k
+#6 8.565  sqlite-libs              x86_64   3.34.1-13.el9_9            baseos      645 k
+#6 8.565 Installing dependencies:
+#6 8.565  annobin                  x86_64   13.28-1.el9                appstream   792 k
+#6 8.565  brotli                   x86_64   1.0.9-10.el9_8.1           appstream   311 k
+#6 8.565  brotli-devel             x86_64   1.0.9-10.el9_8.1           appstream    31 k
+#6 8.565  bzip2                    x86_64   1.0.8-11.el9               baseos       51 k
+#6 8.565  cairo                    x86_64   1.17.4-7.el9               appstream   659 k
+#6 8.565  cmake-data               noarch   3.31.8-3.el9               appstream   1.9 M
+#6 8.565  cmake-filesystem         x86_64   3.31.8-3.el9               appstream    11 k
+#6 8.565  cmake-rpm-macros         noarch   3.31.8-3.el9               appstream    10 k
+#6 8.565  cpio                     x86_64   2.13-16.el9                baseos      270 k
+#6 8.565  cpp                      x86_64   11.5.0-17.el9_9.alma.1     appstream    11 M
+#6 8.565  debugedit                x86_64   5.0-11.el9                 appstream    76 k
+#6 8.565  dejavu-sans-fonts        noarch   2.37-18.el9                baseos      1.3 M
+#6 8.565  dwz                      x86_64   0.16-1.el9                 appstream   133 k
+#6 8.565  ed                       x86_64   1.14.2-12.el9              baseos       74 k
+#6 8.565  efi-srpm-macros          noarch   6-4.el9                    appstream    21 k
+#6 8.565  elfutils                 x86_64   0.195-1.el9.alma.1         baseos      596 k
+#6 8.565  emacs-filesystem         noarch   1:27.2-18.el9_9.3          appstream   8.2 k
+#6 8.565  fontconfig               x86_64   2.14.0-2.el9_1             appstream   274 k
+#6 8.565  fonts-filesystem         noarch   1:2.0.5-7.el9.1            baseos      9.0 k
+#6 8.565  fonts-srpm-macros        noarch   1:2.0.5-7.el9.1            appstream    27 k
+#6 8.565  freetype                 x86_64   2.10.4-10.el9_5            baseos      385 k
+#6 8.565  gcc-plugin-annobin       x86_64   11.5.0-17.el9_9.alma.1     appstream    34 k
+#6 8.565  gdb-minimal              x86_64   17.2-4.el9_9               appstream   4.5 M
+#6 8.565  ghc-srpm-macros          noarch   1.5.0-6.el9                appstream   7.8 k
+#6 8.565  glib2-devel              x86_64   2.68.4-29.el9_9.1          appstream   471 k
+#6 8.565  glibc-devel              x86_64   2.34-290.el9_9             appstream    37 k
+#6 8.565  glibc-gconv-extra        x86_64   2.34-290.el9_9             baseos      1.5 M
+#6 8.565  glibc-headers            x86_64   2.34-290.el9_9             appstream   443 k
+#6 8.565  go-srpm-macros           noarch   3.8.1-2.el9_9              appstream    26 k
+#6 8.565  graphite2                x86_64   1.3.14-9.el9               baseos       94 k
+#6 8.565  graphite2-devel          x86_64   1.3.14-9.el9               appstream    21 k
+#6 8.565  groff-base               x86_64   1.22.4-10.el9              baseos      1.0 M
+#6 8.565  harfbuzz                 x86_64   2.7.4-10.el9               baseos      623 k
+#6 8.565  harfbuzz-devel           x86_64   2.7.4-10.el9               appstream   304 k
+#6 8.565  harfbuzz-icu             x86_64   2.7.4-10.el9               appstream    13 k
+#6 8.565  info                     x86_64   6.7-15.el9                 baseos      224 k
+#6 8.565  kernel-headers           x86_64   5.14.0-741.38.1.el9_9      appstream   2.5 M
+#6 8.565  kernel-srpm-macros       noarch   1.0-16.el9                 appstream    14 k
+#6 8.565  langpacks-core-font-en   noarch   3.0-16.el9                 appstream   9.4 k
+#6 8.565  libICE                   x86_64   1.0.10-8.el9               appstream    70 k
+#6 8.565  libSM                    x86_64   1.2.3-10.el9               appstream    41 k
+#6 8.565  libX11                   x86_64   1.8.12-1.el9_9.1           appstream   647 k
+#6 8.565  libX11-common            noarch   1.8.12-1.el9_9.1           appstream   144 k
+#6 8.565  libX11-devel             x86_64   1.8.12-1.el9_9.1           appstream   910 k
+#6 8.565  libX11-xcb               x86_64   1.8.12-1.el9_9.1           appstream    10 k
+#6 8.565  libXau                   x86_64   1.0.9-8.el9                appstream    30 k
+#6 8.565  libXau-devel             x86_64   1.0.9-8.el9                appstream    13 k
+#6 8.565  libXext                  x86_64   1.3.4-8.el9                appstream    39 k
+#6 8.565  libXpm                   x86_64   3.5.13-10.el9              appstream    57 k
+#6 8.565  libXrender               x86_64   0.9.10-17.el9_9.1          appstream    26 k
+#6 8.565  libXt                    x86_64   1.2.0-6.el9                appstream   179 k
+#6 8.565  libattr-devel            x86_64   2.6.0-2.el9                appstream    24 k
+#6 8.565  libblkid-devel           x86_64   2.37.4-28.el9_9.1          appstream    15 k
+#6 8.565  libbrotli                x86_64   1.0.9-10.el9_8.1           baseos      312 k
+#6 8.565  libedit                  x86_64   3.1-39.20210216cvs.el9     baseos      103 k
+#6 8.565  libffi-devel             x86_64   3.4.2-8.el9                appstream    28 k
+#6 8.565  libgpg-error-devel       x86_64   1.42-5.el9                 appstream    65 k
+#6 8.565  libicu                   x86_64   67.1-10.el9_6              baseos      9.6 M
+#6 8.565  libjpeg-turbo            x86_64   2.0.90-7.el9               appstream   174 k
+#6 8.565  libmount-devel           x86_64   2.37.4-28.el9_9.1          appstream    16 k
+#6 8.565  libmpc                   x86_64   1.2.1-4.el9                appstream    61 k
+#6 8.565  libpkgconf               x86_64   1.7.3-10.el9               baseos       35 k
+#6 8.565  libpng                   x86_64   2:1.6.37-17.el9            baseos      116 k
+#6 8.565  libselinux-devel         x86_64   3.6-4.el9                  appstream   113 k
+#6 8.565  libsepol-devel           x86_64   3.6-3.el9                  appstream    39 k
+#6 8.565  libstdc++-devel          x86_64   11.5.0-17.el9_9.alma.1     appstream   2.2 M
+#6 8.565  libuv                    x86_64   1:1.42.0-2.el9_4           appstream   146 k
+#6 8.565  libwebp                  x86_64   1.2.0-8.el9_3              appstream   276 k
+#6 8.565  libxcb                   x86_64   1.13.1-9.el9               appstream   225 k
+#6 8.565  libxcb-devel             x86_64   1.13.1-9.el9               appstream   1.0 M
+#6 8.565  libxcrypt-devel          x86_64   4.4.18-3.el9               appstream    28 k
+#6 8.565  libxslt                  x86_64   1.1.34-16.el9              appstream   240 k
+#6 8.565  libzip                   x86_64   1.7.3-8.el9                appstream    61 k
+#6 8.565  llvm-filesystem          x86_64   22.1.8-1.el9               appstream    13 k
+#6 8.565  llvm-libs                x86_64   22.1.8-1.el9               appstream    30 M
+#6 8.565  lua-srpm-macros          noarch   1-6.el9                    appstream   8.4 k
+#6 8.565  m4                       x86_64   1.4.19-1.el9               appstream   294 k
+#6 8.565  ncurses                  x86_64   6.2-12.20210508.el9        baseos      399 k
+#6 8.565  ncurses-c++-libs         x86_64   6.2-12.20210508.el9        appstream    36 k
+#6 8.565  ncurses-devel            x86_64   6.2-12.20210508.el9        appstream   517 k
+#6 8.565  ocaml-srpm-macros        noarch   6-6.el9                    appstream   7.7 k
+#6 8.565  oniguruma                x86_64   6.9.6-1.el9.6              baseos      217 k
+#6 8.565  openblas-srpm-macros     noarch   2-11.el9                   appstream   7.3 k
+#6 8.565  patch                    x86_64   2.7.6-16.el9_9.1           appstream   126 k
+#6 8.565  pcre-cpp                 x86_64   8.44-4.el9                 appstream    24 k
+#6 8.565  pcre-devel               x86_64   8.44-4.el9                 appstream   469 k
+#6 8.565  pcre-utf16               x86_64   8.44-4.el9                 appstream   183 k
+#6 8.565  pcre-utf32               x86_64   8.44-4.el9                 appstream   173 k
+#6 8.565  pcre2-devel              x86_64   10.40-7.el9_8              appstream   471 k
+#6 8.565  pcre2-utf16              x86_64   10.40-7.el9_8              appstream   213 k
+#6 8.565  pcre2-utf32              x86_64   10.40-7.el9_8              appstream   202 k
+#6 8.565  perl-AutoLoader          noarch   5.74-484.el9_8             appstream    20 k
+#6 8.565  perl-B                   x86_64   1.80-484.el9_8             appstream   178 k
+#6 8.565  perl-Carp                noarch   1.50-460.el9               appstream    29 k
+#6 8.565  perl-Class-Struct        noarch   0.66-484.el9_8             appstream    21 k
+#6 8.565  perl-Data-Dumper         x86_64   2.174-462.el9              appstream    55 k
+#6 8.565  perl-Digest              noarch   1.19-4.el9                 appstream    25 k
+#6 8.565  perl-Digest-MD5          x86_64   2.58-4.el9                 appstream    36 k
+#6 8.565  perl-DynaLoader          x86_64   1.47-484.el9_8             appstream    24 k
+#6 8.565  perl-Encode              x86_64   4:3.08-462.el9             appstream   1.7 M
+#6 8.565  perl-Errno               x86_64   1.30-484.el9_8             appstream    14 k
+#6 8.565  perl-Exporter            noarch   5.74-461.el9               appstream    31 k
+#6 8.565  perl-Fcntl               x86_64   1.13-484.el9_8             appstream    19 k
+#6 8.565  perl-File-Basename       noarch   2.85-484.el9_8             appstream    16 k
+#6 8.565  perl-File-Compare        noarch   1.100.600-484.el9_8        appstream    12 k
+#6 8.565  perl-File-Copy           noarch   2.34-484.el9_8             appstream    19 k
+#6 8.565  perl-File-Find           noarch   1.37-484.el9_8             appstream    24 k
+#6 8.565  perl-File-Path           noarch   2.18-4.el9                 appstream    35 k
+#6 8.565  perl-File-Temp           noarch   1:0.231.100-4.el9          appstream    59 k
+#6 8.565  perl-File-stat           noarch   1.09-484.el9_8             appstream    16 k
+#6 8.565  perl-FileHandle          noarch   2.03-484.el9_8             appstream    14 k
+#6 8.565  perl-Getopt-Long         noarch   1:2.52-4.el9               appstream    59 k
+#6 8.565  perl-Getopt-Std          noarch   1.12-484.el9_8             appstream    14 k
+#6 8.565  perl-HTTP-Tiny           noarch   0.076-462.el9              appstream    53 k
+#6 8.565  perl-IO                  x86_64   1.43-484.el9_8             appstream    85 k
+#6 8.565  perl-IO-Socket-IP        noarch   0.41-5.el9                 appstream    42 k
+#6 8.565  perl-IO-Socket-SSL       noarch   2.073-2.el9                appstream   214 k
+#6 8.565  perl-IPC-Open3           noarch   1.21-484.el9_8             appstream    21 k
+#6 8.565  perl-MIME-Base64         x86_64   3.16-4.el9                 appstream    30 k
+#6 8.565  perl-Mozilla-CA          noarch   20200520-6.el9             appstream    12 k
+#6 8.565  perl-Net-SSLeay          x86_64   1.94-4.el9                 appstream   390 k
+#6 8.565  perl-POSIX               x86_64   1.94-484.el9_8             appstream    95 k
+#6 8.565  perl-PathTools           x86_64   3.78-461.el9               appstream    85 k
+#6 8.565  perl-Pod-Escapes         noarch   1:1.07-460.el9             appstream    20 k
+#6 8.565  perl-Pod-Perldoc         noarch   3.28.01-461.el9            appstream    83 k
+#6 8.565  perl-Pod-Simple          noarch   1:3.42-4.el9               appstream   215 k
+#6 8.565  perl-Pod-Usage           noarch   4:2.01-4.el9               appstream    40 k
+#6 8.565  perl-Scalar-List-Utils   x86_64   4:1.56-462.el9             appstream    70 k
+#6 8.565  perl-SelectSaver         noarch   1.02-484.el9_8             appstream    10 k
+#6 8.565  perl-Socket              x86_64   4:2.031-4.el9              appstream    54 k
+#6 8.565  perl-Storable            x86_64   1:3.21-460.el9             appstream    95 k
+#6 8.565  perl-Symbol              noarch   1.08-484.el9_8             appstream    13 k
+#6 8.565  perl-Term-ANSIColor      noarch   5.01-461.el9               appstream    48 k
+#6 8.565  perl-Term-Cap            noarch   1.17-460.el9               appstream    22 k
+#6 8.565  perl-Text-ParseWords     noarch   3.30-460.el9               appstream    16 k
+#6 8.565  perl-Text-Tabs+Wrap      noarch   2013.0523-460.el9          appstream    22 k
+#6 8.565  perl-Time-Local          noarch   2:1.300-7.el9              appstream    33 k
+#6 8.565  perl-URI                 noarch   5.09-4.el9_9               appstream   107 k
+#6 8.565  perl-Unicode-Normalize   x86_64   1.27-461.el9               appstream    90 k
+#6 8.565  perl-base                noarch   2.27-484.el9_8             appstream    15 k
+#6 8.565  perl-constant            noarch   1.33-461.el9               appstream    23 k
+#6 8.565  perl-if                  noarch   0.60.800-484.el9_8         appstream    13 k
+#6 8.565  perl-interpreter         x86_64   4:5.32.1-484.el9_8         appstream    69 k
+#6 8.565  perl-libnet              noarch   3.13-4.el9                 appstream   125 k
+#6 8.565  perl-libs                x86_64   4:5.32.1-484.el9_8         appstream   2.0 M
+#6 8.565  perl-mro                 x86_64   1.23-484.el9_8             appstream    27 k
+#6 8.565  perl-overload            noarch   1.31-484.el9_8             appstream    44 k
+#6 8.565  perl-overloading         noarch   0.02-484.el9_8             appstream    11 k
+#6 8.565  perl-parent              noarch   1:0.238-460.el9            appstream    14 k
+#6 8.565  perl-podlators           noarch   1:4.14-460.el9             appstream   111 k
+#6 8.565  perl-srpm-macros         noarch   1-41.el9                   appstream   8.1 k
+#6 8.565  perl-subs                noarch   1.03-484.el9_8             appstream    10 k
+#6 8.565  perl-vars                noarch   1.05-484.el9_8             appstream    12 k
+#6 8.565  pixman                   x86_64   0.40.0-6.el9_3             appstream   268 k
+#6 8.565  pkgconf                  x86_64   1.7.3-10.el9               baseos       40 k
+#6 8.565  pkgconf-m4               noarch   1.7.3-10.el9               baseos       14 k
+#6 8.565  pyproject-srpm-macros    noarch   1.23.2-1.el9               appstream    15 k
+#6 8.565  python-srpm-macros       noarch   3.9-54.el9                 appstream    16 k
+#6 8.565  qt5-srpm-macros          noarch   5.15.9-1.el9               appstream   7.8 k
+#6 8.565  rust-srpm-macros         noarch   17-4.el9                   appstream   9.2 k
+#6 8.565  sqlite                   x86_64   3.34.1-13.el9_9            appstream   759 k
+#6 8.565  sysprof-capture-devel    x86_64   3.40.1-3.el9               appstream    59 k
+#6 8.565  unzip                    x86_64   6.0-60.el9                 baseos      180 k
+#6 8.565  vim-filesystem           noarch   2:8.2.2637-44.el9_9        baseos       13 k
+#6 8.565  xml-common               noarch   0.6.3-58.el9               appstream    31 k
+#6 8.565  xorg-x11-proto-devel     noarch   2024.1-1.el9               appstream   265 k
+#6 8.565  xz-devel                 x86_64   5.2.5-8.el9_9.1            appstream    51 k
+#6 8.565  zip                      x86_64   3.0-35.el9                 baseos      263 k
+#6 8.565  zstd                     x86_64   1.5.5-1.el9_9.1            baseos      462 k
+#6 8.565 Installing weak dependencies:
+#6 8.565  man-pages                noarch   6.04-10.el9_8              baseos      3.1 M
+#6 8.565  man-pages-overrides      noarch   9.0.0.0-1.el9              appstream    16 k
+#6 8.565  perl-NDBM_File           x86_64   1.15-484.el9_8             appstream    21 k
+#6 8.565 
+#6 8.565 Transaction Summary
+#6 8.565 ================================================================================
+#6 8.565 Install  200 Packages
+#6 8.565 Upgrade   11 Packages
+#6 8.565 
+#6 8.569 Total download size: 168 M
+#6 8.570 Downloading Packages:
+#6 8.636 (1/211): brotli-1.0.9-10.el9_8.1.x86_64.rpm      31 MB/s | 311 kB     00:00    
+#6 8.639 (2/211): autoconf-2.69-41.el9.noarch.rpm         52 MB/s | 665 kB     00:00    
+#6 8.641 (3/211): annobin-13.28-1.el9.x86_64.rpm          53 MB/s | 792 kB     00:00    
+#6 8.642 (4/211): brotli-devel-1.0.9-10.el9_8.1.x86_64.r 5.9 MB/s |  31 kB     00:00    
+#6 8.643 (5/211): bzip2-devel-1.0.8-11.el9.x86_64.rpm     50 MB/s | 213 kB     00:00    
+#6 8.647 (6/211): cairo-1.17.4-7.el9.x86_64.rpm          108 MB/s | 659 kB     00:00    
+#6 8.652 (7/211): cmake-filesystem-3.31.8-3.el9.x86_64.r 2.7 MB/s |  11 kB     00:00    
+#6 8.656 (8/211): cmake-data-3.31.8-3.el9.noarch.rpm     154 MB/s | 1.9 MB     00:00    
+#6 8.656 (9/211): cmake-rpm-macros-3.31.8-3.el9.noarch.r 2.2 MB/s |  10 kB     00:00    
+#6 8.660 (10/211): debugedit-5.0-11.el9.x86_64.rpm        23 MB/s |  76 kB     00:00    
+#6 8.664 (11/211): dwz-0.16-1.el9.x86_64.rpm              37 MB/s | 133 kB     00:00    
+#6 8.667 (12/211): efi-srpm-macros-6-4.el9.noarch.rpm    7.8 MB/s |  21 kB     00:00    
+#6 8.669 (13/211): emacs-filesystem-27.2-18.el9_9.3.noar 3.3 MB/s | 8.2 kB     00:00    
+#6 8.674 (14/211): fontconfig-2.14.0-2.el9_1.x86_64.rpm   65 MB/s | 274 kB     00:00    
+#6 8.677 (15/211): fonts-srpm-macros-2.0.5-7.el9.1.noarc 9.7 MB/s |  27 kB     00:00    
+#6 8.685 (16/211): freetype-devel-2.10.4-10.el9_5.x86_64 131 MB/s | 1.1 MB     00:00    
+#6 8.709 (17/211): cmake-3.31.8-3.el9.x86_64.rpm         199 MB/s |  13 MB     00:00    
+#6 8.728 (18/211): cpp-11.5.0-17.el9_9.alma.1.x86_64.rpm 148 MB/s |  11 MB     00:00    
+#6 8.732 (19/211): gcc-plugin-annobin-11.5.0-17.el9_9.al  10 MB/s |  34 kB     00:00    
+#6 8.756 (20/211): gdb-minimal-17.2-4.el9_9.x86_64.rpm   187 MB/s | 4.5 MB     00:00    
+#6 8.760 (21/211): ghc-srpm-macros-1.5.0-6.el9.noarch.rp 2.3 MB/s | 7.8 kB     00:00    
+#6 8.776 (22/211): glib2-devel-2.68.4-29.el9_9.1.x86_64.  29 MB/s | 471 kB     00:00    
+#6 8.794 (23/211): gcc-c++-11.5.0-17.el9_9.alma.1.x86_64 151 MB/s |  13 MB     00:00    
+#6 8.795 (24/211): glibc-devel-2.34-290.el9_9.x86_64.rpm 1.9 MB/s |  37 kB     00:00    
+#6 8.798 (25/211): go-srpm-macros-3.8.1-2.el9_9.noarch.r 9.0 MB/s |  26 kB     00:00    
+#6 8.801 (26/211): glibc-headers-2.34-290.el9_9.x86_64.r  71 MB/s | 443 kB     00:00    
+#6 8.802 (27/211): graphite2-devel-1.3.14-9.el9.x86_64.r 7.4 MB/s |  21 kB     00:00    
+#6 8.804 (28/211): harfbuzz-icu-2.7.4-10.el9.x86_64.rpm  5.8 MB/s |  13 kB     00:00    
+#6 8.809 (29/211): harfbuzz-devel-2.7.4-10.el9.x86_64.rp  37 MB/s | 304 kB     00:00    
+#6 8.812 (30/211): kernel-srpm-macros-1.0-16.el9.noarch. 4.9 MB/s |  14 kB     00:00    
+#6 8.815 (31/211): langpacks-core-font-en-3.0-16.el9.noa 3.6 MB/s | 9.4 kB     00:00    
+#6 8.819 (32/211): kernel-headers-5.14.0-741.38.1.el9_9. 167 MB/s | 2.5 MB     00:00    
+#6 8.820 (33/211): libICE-1.0.10-8.el9.x86_64.rpm         14 MB/s |  70 kB     00:00    
+#6 8.822 (34/211): libSM-1.2.3-10.el9.x86_64.rpm          17 MB/s |  41 kB     00:00    
+#6 8.826 (35/211): libX11-1.8.12-1.el9_9.1.x86_64.rpm    117 MB/s | 647 kB     00:00    
+#6 8.827 (36/211): libX11-common-1.8.12-1.el9_9.1.noarch  31 MB/s | 144 kB     00:00    
+#6 8.830 (37/211): libX11-xcb-1.8.12-1.el9_9.1.x86_64.rp 3.8 MB/s |  10 kB     00:00    
+#6 8.832 (38/211): libXau-1.0.9-8.el9.x86_64.rpm          13 MB/s |  30 kB     00:00    
+#6 8.835 (39/211): libX11-devel-1.8.12-1.el9_9.1.x86_64. 105 MB/s | 910 kB     00:00    
+#6 8.835 (40/211): libXau-devel-1.0.9-8.el9.x86_64.rpm   5.1 MB/s |  13 kB     00:00    
+#6 8.838 (41/211): libXext-1.3.4-8.el9.x86_64.rpm         12 MB/s |  39 kB     00:00    
+#6 8.839 (42/211): libXpm-3.5.13-10.el9.x86_64.rpm        17 MB/s |  57 kB     00:00    
+#6 8.842 (43/211): libXpm-devel-3.5.13-10.el9.x86_64.rpm  11 MB/s |  34 kB     00:00    
+#6 8.842 (44/211): libXrender-0.9.10-17.el9_9.1.x86_64.r 8.4 MB/s |  26 kB     00:00    
+#6 8.846 (45/211): libacl-devel-2.4.0-2.el9.x86_64.rpm    22 MB/s |  71 kB     00:00    
+#6 8.847 (46/211): libXt-1.2.0-6.el9.x86_64.rpm           34 MB/s | 179 kB     00:00    
+#6 8.849 (47/211): libattr-devel-2.6.0-2.el9.x86_64.rpm  8.3 MB/s |  24 kB     00:00    
+#6 8.851 (48/211): libblkid-devel-2.37.4-28.el9_9.1.x86_ 4.0 MB/s |  15 kB     00:00    
+#6 8.893 (49/211): gcc-11.5.0-17.el9_9.alma.1.x86_64.rpm 156 MB/s |  32 MB     00:00    
+#6 8.894 (50/211): libffi-devel-3.4.2-8.el9.x86_64.rpm   656 kB/s |  28 kB     00:00    
+#6 8.897 (51/211): libcurl-devel-7.76.1-44.el9_9.1.x86_6  17 MB/s | 849 kB     00:00    
+#6 8.898 (52/211): libgpg-error-devel-1.42-5.el9.x86_64.  15 MB/s |  65 kB     00:00    
+#6 8.901 (53/211): libicu-devel-67.1-10.el9_6.x86_64.rpm 120 MB/s | 829 kB     00:00    
+#6 8.902 (54/211): libjpeg-turbo-devel-2.0.90-7.el9.x86_  23 MB/s |  98 kB     00:00    
+#6 8.903 (55/211): libjpeg-turbo-2.0.90-7.el9.x86_64.rpm  28 MB/s | 174 kB     00:00    
+#6 8.904 (56/211): libmount-devel-2.37.4-28.el9_9.1.x86_ 5.9 MB/s |  16 kB     00:00    
+#6 8.905 (57/211): libmpc-1.2.1-4.el9.x86_64.rpm          23 MB/s |  61 kB     00:00    
+#6 8.908 (58/211): libselinux-devel-3.6-4.el9.x86_64.rpm  25 MB/s | 113 kB     00:00    
+#6 8.909 (59/211): libpng-devel-1.6.37-17.el9.x86_64.rpm  44 MB/s | 290 kB     00:00    
+#6 8.910 (60/211): libsepol-devel-3.6-3.el9.x86_64.rpm   7.6 MB/s |  39 kB     00:00    
+#6 8.913 (61/211): libuv-1.42.0-2.el9_4.x86_64.rpm        45 MB/s | 146 kB     00:00    
+#6 8.915 (62/211): libwebp-1.2.0-8.el9_3.x86_64.rpm       58 MB/s | 276 kB     00:00    
+#6 8.916 (63/211): libwebp-devel-1.2.0-8.el9_3.x86_64.rp  12 MB/s |  32 kB     00:00    
+#6 8.919 (64/211): libxcb-1.13.1-9.el9.x86_64.rpm         58 MB/s | 225 kB     00:00    
+#6 8.924 (65/211): libstdc++-devel-11.5.0-17.el9_9.alma. 144 MB/s | 2.2 MB     00:00    
+#6 8.925 (66/211): libxcrypt-devel-4.4.18-3.el9.x86_64.r 4.8 MB/s |  28 kB     00:00    
+#6 8.927 (67/211): libxcb-devel-1.13.1-9.el9.x86_64.rpm   97 MB/s | 1.0 MB     00:00    
+#6 8.929 (68/211): libxslt-1.1.34-16.el9.x86_64.rpm       63 MB/s | 240 kB     00:00    
+#6 8.933 (69/211): libxml2-devel-2.9.13-18.el9_9.2.x86_6  98 MB/s | 829 kB     00:00    
+#6 8.934 (70/211): libxslt-devel-1.1.34-16.el9.x86_64.rp  48 MB/s | 287 kB     00:00    
+#6 8.934 (71/211): libzip-1.7.3-8.el9.x86_64.rpm          12 MB/s |  61 kB     00:00    
+#6 8.935 (72/211): llvm-filesystem-22.1.8-1.el9.x86_64.r 5.9 MB/s |  13 kB     00:00    
+#6 8.937 (73/211): lua-srpm-macros-1-6.el9.noarch.rpm    3.2 MB/s | 8.4 kB     00:00    
+#6 8.940 (74/211): m4-1.4.19-1.el9.x86_64.rpm             63 MB/s | 294 kB     00:00    
+#6 8.941 (75/211): man-pages-overrides-9.0.0.0-1.el9.noa 5.0 MB/s |  16 kB     00:00    
+#6 8.944 (76/211): ncurses-c++-libs-6.2-12.20210508.el9.  10 MB/s |  36 kB     00:00    
+#6 8.947 (77/211): ocaml-srpm-macros-6-6.el9.noarch.rpm  2.8 MB/s | 7.7 kB     00:00    
+#6 8.951 (78/211): openblas-srpm-macros-2-11.el9.noarch. 1.9 MB/s | 7.3 kB     00:00    
+#6 8.952 (79/211): ncurses-devel-6.2-12.20210508.el9.x86  44 MB/s | 517 kB     00:00    
+#6 8.956 (80/211): patch-2.7.6-16.el9_9.1.x86_64.rpm      33 MB/s | 126 kB     00:00    
+#6 8.960 (81/211): pcre-cpp-8.44-4.el9.x86_64.rpm        8.2 MB/s |  24 kB     00:00    
+#6 8.965 (82/211): pcre-devel-8.44-4.el9.x86_64.rpm       94 MB/s | 469 kB     00:00    
+#6 8.972 (83/211): openssl-devel-3.5.10-1.el9_9.x86_64.r 161 MB/s | 3.5 MB     00:00    
+#6 8.974 (84/211): pcre-utf16-8.44-4.el9.x86_64.rpm       22 MB/s | 183 kB     00:00    
+#6 8.976 (85/211): pcre-utf32-8.44-4.el9.x86_64.rpm       44 MB/s | 173 kB     00:00    
+#6 8.979 (86/211): pcre2-devel-10.40-7.el9_8.x86_64.rpm   87 MB/s | 471 kB     00:00    
+#6 8.980 (87/211): pcre2-utf16-10.40-7.el9_8.x86_64.rpm   57 MB/s | 213 kB     00:00    
+#6 8.983 (88/211): pcre2-utf32-10.40-7.el9_8.x86_64.rpm   48 MB/s | 202 kB     00:00    
+#6 8.984 (89/211): perl-AutoLoader-5.74-484.el9_8.noarch 5.6 MB/s |  20 kB     00:00    
+#6 8.988 (90/211): perl-B-1.80-484.el9_8.x86_64.rpm       41 MB/s | 178 kB     00:00    
+#6 8.989 (91/211): perl-Carp-1.50-460.el9.noarch.rpm     5.7 MB/s |  29 kB     00:00    
+#6 8.991 (92/211): perl-Class-Struct-0.66-484.el9_8.noar 7.7 MB/s |  21 kB     00:00    
+#6 8.993 (93/211): perl-Data-Dumper-2.174-462.el9.x86_64  18 MB/s |  55 kB     00:00    
+#6 8.994 (94/211): perl-Digest-1.19-4.el9.noarch.rpm     9.4 MB/s |  25 kB     00:00    
+#6 8.996 (95/211): perl-Digest-MD5-2.58-4.el9.x86_64.rpm  12 MB/s |  36 kB     00:00    
+#6 8.997 (96/211): perl-DynaLoader-1.47-484.el9_8.x86_64 8.0 MB/s |  24 kB     00:00    
+#6 9.000 (97/211): perl-Errno-1.30-484.el9_8.x86_64.rpm  4.8 MB/s |  14 kB     00:00    
+#6 9.003 (98/211): perl-Exporter-5.74-461.el9.noarch.rpm  10 MB/s |  31 kB     00:00    
+#6 9.007 (99/211): perl-Encode-3.08-462.el9.x86_64.rpm   159 MB/s | 1.7 MB     00:00    
+#6 9.008 (100/211): perl-Fcntl-1.13-484.el9_8.x86_64.rpm 4.2 MB/s |  19 kB     00:00    
+#6 9.010 (101/211): perl-File-Basename-2.85-484.el9_8.no 5.3 MB/s |  16 kB     00:00    
+#6 9.014 (102/211): perl-File-Copy-2.34-484.el9_8.noarch 6.5 MB/s |  19 kB     00:00    
+#6 9.014 (103/211): perl-File-Compare-1.100.600-484.el9_ 1.8 MB/s |  12 kB     00:00    
+#6 9.017 (104/211): perl-File-Find-1.37-484.el9_8.noarch 8.0 MB/s |  24 kB     00:00    
+#6 9.018 (105/211): perl-File-Path-2.18-4.el9.noarch.rpm  11 MB/s |  35 kB     00:00    
+#6 9.021 (106/211): perl-File-Temp-0.231.100-4.el9.noarc  20 MB/s |  59 kB     00:00    
+#6 9.021 (107/211): perl-File-stat-1.09-484.el9_8.noarch 4.8 MB/s |  16 kB     00:00    
+#6 9.025 (108/211): perl-FileHandle-2.03-484.el9_8.noarc 3.7 MB/s |  14 kB     00:00    
+#6 9.026 (109/211): perl-Getopt-Long-2.52-4.el9.noarch.r  14 MB/s |  59 kB     00:00    
+#6 9.028 (110/211): perl-Getopt-Std-1.12-484.el9_8.noarc 4.6 MB/s |  14 kB     00:00    
+#6 9.029 (111/211): perl-HTTP-Tiny-0.076-462.el9.noarch.  16 MB/s |  53 kB     00:00    
+#6 9.032 (112/211): perl-IO-1.43-484.el9_8.x86_64.rpm     24 MB/s |  85 kB     00:00    
+#6 9.033 (113/211): perl-IO-Socket-IP-0.41-5.el9.noarch.  11 MB/s |  42 kB     00:00    
+#6 9.036 (114/211): perl-IO-Socket-SSL-2.073-2.el9.noarc  59 MB/s | 214 kB     00:00    
+#6 9.036 (115/211): perl-IPC-Open3-1.21-484.el9_8.noarch 6.6 MB/s |  21 kB     00:00    
+#6 9.039 (116/211): perl-Mozilla-CA-20200520-6.el9.noarc 6.1 MB/s |  12 kB     00:00    
+#6 9.041 (117/211): perl-NDBM_File-1.15-484.el9_8.x86_64 9.3 MB/s |  21 kB     00:00    
+#6 9.042 (118/211): perl-MIME-Base64-3.16-4.el9.x86_64.r 5.8 MB/s |  30 kB     00:00    
+#6 9.045 (119/211): perl-Net-SSLeay-1.94-4.el9.x86_64.rp  98 MB/s | 390 kB     00:00    
+#6 9.046 (120/211): perl-POSIX-1.94-484.el9_8.x86_64.rpm  22 MB/s |  95 kB     00:00    
+#6 9.048 (121/211): perl-PathTools-3.78-461.el9.x86_64.r  33 MB/s |  85 kB     00:00    
+#6 9.086 (122/211): llvm-libs-22.1.8-1.el9.x86_64.rpm    199 MB/s |  30 MB     00:00    
+#6 9.086 (123/211): perl-Pod-Escapes-1.07-460.el9.noarch 489 kB/s |  20 kB     00:00    
+#6 9.087 (124/211): perl-Pod-Perldoc-3.28.01-461.el9.noa 2.1 MB/s |  83 kB     00:00    
+#6 9.089 (125/211): perl-Pod-Usage-2.01-4.el9.noarch.rpm  15 MB/s |  40 kB     00:00    
+#6 9.090 (126/211): perl-Pod-Simple-3.42-4.el9.noarch.rp  48 MB/s | 215 kB     00:00    
+#6 9.091 (127/211): perl-Scalar-List-Utils-1.56-462.el9.  18 MB/s |  70 kB     00:00    
+#6 9.092 (128/211): perl-SelectSaver-1.02-484.el9_8.noar 4.1 MB/s |  10 kB     00:00    
+#6 9.093 (129/211): perl-Socket-2.031-4.el9.x86_64.rpm    19 MB/s |  54 kB     00:00    
+#6 9.094 (130/211): perl-Storable-3.21-460.el9.x86_64.rp  31 MB/s |  95 kB     00:00    
+#6 9.095 (131/211): perl-Symbol-1.08-484.el9_8.noarch.rp 4.5 MB/s |  13 kB     00:00    
+#6 9.097 (132/211): perl-Term-ANSIColor-5.01-461.el9.noa  16 MB/s |  48 kB     00:00    
+#6 9.097 (133/211): perl-Term-Cap-1.17-460.el9.noarch.rp 7.7 MB/s |  22 kB     00:00    
+#6 9.098 (134/211): perl-Text-ParseWords-3.30-460.el9.no 6.1 MB/s |  16 kB     00:00    
+#6 9.099 (135/211): perl-Text-Tabs+Wrap-2013.0523-460.el 8.6 MB/s |  22 kB     00:00    
+#6 9.101 (136/211): perl-URI-5.09-4.el9_9.noarch.rpm      39 MB/s | 107 kB     00:00    
+#6 9.101 (137/211): perl-Time-Local-1.300-7.el9.noarch.r 9.6 MB/s |  33 kB     00:00    
+#6 9.103 (138/211): perl-Unicode-Normalize-1.27-461.el9.  28 MB/s |  90 kB     00:00    
+#6 9.103 (139/211): perl-base-2.27-484.el9_8.noarch.rpm  6.0 MB/s |  15 kB     00:00    
+#6 9.104 (140/211): perl-constant-1.33-461.el9.noarch.rp 9.4 MB/s |  23 kB     00:00    
+#6 9.105 (141/211): perl-if-0.60.800-484.el9_8.noarch.rp 5.7 MB/s |  13 kB     00:00    
+#6 9.106 (142/211): perl-interpreter-5.32.1-484.el9_8.x8  28 MB/s |  69 kB     00:00    
+#6 9.107 (143/211): perl-libnet-3.13-4.el9.noarch.rpm     42 MB/s | 125 kB     00:00    
+#6 9.109 (144/211): perl-mro-1.23-484.el9_8.x86_64.rpm   7.9 MB/s |  27 kB     00:00    
+#6 9.110 (145/211): perl-overload-1.31-484.el9_8.noarch.  14 MB/s |  44 kB     00:00    
+#6 9.112 (146/211): perl-overloading-0.02-484.el9_8.noar 4.8 MB/s |  11 kB     00:00    
+#6 9.113 (147/211): perl-parent-0.238-460.el9.noarch.rpm 5.9 MB/s |  14 kB     00:00    
+#6 9.115 (148/211): perl-podlators-4.14-460.el9.noarch.r  38 MB/s | 111 kB     00:00    
+#6 9.117 (149/211): perl-srpm-macros-1-41.el9.noarch.rpm 2.5 MB/s | 8.1 kB     00:00    
+#6 9.120 (150/211): perl-libs-5.32.1-484.el9_8.x86_64.rp 137 MB/s | 2.0 MB     00:00    
+#6 9.121 (151/211): perl-subs-1.03-484.el9_8.noarch.rpm  1.9 MB/s |  10 kB     00:00    
+#6 9.121 (152/211): perl-vars-1.05-484.el9_8.noarch.rpm  2.8 MB/s |  12 kB     00:00    
+#6 9.124 (153/211): pyproject-srpm-macros-1.23.2-1.el9.n 5.8 MB/s |  15 kB     00:00    
+#6 9.124 (154/211): python-srpm-macros-3.9-54.el9.noarch 5.4 MB/s |  16 kB     00:00    
+#6 9.126 (155/211): pixman-0.40.0-6.el9_3.x86_64.rpm      52 MB/s | 268 kB     00:00    
+#6 9.127 (156/211): qt5-srpm-macros-5.15.9-1.el9.noarch. 3.1 MB/s | 7.8 kB     00:00    
+#6 9.128 (157/211): readline-devel-8.1-4.el9.x86_64.rpm   54 MB/s | 194 kB     00:00    
+#6 9.129 (158/211): redhat-rpm-config-211-1.el9.alma.1.n  20 MB/s |  64 kB     00:00    
+#6 9.130 (159/211): rpm-build-4.16.1.3-45.el9_9.x86_64.r  19 MB/s |  58 kB     00:00    
+#6 9.131 (160/211): rust-srpm-macros-17-4.el9.noarch.rpm 3.3 MB/s | 9.2 kB     00:00    
+#6 9.133 (161/211): sqlite-devel-3.34.1-13.el9_9.x86_64.  42 MB/s | 134 kB     00:00    
+#6 9.135 (162/211): sysprof-capture-devel-3.40.1-3.el9.x  15 MB/s |  59 kB     00:00    
+#6 9.136 (163/211): xml-common-0.6.3-58.el9.noarch.rpm    11 MB/s |  31 kB     00:00    
+#6 9.138 (164/211): sqlite-3.34.1-13.el9_9.x86_64.rpm     86 MB/s | 759 kB     00:00    
+#6 9.139 (165/211): xorg-x11-proto-devel-2024.1-1.el9.no  68 MB/s | 265 kB     00:00    
+#6 9.140 (166/211): xz-devel-5.2.5-8.el9_9.1.x86_64.rpm   14 MB/s |  51 kB     00:00    
+#6 9.141 (167/211): zlib-devel-1.2.11-40.el9.x86_64.rpm   18 MB/s |  44 kB     00:00    
+#6 9.142 (168/211): bzip2-1.0.8-11.el9.x86_64.rpm         18 MB/s |  51 kB     00:00    
+#6 9.146 (169/211): cpio-2.13-16.el9.x86_64.rpm           49 MB/s | 270 kB     00:00    
+#6 9.147 (170/211): diffutils-3.7-12.el9.x86_64.rpm       75 MB/s | 388 kB     00:00    
+#6 9.151 (171/211): dejavu-sans-fonts-2.37-18.el9.noarch 133 MB/s | 1.3 MB     00:00    
+#6 9.153 (172/211): ed-1.14.2-12.el9.x86_64.rpm          9.7 MB/s |  74 kB     00:00    
+#6 9.154 (173/211): file-5.39-19.el9.x86_64.rpm           15 MB/s |  48 kB     00:00    
+#6 9.156 (174/211): elfutils-0.195-1.el9.alma.1.x86_64.r  67 MB/s | 596 kB     00:00    
+#6 9.157 (175/211): fonts-filesystem-2.0.5-7.el9.1.noarc 2.5 MB/s | 9.0 kB     00:00    
+#6 9.159 (176/211): freetype-2.10.4-10.el9_5.x86_64.rpm   83 MB/s | 385 kB     00:00    
+#6 9.160 (177/211): graphite2-1.3.14-9.el9.x86_64.rpm     30 MB/s |  94 kB     00:00    
+#6 9.166 (178/211): glibc-gconv-extra-2.34-290.el9_9.x86 173 MB/s | 1.5 MB     00:00    
+#6 9.169 (179/211): groff-base-1.22.4-10.el9.x86_64.rpm  107 MB/s | 1.0 MB     00:00    
+#6 9.170 (180/211): harfbuzz-2.7.4-10.el9.x86_64.rpm      63 MB/s | 623 kB     00:00    
+#6 9.171 (181/211): info-6.7-15.el9.x86_64.rpm            40 MB/s | 224 kB     00:00    
+#6 9.173 (182/211): libbrotli-1.0.9-10.el9_8.1.x86_64.rp  77 MB/s | 312 kB     00:00    
+#6 9.174 (183/211): libedit-3.1-39.20210216cvs.el9.x86_6  30 MB/s | 103 kB     00:00    
+#6 9.176 (184/211): libpkgconf-1.7.3-10.el9.x86_64.rpm    13 MB/s |  35 kB     00:00    
+#6 9.177 (185/211): libpng-1.6.37-17.el9.x86_64.rpm       40 MB/s | 116 kB     00:00    
+#6 9.182 (186/211): make-4.3-8.el9.x86_64.rpm             83 MB/s | 530 kB     00:00    
+#6 9.187 (187/211): ncurses-6.2-12.20210508.el9.x86_64.r  85 MB/s | 399 kB     00:00    
+#6 9.194 (188/211): man-pages-6.04-10.el9_8.noarch.rpm   179 MB/s | 3.1 MB     00:00    
+#6 9.196 (189/211): oniguruma-6.9.6-1.el9.6.x86_64.rpm    26 MB/s | 217 kB     00:00    
+#6 9.197 (190/211): pkgconf-1.7.3-10.el9.x86_64.rpm       15 MB/s |  40 kB     00:00    
+#6 9.198 (191/211): pkgconf-m4-1.7.3-10.el9.noarch.rpm   6.2 MB/s |  14 kB     00:00    
+#6 9.200 (192/211): pkgconf-pkg-config-1.7.3-10.el9.x86_ 4.3 MB/s | 9.9 kB     00:00    
+#6 9.202 (193/211): unzip-6.0-60.el9.x86_64.rpm           51 MB/s | 180 kB     00:00    
+#6 9.202 (194/211): vim-filesystem-8.2.2637-44.el9_9.noa 5.0 MB/s |  13 kB     00:00    
+#6 9.219 (195/211): libicu-67.1-10.el9_6.x86_64.rpm      204 MB/s | 9.6 MB     00:00    
+#6 9.220 (196/211): zip-3.0-35.el9.x86_64.rpm             14 MB/s | 263 kB     00:00    
+#6 9.221 (197/211): zstd-1.5.5-1.el9_9.1.x86_64.rpm       24 MB/s | 462 kB     00:00    
+#6 9.224 (198/211): libzip-devel-1.7.3-8.el9.x86_64.rpm   35 MB/s | 181 kB     00:00    
+#6 9.226 (199/211): oniguruma-devel-6.9.6-1.el9.6.x86_64  15 MB/s |  65 kB     00:00    
+#6 9.227 (200/211): libcurl-minimal-7.76.1-44.el9_9.1.x8  66 MB/s | 226 kB     00:00    
+#6 9.231 (201/211): libxml2-2.9.13-18.el9_9.2.x86_64.rpm 137 MB/s | 747 kB     00:00    
+#6 9.236 (202/211): openssl-3.5.10-1.el9_9.x86_64.rpm    164 MB/s | 1.4 MB     00:00    
+#6 9.238 (203/211): nasm-2.15.03-7.el9.x86_64.rpm         24 MB/s | 435 kB     00:00    
+#6 9.240 (204/211): openssl-fips-provider-3.5.10-1.el9_9  97 MB/s | 817 kB     00:00    
+#6 9.241 (205/211): python3-rpm-4.16.1.3-45.el9_9.x86_64  23 MB/s |  63 kB     00:00    
+#6 9.244 (206/211): rpm-4.16.1.3-45.el9_9.x86_64.rpm     111 MB/s | 483 kB     00:00    
+#6 9.245 (207/211): rpm-build-libs-4.16.1.3-45.el9_9.x86  22 MB/s |  87 kB     00:00    
+#6 9.251 (208/211): openssl-libs-3.5.10-1.el9_9.x86_64.r 166 MB/s | 2.3 MB     00:00    
+#6 9.251 (209/211): rpm-sign-libs-4.16.1.3-45.el9_9.x86_ 3.0 MB/s |  19 kB     00:00    
+#6 9.252 (210/211): rpm-libs-4.16.1.3-45.el9_9.x86_64.rp  38 MB/s | 306 kB     00:00    
+#6 9.255 (211/211): sqlite-libs-3.34.1-13.el9_9.x86_64.r 157 MB/s | 645 kB     00:00    
+#6 9.256 --------------------------------------------------------------------------------
+#6 9.256 Total                                           246 MB/s | 168 MB     00:00     
+#6 11.16 Running transaction check
+#6 11.23 Transaction check succeeded.
+#6 11.23 Running transaction test
+#6 12.25 Transaction test succeeded.
+#6 12.25 Running transaction
+#6 13.27   Preparing        :                                                        1/1 
+#6 13.29   Upgrading        : sqlite-libs-3.34.1-13.el9_9.x86_64                   1/222 
+#6 13.30   Upgrading        : libxml2-2.9.13-18.el9_9.2.x86_64                     2/222 
+#6 13.30   Installing       : cmake-filesystem-3.31.8-3.el9.x86_64                 3/222 
+#6 13.30   Installing       : libpng-2:1.6.37-17.el9.x86_64                        4/222 
+#6 13.31   Installing       : libbrotli-1.0.9-10.el9_8.1.x86_64                    5/222 
+#6 13.31   Installing       : libmpc-1.2.1-4.el9.x86_64                            6/222 
+#6 13.31   Installing       : unzip-6.0-60.el9.x86_64                              7/222 
+#6 13.32   Installing       : make-1:4.3-8.el9.x86_64                              8/222 
+#6 13.40   Installing       : libicu-67.1-10.el9_6.x86_64                          9/222 
+#6 13.40   Installing       : graphite2-1.3.14-9.el9.x86_64                       10/222 
+#6 13.41   Installing       : harfbuzz-2.7.4-10.el9.x86_64                        11/222 
+#6 13.41   Installing       : freetype-2.10.4-10.el9_5.x86_64                     12/222 
+#6 13.41   Installing       : fonts-filesystem-1:2.0.5-7.el9.1.noarch             13/222 
+#6 13.42   Installing       : dejavu-sans-fonts-2.37-18.el9.noarch                14/222 
+#6 13.43   Installing       : file-5.39-19.el9.x86_64                             15/222 
+#6 13.44   Installing       : elfutils-0.195-1.el9.alma.1.x86_64                  16/222 
+#6 13.44   Installing       : libXau-1.0.9-8.el9.x86_64                           17/222 
+#6 13.45   Installing       : libxcb-1.13.1-9.el9.x86_64                          18/222 
+#6 13.45   Installing       : libICE-1.0.10-8.el9.x86_64                          19/222 
+#6 13.47   Installing       : glibc-headers-2.34-290.el9_9.x86_64                 20/222 
+#6 13.51   Installing       : gdb-minimal-17.2-4.el9_9.x86_64                     21/222 
+#6 13.51   Installing       : emacs-filesystem-1:27.2-18.el9_9.3.noarch           22/222 
+#6 13.51   Installing       : dwz-0.16-1.el9.x86_64                               23/222 
+#6 13.51   Installing       : debugedit-5.0-11.el9.x86_64                         24/222 
+#6 13.51   Installing       : libSM-1.2.3-10.el9.x86_64                           25/222 
+#6 13.52   Installing       : langpacks-core-font-en-3.0-16.el9.noarch            26/222 
+#6 13.52   Installing       : harfbuzz-icu-2.7.4-10.el9.x86_64                    27/222 
+#6 13.52   Installing       : zip-3.0-35.el9.x86_64                               28/222 
+#6 13.59   Installing       : cpp-11.5.0-17.el9_9.alma.1.x86_64                   29/222 
+#6 13.60   Installing       : brotli-1.0.9-10.el9_8.1.x86_64                      30/222 
+#6 13.60   Installing       : libxslt-1.1.34-16.el9.x86_64                        31/222 
+#6 13.60   Running scriptlet: xml-common-0.6.3-58.el9.noarch                      32/222 
+#6 13.61   Installing       : xml-common-0.6.3-58.el9.noarch                      32/222 
+#6 13.62   Installing       : fontconfig-2.14.0-2.el9_1.x86_64                    33/222 
+#6 13.62   Running scriptlet: fontconfig-2.14.0-2.el9_1.x86_64                    33/222 
+#6 14.64   Installing       : sqlite-3.34.1-13.el9_9.x86_64                       34/222 
+#6 14.66   Upgrading        : openssl-libs-1:3.5.10-1.el9_9.x86_64                35/222 
+#6 14.67   Upgrading        : openssl-fips-provider-1:3.5.10-1.el9_9.x86_64       36/222 
+#6 14.68   Upgrading        : rpm-4.16.1.3-45.el9_9.x86_64                        37/222 
+#6 14.69   Upgrading        : rpm-libs-4.16.1.3-45.el9_9.x86_64                   38/222 
+#6 14.69   Upgrading        : rpm-build-libs-4.16.1.3-45.el9_9.x86_64             39/222 
+#6 14.69   Installing       : cmake-rpm-macros-3.31.8-3.el9.noarch                40/222 
+#6 14.69   Upgrading        : libcurl-minimal-7.76.1-44.el9_9.1.x86_64            41/222 
+#6 14.70   Upgrading        : rpm-sign-libs-4.16.1.3-45.el9_9.x86_64              42/222 
+#6 14.70   Installing       : efi-srpm-macros-6-4.el9.noarch                      43/222 
+#6 14.70   Installing       : lua-srpm-macros-1-6.el9.noarch                      44/222 
+#6 14.70   Installing       : libzip-1.7.3-8.el9.x86_64                           45/222 
+#6 14.71   Installing       : zstd-1.5.5-1.el9_9.1.x86_64                         46/222 
+#6 14.71   Installing       : vim-filesystem-2:8.2.2637-44.el9_9.noarch           47/222 
+#6 14.71   Installing       : pkgconf-m4-1.7.3-10.el9.noarch                      48/222 
+#6 14.71   Installing       : oniguruma-6.9.6-1.el9.6.x86_64                      49/222 
+#6 14.72   Installing       : ncurses-6.2-12.20210508.el9.x86_64                  50/222 
+#6 14.72   Installing       : libpkgconf-1.7.3-10.el9.x86_64                      51/222 
+#6 14.72   Installing       : pkgconf-1.7.3-10.el9.x86_64                         52/222 
+#6 14.72   Installing       : pkgconf-pkg-config-1.7.3-10.el9.x86_64              53/222 
+#6 14.72   Installing       : zlib-devel-1.2.11-40.el9.x86_64                     54/222 
+#6 14.74   Installing       : xorg-x11-proto-devel-2024.1-1.el9.noarch            55/222 
+#6 14.74   Installing       : libXau-devel-1.0.9-8.el9.x86_64                     56/222 
+#6 14.83   Installing       : libxcb-devel-1.13.1-9.el9.x86_64                    57/222 
+#6 14.84   Installing       : libpng-devel-2:1.6.37-17.el9.x86_64                 58/222 
+#6 14.84   Installing       : brotli-devel-1.0.9-10.el9_8.1.x86_64                59/222 
+#6 14.84   Installing       : bzip2-devel-1.0.8-11.el9.x86_64                     60/222 
+#6 14.84   Installing       : graphite2-devel-1.3.14-9.el9.x86_64                 61/222 
+#6 14.85   Installing       : libblkid-devel-2.37.4-28.el9_9.1.x86_64             62/222 
+#6 14.85   Installing       : libffi-devel-3.4.2-8.el9.x86_64                     63/222 
+#6 14.85   Installing       : libgpg-error-devel-1.42-5.el9.x86_64                64/222 
+#6 14.88   Installing       : libicu-devel-67.1-10.el9_6.x86_64                   65/222 
+#6 14.88   Installing       : libsepol-devel-3.6-3.el9.x86_64                     66/222 
+#6 14.89   Installing       : sysprof-capture-devel-3.40.1-3.el9.x86_64           67/222 
+#6 14.89   Installing       : xz-devel-5.2.5-8.el9_9.1.x86_64                     68/222 
+#6 14.91   Installing       : libxml2-devel-2.9.13-18.el9_9.2.x86_64              69/222 
+#6 14.92   Installing       : libedit-3.1-39.20210216cvs.el9.x86_64               70/222 
+#6 14.92   Installing       : info-6.7-15.el9.x86_64                              71/222 
+#6 14.92   Installing       : ed-1.14.2-12.el9.x86_64                             72/222 
+#6 14.93   Installing       : patch-2.7.6-16.el9_9.1.x86_64                       73/222 
+#6 14.93   Running scriptlet: groff-base-1.22.4-10.el9.x86_64                     74/222 
+#6 14.95   Installing       : groff-base-1.22.4-10.el9.x86_64                     74/222 
+#6 14.95   Running scriptlet: groff-base-1.22.4-10.el9.x86_64                     74/222 
+#6 14.96   Installing       : perl-Digest-1.19-4.el9.noarch                       75/222 
+#6 14.96   Installing       : perl-Digest-MD5-2.58-4.el9.x86_64                   76/222 
+#6 14.97   Installing       : perl-B-1.80-484.el9_8.x86_64                        77/222 
+#6 14.97   Installing       : perl-FileHandle-2.03-484.el9_8.noarch               78/222 
+#6 14.97   Installing       : perl-Unicode-Normalize-1.27-461.el9.x86_64          79/222 
+#6 14.97   Installing       : perl-Data-Dumper-2.174-462.el9.x86_64               80/222 
+#6 14.98   Installing       : perl-libnet-3.13-4.el9.noarch                       81/222 
+#6 14.98   Installing       : perl-base-2.27-484.el9_8.noarch                     82/222 
+#6 14.98   Installing       : perl-URI-5.09-4.el9_9.noarch                        83/222 
+#6 14.98   Installing       : perl-AutoLoader-5.74-484.el9_8.noarch               84/222 
+#6 14.99   Installing       : perl-Mozilla-CA-20200520-6.el9.noarch               85/222 
+#6 14.99   Installing       : perl-if-0.60.800-484.el9_8.noarch                   86/222 
+#6 14.99   Installing       : perl-IO-Socket-IP-0.41-5.el9.noarch                 87/222 
+#6 14.99   Installing       : perl-Time-Local-2:1.300-7.el9.noarch                88/222 
+#6 14.99   Installing       : perl-File-Path-2.18-4.el9.noarch                    89/222 
+#6 14.99   Installing       : perl-Pod-Escapes-1:1.07-460.el9.noarch              90/222 
+#6 15.00   Installing       : perl-Text-Tabs+Wrap-2013.0523-460.el9.noarch        91/222 
+#6 15.00   Installing       : perl-IO-Socket-SSL-2.073-2.el9.noarch               92/222 
+#6 15.01   Installing       : perl-Net-SSLeay-1.94-4.el9.x86_64                   93/222 
+#6 15.01   Installing       : perl-Class-Struct-0.66-484.el9_8.noarch             94/222 
+#6 15.01   Installing       : perl-POSIX-1.94-484.el9_8.x86_64                    95/222 
+#6 15.01   Installing       : perl-Term-ANSIColor-5.01-461.el9.noarch             96/222 
+#6 15.02   Installing       : perl-IPC-Open3-1.21-484.el9_8.noarch                97/222 
+#6 15.02   Installing       : perl-subs-1.03-484.el9_8.noarch                     98/222 
+#6 15.02   Installing       : perl-File-Temp-1:0.231.100-4.el9.noarch             99/222 
+#6 15.02   Installing       : perl-Term-Cap-1.17-460.el9.noarch                  100/222 
+#6 15.02   Installing       : perl-Pod-Simple-1:3.42-4.el9.noarch                101/222 
+#6 15.03   Installing       : perl-HTTP-Tiny-0.076-462.el9.noarch                102/222 
+#6 15.03   Installing       : perl-Socket-4:2.031-4.el9.x86_64                   103/222 
+#6 15.03   Installing       : perl-SelectSaver-1.02-484.el9_8.noarch             104/222 
+#6 15.03   Installing       : perl-Symbol-1.08-484.el9_8.noarch                  105/222 
+#6 15.03   Installing       : perl-File-stat-1.09-484.el9_8.noarch               106/222 
+#6 15.04   Installing       : perl-podlators-1:4.14-460.el9.noarch               107/222 
+#6 15.04   Installing       : perl-Pod-Perldoc-3.28.01-461.el9.noarch            108/222 
+#6 15.04   Installing       : perl-Fcntl-1.13-484.el9_8.x86_64                   109/222 
+#6 15.04   Installing       : perl-Text-ParseWords-3.30-460.el9.noarch           110/222 
+#6 15.04   Installing       : perl-mro-1.23-484.el9_8.x86_64                     111/222 
+#6 15.05   Installing       : perl-IO-1.43-484.el9_8.x86_64                      112/222 
+#6 15.05   Installing       : perl-overloading-0.02-484.el9_8.noarch             113/222 
+#6 15.05   Installing       : perl-Pod-Usage-4:2.01-4.el9.noarch                 114/222 
+#6 15.05   Installing       : perl-Errno-1.30-484.el9_8.x86_64                   115/222 
+#6 15.05   Installing       : perl-File-Basename-2.85-484.el9_8.noarch           116/222 
+#6 15.05   Installing       : perl-Getopt-Std-1.12-484.el9_8.noarch              117/222 
+#6 15.05   Installing       : perl-MIME-Base64-3.16-4.el9.x86_64                 118/222 
+#6 15.06   Installing       : perl-Scalar-List-Utils-4:1.56-462.el9.x86_64       119/222 
+#6 15.06   Installing       : perl-constant-1.33-461.el9.noarch                  120/222 
+#6 15.06   Installing       : perl-Storable-1:3.21-460.el9.x86_64                121/222 
+#6 15.06   Installing       : perl-overload-1.31-484.el9_8.noarch                122/222 
+#6 15.06   Installing       : perl-parent-1:0.238-460.el9.noarch                 123/222 
+#6 15.07   Installing       : perl-vars-1.05-484.el9_8.noarch                    124/222 
+#6 15.07   Installing       : perl-Getopt-Long-1:2.52-4.el9.noarch               125/222 
+#6 15.07   Installing       : perl-Carp-1.50-460.el9.noarch                      126/222 
+#6 15.07   Installing       : perl-Exporter-5.74-461.el9.noarch                  127/222 
+#6 15.07   Installing       : perl-NDBM_File-1.15-484.el9_8.x86_64               128/222 
+#6 15.07   Installing       : perl-PathTools-3.78-461.el9.x86_64                 129/222 
+#6 15.10   Installing       : perl-Encode-4:3.08-462.el9.x86_64                  130/222 
+#6 15.14   Installing       : perl-libs-4:5.32.1-484.el9_8.x86_64                131/222 
+#6 15.15   Installing       : perl-interpreter-4:5.32.1-484.el9_8.x86_64         132/222 
+#6 15.15   Installing       : kernel-srpm-macros-1.0-16.el9.noarch               133/222 
+#6 15.15   Installing       : perl-DynaLoader-1.47-484.el9_8.x86_64              134/222 
+#6 15.15   Installing       : perl-File-Compare-1.100.600-484.el9_8.noarch       135/222 
+#6 15.15   Installing       : perl-File-Copy-2.34-484.el9_8.noarch               136/222 
+#6 15.16   Installing       : perl-File-Find-1.37-484.el9_8.noarch               137/222 
+#6 15.16   Installing       : diffutils-3.7-12.el9.x86_64                        138/222 
+#6 15.16   Installing       : cpio-2.13-16.el9.x86_64                            139/222 
+#6 15.17   Installing       : bzip2-1.0.8-11.el9.x86_64                          140/222 
+#6 15.17   Installing       : rust-srpm-macros-17-4.el9.noarch                   141/222 
+#6 15.17   Installing       : qt5-srpm-macros-5.15.9-1.el9.noarch                142/222 
+#6 15.17   Installing       : pixman-0.40.0-6.el9_3.x86_64                       143/222 
+#6 15.17   Installing       : perl-srpm-macros-1-41.el9.noarch                   144/222 
+#6 15.18   Installing       : pcre2-utf32-10.40-7.el9_8.x86_64                   145/222 
+#6 15.18   Installing       : pcre2-utf16-10.40-7.el9_8.x86_64                   146/222 
+#6 15.19   Installing       : pcre2-devel-10.40-7.el9_8.x86_64                   147/222 
+#6 15.20   Installing       : libselinux-devel-3.6-4.el9.x86_64                  148/222 
+#6 15.20   Installing       : libmount-devel-2.37.4-28.el9_9.1.x86_64            149/222 
+#6 15.21   Installing       : pcre-utf32-8.44-4.el9.x86_64                       150/222 
+#6 15.21   Installing       : pcre-utf16-8.44-4.el9.x86_64                       151/222 
+#6 15.21   Installing       : pcre-cpp-8.44-4.el9.x86_64                         152/222 
+#6 15.22   Installing       : pcre-devel-8.44-4.el9.x86_64                       153/222 
+#6 15.24   Installing       : glib2-devel-2.68.4-29.el9_9.1.x86_64               154/222 
+#6 15.24   Installing       : openblas-srpm-macros-2-11.el9.noarch               155/222 
+#6 15.24   Installing       : ocaml-srpm-macros-6-6.el9.noarch                   156/222 
+#6 15.25   Installing       : ncurses-c++-libs-6.2-12.20210508.el9.x86_64        157/222 
+#6 15.28   Installing       : ncurses-devel-6.2-12.20210508.el9.x86_64           158/222 
+#6 15.29   Installing       : man-pages-overrides-9.0.0.0-1.el9.noarch           159/222 
+#6 15.29   Running scriptlet: man-pages-6.04-10.el9_8.noarch                     160/222 
+#6 15.39   Installing       : man-pages-6.04-10.el9_8.noarch                     160/222 
+#6 15.40   Running scriptlet: man-pages-6.04-10.el9_8.noarch                     160/222 
+#6 15.41   Installing       : libattr-devel-2.6.0-2.el9.x86_64                   161/222 
+#6 15.41   Installing       : m4-1.4.19-1.el9.x86_64                             162/222 
+#6 15.42   Installing       : llvm-filesystem-22.1.8-1.el9.x86_64                163/222 
+#6 15.67   Installing       : llvm-libs-22.1.8-1.el9.x86_64                      164/222 
+#6 15.67   Installing       : libwebp-1.2.0-8.el9_3.x86_64                       165/222 
+#6 15.68   Installing       : libuv-1:1.42.0-2.el9_4.x86_64                      166/222 
+#6 15.83   Installing       : cmake-data-3.31.8-3.el9.noarch                     167/222 
+#6 15.93   Installing       : cmake-3.31.8-3.el9.x86_64                          168/222 
+#6 15.98   Installing       : libstdc++-devel-11.5.0-17.el9_9.alma.1.x86_64      169/222 
+#6 15.99   Installing       : libjpeg-turbo-2.0.90-7.el9.x86_64                  170/222 
+#6 15.99   Installing       : libX11-xcb-1.8.12-1.el9_9.1.x86_64                 171/222 
+#6 16.00   Installing       : libX11-common-1.8.12-1.el9_9.1.noarch              172/222 
+#6 16.01   Installing       : libX11-1.8.12-1.el9_9.1.x86_64                     173/222 
+#6 16.01   Installing       : libXext-1.3.4-8.el9.x86_64                         174/222 
+#6 16.04   Installing       : libX11-devel-1.8.12-1.el9_9.1.x86_64               175/222 
+#6 16.05   Installing       : libXpm-3.5.13-10.el9.x86_64                        176/222 
+#6 16.05   Installing       : libXrender-0.9.10-17.el9_9.1.x86_64                177/222 
+#6 16.05   Installing       : cairo-1.17.4-7.el9.x86_64                          178/222 
+#6 16.07   Installing       : harfbuzz-devel-2.7.4-10.el9.x86_64                 179/222 
+#6 16.09   Installing       : freetype-devel-2.10.4-10.el9_5.x86_64              180/222 
+#6 16.09   Installing       : libXt-1.2.0-6.el9.x86_64                           181/222 
+#6 16.22   Installing       : kernel-headers-5.14.0-741.38.1.el9_9.x86_64        182/222 
+#6 16.23   Installing       : libxcrypt-devel-4.4.18-3.el9.x86_64                183/222 
+#6 16.23   Installing       : glibc-devel-2.34-290.el9_9.x86_64                  184/222 
+#6 16.41   Installing       : gcc-11.5.0-17.el9_9.alma.1.x86_64                  185/222 
+#6 16.42   Installing       : annobin-13.28-1.el9.x86_64                         186/222 
+#6 16.42   Installing       : gcc-plugin-annobin-11.5.0-17.el9_9.alma.1.x86_64   187/222 
+#6 16.42   Installing       : ghc-srpm-macros-1.5.0-6.el9.noarch                 188/222 
+#6 16.42   Installing       : fonts-srpm-macros-1:2.0.5-7.el9.1.noarch           189/222 
+#6 16.43   Installing       : go-srpm-macros-3.8.1-2.el9_9.noarch                190/222 
+#6 16.43   Installing       : python-srpm-macros-3.9-54.el9.noarch               191/222 
+#6 16.43   Installing       : pyproject-srpm-macros-1.23.2-1.el9.noarch          192/222 
+#6 16.43   Installing       : redhat-rpm-config-211-1.el9.alma.1.noarch          193/222 
+#6 16.43   Running scriptlet: redhat-rpm-config-211-1.el9.alma.1.noarch          193/222 
+#6 16.45   Installing       : rpm-build-4.16.1.3-45.el9_9.x86_64                 194/222 
+#6 16.54   Installing       : gcc-c++-11.5.0-17.el9_9.alma.1.x86_64              195/222 
+#6 16.54   Installing       : libXpm-devel-3.5.13-10.el9.x86_64                  196/222 
+#6 16.54   Installing       : libjpeg-turbo-devel-2.0.90-7.el9.x86_64            197/222 
+#6 16.54   Installing       : libwebp-devel-1.2.0-8.el9_3.x86_64                 198/222 
+#6 16.55   Installing       : autoconf-2.69-41.el9.noarch                        199/222 
+#6 16.56   Installing       : libacl-devel-2.4.0-2.el9.x86_64                    200/222 
+#6 16.56   Installing       : readline-devel-8.1-4.el9.x86_64                    201/222 
+#6 16.57   Installing       : libxslt-devel-1.1.34-16.el9.x86_64                 202/222 
+#6 16.60   Installing       : libcurl-devel-7.76.1-44.el9_9.1.x86_64             203/222 
+#6 16.83   Installing       : openssl-devel-1:3.5.10-1.el9_9.x86_64              204/222 
+#6 16.84   Installing       : sqlite-devel-3.34.1-13.el9_9.x86_64                205/222 
+#6 16.85   Installing       : libzip-devel-1.7.3-8.el9.x86_64                    206/222 
+#6 16.85   Installing       : oniguruma-devel-6.9.6-1.el9.6.x86_64               207/222 
+#6 16.86   Upgrading        : python3-rpm-4.16.1.3-45.el9_9.x86_64               208/222 
+#6 16.88   Upgrading        : openssl-1:3.5.10-1.el9_9.x86_64                    209/222 
+#6 16.88   Installing       : nasm-2.15.03-7.el9.x86_64                          210/222 
+#6 16.92   Installing       : glibc-gconv-extra-2.34-290.el9_9.x86_64            211/222 
+#6 16.92   Running scriptlet: glibc-gconv-extra-2.34-290.el9_9.x86_64            211/222 
+#6 16.93   Cleanup          : openssl-1:3.5.9-1.el9_9.x86_64                     212/222 
+#6 16.94   Cleanup          : python3-rpm-4.16.1.3-43.el9_9.x86_64               213/222 
+#6 16.94   Cleanup          : rpm-build-libs-4.16.1.3-43.el9_9.x86_64            214/222 
+#6 16.94   Cleanup          : rpm-sign-libs-4.16.1.3-43.el9_9.x86_64             215/222 
+#6 16.94   Cleanup          : rpm-4.16.1.3-43.el9_9.x86_64                       216/222 
+#6 16.95   Cleanup          : rpm-libs-4.16.1.3-43.el9_9.x86_64                  217/222 
+#6 16.95   Cleanup          : libcurl-minimal-7.76.1-43.el9.x86_64               218/222 
+#6 16.95   Cleanup          : openssl-fips-provider-1:3.5.9-1.el9_9.x86_64       219/222 
+#6 16.95   Cleanup          : openssl-libs-1:3.5.9-1.el9_9.x86_64                220/222 
+#6 16.95   Cleanup          : sqlite-libs-3.34.1-11.el9_8.x86_64                 221/222 
+#6 16.95   Cleanup          : libxml2-2.9.13-18.el9_9.1.x86_64                   222/222 
+#6 16.96   Running scriptlet: fontconfig-2.14.0-2.el9_1.x86_64                   222/222 
+#6 16.96   Running scriptlet: rpm-4.16.1.3-45.el9_9.x86_64                       222/222 
+#6 16.97   Running scriptlet: libxml2-2.9.13-18.el9_9.1.x86_64                   222/222 
+#6 18.83   Verifying        : annobin-13.28-1.el9.x86_64                           1/222 
+#6 18.83   Verifying        : autoconf-2.69-41.el9.noarch                          2/222 
+#6 18.83   Verifying        : brotli-1.0.9-10.el9_8.1.x86_64                       3/222 
+#6 18.83   Verifying        : brotli-devel-1.0.9-10.el9_8.1.x86_64                 4/222 
+#6 18.83   Verifying        : bzip2-devel-1.0.8-11.el9.x86_64                      5/222 
+#6 18.83   Verifying        : cairo-1.17.4-7.el9.x86_64                            6/222 
+#6 18.83   Verifying        : cmake-3.31.8-3.el9.x86_64                            7/222 
+#6 18.83   Verifying        : cmake-data-3.31.8-3.el9.noarch                       8/222 
+#6 18.83   Verifying        : cmake-filesystem-3.31.8-3.el9.x86_64                 9/222 
+#6 18.83   Verifying        : cmake-rpm-macros-3.31.8-3.el9.noarch                10/222 
+#6 18.83   Verifying        : cpp-11.5.0-17.el9_9.alma.1.x86_64                   11/222 
+#6 18.83   Verifying        : debugedit-5.0-11.el9.x86_64                         12/222 
+#6 18.83   Verifying        : dwz-0.16-1.el9.x86_64                               13/222 
+#6 18.83   Verifying        : efi-srpm-macros-6-4.el9.noarch                      14/222 
+#6 18.83   Verifying        : emacs-filesystem-1:27.2-18.el9_9.3.noarch           15/222 
+#6 18.83   Verifying        : fontconfig-2.14.0-2.el9_1.x86_64                    16/222 
+#6 18.83   Verifying        : fonts-srpm-macros-1:2.0.5-7.el9.1.noarch            17/222 
+#6 18.83   Verifying        : freetype-devel-2.10.4-10.el9_5.x86_64               18/222 
+#6 18.83   Verifying        : gcc-11.5.0-17.el9_9.alma.1.x86_64                   19/222 
+#6 18.83   Verifying        : gcc-c++-11.5.0-17.el9_9.alma.1.x86_64               20/222 
+#6 18.83   Verifying        : gcc-plugin-annobin-11.5.0-17.el9_9.alma.1.x86_64    21/222 
+#6 18.83   Verifying        : gdb-minimal-17.2-4.el9_9.x86_64                     22/222 
+#6 18.83   Verifying        : ghc-srpm-macros-1.5.0-6.el9.noarch                  23/222 
+#6 18.83   Verifying        : glib2-devel-2.68.4-29.el9_9.1.x86_64                24/222 
+#6 18.83   Verifying        : glibc-devel-2.34-290.el9_9.x86_64                   25/222 
+#6 18.83   Verifying        : glibc-headers-2.34-290.el9_9.x86_64                 26/222 
+#6 18.83   Verifying        : go-srpm-macros-3.8.1-2.el9_9.noarch                 27/222 
+#6 18.83   Verifying        : graphite2-devel-1.3.14-9.el9.x86_64                 28/222 
+#6 18.83   Verifying        : harfbuzz-devel-2.7.4-10.el9.x86_64                  29/222 
+#6 18.83   Verifying        : harfbuzz-icu-2.7.4-10.el9.x86_64                    30/222 
+#6 18.83   Verifying        : kernel-headers-5.14.0-741.38.1.el9_9.x86_64         31/222 
+#6 18.83   Verifying        : kernel-srpm-macros-1.0-16.el9.noarch                32/222 
+#6 18.83   Verifying        : langpacks-core-font-en-3.0-16.el9.noarch            33/222 
+#6 18.83   Verifying        : libICE-1.0.10-8.el9.x86_64                          34/222 
+#6 18.83   Verifying        : libSM-1.2.3-10.el9.x86_64                           35/222 
+#6 18.83   Verifying        : libX11-1.8.12-1.el9_9.1.x86_64                      36/222 
+#6 18.83   Verifying        : libX11-common-1.8.12-1.el9_9.1.noarch               37/222 
+#6 18.83   Verifying        : libX11-devel-1.8.12-1.el9_9.1.x86_64                38/222 
+#6 18.83   Verifying        : libX11-xcb-1.8.12-1.el9_9.1.x86_64                  39/222 
+#6 18.83   Verifying        : libXau-1.0.9-8.el9.x86_64                           40/222 
+#6 18.83   Verifying        : libXau-devel-1.0.9-8.el9.x86_64                     41/222 
+#6 18.83   Verifying        : libXext-1.3.4-8.el9.x86_64                          42/222 
+#6 18.83   Verifying        : libXpm-3.5.13-10.el9.x86_64                         43/222 
+#6 18.83   Verifying        : libXpm-devel-3.5.13-10.el9.x86_64                   44/222 
+#6 18.83   Verifying        : libXrender-0.9.10-17.el9_9.1.x86_64                 45/222 
+#6 18.83   Verifying        : libXt-1.2.0-6.el9.x86_64                            46/222 
+#6 18.83   Verifying        : libacl-devel-2.4.0-2.el9.x86_64                     47/222 
+#6 18.83   Verifying        : libattr-devel-2.6.0-2.el9.x86_64                    48/222 
+#6 18.83   Verifying        : libblkid-devel-2.37.4-28.el9_9.1.x86_64             49/222 
+#6 18.83   Verifying        : libcurl-devel-7.76.1-44.el9_9.1.x86_64              50/222 
+#6 18.83   Verifying        : libffi-devel-3.4.2-8.el9.x86_64                     51/222 
+#6 18.83   Verifying        : libgpg-error-devel-1.42-5.el9.x86_64                52/222 
+#6 18.83   Verifying        : libicu-devel-67.1-10.el9_6.x86_64                   53/222 
+#6 18.83   Verifying        : libjpeg-turbo-2.0.90-7.el9.x86_64                   54/222 
+#6 18.83   Verifying        : libjpeg-turbo-devel-2.0.90-7.el9.x86_64             55/222 
+#6 18.83   Verifying        : libmount-devel-2.37.4-28.el9_9.1.x86_64             56/222 
+#6 18.83   Verifying        : libmpc-1.2.1-4.el9.x86_64                           57/222 
+#6 18.83   Verifying        : libpng-devel-2:1.6.37-17.el9.x86_64                 58/222 
+#6 18.83   Verifying        : libselinux-devel-3.6-4.el9.x86_64                   59/222 
+#6 18.83   Verifying        : libsepol-devel-3.6-3.el9.x86_64                     60/222 
+#6 18.83   Verifying        : libstdc++-devel-11.5.0-17.el9_9.alma.1.x86_64       61/222 
+#6 18.83   Verifying        : libuv-1:1.42.0-2.el9_4.x86_64                       62/222 
+#6 18.83   Verifying        : libwebp-1.2.0-8.el9_3.x86_64                        63/222 
+#6 18.83   Verifying        : libwebp-devel-1.2.0-8.el9_3.x86_64                  64/222 
+#6 18.83   Verifying        : libxcb-1.13.1-9.el9.x86_64                          65/222 
+#6 18.83   Verifying        : libxcb-devel-1.13.1-9.el9.x86_64                    66/222 
+#6 18.83   Verifying        : libxcrypt-devel-4.4.18-3.el9.x86_64                 67/222 
+#6 18.83   Verifying        : libxml2-devel-2.9.13-18.el9_9.2.x86_64              68/222 
+#6 18.83   Verifying        : libxslt-1.1.34-16.el9.x86_64                        69/222 
+#6 18.83   Verifying        : libxslt-devel-1.1.34-16.el9.x86_64                  70/222 
+#6 18.83   Verifying        : libzip-1.7.3-8.el9.x86_64                           71/222 
+#6 18.83   Verifying        : llvm-filesystem-22.1.8-1.el9.x86_64                 72/222 
+#6 18.83   Verifying        : llvm-libs-22.1.8-1.el9.x86_64                       73/222 
+#6 18.83   Verifying        : lua-srpm-macros-1-6.el9.noarch                      74/222 
+#6 18.83   Verifying        : m4-1.4.19-1.el9.x86_64                              75/222 
+#6 18.83   Verifying        : man-pages-overrides-9.0.0.0-1.el9.noarch            76/222 
+#6 18.83   Verifying        : ncurses-c++-libs-6.2-12.20210508.el9.x86_64         77/222 
+#6 18.83   Verifying        : ncurses-devel-6.2-12.20210508.el9.x86_64            78/222 
+#6 18.83   Verifying        : ocaml-srpm-macros-6-6.el9.noarch                    79/222 
+#6 18.83   Verifying        : openblas-srpm-macros-2-11.el9.noarch                80/222 
+#6 18.83   Verifying        : openssl-devel-1:3.5.10-1.el9_9.x86_64               81/222 
+#6 18.83   Verifying        : patch-2.7.6-16.el9_9.1.x86_64                       82/222 
+#6 18.83   Verifying        : pcre-cpp-8.44-4.el9.x86_64                          83/222 
+#6 18.83   Verifying        : pcre-devel-8.44-4.el9.x86_64                        84/222 
+#6 18.83   Verifying        : pcre-utf16-8.44-4.el9.x86_64                        85/222 
+#6 18.83   Verifying        : pcre-utf32-8.44-4.el9.x86_64                        86/222 
+#6 18.83   Verifying        : pcre2-devel-10.40-7.el9_8.x86_64                    87/222 
+#6 18.83   Verifying        : pcre2-utf16-10.40-7.el9_8.x86_64                    88/222 
+#6 18.83   Verifying        : pcre2-utf32-10.40-7.el9_8.x86_64                    89/222 
+#6 18.83   Verifying        : perl-AutoLoader-5.74-484.el9_8.noarch               90/222 
+#6 18.83   Verifying        : perl-B-1.80-484.el9_8.x86_64                        91/222 
+#6 18.83   Verifying        : perl-Carp-1.50-460.el9.noarch                       92/222 
+#6 18.83   Verifying        : perl-Class-Struct-0.66-484.el9_8.noarch             93/222 
+#6 18.83   Verifying        : perl-Data-Dumper-2.174-462.el9.x86_64               94/222 
+#6 18.83   Verifying        : perl-Digest-1.19-4.el9.noarch                       95/222 
+#6 18.83   Verifying        : perl-Digest-MD5-2.58-4.el9.x86_64                   96/222 
+#6 18.83   Verifying        : perl-DynaLoader-1.47-484.el9_8.x86_64               97/222 
+#6 18.83   Verifying        : perl-Encode-4:3.08-462.el9.x86_64                   98/222 
+#6 18.83   Verifying        : perl-Errno-1.30-484.el9_8.x86_64                    99/222 
+#6 18.83   Verifying        : perl-Exporter-5.74-461.el9.noarch                  100/222 
+#6 18.83   Verifying        : perl-Fcntl-1.13-484.el9_8.x86_64                   101/222 
+#6 18.83   Verifying        : perl-File-Basename-2.85-484.el9_8.noarch           102/222 
+#6 18.83   Verifying        : perl-File-Compare-1.100.600-484.el9_8.noarch       103/222 
+#6 18.83   Verifying        : perl-File-Copy-2.34-484.el9_8.noarch               104/222 
+#6 18.83   Verifying        : perl-File-Find-1.37-484.el9_8.noarch               105/222 
+#6 18.83   Verifying        : perl-File-Path-2.18-4.el9.noarch                   106/222 
+#6 18.83   Verifying        : perl-File-Temp-1:0.231.100-4.el9.noarch            107/222 
+#6 18.83   Verifying        : perl-File-stat-1.09-484.el9_8.noarch               108/222 
+#6 18.83   Verifying        : perl-FileHandle-2.03-484.el9_8.noarch              109/222 
+#6 18.83   Verifying        : perl-Getopt-Long-1:2.52-4.el9.noarch               110/222 
+#6 18.83   Verifying        : perl-Getopt-Std-1.12-484.el9_8.noarch              111/222 
+#6 18.83   Verifying        : perl-HTTP-Tiny-0.076-462.el9.noarch                112/222 
+#6 18.83   Verifying        : perl-IO-1.43-484.el9_8.x86_64                      113/222 
+#6 18.83   Verifying        : perl-IO-Socket-IP-0.41-5.el9.noarch                114/222 
+#6 18.83   Verifying        : perl-IO-Socket-SSL-2.073-2.el9.noarch              115/222 
+#6 18.83   Verifying        : perl-IPC-Open3-1.21-484.el9_8.noarch               116/222 
+#6 18.83   Verifying        : perl-MIME-Base64-3.16-4.el9.x86_64                 117/222 
+#6 18.83   Verifying        : perl-Mozilla-CA-20200520-6.el9.noarch              118/222 
+#6 18.83   Verifying        : perl-NDBM_File-1.15-484.el9_8.x86_64               119/222 
+#6 18.83   Verifying        : perl-Net-SSLeay-1.94-4.el9.x86_64                  120/222 
+#6 18.83   Verifying        : perl-POSIX-1.94-484.el9_8.x86_64                   121/222 
+#6 18.83   Verifying        : perl-PathTools-3.78-461.el9.x86_64                 122/222 
+#6 18.83   Verifying        : perl-Pod-Escapes-1:1.07-460.el9.noarch             123/222 
+#6 18.83   Verifying        : perl-Pod-Perldoc-3.28.01-461.el9.noarch            124/222 
+#6 18.83   Verifying        : perl-Pod-Simple-1:3.42-4.el9.noarch                125/222 
+#6 18.83   Verifying        : perl-Pod-Usage-4:2.01-4.el9.noarch                 126/222 
+#6 18.83   Verifying        : perl-Scalar-List-Utils-4:1.56-462.el9.x86_64       127/222 
+#6 18.83   Verifying        : perl-SelectSaver-1.02-484.el9_8.noarch             128/222 
+#6 18.83   Verifying        : perl-Socket-4:2.031-4.el9.x86_64                   129/222 
+#6 18.83   Verifying        : perl-Storable-1:3.21-460.el9.x86_64                130/222 
+#6 18.83   Verifying        : perl-Symbol-1.08-484.el9_8.noarch                  131/222 
+#6 18.83   Verifying        : perl-Term-ANSIColor-5.01-461.el9.noarch            132/222 
+#6 18.83   Verifying        : perl-Term-Cap-1.17-460.el9.noarch                  133/222 
+#6 18.83   Verifying        : perl-Text-ParseWords-3.30-460.el9.noarch           134/222 
+#6 18.83   Verifying        : perl-Text-Tabs+Wrap-2013.0523-460.el9.noarch       135/222 
+#6 18.83   Verifying        : perl-Time-Local-2:1.300-7.el9.noarch               136/222 
+#6 18.83   Verifying        : perl-URI-5.09-4.el9_9.noarch                       137/222 
+#6 18.83   Verifying        : perl-Unicode-Normalize-1.27-461.el9.x86_64         138/222 
+#6 18.83   Verifying        : perl-base-2.27-484.el9_8.noarch                    139/222 
+#6 18.83   Verifying        : perl-constant-1.33-461.el9.noarch                  140/222 
+#6 18.83   Verifying        : perl-if-0.60.800-484.el9_8.noarch                  141/222 
+#6 18.83   Verifying        : perl-interpreter-4:5.32.1-484.el9_8.x86_64         142/222 
+#6 18.83   Verifying        : perl-libnet-3.13-4.el9.noarch                      143/222 
+#6 18.83   Verifying        : perl-libs-4:5.32.1-484.el9_8.x86_64                144/222 
+#6 18.83   Verifying        : perl-mro-1.23-484.el9_8.x86_64                     145/222 
+#6 18.83   Verifying        : perl-overload-1.31-484.el9_8.noarch                146/222 
+#6 18.83   Verifying        : perl-overloading-0.02-484.el9_8.noarch             147/222 
+#6 18.83   Verifying        : perl-parent-1:0.238-460.el9.noarch                 148/222 
+#6 18.83   Verifying        : perl-podlators-1:4.14-460.el9.noarch               149/222 
+#6 18.83   Verifying        : perl-srpm-macros-1-41.el9.noarch                   150/222 
+#6 18.83   Verifying        : perl-subs-1.03-484.el9_8.noarch                    151/222 
+#6 18.83   Verifying        : perl-vars-1.05-484.el9_8.noarch                    152/222 
+#6 18.83   Verifying        : pixman-0.40.0-6.el9_3.x86_64                       153/222 
+#6 18.83   Verifying        : pyproject-srpm-macros-1.23.2-1.el9.noarch          154/222 
+#6 18.83   Verifying        : python-srpm-macros-3.9-54.el9.noarch               155/222 
+#6 18.83   Verifying        : qt5-srpm-macros-5.15.9-1.el9.noarch                156/222 
+#6 18.83   Verifying        : readline-devel-8.1-4.el9.x86_64                    157/222 
+#6 18.83   Verifying        : redhat-rpm-config-211-1.el9.alma.1.noarch          158/222 
+#6 18.83   Verifying        : rpm-build-4.16.1.3-45.el9_9.x86_64                 159/222 
+#6 18.83   Verifying        : rust-srpm-macros-17-4.el9.noarch                   160/222 
+#6 18.83   Verifying        : sqlite-3.34.1-13.el9_9.x86_64                      161/222 
+#6 18.83   Verifying        : sqlite-devel-3.34.1-13.el9_9.x86_64                162/222 
+#6 18.83   Verifying        : sysprof-capture-devel-3.40.1-3.el9.x86_64          163/222 
+#6 18.83   Verifying        : xml-common-0.6.3-58.el9.noarch                     164/222 
+#6 18.83   Verifying        : xorg-x11-proto-devel-2024.1-1.el9.noarch           165/222 
+#6 18.83   Verifying        : xz-devel-5.2.5-8.el9_9.1.x86_64                    166/222 
+#6 18.83   Verifying        : zlib-devel-1.2.11-40.el9.x86_64                    167/222 
+#6 18.83   Verifying        : bzip2-1.0.8-11.el9.x86_64                          168/222 
+#6 18.83   Verifying        : cpio-2.13-16.el9.x86_64                            169/222 
+#6 18.83   Verifying        : dejavu-sans-fonts-2.37-18.el9.noarch               170/222 
+#6 18.83   Verifying        : diffutils-3.7-12.el9.x86_64                        171/222 
+#6 18.83   Verifying        : ed-1.14.2-12.el9.x86_64                            172/222 
+#6 18.83   Verifying        : elfutils-0.195-1.el9.alma.1.x86_64                 173/222 
+#6 18.83   Verifying        : file-5.39-19.el9.x86_64                            174/222 
+#6 18.83   Verifying        : fonts-filesystem-1:2.0.5-7.el9.1.noarch            175/222 
+#6 18.83   Verifying        : freetype-2.10.4-10.el9_5.x86_64                    176/222 
+#6 18.83   Verifying        : glibc-gconv-extra-2.34-290.el9_9.x86_64            177/222 
+#6 18.83   Verifying        : graphite2-1.3.14-9.el9.x86_64                      178/222 
+#6 18.83   Verifying        : groff-base-1.22.4-10.el9.x86_64                    179/222 
+#6 18.83   Verifying        : harfbuzz-2.7.4-10.el9.x86_64                       180/222 
+#6 18.83   Verifying        : info-6.7-15.el9.x86_64                             181/222 
+#6 18.83   Verifying        : libbrotli-1.0.9-10.el9_8.1.x86_64                  182/222 
+#6 18.83   Verifying        : libedit-3.1-39.20210216cvs.el9.x86_64              183/222 
+#6 18.83   Verifying        : libicu-67.1-10.el9_6.x86_64                        184/222 
+#6 18.83   Verifying        : libpkgconf-1.7.3-10.el9.x86_64                     185/222 
+#6 18.83   Verifying        : libpng-2:1.6.37-17.el9.x86_64                      186/222 
+#6 18.83   Verifying        : make-1:4.3-8.el9.x86_64                            187/222 
+#6 18.83   Verifying        : man-pages-6.04-10.el9_8.noarch                     188/222 
+#6 18.83   Verifying        : ncurses-6.2-12.20210508.el9.x86_64                 189/222 
+#6 18.83   Verifying        : oniguruma-6.9.6-1.el9.6.x86_64                     190/222 
+#6 18.83   Verifying        : pkgconf-1.7.3-10.el9.x86_64                        191/222 
+#6 18.83   Verifying        : pkgconf-m4-1.7.3-10.el9.noarch                     192/222 
+#6 18.83   Verifying        : pkgconf-pkg-config-1.7.3-10.el9.x86_64             193/222 
+#6 18.83   Verifying        : unzip-6.0-60.el9.x86_64                            194/222 
+#6 18.83   Verifying        : vim-filesystem-2:8.2.2637-44.el9_9.noarch          195/222 
+#6 18.83   Verifying        : zip-3.0-35.el9.x86_64                              196/222 
+#6 18.83   Verifying        : zstd-1.5.5-1.el9_9.1.x86_64                        197/222 
+#6 18.83   Verifying        : libzip-devel-1.7.3-8.el9.x86_64                    198/222 
+#6 18.83   Verifying        : nasm-2.15.03-7.el9.x86_64                          199/222 
+#6 18.83   Verifying        : oniguruma-devel-6.9.6-1.el9.6.x86_64               200/222 
+#6 18.83   Verifying        : libcurl-minimal-7.76.1-44.el9_9.1.x86_64           201/222 
+#6 18.83   Verifying        : libcurl-minimal-7.76.1-43.el9.x86_64               202/222 
+#6 18.83   Verifying        : libxml2-2.9.13-18.el9_9.2.x86_64                   203/222 
+#6 18.83   Verifying        : libxml2-2.9.13-18.el9_9.1.x86_64                   204/222 
+#6 18.83   Verifying        : openssl-1:3.5.10-1.el9_9.x86_64                    205/222 
+#6 18.83   Verifying        : openssl-1:3.5.9-1.el9_9.x86_64                     206/222 
+#6 18.83   Verifying        : openssl-fips-provider-1:3.5.10-1.el9_9.x86_64      207/222 
+#6 18.83   Verifying        : openssl-fips-provider-1:3.5.9-1.el9_9.x86_64       208/222 
+#6 18.83   Verifying        : openssl-libs-1:3.5.10-1.el9_9.x86_64               209/222 
+#6 18.83   Verifying        : openssl-libs-1:3.5.9-1.el9_9.x86_64                210/222 
+#6 18.83   Verifying        : python3-rpm-4.16.1.3-45.el9_9.x86_64               211/222 
+#6 18.83   Verifying        : python3-rpm-4.16.1.3-43.el9_9.x86_64               212/222 
+#6 18.83   Verifying        : rpm-4.16.1.3-45.el9_9.x86_64                       213/222 
+#6 18.83   Verifying        : rpm-4.16.1.3-43.el9_9.x86_64                       214/222 
+#6 18.83   Verifying        : rpm-build-libs-4.16.1.3-45.el9_9.x86_64            215/222 
+#6 18.83   Verifying        : rpm-build-libs-4.16.1.3-43.el9_9.x86_64            216/222 
+#6 18.83   Verifying        : rpm-libs-4.16.1.3-45.el9_9.x86_64                  217/222 
+#6 18.83   Verifying        : rpm-libs-4.16.1.3-43.el9_9.x86_64                  218/222 
+#6 18.83   Verifying        : rpm-sign-libs-4.16.1.3-45.el9_9.x86_64             219/222 
+#6 18.83   Verifying        : rpm-sign-libs-4.16.1.3-43.el9_9.x86_64             220/222 
+#6 18.83   Verifying        : sqlite-libs-3.34.1-13.el9_9.x86_64                 221/222 
+#6 18.83   Verifying        : sqlite-libs-3.34.1-11.el9_8.x86_64                 222/222 
+#6 18.88 
+#6 18.88 Upgraded:
+#6 18.88   libcurl-minimal-7.76.1-44.el9_9.1.x86_64                                      
+#6 18.88   libxml2-2.9.13-18.el9_9.2.x86_64                                              
+#6 18.88   openssl-1:3.5.10-1.el9_9.x86_64                                               
+#6 18.88   openssl-fips-provider-1:3.5.10-1.el9_9.x86_64                                 
+#6 18.88   openssl-libs-1:3.5.10-1.el9_9.x86_64                                          
+#6 18.88   python3-rpm-4.16.1.3-45.el9_9.x86_64                                          
+#6 18.88   rpm-4.16.1.3-45.el9_9.x86_64                                                  
+#6 18.88   rpm-build-libs-4.16.1.3-45.el9_9.x86_64                                       
+#6 18.88   rpm-libs-4.16.1.3-45.el9_9.x86_64                                             
+#6 18.88   rpm-sign-libs-4.16.1.3-45.el9_9.x86_64                                        
+#6 18.88   sqlite-libs-3.34.1-13.el9_9.x86_64                                            
+#6 18.88 Installed:
+#6 18.88   annobin-13.28-1.el9.x86_64                                                    
+#6 18.88   autoconf-2.69-41.el9.noarch                                                   
+#6 18.88   brotli-1.0.9-10.el9_8.1.x86_64                                                
+#6 18.88   brotli-devel-1.0.9-10.el9_8.1.x86_64                                          
+#6 18.88   bzip2-1.0.8-11.el9.x86_64                                                     
+#6 18.88   bzip2-devel-1.0.8-11.el9.x86_64                                               
+#6 18.88   cairo-1.17.4-7.el9.x86_64                                                     
+#6 18.88   cmake-3.31.8-3.el9.x86_64                                                     
+#6 18.88   cmake-data-3.31.8-3.el9.noarch                                                
+#6 18.88   cmake-filesystem-3.31.8-3.el9.x86_64                                          
+#6 18.88   cmake-rpm-macros-3.31.8-3.el9.noarch                                          
+#6 18.88   cpio-2.13-16.el9.x86_64                                                       
+#6 18.88   cpp-11.5.0-17.el9_9.alma.1.x86_64                                             
+#6 18.88   debugedit-5.0-11.el9.x86_64                                                   
+#6 18.88   dejavu-sans-fonts-2.37-18.el9.noarch                                          
+#6 18.88   diffutils-3.7-12.el9.x86_64                                                   
+#6 18.88   dwz-0.16-1.el9.x86_64                                                         
+#6 18.88   ed-1.14.2-12.el9.x86_64                                                       
+#6 18.88   efi-srpm-macros-6-4.el9.noarch                                                
+#6 18.88   elfutils-0.195-1.el9.alma.1.x86_64                                            
+#6 18.88   emacs-filesystem-1:27.2-18.el9_9.3.noarch                                     
+#6 18.88   file-5.39-19.el9.x86_64                                                       
+#6 18.88   fontconfig-2.14.0-2.el9_1.x86_64                                              
+#6 18.88   fonts-filesystem-1:2.0.5-7.el9.1.noarch                                       
+#6 18.88   fonts-srpm-macros-1:2.0.5-7.el9.1.noarch                                      
+#6 18.88   freetype-2.10.4-10.el9_5.x86_64                                               
+#6 18.88   freetype-devel-2.10.4-10.el9_5.x86_64                                         
+#6 18.88   gcc-11.5.0-17.el9_9.alma.1.x86_64                                             
+#6 18.88   gcc-c++-11.5.0-17.el9_9.alma.1.x86_64                                         
+#6 18.88   gcc-plugin-annobin-11.5.0-17.el9_9.alma.1.x86_64                              
+#6 18.88   gdb-minimal-17.2-4.el9_9.x86_64                                               
+#6 18.88   ghc-srpm-macros-1.5.0-6.el9.noarch                                            
+#6 18.88   glib2-devel-2.68.4-29.el9_9.1.x86_64                                          
+#6 18.88   glibc-devel-2.34-290.el9_9.x86_64                                             
+#6 18.88   glibc-gconv-extra-2.34-290.el9_9.x86_64                                       
+#6 18.88   glibc-headers-2.34-290.el9_9.x86_64                                           
+#6 18.88   go-srpm-macros-3.8.1-2.el9_9.noarch                                           
+#6 18.88   graphite2-1.3.14-9.el9.x86_64                                                 
+#6 18.88   graphite2-devel-1.3.14-9.el9.x86_64                                           
+#6 18.88   groff-base-1.22.4-10.el9.x86_64                                               
+#6 18.88   harfbuzz-2.7.4-10.el9.x86_64                                                  
+#6 18.88   harfbuzz-devel-2.7.4-10.el9.x86_64                                            
+#6 18.88   harfbuzz-icu-2.7.4-10.el9.x86_64                                              
+#6 18.88   info-6.7-15.el9.x86_64                                                        
+#6 18.88   kernel-headers-5.14.0-741.38.1.el9_9.x86_64                                   
+#6 18.88   kernel-srpm-macros-1.0-16.el9.noarch                                          
+#6 18.88   langpacks-core-font-en-3.0-16.el9.noarch                                      
+#6 18.88   libICE-1.0.10-8.el9.x86_64                                                    
+#6 18.88   libSM-1.2.3-10.el9.x86_64                                                     
+#6 18.88   libX11-1.8.12-1.el9_9.1.x86_64                                                
+#6 18.88   libX11-common-1.8.12-1.el9_9.1.noarch                                         
+#6 18.88   libX11-devel-1.8.12-1.el9_9.1.x86_64                                          
+#6 18.88   libX11-xcb-1.8.12-1.el9_9.1.x86_64                                            
+#6 18.88   libXau-1.0.9-8.el9.x86_64                                                     
+#6 18.88   libXau-devel-1.0.9-8.el9.x86_64                                               
+#6 18.88   libXext-1.3.4-8.el9.x86_64                                                    
+#6 18.88   libXpm-3.5.13-10.el9.x86_64                                                   
+#6 18.88   libXpm-devel-3.5.13-10.el9.x86_64                                             
+#6 18.88   libXrender-0.9.10-17.el9_9.1.x86_64                                           
+#6 18.88   libXt-1.2.0-6.el9.x86_64                                                      
+#6 18.88   libacl-devel-2.4.0-2.el9.x86_64                                               
+#6 18.88   libattr-devel-2.6.0-2.el9.x86_64                                              
+#6 18.88   libblkid-devel-2.37.4-28.el9_9.1.x86_64                                       
+#6 18.88   libbrotli-1.0.9-10.el9_8.1.x86_64                                             
+#6 18.88   libcurl-devel-7.76.1-44.el9_9.1.x86_64                                        
+#6 18.88   libedit-3.1-39.20210216cvs.el9.x86_64                                         
+#6 18.88   libffi-devel-3.4.2-8.el9.x86_64                                               
+#6 18.88   libgpg-error-devel-1.42-5.el9.x86_64                                          
+#6 18.88   libicu-67.1-10.el9_6.x86_64                                                   
+#6 18.88   libicu-devel-67.1-10.el9_6.x86_64                                             
+#6 18.88   libjpeg-turbo-2.0.90-7.el9.x86_64                                             
+#6 18.88   libjpeg-turbo-devel-2.0.90-7.el9.x86_64                                       
+#6 18.88   libmount-devel-2.37.4-28.el9_9.1.x86_64                                       
+#6 18.88   libmpc-1.2.1-4.el9.x86_64                                                     
+#6 18.88   libpkgconf-1.7.3-10.el9.x86_64                                                
+#6 18.88   libpng-2:1.6.37-17.el9.x86_64                                                 
+#6 18.88   libpng-devel-2:1.6.37-17.el9.x86_64                                           
+#6 18.88   libselinux-devel-3.6-4.el9.x86_64                                             
+#6 18.88   libsepol-devel-3.6-3.el9.x86_64                                               
+#6 18.88   libstdc++-devel-11.5.0-17.el9_9.alma.1.x86_64                                 
+#6 18.88   libuv-1:1.42.0-2.el9_4.x86_64                                                 
+#6 18.88   libwebp-1.2.0-8.el9_3.x86_64                                                  
+#6 18.88   libwebp-devel-1.2.0-8.el9_3.x86_64                                            
+#6 18.88   libxcb-1.13.1-9.el9.x86_64                                                    
+#6 18.88   libxcb-devel-1.13.1-9.el9.x86_64                                              
+#6 18.88   libxcrypt-devel-4.4.18-3.el9.x86_64                                           
+#6 18.88   libxml2-devel-2.9.13-18.el9_9.2.x86_64                                        
+#6 18.88   libxslt-1.1.34-16.el9.x86_64                                                  
+#6 18.88   libxslt-devel-1.1.34-16.el9.x86_64                                            
+#6 18.88   libzip-1.7.3-8.el9.x86_64                                                     
+#6 18.88   libzip-devel-1.7.3-8.el9.x86_64                                               
+#6 18.88   llvm-filesystem-22.1.8-1.el9.x86_64                                           
+#6 18.88   llvm-libs-22.1.8-1.el9.x86_64                                                 
+#6 18.88   lua-srpm-macros-1-6.el9.noarch                                                
+#6 18.88   m4-1.4.19-1.el9.x86_64                                                        
+#6 18.88   make-1:4.3-8.el9.x86_64                                                       
+#6 18.88   man-pages-6.04-10.el9_8.noarch                                                
+#6 18.88   man-pages-overrides-9.0.0.0-1.el9.noarch                                      
+#6 18.88   nasm-2.15.03-7.el9.x86_64                                                     
+#6 18.88   ncurses-6.2-12.20210508.el9.x86_64                                            
+#6 18.88   ncurses-c++-libs-6.2-12.20210508.el9.x86_64                                   
+#6 18.88   ncurses-devel-6.2-12.20210508.el9.x86_64                                      
+#6 18.88   ocaml-srpm-macros-6-6.el9.noarch                                              
+#6 18.88   oniguruma-6.9.6-1.el9.6.x86_64                                                
+#6 18.88   oniguruma-devel-6.9.6-1.el9.6.x86_64                                          
+#6 18.88   openblas-srpm-macros-2-11.el9.noarch                                          
+#6 18.88   openssl-devel-1:3.5.10-1.el9_9.x86_64                                         
+#6 18.88   patch-2.7.6-16.el9_9.1.x86_64                                                 
+#6 18.88   pcre-cpp-8.44-4.el9.x86_64                                                    
+#6 18.88   pcre-devel-8.44-4.el9.x86_64                                                  
+#6 18.88   pcre-utf16-8.44-4.el9.x86_64                                                  
+#6 18.88   pcre-utf32-8.44-4.el9.x86_64                                                  
+#6 18.88   pcre2-devel-10.40-7.el9_8.x86_64                                              
+#6 18.88   pcre2-utf16-10.40-7.el9_8.x86_64                                              
+#6 18.88   pcre2-utf32-10.40-7.el9_8.x86_64                                              
+#6 18.88   perl-AutoLoader-5.74-484.el9_8.noarch                                         
+#6 18.88   perl-B-1.80-484.el9_8.x86_64                                                  
+#6 18.88   perl-Carp-1.50-460.el9.noarch                                                 
+#6 18.88   perl-Class-Struct-0.66-484.el9_8.noarch                                       
+#6 18.88   perl-Data-Dumper-2.174-462.el9.x86_64                                         
+#6 18.88   perl-Digest-1.19-4.el9.noarch                                                 
+#6 18.88   perl-Digest-MD5-2.58-4.el9.x86_64                                             
+#6 18.88   perl-DynaLoader-1.47-484.el9_8.x86_64                                         
+#6 18.88   perl-Encode-4:3.08-462.el9.x86_64                                             
+#6 18.88   perl-Errno-1.30-484.el9_8.x86_64                                              
+#6 18.88   perl-Exporter-5.74-461.el9.noarch                                             
+#6 18.88   perl-Fcntl-1.13-484.el9_8.x86_64                                              
+#6 18.88   perl-File-Basename-2.85-484.el9_8.noarch                                      
+#6 18.88   perl-File-Compare-1.100.600-484.el9_8.noarch                                  
+#6 18.88   perl-File-Copy-2.34-484.el9_8.noarch                                          
+#6 18.88   perl-File-Find-1.37-484.el9_8.noarch                                          
+#6 18.88   perl-File-Path-2.18-4.el9.noarch                                              
+#6 18.88   perl-File-Temp-1:0.231.100-4.el9.noarch                                       
+#6 18.88   perl-File-stat-1.09-484.el9_8.noarch                                          
+#6 18.88   perl-FileHandle-2.03-484.el9_8.noarch                                         
+#6 18.88   perl-Getopt-Long-1:2.52-4.el9.noarch                                          
+#6 18.88   perl-Getopt-Std-1.12-484.el9_8.noarch                                         
+#6 18.88   perl-HTTP-Tiny-0.076-462.el9.noarch                                           
+#6 18.88   perl-IO-1.43-484.el9_8.x86_64                                                 
+#6 18.88   perl-IO-Socket-IP-0.41-5.el9.noarch                                           
+#6 18.88   perl-IO-Socket-SSL-2.073-2.el9.noarch                                         
+#6 18.88   perl-IPC-Open3-1.21-484.el9_8.noarch                                          
+#6 18.88   perl-MIME-Base64-3.16-4.el9.x86_64                                            
+#6 18.88   perl-Mozilla-CA-20200520-6.el9.noarch                                         
+#6 18.88   perl-NDBM_File-1.15-484.el9_8.x86_64                                          
+#6 18.88   perl-Net-SSLeay-1.94-4.el9.x86_64                                             
+#6 18.88   perl-POSIX-1.94-484.el9_8.x86_64                                              
+#6 18.88   perl-PathTools-3.78-461.el9.x86_64                                            
+#6 18.88   perl-Pod-Escapes-1:1.07-460.el9.noarch                                        
+#6 18.88   perl-Pod-Perldoc-3.28.01-461.el9.noarch                                       
+#6 18.88   perl-Pod-Simple-1:3.42-4.el9.noarch                                           
+#6 18.88   perl-Pod-Usage-4:2.01-4.el9.noarch                                            
+#6 18.88   perl-Scalar-List-Utils-4:1.56-462.el9.x86_64                                  
+#6 18.88   perl-SelectSaver-1.02-484.el9_8.noarch                                        
+#6 18.88   perl-Socket-4:2.031-4.el9.x86_64                                              
+#6 18.88   perl-Storable-1:3.21-460.el9.x86_64                                           
+#6 18.88   perl-Symbol-1.08-484.el9_8.noarch                                             
+#6 18.88   perl-Term-ANSIColor-5.01-461.el9.noarch                                       
+#6 18.88   perl-Term-Cap-1.17-460.el9.noarch                                             
+#6 18.88   perl-Text-ParseWords-3.30-460.el9.noarch                                      
+#6 18.88   perl-Text-Tabs+Wrap-2013.0523-460.el9.noarch                                  
+#6 18.88   perl-Time-Local-2:1.300-7.el9.noarch                                          
+#6 18.88   perl-URI-5.09-4.el9_9.noarch                                                  
+#6 18.88   perl-Unicode-Normalize-1.27-461.el9.x86_64                                    
+#6 18.88   perl-base-2.27-484.el9_8.noarch                                               
+#6 18.88   perl-constant-1.33-461.el9.noarch                                             
+#6 18.88   perl-if-0.60.800-484.el9_8.noarch                                             
+#6 18.88   perl-interpreter-4:5.32.1-484.el9_8.x86_64                                    
+#6 18.88   perl-libnet-3.13-4.el9.noarch                                                 
+#6 18.88   perl-libs-4:5.32.1-484.el9_8.x86_64                                           
+#6 18.88   perl-mro-1.23-484.el9_8.x86_64                                                
+#6 18.88   perl-overload-1.31-484.el9_8.noarch                                           
+#6 18.88   perl-overloading-0.02-484.el9_8.noarch                                        
+#6 18.88   perl-parent-1:0.238-460.el9.noarch                                            
+#6 18.88   perl-podlators-1:4.14-460.el9.noarch                                          
+#6 18.88   perl-srpm-macros-1-41.el9.noarch                                              
+#6 18.88   perl-subs-1.03-484.el9_8.noarch                                               
+#6 18.88   perl-vars-1.05-484.el9_8.noarch                                               
+#6 18.88   pixman-0.40.0-6.el9_3.x86_64                                                  
+#6 18.88   pkgconf-1.7.3-10.el9.x86_64                                                   
+#6 18.88   pkgconf-m4-1.7.3-10.el9.noarch                                                
+#6 18.88   pkgconf-pkg-config-1.7.3-10.el9.x86_64                                        
+#6 18.88   pyproject-srpm-macros-1.23.2-1.el9.noarch                                     
+#6 18.88   python-srpm-macros-3.9-54.el9.noarch                                          
+#6 18.88   qt5-srpm-macros-5.15.9-1.el9.noarch                                           
+#6 18.88   readline-devel-8.1-4.el9.x86_64                                               
+#6 18.88   redhat-rpm-config-211-1.el9.alma.1.noarch                                     
+#6 18.88   rpm-build-4.16.1.3-45.el9_9.x86_64                                            
+#6 18.88   rust-srpm-macros-17-4.el9.noarch                                              
+#6 18.88   sqlite-3.34.1-13.el9_9.x86_64                                                 
+#6 18.88   sqlite-devel-3.34.1-13.el9_9.x86_64                                           
+#6 18.88   sysprof-capture-devel-3.40.1-3.el9.x86_64                                     
+#6 18.88   unzip-6.0-60.el9.x86_64                                                       
+#6 18.88   vim-filesystem-2:8.2.2637-44.el9_9.noarch                                     
+#6 18.88   xml-common-0.6.3-58.el9.noarch                                                
+#6 18.88   xorg-x11-proto-devel-2024.1-1.el9.noarch                                      
+#6 18.88   xz-devel-5.2.5-8.el9_9.1.x86_64                                               
+#6 18.88   zip-3.0-35.el9.x86_64                                                         
+#6 18.88   zlib-devel-1.2.11-40.el9.x86_64                                               
+#6 18.88   zstd-1.5.5-1.el9_9.1.x86_64                                                   
+#6 18.88 
+#6 18.88 Complete!
+#6 19.07 36 files removed
+#6 DONE 19.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.8s done
+#7 writing image sha256:bd05ce764f8e65aba90dbb0109354bd7c57f26d7bf123bd4df08716616a77664 done
+#7 naming to docker.io/library/xrpanel-php-build:almalinux-9 done
+#7 DONE 1.8s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 2)
+==> everything the recipes ask for is installed
+autoconf-2.69-41.el9.noarch
+binutils-2.35.2-72.el9.x86_64
+bzip2-devel-1.0.8-11.el9.x86_64
+cmake-3.31.8-3.el9.x86_64
+diffutils-3.7-12.el9.x86_64
+file-5.39-19.el9.x86_64
+findutils-4.8.0-7.el9.x86_64
+freetype-devel-2.10.4-10.el9_5.x86_64
+gcc-11.5.0-17.el9_9.alma.1.x86_64
+gcc-c++-11.5.0-17.el9_9.alma.1.x86_64
+gzip-1.12-2.el9_8.x86_64
+libXpm-devel-3.5.13-10.el9.x86_64
+libacl-devel-2.4.0-2.el9.x86_64
+libcurl-devel-7.76.1-44.el9_9.1.x86_64
+libicu-devel-67.1-10.el9_6.x86_64
+libjpeg-turbo-devel-2.0.90-7.el9.x86_64
+libpng-devel-1.6.37-17.el9.x86_64
+libwebp-devel-1.2.0-8.el9_3.x86_64
+libxml2-devel-2.9.13-18.el9_9.2.x86_64
+libxslt-devel-1.1.34-16.el9.x86_64
+libzip-devel-1.7.3-8.el9.x86_64
+make-4.3-8.el9.x86_64
+nasm-2.15.03-7.el9.x86_64
+oniguruma-devel-6.9.6-1.el9.6.x86_64
+openssl-devel-3.5.10-1.el9_9.x86_64
+pkgconf-pkg-config-1.7.3-10.el9.x86_64
+readline-devel-8.1-4.el9.x86_64
+redhat-rpm-config-211-1.el9.alma.1.noarch
+rpm-build-4.16.1.3-45.el9_9.x86_64
+sqlite-devel-3.34.1-13.el9_9.x86_64
+tar-1.34-13.el9_8.x86_64
+xz-5.2.5-8.el9_9.1.x86_64
+zlib-devel-1.2.11-40.el9.x86_64
+==> what it links runs on the oldest processor
+x86-64-v2 asked, the program says: nothing
+image: xrpanel-php-build:almalinux-9 ok, 360 packages

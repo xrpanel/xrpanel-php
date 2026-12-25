@@ -1,0 +1,1136 @@
+info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.06kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64/v2" (line 2)
+#1 DONE 0.0s
+
+#2 [auth] almalinux/10-base:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/almalinux/10-base@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/almalinux/10-base@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd
+#5 resolve docker.io/almalinux/10-base@sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd done
+#5 sha256:677055c28c1b3f2d31f7f83e0d7be802519b9632ce1362a2bf2f0070c176c8fd 1.75kB / 1.75kB done
+#5 sha256:db235c8d727515545eeb2b4856791b25c4f49424490c7e999540079d11feb9b0 481B / 481B done
+#5 sha256:10296d78a6f19c246a4307c10dcda639edd6a4185c7408bca67f33ad3c8c0492 757B / 757B done
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 0B / 72.61MB 0.1s
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 16.78MB / 72.61MB 0.2s
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 32.51MB / 72.61MB 0.4s
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 48.23MB / 72.61MB 0.5s
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 66.06MB / 72.61MB 0.7s
+#5 sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 72.61MB / 72.61MB 0.8s done
+#5 extracting sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 0.1s
+#5 extracting sha256:57444e33099b870bdc91a8b22342f0ed1a39b0e3f233b6879f4ffc69175e6fd1 1.3s done
+#5 DONE 2.3s
+
+#6 [2/2] RUN dnf -y install dnf-plugins-core     && dnf config-manager --set-enabled crb     && dnf -y install --allowerasing         autoconf         binutils         bzip2-devel         cmake         diffutils         file         findutils         freetype-devel         gcc         gcc-c++         gzip         libXpm-devel         libacl-devel         libcurl-devel         libicu-devel         libjpeg-turbo-devel         libpng-devel         libwebp-devel         libxml2-devel         libxslt-devel         libzip-devel         make         nasm         oniguruma-devel         openssl-devel         pkgconf-pkg-config         readline-devel         redhat-rpm-config         rpm-build         sqlite-devel         tar         xz         zlib-devel     && dnf clean all
+#6 0.353 AlmaLinux 10 - AppStream                         29 MB/s | 3.1 MB     00:00    
+#6 0.715 AlmaLinux 10 - BaseOS                           155 MB/s |  18 MB     00:00    
+#6 1.948 AlmaLinux 10 - CRB                              9.3 MB/s | 818 kB     00:00    
+#6 2.104 AlmaLinux 10 - Extras                           210 kB/s | 9.9 kB     00:00    
+#6 2.457 Dependencies resolved.
+#6 2.457 ================================================================================
+#6 2.457  Package                 Architecture  Version              Repository     Size
+#6 2.457 ================================================================================
+#6 2.457 Installing:
+#6 2.457  dnf-plugins-core        noarch        4.7.0-12.el10        baseos         41 k
+#6 2.457 
+#6 2.457 Transaction Summary
+#6 2.457 ================================================================================
+#6 2.457 Install  1 Package
+#6 2.457 
+#6 2.458 Total download size: 41 k
+#6 2.458 Installed size: 22 k
+#6 2.458 Downloading Packages:
+#6 2.478 dnf-plugins-core-4.7.0-12.el10.noarch.rpm       6.6 MB/s |  41 kB     00:00    
+#6 2.478 --------------------------------------------------------------------------------
+#6 2.478 Total                                           2.0 MB/s |  41 kB     00:00     
+#6 2.485 Running transaction check
+#6 2.487 Transaction check succeeded.
+#6 2.487 Running transaction test
+#6 2.488 Transaction test succeeded.
+#6 2.489 Running transaction
+#6 2.495   Preparing        :                                                        1/1 
+#6 2.500   Installing       : dnf-plugins-core-4.7.0-12.el10.noarch                  1/1 
+#6 5.889 
+#6 5.889 Installed:
+#6 5.889   dnf-plugins-core-4.7.0-12.el10.noarch                                         
+#6 5.889 
+#6 5.889 Complete!
+#6 6.230 AlmaLinux 10 - CRB                              182 kB/s | 3.8 kB     00:00    
+#6 6.280 Package findutils-1:4.10.0-5.el10.x86_64_v2 is already installed.
+#6 6.280 Package gzip-1.13-4.el10_2.x86_64_v2 is already installed.
+#6 6.283 Package tar-2:1.35-13.el10_2.x86_64_v2 is already installed.
+#6 6.303 Dependencies resolved.
+#6 6.310 ================================================================================
+#6 6.310  Package                    Arch      Version                   Repo       Size
+#6 6.310 ================================================================================
+#6 6.310 Installing:
+#6 6.310  autoconf                   noarch    2.71-13.el10              appstream 738 k
+#6 6.310  binutils                   x86_64_v2 2.41-66.el10_3.alma.1     baseos    6.3 M
+#6 6.310  bzip2-devel                x86_64_v2 1.0.8-25.el10             appstream 214 k
+#6 6.310  cmake                      x86_64_v2 3.31.8-1.el10             appstream  12 M
+#6 6.310  diffutils                  x86_64_v2 3.10-8.el10               baseos    408 k
+#6 6.310  file                       x86_64_v2 5.45-12.el10              baseos     48 k
+#6 6.310  freetype-devel             x86_64_v2 2.13.2-8.el10             appstream 966 k
+#6 6.310  gcc                        x86_64_v2 14.4.1-5.el10_3.alma.3    appstream  38 M
+#6 6.310  gcc-c++                    x86_64_v2 14.4.1-5.el10_3.alma.3    appstream  15 M
+#6 6.310  libXpm-devel               x86_64_v2 3.5.17-5.el10             appstream  69 k
+#6 6.310  libacl-devel               x86_64_v2 2.4.0-2.el10              appstream  72 k
+#6 6.310  libcurl-devel              x86_64_v2 8.12.1-9.el10_3           appstream 950 k
+#6 6.310  libicu-devel               x86_64_v2 74.2-5.el10_0             appstream 854 k
+#6 6.310  libjpeg-turbo-devel        x86_64_v2 3.0.2-4.el10              appstream 102 k
+#6 6.310  libpng-devel               x86_64_v2 2:1.6.40-11.el10_2.1      appstream 291 k
+#6 6.310  libwebp-devel              x86_64_v2 1.3.2-10.el10             appstream  38 k
+#6 6.310  libxml2-devel              x86_64_v2 2.12.5-15.el10_3.3        appstream 535 k
+#6 6.310  libxslt-devel              x86_64_v2 1.1.39-9.el10             appstream 124 k
+#6 6.310  libzip-devel               x86_64_v2 1.10.1-5.el10             crb       235 k
+#6 6.310  make                       x86_64_v2 1:4.4.1-9.el10            baseos    589 k
+#6 6.310  nasm                       x86_64_v2 2.16.01-9.el10            crb       357 k
+#6 6.310  oniguruma-devel            x86_64_v2 6.9.9-7.el10              crb        66 k
+#6 6.310  openssl-devel              x86_64_v2 1:3.5.10-1.el10_3.alma.1  appstream 3.1 M
+#6 6.310  pkgconf-pkg-config         x86_64_v2 2.1.0-3.el10              baseos    9.8 k
+#6 6.310  readline-devel             x86_64_v2 8.2-11.el10               appstream 210 k
+#6 6.310  redhat-rpm-config          noarch    296-1.el10.alma.2         appstream  68 k
+#6 6.310  rpm-build                  x86_64_v2 4.19.1.1-31.el10_3.alma.2 appstream  78 k
+#6 6.310  sqlite-devel               x86_64_v2 3.46.1-8.el10_3           appstream 146 k
+#6 6.310  xz                         x86_64_v2 1:5.6.2-5.el10            baseos    475 k
+#6 6.310  zlib-ng-compat-devel       x86_64_v2 2.2.3-3.el10_1            appstream  36 k
+#6 6.310 Upgrading:
+#6 6.310  libcurl-minimal            x86_64_v2 8.12.1-9.el10_3           baseos    297 k
+#6 6.310  libxml2                    x86_64_v2 2.12.5-15.el10_3.3        baseos    688 k
+#6 6.310  openssl-fips-provider      x86_64_v2 1:3.5.10-1.el10_3.alma.1  baseos    813 k
+#6 6.310  openssl-libs               x86_64_v2 1:3.5.10-1.el10_3.alma.1  baseos    2.3 M
+#6 6.310  python3-rpm                x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos     64 k
+#6 6.310  rpm                        x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos    544 k
+#6 6.310  rpm-build-libs             x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos     92 k
+#6 6.310  rpm-libs                   x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos    309 k
+#6 6.310  rpm-plugin-syslog          x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos     18 k
+#6 6.310  rpm-sign-libs              x86_64_v2 4.19.1.1-31.el10_3.alma.2 baseos     23 k
+#6 6.310  sqlite-libs                x86_64_v2 3.46.1-8.el10_3           baseos    741 k
+#6 6.310 Installing dependencies:
+#6 6.310  annobin-docs               noarch    13.28-1.el10              appstream  86 k
+#6 6.310  annobin-plugin-gcc         x86_64_v2 13.28-1.el10              appstream 694 k
+#6 6.310  binutils-gold              x86_64_v2 2.41-66.el10_3.alma.1     baseos    780 k
+#6 6.310  brotli                     x86_64_v2 1.1.0-8.el10_2.1          appstream  19 k
+#6 6.310  brotli-devel               x86_64_v2 1.1.0-8.el10_2.1          appstream  34 k
+#6 6.310  bzip2                      x86_64_v2 1.0.8-25.el10             baseos     53 k
+#6 6.310  cairo                      x86_64_v2 1.18.2-3.el10             appstream 708 k
+#6 6.310  cairo-devel                x86_64_v2 1.18.2-3.el10             appstream 198 k
+#6 6.310  cmake-data                 noarch    3.31.8-1.el10             appstream 1.9 M
+#6 6.310  cmake-filesystem           x86_64_v2 3.31.8-1.el10             appstream  13 k
+#6 6.310  cmake-rpm-macros           noarch    3.31.8-1.el10             appstream  12 k
+#6 6.310  cpio                       x86_64_v2 2.15-3.el10               baseos    295 k
+#6 6.310  cpp                        x86_64_v2 14.4.1-5.el10_3.alma.3    appstream  13 M
+#6 6.310  debugedit                  x86_64_v2 5.3-2.el10                appstream  86 k
+#6 6.310  default-fonts-core-sans    noarch    4.1-3.el10                baseos     34 k
+#6 6.310  dwz                        x86_64_v2 0.16-1.el10               appstream 139 k
+#6 6.310  ed                         x86_64_v2 1.20-5.el10               baseos     82 k
+#6 6.310  efi-srpm-macros            noarch    6-8.el10.alma.2           appstream  22 k
+#6 6.310  elfutils                   x86_64_v2 0.195-1.el10              baseos    563 k
+#6 6.310  elfutils-debuginfod-client x86_64_v2 0.195-1.el10              baseos     43 k
+#6 6.310  emacs-filesystem           noarch    1:29.4-19.el10_3          baseos    8.0 k
+#6 6.310  fontconfig                 x86_64_v2 2.15.0-7.el10             appstream 273 k
+#6 6.310  fontconfig-devel           x86_64_v2 2.15.0-7.el10             appstream 179 k
+#6 6.310  fonts-filesystem           noarch    1:2.0.5-18.el10           baseos    7.7 k
+#6 6.310  fonts-srpm-macros          noarch    1:2.0.5-18.el10           appstream  26 k
+#6 6.310  forge-srpm-macros          noarch    0.4.0-6.el10              appstream  20 k
+#6 6.310  freetype                   x86_64_v2 2.13.2-8.el10             baseos    411 k
+#6 6.310  gcc-plugin-annobin         x86_64_v2 14.4.1-5.el10_3.alma.3    appstream  51 k
+#6 6.310  gdb-minimal                x86_64_v2 17.2-4.el10_3             appstream 4.4 M
+#6 6.310  gettext                    x86_64_v2 0.22.5-6.el10             baseos    1.1 M
+#6 6.310  gettext-envsubst           x86_64_v2 0.22.5-6.el10             baseos     37 k
+#6 6.310  gettext-libs               x86_64_v2 0.22.5-6.el10             baseos    664 k
+#6 6.310  gettext-runtime            x86_64_v2 0.22.5-6.el10             baseos    124 k
+#6 6.310  glib2-devel                x86_64_v2 2.80.4-22.el10_3.23       appstream 1.5 M
+#6 6.310  glibc-devel                x86_64_v2 2.39-147.el10_3.alma.1    appstream 582 k
+#6 6.310  glibc-gconv-extra          x86_64_v2 2.39-147.el10_3.alma.1    baseos    1.6 M
+#6 6.310  go-srpm-macros             noarch    3.8.0-1.el10              appstream  27 k
+#6 6.310  google-noto-fonts-common   noarch    20240401-5.el10           baseos     17 k
+#6 6.310  google-noto-sans-vf-fonts  noarch    20240401-5.el10           baseos    593 k
+#6 6.310  graphite2                  x86_64_v2 1.3.14-17.el10            baseos     94 k
+#6 6.310  graphite2-devel            x86_64_v2 1.3.14-17.el10            appstream  21 k
+#6 6.310  groff-base                 x86_64_v2 1.23.0-10.el10            baseos    1.1 M
+#6 6.310  harfbuzz                   x86_64_v2 8.4.0-6.el10              baseos    1.0 M
+#6 6.310  harfbuzz-cairo             x86_64_v2 8.4.0-6.el10              appstream  28 k
+#6 6.310  harfbuzz-devel             x86_64_v2 8.4.0-6.el10              appstream 459 k
+#6 6.310  harfbuzz-icu               x86_64_v2 8.4.0-6.el10              appstream  15 k
+#6 6.310  jansson                    x86_64_v2 2.14-3.el10               baseos     45 k
+#6 6.310  kernel-headers             x86_64_v2 6.12.0-264.29.1.el10_3    appstream 3.5 M
+#6 6.310  kernel-srpm-macros         noarch    1.0-29.el10               appstream 8.7 k
+#6 6.310  keyutils-libs-devel        x86_64_v2 1.6.3-5.el10              appstream  62 k
+#6 6.310  krb5-devel                 x86_64_v2 1.21.3-11.el10            appstream 132 k
+#6 6.310  libICE                     x86_64_v2 1.1.1-5.el10              appstream  74 k
+#6 6.310  libSM                      x86_64_v2 1.2.4-5.el10              appstream  43 k
+#6 6.310  libX11                     x86_64_v2 1.8.13-1.el10_3.1         appstream 649 k
+#6 6.310  libX11-common              noarch    1.8.13-1.el10_3.1         appstream 187 k
+#6 6.310  libX11-devel               x86_64_v2 1.8.13-1.el10_3.1         appstream 1.1 M
+#6 6.310  libX11-xcb                 x86_64_v2 1.8.13-1.el10_3.1         appstream  10 k
+#6 6.310  libXau                     x86_64_v2 1.0.11-8.el10             appstream  32 k
+#6 6.310  libXau-devel               x86_64_v2 1.0.11-8.el10             appstream  14 k
+#6 6.310  libXext                    x86_64_v2 1.3.6-3.el10              appstream  39 k
+#6 6.310  libXext-devel              x86_64_v2 1.3.6-3.el10              appstream  91 k
+#6 6.310  libXpm                     x86_64_v2 3.5.17-5.el10             appstream  66 k
+#6 6.310  libXrender                 x86_64_v2 0.9.11-8.el10_3.1         appstream  27 k
+#6 6.310  libXrender-devel           x86_64_v2 0.9.11-8.el10_3.1         appstream  19 k
+#6 6.310  libXt                      x86_64_v2 1.3.0-5.el10              appstream 178 k
+#6 6.310  libattr-devel              x86_64_v2 2.6.0-2.el10              appstream  24 k
+#6 6.310  libblkid-devel             x86_64_v2 2.40.2-24.el10_3.24       appstream  25 k
+#6 6.310  libbrotli                  x86_64_v2 1.1.0-8.el10_2.1          baseos    339 k
+#6 6.310  libcbor                    x86_64_v2 0.11.0-3.el10             baseos     33 k
+#6 6.310  libcom_err-devel           x86_64_v2 1.47.1-5.el10             appstream  16 k
+#6 6.310  libffi-devel               x86_64_v2 3.4.4-10.el10             appstream  28 k
+#6 6.310  libfido2                   x86_64_v2 1.14.0-7.el10             baseos     97 k
+#6 6.310  libgpg-error               x86_64_v2 1.50-2.el10               baseos    239 k
+#6 6.310  libgpg-error-devel         x86_64_v2 1.50-2.el10               appstream  70 k
+#6 6.310  libicu                     x86_64_v2 74.2-5.el10_0             baseos     10 M
+#6 6.310  libidn2-devel              x86_64_v2 2.3.7-3.el10              appstream  74 k
+#6 6.310  libjpeg-turbo              x86_64_v2 3.0.2-4.el10              appstream 252 k
+#6 6.310  libkadm5                   x86_64_v2 1.21.3-11.el10            baseos     75 k
+#6 6.310  libmount-devel             x86_64_v2 2.40.2-24.el10_3.24       appstream  26 k
+#6 6.310  libmpc                     x86_64_v2 1.3.1-7.el10              appstream  71 k
+#6 6.310  libnghttp2-devel           x86_64_v2 1.68.0-6.el10             appstream  53 k
+#6 6.310  libpkgconf                 x86_64_v2 2.1.0-3.el10              baseos     38 k
+#6 6.310  libpng                     x86_64_v2 2:1.6.40-11.el10_2.1      baseos    119 k
+#6 6.310  libpsl                     x86_64_v2 0.21.5-6.el10             baseos     64 k
+#6 6.310  libpsl-devel               x86_64_v2 0.21.5-6.el10             appstream  38 k
+#6 6.310  libselinux-devel           x86_64_v2 3.11-2.el10               appstream 165 k
+#6 6.310  libsepol-devel             x86_64_v2 3.11-2.el10               appstream  51 k
+#6 6.310  libssh                     x86_64_v2 0.12.2-2.el10             baseos    277 k
+#6 6.310  libssh-config              noarch    0.12.2-2.el10             baseos    8.5 k
+#6 6.310  libssh-devel               x86_64_v2 0.12.2-2.el10             appstream  51 k
+#6 6.310  libstdc++-devel            x86_64_v2 14.4.1-5.el10_3.alma.3    appstream 2.8 M
+#6 6.310  libuv                      x86_64_v2 1:1.52.1-1.el10_2         appstream 265 k
+#6 6.310  libverto-devel             x86_64_v2 0.3.2-10.el10             appstream  14 k
+#6 6.310  libwebp                    x86_64_v2 1.3.2-10.el10             appstream 286 k
+#6 6.310  libxcb                     x86_64_v2 1.17.0-3.el10             appstream 239 k
+#6 6.310  libxcb-devel               x86_64_v2 1.17.0-3.el10             appstream 1.6 M
+#6 6.310  libxcrypt-devel            x86_64_v2 4.4.36-10.el10            appstream  33 k
+#6 6.310  libxslt                    x86_64_v2 1.1.39-9.el10             appstream 188 k
+#6 6.310  libzip                     x86_64_v2 1.10.1-5.el10             appstream  68 k
+#6 6.310  lua-srpm-macros            noarch    1-15.el10                 appstream 8.7 k
+#6 6.310  m4                         x86_64_v2 1.4.19-11.el10            appstream 308 k
+#6 6.310  ncurses                    x86_64_v2 6.4-15.20240127.el10_1    baseos    413 k
+#6 6.310  ncurses-c++-libs           x86_64_v2 6.4-15.20240127.el10_1    appstream  36 k
+#6 6.310  ncurses-devel              x86_64_v2 6.4-15.20240127.el10_1    appstream 533 k
+#6 6.310  ocaml-srpm-macros          noarch    10-4.el10                 appstream 9.0 k
+#6 6.310  oniguruma                  x86_64_v2 6.9.9-7.el10              baseos    215 k
+#6 6.310  openblas-srpm-macros       noarch    2-19.el10                 appstream 7.6 k
+#6 6.310  package-notes-srpm-macros  noarch    0.5-13.el10               appstream 9.1 k
+#6 6.310  patch                      x86_64_v2 2.7.6-26.el10_3.1         appstream 127 k
+#6 6.310  pcre2-devel                x86_64_v2 10.44-1.5.el10_2          appstream 534 k
+#6 6.310  pcre2-utf16                x86_64_v2 10.44-1.5.el10_2          appstream 223 k
+#6 6.310  pcre2-utf32                x86_64_v2 10.44-1.5.el10_2          appstream 210 k
+#6 6.310  perl-AutoLoader            noarch    5.74-515.el10_2           appstream  20 k
+#6 6.310  perl-B                     x86_64_v2 1.89-515.el10_2           appstream 180 k
+#6 6.310  perl-Carp                  noarch    1.54-511.el10             appstream  29 k
+#6 6.310  perl-Class-Struct          noarch    0.68-515.el10_2           appstream  20 k
+#6 6.310  perl-Data-Dumper           x86_64_v2 2.189-512.el10            appstream  56 k
+#6 6.310  perl-Digest                noarch    1.20-511.el10             appstream  25 k
+#6 6.310  perl-Digest-MD5            x86_64_v2 2.59-6.el10               appstream  36 k
+#6 6.310  perl-DynaLoader            x86_64_v2 1.56-515.el10_2           appstream  24 k
+#6 6.310  perl-Encode                x86_64_v2 4:3.21-511.el10           appstream 1.1 M
+#6 6.310  perl-Errno                 x86_64_v2 1.38-515.el10_2           appstream  13 k
+#6 6.310  perl-Exporter              noarch    5.78-511.el10             appstream  31 k
+#6 6.310  perl-Fcntl                 x86_64_v2 1.18-515.el10_2           appstream  28 k
+#6 6.310  perl-File-Basename         noarch    2.86-515.el10_2           appstream  15 k
+#6 6.310  perl-File-Compare          noarch    1.100.800-515.el10_2      appstream  12 k
+#6 6.310  perl-File-Copy             noarch    2.41-515.el10_2           appstream  18 k
+#6 6.310  perl-File-Find             noarch    1.44-515.el10_2           appstream  24 k
+#6 6.310  perl-File-Path             noarch    2.18-512.el10             appstream  35 k
+#6 6.310  perl-File-Temp             noarch    1:0.231.100-512.el10      appstream  59 k
+#6 6.310  perl-File-stat             noarch    1.14-515.el10_2           appstream  15 k
+#6 6.310  perl-FileHandle            noarch    2.05-515.el10_2           appstream  14 k
+#6 6.310  perl-Getopt-Long           noarch    1:2.58-3.el10             appstream  67 k
+#6 6.310  perl-Getopt-Std            noarch    1.14-515.el10_2           appstream  14 k
+#6 6.310  perl-HTTP-Tiny             noarch    0.088-512.el10            appstream  56 k
+#6 6.310  perl-IO                    x86_64_v2 1.55-515.el10_2           appstream  82 k
+#6 6.310  perl-IO-Socket-IP          noarch    0.42-512.el10             appstream  42 k
+#6 6.310  perl-IO-Socket-SSL         noarch    2.085-3.el10              appstream 229 k
+#6 6.310  perl-IPC-Open3             noarch    1.22-515.el10_2           appstream  20 k
+#6 6.310  perl-MIME-Base64           x86_64_v2 3.16-511.el10             appstream  30 k
+#6 6.310  perl-Mozilla-CA            noarch    20231213-5.el10           appstream  14 k
+#6 6.310  perl-Net-SSLeay            x86_64_v2 1.94-9.el10               appstream 354 k
+#6 6.310  perl-POSIX                 x86_64_v2 2.20-515.el10_2           appstream  95 k
+#6 6.310  perl-PathTools             x86_64_v2 3.91-512.el10             appstream  88 k
+#6 6.310  perl-Pod-Escapes           noarch    1:1.07-511.el10           appstream  20 k
+#6 6.310  perl-Pod-Perldoc           noarch    3.28.01-512.el10          appstream  88 k
+#6 6.310  perl-Pod-Simple            noarch    1:3.45-511.el10           appstream 222 k
+#6 6.310  perl-Pod-Usage             noarch    4:2.03-511.el10           appstream  40 k
+#6 6.310  perl-Scalar-List-Utils     x86_64_v2 5:1.63-511.el10           appstream  72 k
+#6 6.310  perl-SelectSaver           noarch    1.02-515.el10_2           appstream  10 k
+#6 6.310  perl-Socket                x86_64_v2 4:2.038-511.el10          appstream  54 k
+#6 6.310  perl-Storable              x86_64_v2 1:3.32-511.el10           appstream  98 k
+#6 6.310  perl-Symbol                noarch    1.09-515.el10_2           appstream  12 k
+#6 6.310  perl-Term-ANSIColor        noarch    5.01-512.el10             appstream  48 k
+#6 6.310  perl-Term-Cap              noarch    1.18-511.el10             appstream  22 k
+#6 6.310  perl-Text-ParseWords       noarch    3.31-511.el10             appstream  16 k
+#6 6.310  perl-Text-Tabs+Wrap        noarch    2024.001-511.el10         appstream  22 k
+#6 6.310  perl-Time-Local            noarch    2:1.350-511.el10          appstream  34 k
+#6 6.310  perl-URI                   noarch    5.27-4.el10_3             appstream 135 k
+#6 6.310  perl-Unicode-Normalize     x86_64_v2 1.32-511.el10             appstream  74 k
+#6 6.310  perl-base                  noarch    2.27-515.el10_2           appstream  14 k
+#6 6.310  perl-constant              noarch    1.33-512.el10             appstream  23 k
+#6 6.310  perl-if                    noarch    0.61.000-515.el10_2       appstream  12 k
+#6 6.310  perl-interpreter           x86_64_v2 4:5.40.2-515.el10_2       appstream  71 k
+#6 6.310  perl-libnet                noarch    3.15-512.el10             appstream 130 k
+#6 6.310  perl-libs                  x86_64_v2 4:5.40.2-515.el10_2       appstream 2.4 M
+#6 6.310  perl-locale                noarch    1.12-515.el10_2           appstream  12 k
+#6 6.310  perl-mro                   x86_64_v2 1.29-515.el10_2           appstream  28 k
+#6 6.310  perl-overload              noarch    1.37-515.el10_2           appstream  44 k
+#6 6.310  perl-overloading           noarch    0.02-515.el10_2           appstream  11 k
+#6 6.310  perl-parent                noarch    1:0.241-512.el10          appstream  15 k
+#6 6.310  perl-podlators             noarch    1:5.01-511.el10           appstream 127 k
+#6 6.310  perl-srpm-macros           noarch    1-57.el10                 appstream 8.4 k
+#6 6.310  perl-vars                  noarch    1.05-515.el10_2           appstream  11 k
+#6 6.310  pixman                     x86_64_v2 0.43.4-2.el10             appstream 289 k
+#6 6.310  pixman-devel               x86_64_v2 0.43.4-2.el10             appstream  17 k
+#6 6.310  pkgconf                    x86_64_v2 2.1.0-3.el10              baseos     43 k
+#6 6.310  pkgconf-m4                 noarch    2.1.0-3.el10              baseos     14 k
+#6 6.310  publicsuffix-list          noarch    20240107-5.el10           appstream  87 k
+#6 6.310  publicsuffix-list-dafsa    noarch    20240107-5.el10           baseos     58 k
+#6 6.310  pyproject-srpm-macros      noarch    1.23.2-1.el10             appstream  16 k
+#6 6.310  python-srpm-macros         noarch    3.12-11.el10              appstream  22 k
+#6 6.310  python3-packaging          noarch    24.2-2.el10               baseos    155 k
+#6 6.310  qt6-srpm-macros            noarch    6.10.1-1.el10             appstream 9.1 k
+#6 6.310  redhat-text-vf-fonts       noarch    4.1.0-1.el10              baseos    353 k
+#6 6.310  rust-toolset-srpm-macros   noarch    1.97.1-5.el10_3.alma.1    appstream 9.8 k
+#6 6.310  sqlite                     x86_64_v2 3.46.1-8.el10_3           appstream 886 k
+#6 6.310  sysprof-capture-devel      x86_64_v2 47.2-1.el10               appstream  59 k
+#6 6.310  systemd-rpm-macros         noarch    257-33.el10.alma.2        baseos     53 k
+#6 6.310  unzip                      x86_64_v2 6.0-69.el10               baseos    185 k
+#6 6.310  vim-filesystem             noarch    2:9.1.083-26.el10_3       baseos     14 k
+#6 6.310  xml-common                 noarch    0.6.3-65.el10             appstream  31 k
+#6 6.310  xorg-x11-proto-devel       noarch    2024.1-3.el10             appstream 314 k
+#6 6.310  xz-devel                   x86_64_v2 1:5.6.2-5.el10            appstream  67 k
+#6 6.310  zip                        x86_64_v2 3.0-45.el10               baseos    265 k
+#6 6.310  zstd                       x86_64_v2 1.5.5-9.el10_3.1          baseos    485 k
+#6 6.310 Installing weak dependencies:
+#6 6.310  man-pages                  noarch    6.06-13.el10_2            baseos    3.1 M
+#6 6.310  perl-NDBM_File             x86_64_v2 1.17-515.el10_2           appstream  21 k
+#6 6.310 
+#6 6.310 Transaction Summary
+#6 6.310 ================================================================================
+#6 6.310 Install  228 Packages
+#6 6.310 Upgrade   11 Packages
+#6 6.310 
+#6 6.313 Total download size: 160 M
+#6 6.313 Downloading Packages:
+#6 6.370 (1/239): annobin-docs-13.28-1.el10.noarch.rpm    12 MB/s |  86 kB     00:00    
+#6 6.375 (2/239): annobin-plugin-gcc-13.28-1.el10.x86_64  55 MB/s | 694 kB     00:00    
+#6 6.376 (3/239): brotli-1.1.0-8.el10_2.1.x86_64_v2.rpm  3.2 MB/s |  19 kB     00:00    
+#6 6.378 (4/239): autoconf-2.71-13.el10.noarch.rpm        47 MB/s | 738 kB     00:00    
+#6 6.379 (5/239): brotli-devel-1.1.0-8.el10_2.1.x86_64_v 9.8 MB/s |  34 kB     00:00    
+#6 6.382 (6/239): bzip2-devel-1.0.8-25.el10.x86_64_v2.rp  34 MB/s | 214 kB     00:00    
+#6 6.384 (7/239): cairo-1.18.2-3.el10.x86_64_v2.rpm      113 MB/s | 708 kB     00:00    
+#6 6.385 (8/239): cairo-devel-1.18.2-3.el10.x86_64_v2.rp  30 MB/s | 198 kB     00:00    
+#6 6.389 (9/239): cmake-filesystem-3.31.8-1.el10.x86_64_ 3.4 MB/s |  13 kB     00:00    
+#6 6.397 (10/239): cmake-data-3.31.8-1.el10.noarch.rpm   158 MB/s | 1.9 MB     00:00    
+#6 6.401 (11/239): cmake-rpm-macros-3.31.8-1.el10.noarch 1.1 MB/s |  12 kB     00:00    
+#6 6.405 (12/239): debugedit-5.3-2.el10.x86_64_v2.rpm     21 MB/s |  86 kB     00:00    
+#6 6.410 (13/239): dwz-0.16-1.el10.x86_64_v2.rpm          33 MB/s | 139 kB     00:00    
+#6 6.415 (14/239): efi-srpm-macros-6-8.el10.alma.2.noarc 4.7 MB/s |  22 kB     00:00    
+#6 6.431 (15/239): cmake-3.31.8-1.el10.x86_64_v2.rpm     252 MB/s |  12 MB     00:00    
+#6 6.433 (16/239): fontconfig-2.15.0-7.el10.x86_64_v2.rp  16 MB/s | 273 kB     00:00    
+#6 6.437 (17/239): fontconfig-devel-2.15.0-7.el10.x86_64  36 MB/s | 179 kB     00:00    
+#6 6.437 (18/239): fonts-srpm-macros-2.0.5-18.el10.noarc 5.8 MB/s |  26 kB     00:00    
+#6 6.440 (19/239): forge-srpm-macros-0.4.0-6.el10.noarch 7.3 MB/s |  20 kB     00:00    
+#6 6.446 (20/239): freetype-devel-2.13.2-8.el10.x86_64_v 113 MB/s | 966 kB     00:00    
+#6 6.473 (21/239): cpp-14.4.1-5.el10_3.alma.3.x86_64_v2. 167 MB/s |  13 MB     00:00    
+#6 6.478 (22/239): gcc-plugin-annobin-14.4.1-5.el10_3.al  13 MB/s |  51 kB     00:00    
+#6 6.505 (23/239): gdb-minimal-17.2-4.el10_3.x86_64_v2.r 167 MB/s | 4.4 MB     00:00    
+#6 6.526 (24/239): gcc-c++-14.4.1-5.el10_3.alma.3.x86_64 190 MB/s |  15 MB     00:00    
+#6 6.531 (25/239): glib2-devel-2.80.4-22.el10_3.23.x86_6  58 MB/s | 1.5 MB     00:00    
+#6 6.534 (26/239): glibc-devel-2.39-147.el10_3.alma.1.x8  77 MB/s | 582 kB     00:00    
+#6 6.535 (27/239): go-srpm-macros-3.8.0-1.el10.noarch.rp 6.6 MB/s |  27 kB     00:00    
+#6 6.538 (28/239): graphite2-devel-1.3.14-17.el10.x86_64 5.8 MB/s |  21 kB     00:00    
+#6 6.540 (29/239): harfbuzz-cairo-8.4.0-6.el10.x86_64_v2 6.4 MB/s |  28 kB     00:00    
+#6 6.543 (30/239): harfbuzz-icu-8.4.0-6.el10.x86_64_v2.r 5.0 MB/s |  15 kB     00:00    
+#6 6.545 (31/239): harfbuzz-devel-8.4.0-6.el10.x86_64_v2  68 MB/s | 459 kB     00:00    
+#6 6.549 (32/239): kernel-srpm-macros-1.0-29.el10.noarch 2.3 MB/s | 8.7 kB     00:00    
+#6 6.555 (33/239): keyutils-libs-devel-1.6.3-5.el10.x86_  15 MB/s |  62 kB     00:00    
+#6 6.603 (34/239): gcc-14.4.1-5.el10_3.alma.3.x86_64_v2. 233 MB/s |  38 MB     00:00    
+#6 6.604 (35/239): krb5-devel-1.21.3-11.el10.x86_64_v2.r 2.6 MB/s | 132 kB     00:00    
+#6 6.611 (36/239): kernel-headers-6.12.0-264.29.1.el10_3  52 MB/s | 3.5 MB     00:00    
+#6 6.612 (37/239): libICE-1.1.1-5.el10.x86_64_v2.rpm     8.2 MB/s |  74 kB     00:00    
+#6 6.612 (38/239): libSM-1.2.4-5.el10.x86_64_v2.rpm      5.4 MB/s |  43 kB     00:00    
+#6 6.618 (39/239): libX11-common-1.8.13-1.el10_3.1.noarc  35 MB/s | 187 kB     00:00    
+#6 6.620 (40/239): libX11-1.8.13-1.el10_3.1.x86_64_v2.rp  74 MB/s | 649 kB     00:00    
+#6 6.623 (41/239): libX11-devel-1.8.13-1.el10_3.1.x86_64 107 MB/s | 1.1 MB     00:00    
+#6 6.623 (42/239): libX11-xcb-1.8.13-1.el10_3.1.x86_64_v 2.1 MB/s |  10 kB     00:00    
+#6 6.624 (43/239): libXau-1.0.11-8.el10.x86_64_v2.rpm    8.8 MB/s |  32 kB     00:00    
+#6 6.625 (44/239): libXau-devel-1.0.11-8.el10.x86_64_v2. 7.1 MB/s |  14 kB     00:00    
+#6 6.627 (45/239): libXext-1.3.6-3.el10.x86_64_v2.rpm     12 MB/s |  39 kB     00:00    
+#6 6.628 (46/239): libXext-devel-1.3.6-3.el10.x86_64_v2.  25 MB/s |  91 kB     00:00    
+#6 6.628 (47/239): libXpm-3.5.17-5.el10.x86_64_v2.rpm     19 MB/s |  66 kB     00:00    
+#6 6.631 (48/239): libXrender-0.9.11-8.el10_3.1.x86_64_v 7.9 MB/s |  27 kB     00:00    
+#6 6.632 (49/239): libXpm-devel-3.5.17-5.el10.x86_64_v2.  14 MB/s |  69 kB     00:00    
+#6 6.633 (50/239): libXrender-devel-0.9.11-8.el10_3.1.x8 4.6 MB/s |  19 kB     00:00    
+#6 6.636 (51/239): libattr-devel-2.6.0-2.el10.x86_64_v2. 9.0 MB/s |  24 kB     00:00    
+#6 6.637 (52/239): libXt-1.3.0-5.el10.x86_64_v2.rpm       36 MB/s | 178 kB     00:00    
+#6 6.637 (53/239): libacl-devel-2.4.0-2.el10.x86_64_v2.r  16 MB/s |  72 kB     00:00    
+#6 6.638 (54/239): libblkid-devel-2.40.2-24.el10_3.24.x8 9.6 MB/s |  25 kB     00:00    
+#6 6.640 (55/239): libcom_err-devel-1.47.1-5.el10.x86_64 5.4 MB/s |  16 kB     00:00    
+#6 6.641 (56/239): libffi-devel-3.4.4-10.el10.x86_64_v2.  10 MB/s |  28 kB     00:00    
+#6 6.643 (57/239): libgpg-error-devel-1.50-2.el10.x86_64  21 MB/s |  70 kB     00:00    
+#6 6.645 (58/239): libcurl-devel-8.12.1-9.el10_3.x86_64_ 121 MB/s | 950 kB     00:00    
+#6 6.647 (59/239): libidn2-devel-2.3.7-3.el10.x86_64_v2.  21 MB/s |  74 kB     00:00    
+#6 6.650 (60/239): libjpeg-turbo-devel-3.0.2-4.el10.x86_  31 MB/s | 102 kB     00:00    
+#6 6.654 (61/239): libmount-devel-2.40.2-24.el10_3.24.x8 8.2 MB/s |  26 kB     00:00    
+#6 6.655 (62/239): libjpeg-turbo-3.0.2-4.el10.x86_64_v2.  27 MB/s | 252 kB     00:00    
+#6 6.657 (63/239): libmpc-1.3.1-7.el10.x86_64_v2.rpm      23 MB/s |  71 kB     00:00    
+#6 6.659 (64/239): libnghttp2-devel-1.68.0-6.el10.x86_64  13 MB/s |  53 kB     00:00    
+#6 6.663 (65/239): libpng-devel-1.6.40-11.el10_2.1.x86_6  48 MB/s | 291 kB     00:00    
+#6 6.664 (66/239): libpsl-devel-0.21.5-6.el10.x86_64_v2. 7.1 MB/s |  38 kB     00:00    
+#6 6.667 (67/239): libicu-devel-74.2-5.el10_0.x86_64_v2.  33 MB/s | 854 kB     00:00    
+#6 6.668 (68/239): libsepol-devel-3.11-2.el10.x86_64_v2.  16 MB/s |  51 kB     00:00    
+#6 6.669 (69/239): libselinux-devel-3.11-2.el10.x86_64_v  26 MB/s | 165 kB     00:00    
+#6 6.671 (70/239): libssh-devel-0.12.2-2.el10.x86_64_v2.  15 MB/s |  51 kB     00:00    
+#6 6.673 (71/239): libverto-devel-0.3.2-10.el10.x86_64_v 5.6 MB/s |  14 kB     00:00    
+#6 6.674 (72/239): libuv-1.52.1-1.el10_2.x86_64_v2.rpm    54 MB/s | 265 kB     00:00    
+#6 6.678 (73/239): libwebp-devel-1.3.2-10.el10.x86_64_v2  11 MB/s |  38 kB     00:00    
+#6 6.679 (74/239): libwebp-1.3.2-10.el10.x86_64_v2.rpm    49 MB/s | 286 kB     00:00    
+#6 6.683 (75/239): libxcb-1.17.0-3.el10.x86_64_v2.rpm     50 MB/s | 239 kB     00:00    
+#6 6.685 (76/239): libxcrypt-devel-4.4.36-10.el10.x86_64  14 MB/s |  33 kB     00:00    
+#6 6.688 (77/239): libxcb-devel-1.17.0-3.el10.x86_64_v2. 178 MB/s | 1.6 MB     00:00    
+#6 6.692 (78/239): libxml2-devel-2.12.5-15.el10_3.3.x86_  83 MB/s | 535 kB     00:00    
+#6 6.694 (79/239): libxslt-1.1.39-9.el10.x86_64_v2.rpm    37 MB/s | 188 kB     00:00    
+#6 6.698 (80/239): libxslt-devel-1.1.39-9.el10.x86_64_v2  22 MB/s | 124 kB     00:00    
+#6 6.699 (81/239): libzip-1.10.1-5.el10.x86_64_v2.rpm     15 MB/s |  68 kB     00:00    
+#6 6.701 (82/239): lua-srpm-macros-1-15.el10.noarch.rpm  2.8 MB/s | 8.7 kB     00:00    
+#6 6.707 (83/239): libstdc++-devel-14.4.1-5.el10_3.alma.  73 MB/s | 2.8 MB     00:00    
+#6 6.708 (84/239): ncurses-c++-libs-6.4-15.20240127.el10 5.5 MB/s |  36 kB     00:00    
+#6 6.709 (85/239): m4-1.4.19-11.el10.x86_64_v2.rpm        31 MB/s | 308 kB     00:00    
+#6 6.711 (86/239): ocaml-srpm-macros-10-4.el10.noarch.rp 2.7 MB/s | 9.0 kB     00:00    
+#6 6.712 (87/239): openblas-srpm-macros-2-19.el10.noarch 2.5 MB/s | 7.6 kB     00:00    
+#6 6.716 (88/239): package-notes-srpm-macros-0.5-13.el10 2.2 MB/s | 9.1 kB     00:00    
+#6 6.719 (89/239): ncurses-devel-6.4-15.20240127.el10_1.  45 MB/s | 533 kB     00:00    
+#6 6.722 (90/239): patch-2.7.6-26.el10_3.1.x86_64_v2.rpm  23 MB/s | 127 kB     00:00    
+#6 6.731 (91/239): openssl-devel-3.5.10-1.el10_3.alma.1. 163 MB/s | 3.1 MB     00:00    
+#6 6.732 (92/239): pcre2-devel-10.44-1.5.el10_2.x86_64_v  41 MB/s | 534 kB     00:00    
+#6 6.733 (93/239): pcre2-utf16-10.44-1.5.el10_2.x86_64_v  21 MB/s | 223 kB     00:00    
+#6 6.735 (94/239): perl-AutoLoader-5.74-515.el10_2.noarc 6.9 MB/s |  20 kB     00:00    
+#6 6.737 (95/239): pcre2-utf32-10.44-1.5.el10_2.x86_64_v  34 MB/s | 210 kB     00:00    
+#6 6.738 (96/239): perl-Carp-1.54-511.el10.noarch.rpm     11 MB/s |  29 kB     00:00    
+#6 6.739 (97/239): perl-B-1.89-515.el10_2.x86_64_v2.rpm   32 MB/s | 180 kB     00:00    
+#6 6.740 (98/239): perl-Class-Struct-0.68-515.el10_2.noa 9.8 MB/s |  20 kB     00:00    
+#6 6.741 (99/239): perl-Digest-1.20-511.el10.noarch.rpm   11 MB/s |  25 kB     00:00    
+#6 6.742 (100/239): perl-Digest-MD5-2.59-6.el10.x86_64_v  16 MB/s |  36 kB     00:00    
+#6 6.743 (101/239): perl-DynaLoader-1.56-515.el10_2.x86_  12 MB/s |  24 kB     00:00    
+#6 6.744 (102/239): perl-Data-Dumper-2.189-512.el10.x86_ 9.2 MB/s |  56 kB     00:00    
+#6 6.746 (103/239): perl-Errno-1.38-515.el10_2.x86_64_v2 6.9 MB/s |  13 kB     00:00    
+#6 6.748 (104/239): perl-Encode-3.21-511.el10.x86_64_v2. 187 MB/s | 1.1 MB     00:00    
+#6 6.748 (105/239): perl-Exporter-5.78-511.el10.noarch.r 7.5 MB/s |  31 kB     00:00    
+#6 6.749 (106/239): perl-Fcntl-1.18-515.el10_2.x86_64_v2 9.7 MB/s |  28 kB     00:00    
+#6 6.750 (107/239): perl-File-Basename-2.86-515.el10_2.n 7.6 MB/s |  15 kB     00:00    
+#6 6.753 (108/239): perl-File-Compare-1.100.800-515.el10 3.2 MB/s |  12 kB     00:00    
+#6 6.753 (109/239): perl-File-Find-1.44-515.el10_2.noarc 8.0 MB/s |  24 kB     00:00    
+#6 6.754 (110/239): perl-File-Copy-2.41-515.el10_2.noarc 3.5 MB/s |  18 kB     00:00    
+#6 6.755 (111/239): perl-File-Path-2.18-512.el10.noarch.  17 MB/s |  35 kB     00:00    
+#6 6.755 (112/239): perl-File-Temp-0.231.100-512.el10.no  26 MB/s |  59 kB     00:00    
+#6 6.757 (113/239): perl-FileHandle-2.05-515.el10_2.noar 7.0 MB/s |  14 kB     00:00    
+#6 6.758 (114/239): perl-Getopt-Long-2.58-3.el10.noarch.  27 MB/s |  67 kB     00:00    
+#6 6.759 (115/239): perl-File-stat-1.14-515.el10_2.noarc 3.4 MB/s |  15 kB     00:00    
+#6 6.760 (116/239): perl-Getopt-Std-1.14-515.el10_2.noar 4.5 MB/s |  14 kB     00:00    
+#6 6.761 (117/239): perl-HTTP-Tiny-0.088-512.el10.noarch  20 MB/s |  56 kB     00:00    
+#6 6.761 (118/239): perl-IO-1.55-515.el10_2.x86_64_v2.rp  32 MB/s |  82 kB     00:00    
+#6 6.763 (119/239): perl-IO-Socket-IP-0.42-512.el10.noar  18 MB/s |  42 kB     00:00    
+#6 6.765 (120/239): perl-IO-Socket-SSL-2.085-3.el10.noar  75 MB/s | 229 kB     00:00    
+#6 6.766 (121/239): perl-MIME-Base64-3.16-511.el10.x86_6  10 MB/s |  30 kB     00:00    
+#6 6.766 (122/239): perl-IPC-Open3-1.22-515.el10_2.noarc 4.2 MB/s |  20 kB     00:00    
+#6 6.767 (123/239): perl-Mozilla-CA-20231213-5.el10.noar 5.6 MB/s |  14 kB     00:00    
+#6 6.768 (124/239): perl-NDBM_File-1.17-515.el10_2.x86_6  10 MB/s |  21 kB     00:00    
+#6 6.770 (125/239): perl-POSIX-2.20-515.el10_2.x86_64_v2  34 MB/s |  95 kB     00:00    
+#6 6.772 (126/239): perl-Net-SSLeay-1.94-9.el10.x86_64_v  65 MB/s | 354 kB     00:00    
+#6 6.773 (127/239): perl-PathTools-3.91-512.el10.x86_64_  19 MB/s |  88 kB     00:00    
+#6 6.774 (128/239): perl-Pod-Escapes-1.07-511.el10.noarc 5.8 MB/s |  20 kB     00:00    
+#6 6.775 (129/239): perl-Pod-Perldoc-3.28.01-512.el10.no  29 MB/s |  88 kB     00:00    
+#6 6.776 (130/239): perl-Pod-Simple-3.45-511.el10.noarch  68 MB/s | 222 kB     00:00    
+#6 6.777 (131/239): perl-Pod-Usage-2.03-511.el10.noarch.  15 MB/s |  40 kB     00:00    
+#6 6.778 (132/239): perl-Scalar-List-Utils-1.63-511.el10  27 MB/s |  72 kB     00:00    
+#6 6.778 (133/239): perl-SelectSaver-1.02-515.el10_2.noa 4.6 MB/s |  10 kB     00:00    
+#6 6.781 (134/239): perl-Symbol-1.09-515.el10_2.noarch.r 6.0 MB/s |  12 kB     00:00    
+#6 6.781 (135/239): perl-Socket-2.038-511.el10.x86_64_v2  12 MB/s |  54 kB     00:00    
+#6 6.782 (136/239): perl-Storable-3.32-511.el10.x86_64_v  25 MB/s |  98 kB     00:00    
+#6 6.784 (137/239): perl-Term-Cap-1.18-511.el10.noarch.r  11 MB/s |  22 kB     00:00    
+#6 6.785 (138/239): perl-Text-ParseWords-3.31-511.el10.n 6.3 MB/s |  16 kB     00:00    
+#6 6.785 (139/239): perl-Term-ANSIColor-5.01-512.el10.no  11 MB/s |  48 kB     00:00    
+#6 6.787 (140/239): perl-Text-Tabs+Wrap-2024.001-511.el1 9.2 MB/s |  22 kB     00:00    
+#6 6.787 (141/239): perl-Time-Local-1.350-511.el10.noarc  14 MB/s |  34 kB     00:00    
+#6 6.790 (142/239): perl-URI-5.27-4.el10_3.noarch.rpm     31 MB/s | 135 kB     00:00    
+#6 6.790 (143/239): perl-base-2.27-515.el10_2.noarch.rpm 5.3 MB/s |  14 kB     00:00    
+#6 6.791 (144/239): perl-Unicode-Normalize-1.32-511.el10  18 MB/s |  74 kB     00:00    
+#6 6.793 (145/239): perl-if-0.61.000-515.el10_2.noarch.r 5.4 MB/s |  12 kB     00:00    
+#6 6.793 (146/239): perl-constant-1.33-512.el10.noarch.r 7.9 MB/s |  23 kB     00:00    
+#6 6.795 (147/239): perl-interpreter-5.40.2-515.el10_2.x  17 MB/s |  71 kB     00:00    
+#6 6.796 (148/239): perl-libnet-3.15-512.el10.noarch.rpm  38 MB/s | 130 kB     00:00    
+#6 6.799 (149/239): perl-mro-1.29-515.el10_2.x86_64_v2.r  11 MB/s |  28 kB     00:00    
+#6 6.800 (150/239): perl-locale-1.12-515.el10_2.noarch.r 2.7 MB/s |  12 kB     00:00    
+#6 6.804 (151/239): perl-libs-5.40.2-515.el10_2.x86_64_v 217 MB/s | 2.4 MB     00:00    
+#6 6.805 (152/239): perl-overload-1.37-515.el10_2.noarch 7.9 MB/s |  44 kB     00:00    
+#6 6.805 (153/239): perl-overloading-0.02-515.el10_2.noa 2.1 MB/s |  11 kB     00:00    
+#6 6.807 (154/239): perl-parent-0.241-512.el10.noarch.rp 7.2 MB/s |  15 kB     00:00    
+#6 6.809 (155/239): perl-podlators-5.01-511.el10.noarch.  39 MB/s | 127 kB     00:00    
+#6 6.809 (156/239): perl-srpm-macros-1-57.el10.noarch.rp 2.2 MB/s | 8.4 kB     00:00    
+#6 6.810 (157/239): perl-vars-1.05-515.el10_2.noarch.rpm 3.7 MB/s |  11 kB     00:00    
+#6 6.813 (158/239): publicsuffix-list-20240107-5.el10.no  27 MB/s |  87 kB     00:00    
+#6 6.814 (159/239): pixman-devel-0.43.4-2.el10.x86_64_v2 4.2 MB/s |  17 kB     00:00    
+#6 6.816 (160/239): pixman-0.43.4-2.el10.x86_64_v2.rpm    40 MB/s | 289 kB     00:00    
+#6 6.817 (161/239): pyproject-srpm-macros-1.23.2-1.el10. 5.0 MB/s |  16 kB     00:00    
+#6 6.818 (162/239): python-srpm-macros-3.12-11.el10.noar 5.3 MB/s |  22 kB     00:00    
+#6 6.819 (163/239): qt6-srpm-macros-6.10.1-1.el10.noarch 2.8 MB/s | 9.1 kB     00:00    
+#6 6.822 (164/239): readline-devel-8.2-11.el10.x86_64_v2  41 MB/s | 210 kB     00:00    
+#6 6.823 (165/239): redhat-rpm-config-296-1.el10.alma.2.  17 MB/s |  68 kB     00:00    
+#6 6.824 (166/239): rpm-build-4.19.1.1-31.el10_3.alma.2.  17 MB/s |  78 kB     00:00    
+#6 6.825 (167/239): rust-toolset-srpm-macros-1.97.1-5.el 3.0 MB/s | 9.8 kB     00:00    
+#6 6.829 (168/239): sysprof-capture-devel-47.2-1.el10.x8  18 MB/s |  59 kB     00:00    
+#6 6.830 (169/239): sqlite-devel-3.46.1-8.el10_3.x86_64_  28 MB/s | 146 kB     00:00    
+#6 6.832 (170/239): xml-common-0.6.3-65.el10.noarch.rpm   11 MB/s |  31 kB     00:00    
+#6 6.834 (171/239): xz-devel-5.6.2-5.el10.x86_64_v2.rpm   26 MB/s |  67 kB     00:00    
+#6 6.837 (172/239): xorg-x11-proto-devel-2024.1-3.el10.n  44 MB/s | 314 kB     00:00    
+#6 6.837 (173/239): zlib-ng-compat-devel-2.2.3-3.el10_1.  13 MB/s |  36 kB     00:00    
+#6 6.850 (174/239): sqlite-3.46.1-8.el10_3.x86_64_v2.rpm  32 MB/s | 886 kB     00:00    
+#6 6.854 (175/239): bzip2-1.0.8-25.el10.x86_64_v2.rpm     14 MB/s |  53 kB     00:00    
+#6 6.856 (176/239): binutils-gold-2.41-66.el10_3.alma.1.  42 MB/s | 780 kB     00:00    
+#6 6.861 (177/239): cpio-2.15-3.el10.x86_64_v2.rpm        45 MB/s | 295 kB     00:00    
+#6 6.861 (178/239): default-fonts-core-sans-4.1-3.el10.n 6.4 MB/s |  34 kB     00:00    
+#6 6.866 (179/239): ed-1.20-5.el10.x86_64_v2.rpm          20 MB/s |  82 kB     00:00    
+#6 6.871 (180/239): elfutils-0.195-1.el10.x86_64_v2.rpm  104 MB/s | 563 kB     00:00    
+#6 6.875 (181/239): elfutils-debuginfod-client-0.195-1.e  13 MB/s |  43 kB     00:00    
+#6 6.877 (182/239): emacs-filesystem-29.4-19.el10_3.noar 3.5 MB/s | 8.0 kB     00:00    
+#6 6.881 (183/239): file-5.45-12.el10.x86_64_v2.rpm       13 MB/s |  48 kB     00:00    
+#6 6.884 (184/239): fonts-filesystem-2.0.5-18.el10.noarc 3.1 MB/s | 7.7 kB     00:00    
+#6 6.885 (185/239): diffutils-3.10-8.el10.x86_64_v2.rpm   17 MB/s | 408 kB     00:00    
+#6 6.894 (186/239): gettext-0.22.5-6.el10.x86_64_v2.rpm  126 MB/s | 1.1 MB     00:00    
+#6 6.899 (187/239): gettext-envsubst-0.22.5-6.el10.x86_6 8.1 MB/s |  37 kB     00:00    
+#6 6.904 (188/239): freetype-2.13.2-8.el10.x86_64_v2.rpm  20 MB/s | 411 kB     00:00    
+#6 6.906 (189/239): gettext-libs-0.22.5-6.el10.x86_64_v2  94 MB/s | 664 kB     00:00    
+#6 6.908 (190/239): gettext-runtime-0.22.5-6.el10.x86_64  32 MB/s | 124 kB     00:00    
+#6 6.912 (191/239): google-noto-fonts-common-20240401-5. 4.3 MB/s |  17 kB     00:00    
+#6 6.915 (192/239): glibc-gconv-extra-2.39-147.el10_3.al 168 MB/s | 1.6 MB     00:00    
+#6 6.920 (193/239): google-noto-sans-vf-fonts-20240401-5  73 MB/s | 593 kB     00:00    
+#6 6.921 (194/239): graphite2-1.3.14-17.el10.x86_64_v2.r  19 MB/s |  94 kB     00:00    
+#6 6.933 (195/239): binutils-2.41-66.el10_3.alma.1.x86_6  66 MB/s | 6.3 MB     00:00    
+#6 6.936 (196/239): harfbuzz-8.4.0-6.el10.x86_64_v2.rpm   68 MB/s | 1.0 MB     00:00    
+#6 6.937 (197/239): jansson-2.14-3.el10.x86_64_v2.rpm     11 MB/s |  45 kB     00:00    
+#6 6.940 (198/239): groff-base-1.23.0-10.el10.x86_64_v2.  59 MB/s | 1.1 MB     00:00    
+#6 6.942 (199/239): libcbor-0.11.0-3.el10.x86_64_v2.rpm  7.0 MB/s |  33 kB     00:00    
+#6 6.943 (200/239): libfido2-1.14.0-7.el10.x86_64_v2.rpm  31 MB/s |  97 kB     00:00    
+#6 6.945 (201/239): libbrotli-1.1.0-8.el10_2.1.x86_64_v2  36 MB/s | 339 kB     00:00    
+#6 6.949 (202/239): libgpg-error-1.50-2.el10.x86_64_v2.r  36 MB/s | 239 kB     00:00    
+#6 6.950 (203/239): libkadm5-1.21.3-11.el10.x86_64_v2.rp  17 MB/s |  75 kB     00:00    
+#6 6.953 (204/239): libpkgconf-2.1.0-3.el10.x86_64_v2.rp  10 MB/s |  38 kB     00:00    
+#6 6.954 (205/239): libpng-1.6.40-11.el10_2.1.x86_64_v2.  31 MB/s | 119 kB     00:00    
+#6 6.958 (206/239): libpsl-0.21.5-6.el10.x86_64_v2.rpm    14 MB/s |  64 kB     00:00    
+#6 6.960 (207/239): libssh-0.12.2-2.el10.x86_64_v2.rpm    52 MB/s | 277 kB     00:00    
+#6 6.963 (208/239): libssh-config-0.12.2-2.el10.noarch.r 1.8 MB/s | 8.5 kB     00:00    
+#6 6.971 (209/239): make-4.4.1-9.el10.x86_64_v2.rpm       51 MB/s | 589 kB     00:00    
+#6 6.976 (210/239): ncurses-6.4-15.20240127.el10_1.x86_6 105 MB/s | 413 kB     00:00    
+#6 6.995 (211/239): libicu-74.2-5.el10_0.x86_64_v2.rpm   205 MB/s |  10 MB     00:00    
+#6 6.996 (212/239): oniguruma-6.9.9-7.el10.x86_64_v2.rpm  11 MB/s | 215 kB     00:00    
+#6 6.998 (213/239): pkgconf-2.1.0-3.el10.x86_64_v2.rpm    13 MB/s |  43 kB     00:00    
+#6 6.999 (214/239): pkgconf-m4-2.1.0-3.el10.noarch.rpm   4.7 MB/s |  14 kB     00:00    
+#6 7.004 (215/239): man-pages-6.06-13.el10_2.noarch.rpm   77 MB/s | 3.1 MB     00:00    
+#6 7.005 (216/239): pkgconf-pkg-config-2.1.0-3.el10.x86_ 1.4 MB/s | 9.8 kB     00:00    
+#6 7.006 (217/239): publicsuffix-list-dafsa-20240107-5.e 8.9 MB/s |  58 kB     00:00    
+#6 7.009 (218/239): python3-packaging-24.2-2.el10.noarch  37 MB/s | 155 kB     00:00    
+#6 7.010 (219/239): systemd-rpm-macros-257-33.el10.alma.  14 MB/s |  53 kB     00:00    
+#6 7.013 (220/239): redhat-text-vf-fonts-4.1.0-1.el10.no  50 MB/s | 353 kB     00:00    
+#6 7.014 (221/239): vim-filesystem-9.1.083-26.el10_3.noa 3.5 MB/s |  14 kB     00:00    
+#6 7.015 (222/239): unzip-6.0-69.el10.x86_64_v2.rpm       30 MB/s | 185 kB     00:00    
+#6 7.020 (223/239): zip-3.0-45.el10.x86_64_v2.rpm         44 MB/s | 265 kB     00:00    
+#6 7.026 (224/239): zstd-1.5.5-9.el10_3.1.x86_64_v2.rpm   46 MB/s | 485 kB     00:00    
+#6 7.027 (225/239): libzip-devel-1.10.1-5.el10.x86_64_v2  34 MB/s | 235 kB     00:00    
+#6 7.029 (226/239): xz-5.6.2-5.el10.x86_64_v2.rpm         29 MB/s | 475 kB     00:00    
+#6 7.030 (227/239): oniguruma-devel-6.9.9-7.el10.x86_64_  19 MB/s |  66 kB     00:00    
+#6 7.035 (228/239): libxml2-2.12.5-15.el10_3.3.x86_64_v2 151 MB/s | 688 kB     00:00    
+#6 7.036 (229/239): libcurl-minimal-8.12.1-9.el10_3.x86_  44 MB/s | 297 kB     00:00    
+#6 7.041 (230/239): openssl-fips-provider-3.5.10-1.el10_ 142 MB/s | 813 kB     00:00    
+#6 7.044 (231/239): python3-rpm-4.19.1.1-31.el10_3.alma.  27 MB/s |  64 kB     00:00    
+#6 7.048 (232/239): rpm-4.19.1.1-31.el10_3.alma.2.x86_64 141 MB/s | 544 kB     00:00    
+#6 7.052 (233/239): openssl-libs-3.5.10-1.el10_3.alma.1. 150 MB/s | 2.3 MB     00:00    
+#6 7.052 (234/239): rpm-build-libs-4.19.1.1-31.el10_3.al  21 MB/s |  92 kB     00:00    
+#6 7.055 (235/239): rpm-plugin-syslog-4.19.1.1-31.el10_3 8.5 MB/s |  18 kB     00:00    
+#6 7.057 (236/239): rpm-sign-libs-4.19.1.1-31.el10_3.alm 9.8 MB/s |  23 kB     00:00    
+#6 7.058 (237/239): rpm-libs-4.19.1.1-31.el10_3.alma.2.x  47 MB/s | 309 kB     00:00    
+#6 7.062 (238/239): sqlite-libs-3.46.1-8.el10_3.x86_64_v 149 MB/s | 741 kB     00:00    
+#6 7.137 (239/239): nasm-2.16.01-9.el10.x86_64_v2.rpm    3.1 MB/s | 357 kB     00:00    
+#6 7.139 --------------------------------------------------------------------------------
+#6 7.139 Total                                           195 MB/s | 160 MB     00:00     
+#6 8.773 Running transaction check
+#6 8.867 Transaction check succeeded.
+#6 8.867 Running transaction test
+#6 9.904 Transaction test succeeded.
+#6 9.904 Running transaction
+#6 10.88   Preparing        :                                                        1/1 
+#6 10.91   Installing       : cmake-filesystem-3.31.8-1.el10.x86_64_v2             1/250 
+#6 10.91   Upgrading        : libxml2-2.12.5-15.el10_3.3.x86_64_v2                 2/250 
+#6 10.92   Upgrading        : sqlite-libs-3.46.1-8.el10_3.x86_64_v2                3/250 
+#6 10.92   Upgrading        : rpm-libs-4.19.1.1-31.el10_3.alma.2.x86_64_v2         4/250 
+#6 10.92   Running scriptlet: rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2              5/250 
+#6 10.94   Upgrading        : rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2              5/250 
+#6 10.95   Installing       : libpng-2:1.6.40-11.el10_2.1.x86_64_v2                6/250 
+#6 10.95   Installing       : libbrotli-1.1.0-8.el10_2.1.x86_64_v2                 7/250 
+#6 10.95   Installing       : fonts-filesystem-1:2.0.5-18.el10.noarch              8/250 
+#6 10.96   Installing       : libmpc-1.3.1-7.el10.x86_64_v2                        9/250 
+#6 10.96   Installing       : cmake-rpm-macros-3.31.8-1.el10.noarch               10/250 
+#6 10.96   Upgrading        : rpm-build-libs-4.19.1.1-31.el10_3.alma.2.x86_64_    11/250 
+#6 10.97   Installing       : gettext-libs-0.22.5-6.el10.x86_64_v2                12/250 
+#6 10.97   Installing       : xz-1:5.6.2-5.el10.x86_64_v2                         13/250 
+#6 10.97   Installing       : unzip-6.0-69.el10.x86_64_v2                         14/250 
+#6 10.98   Installing       : make-1:4.4.1-9.el10.x86_64_v2                       15/250 
+#6 11.06   Installing       : libicu-74.2-5.el10_0.x86_64_v2                      16/250 
+#6 11.07   Installing       : jansson-2.14-3.el10.x86_64_v2                       17/250 
+#6 11.07   Installing       : graphite2-1.3.14-17.el10.x86_64_v2                  18/250 
+#6 11.08   Installing       : harfbuzz-8.4.0-6.el10.x86_64_v2                     19/250 
+#6 11.08   Installing       : freetype-2.13.2-8.el10.x86_64_v2                    20/250 
+#6 11.08   Installing       : file-5.45-12.el10.x86_64_v2                         21/250 
+#6 11.09   Installing       : emacs-filesystem-1:29.4-19.el10_3.noarch            22/250 
+#6 11.09   Installing       : pixman-0.43.4-2.el10.x86_64_v2                      23/250 
+#6 11.09   Installing       : libXau-1.0.11-8.el10.x86_64_v2                      24/250 
+#6 11.10   Installing       : libxcb-1.17.0-3.el10.x86_64_v2                      25/250 
+#6 11.10   Installing       : libICE-1.1.1-5.el10.x86_64_v2                       26/250 
+#6 11.10   Installing       : dwz-0.16-1.el10.x86_64_v2                           27/250 
+#6 11.11   Installing       : libSM-1.2.4-5.el10.x86_64_v2                        28/250 
+#6 11.11   Installing       : harfbuzz-icu-8.4.0-6.el10.x86_64_v2                 29/250 
+#6 11.11   Installing       : zip-3.0-45.el10.x86_64_v2                           30/250 
+#6 11.20   Installing       : cpp-14.4.1-5.el10_3.alma.3.x86_64_v2                31/250 
+#6 11.21   Installing       : redhat-text-vf-fonts-4.1.0-1.el10.noarch            32/250 
+#6 11.21   Installing       : brotli-1.1.0-8.el10_2.1.x86_64_v2                   33/250 
+#6 11.21   Installing       : efi-srpm-macros-6-8.el10.alma.2.noarch              34/250 
+#6 11.21   Installing       : lua-srpm-macros-1-15.el10.noarch                    35/250 
+#6 11.21   Upgrading        : rpm-sign-libs-4.19.1.1-31.el10_3.alma.2.x86_64_v    36/250 
+#6 11.22   Installing       : sqlite-3.46.1-8.el10_3.x86_64_v2                    37/250 
+#6 11.22   Installing       : libxslt-1.1.39-9.el10.x86_64_v2                     38/250 
+#6 11.22   Running scriptlet: xml-common-0.6.3-65.el10.noarch                     39/250 
+#6 11.23   Installing       : xml-common-0.6.3-65.el10.noarch                     39/250 
+#6 11.25   Upgrading        : openssl-libs-1:3.5.10-1.el10_3.alma.1.x86_64_v2     40/250 
+#6 11.26   Upgrading        : openssl-fips-provider-1:3.5.10-1.el10_3.alma.1.x    41/250 
+#6 11.26   Upgrading        : libcurl-minimal-8.12.1-9.el10_3.x86_64_v2           42/250 
+#6 11.26   Installing       : elfutils-debuginfod-client-0.195-1.el10.x86_64_v    43/250 
+#6 11.27   Installing       : binutils-gold-2.41-66.el10_3.alma.1.x86_64_v2       44/250 
+#6 11.27   Running scriptlet: binutils-gold-2.41-66.el10_3.alma.1.x86_64_v2       44/250 
+#6 11.33   Installing       : binutils-2.41-66.el10_3.alma.1.x86_64_v2            45/250 
+#6 11.33   Running scriptlet: binutils-2.41-66.el10_3.alma.1.x86_64_v2            45/250 
+#6 11.37   Installing       : gdb-minimal-17.2-4.el10_3.x86_64_v2                 46/250 
+#6 11.38   Installing       : elfutils-0.195-1.el10.x86_64_v2                     47/250 
+#6 11.38   Installing       : debugedit-5.3-2.el10.x86_64_v2                      48/250 
+#6 11.38   Installing       : libzip-1.10.1-5.el10.x86_64_v2                      49/250 
+#6 11.39   Installing       : libkadm5-1.21.3-11.el10.x86_64_v2                   50/250 
+#6 11.39   Installing       : zstd-1.5.5-9.el10_3.1.x86_64_v2                     51/250 
+#6 11.39   Installing       : vim-filesystem-2:9.1.083-26.el10_3.noarch           52/250 
+#6 11.40   Installing       : python3-packaging-24.2-2.el10.noarch                53/250 
+#6 11.40   Installing       : publicsuffix-list-dafsa-20240107-5.el10.noarch      54/250 
+#6 11.40   Installing       : libpsl-0.21.5-6.el10.x86_64_v2                      55/250 
+#6 11.40   Installing       : pkgconf-m4-2.1.0-3.el10.noarch                      56/250 
+#6 11.41   Installing       : oniguruma-6.9.9-7.el10.x86_64_v2                    57/250 
+#6 11.41   Installing       : ncurses-6.4-15.20240127.el10_1.x86_64_v2            58/250 
+#6 11.42   Running scriptlet: man-pages-6.06-13.el10_2.noarch                     59/250 
+#6 11.53   Installing       : man-pages-6.06-13.el10_2.noarch                     59/250 
+#6 11.53   Running scriptlet: man-pages-6.06-13.el10_2.noarch                     59/250 
+#6 11.54   Installing       : libssh-config-0.12.2-2.el10.noarch                  60/250 
+#6 11.54   Installing       : libpkgconf-2.1.0-3.el10.x86_64_v2                   61/250 
+#6 11.54   Installing       : pkgconf-2.1.0-3.el10.x86_64_v2                      62/250 
+#6 11.55   Installing       : pkgconf-pkg-config-2.1.0-3.el10.x86_64_v2           63/250 
+#6 11.55   Installing       : zlib-ng-compat-devel-2.2.3-3.el10_1.x86_64_v2       64/250 
+#6 11.56   Installing       : xorg-x11-proto-devel-2024.1-3.el10.noarch           65/250 
+#6 11.56   Installing       : libpng-devel-2:1.6.40-11.el10_2.1.x86_64_v2         66/250 
+#6 11.57   Installing       : brotli-devel-1.1.0-8.el10_2.1.x86_64_v2             67/250 
+#6 11.57   Installing       : libXau-devel-1.0.11-8.el10.x86_64_v2                68/250 
+#6 11.67   Installing       : libxcb-devel-1.17.0-3.el10.x86_64_v2                69/250 
+#6 11.68   Installing       : bzip2-devel-1.0.8-25.el10.x86_64_v2                 70/250 
+#6 11.68   Installing       : graphite2-devel-1.3.14-17.el10.x86_64_v2            71/250 
+#6 11.68   Installing       : keyutils-libs-devel-1.6.3-5.el10.x86_64_v2          72/250 
+#6 11.69   Installing       : libblkid-devel-2.40.2-24.el10_3.24.x86_64_v2        73/250 
+#6 11.69   Installing       : libcom_err-devel-1.47.1-5.el10.x86_64_v2            74/250 
+#6 11.69   Installing       : libffi-devel-3.4.4-10.el10.x86_64_v2                75/250 
+#6 11.72   Installing       : libicu-devel-74.2-5.el10_0.x86_64_v2                76/250 
+#6 11.72   Installing       : libidn2-devel-2.3.7-3.el10.x86_64_v2                77/250 
+#6 11.73   Installing       : libnghttp2-devel-1.68.0-6.el10.x86_64_v2            78/250 
+#6 11.73   Installing       : libsepol-devel-3.11-2.el10.x86_64_v2                79/250 
+#6 11.73   Installing       : libverto-devel-0.3.2-10.el10.x86_64_v2              80/250 
+#6 11.95   Installing       : openssl-devel-1:3.5.10-1.el10_3.alma.1.x86_64_v2    81/250 
+#6 11.96   Installing       : pixman-devel-0.43.4-2.el10.x86_64_v2                82/250 
+#6 11.97   Installing       : sysprof-capture-devel-47.2-1.el10.x86_64_v2         83/250 
+#6 11.97   Installing       : xz-devel-1:5.6.2-5.el10.x86_64_v2                   84/250 
+#6 11.98   Installing       : libxml2-devel-2.12.5-15.el10_3.3.x86_64_v2          85/250 
+#6 11.99   Installing       : libgpg-error-1.50-2.el10.x86_64_v2                  86/250 
+#6 11.99   Installing       : libgpg-error-devel-1.50-2.el10.x86_64_v2            87/250 
+#6 11.99   Installing       : libcbor-0.11.0-3.el10.x86_64_v2                     88/250 
+#6 12.00   Installing       : libfido2-1.14.0-7.el10.x86_64_v2                    89/250 
+#6 12.00   Installing       : libssh-0.12.2-2.el10.x86_64_v2                      90/250 
+#6 12.00   Running scriptlet: groff-base-1.23.0-10.el10.x86_64_v2                 91/250 
+#6 12.02   Installing       : groff-base-1.23.0-10.el10.x86_64_v2                 91/250 
+#6 12.03   Running scriptlet: groff-base-1.23.0-10.el10.x86_64_v2                 91/250 
+#6 12.03   Installing       : perl-Digest-1.20-511.el10.noarch                    92/250 
+#6 12.04   Installing       : perl-Digest-MD5-2.59-6.el10.x86_64_v2               93/250 
+#6 12.04   Installing       : perl-B-1.89-515.el10_2.x86_64_v2                    94/250 
+#6 12.04   Installing       : perl-FileHandle-2.05-515.el10_2.noarch              95/250 
+#6 12.04   Installing       : perl-Unicode-Normalize-1.32-511.el10.x86_64_v2      96/250 
+#6 12.05   Installing       : perl-Data-Dumper-2.189-512.el10.x86_64_v2           97/250 
+#6 12.05   Installing       : perl-libnet-3.15-512.el10.noarch                    98/250 
+#6 12.05   Installing       : perl-URI-5.27-4.el10_3.noarch                       99/250 
+#6 12.06   Installing       : perl-AutoLoader-5.74-515.el10_2.noarch             100/250 
+#6 12.06   Installing       : perl-Text-Tabs+Wrap-2024.001-511.el10.noarch       101/250 
+#6 12.06   Installing       : perl-Mozilla-CA-20231213-5.el10.noarch             102/250 
+#6 12.06   Installing       : perl-if-0.61.000-515.el10_2.noarch                 103/250 
+#6 12.06   Installing       : perl-locale-1.12-515.el10_2.noarch                 104/250 
+#6 12.06   Installing       : perl-IO-Socket-IP-0.42-512.el10.noarch             105/250 
+#6 12.07   Installing       : perl-Time-Local-2:1.350-511.el10.noarch            106/250 
+#6 12.07   Installing       : perl-File-Path-2.18-512.el10.noarch                107/250 
+#6 12.07   Installing       : perl-Pod-Escapes-1:1.07-511.el10.noarch            108/250 
+#6 12.07   Installing       : perl-IO-Socket-SSL-2.085-3.el10.noarch             109/250 
+#6 12.08   Installing       : perl-Net-SSLeay-1.94-9.el10.x86_64_v2              110/250 
+#6 12.08   Installing       : perl-Class-Struct-0.68-515.el10_2.noarch           111/250 
+#6 12.08   Installing       : perl-Term-ANSIColor-5.01-512.el10.noarch           112/250 
+#6 12.09   Installing       : perl-POSIX-2.20-515.el10_2.x86_64_v2               113/250 
+#6 12.09   Installing       : perl-IPC-Open3-1.22-515.el10_2.noarch              114/250 
+#6 12.09   Installing       : perl-File-Temp-1:0.231.100-512.el10.noarch         115/250 
+#6 12.09   Installing       : perl-Term-Cap-1.18-511.el10.noarch                 116/250 
+#6 12.10   Installing       : perl-Pod-Simple-1:3.45-511.el10.noarch             117/250 
+#6 12.10   Installing       : perl-HTTP-Tiny-0.088-512.el10.noarch               118/250 
+#6 12.10   Installing       : perl-Socket-4:2.038-511.el10.x86_64_v2             119/250 
+#6 12.10   Installing       : perl-SelectSaver-1.02-515.el10_2.noarch            120/250 
+#6 12.10   Installing       : perl-Symbol-1.09-515.el10_2.noarch                 121/250 
+#6 12.10   Installing       : perl-File-stat-1.14-515.el10_2.noarch              122/250 
+#6 12.11   Installing       : perl-podlators-1:5.01-511.el10.noarch              123/250 
+#6 12.11   Installing       : perl-Pod-Perldoc-3.28.01-512.el10.noarch           124/250 
+#6 12.11   Installing       : perl-Fcntl-1.18-515.el10_2.x86_64_v2               125/250 
+#6 12.11   Installing       : perl-Text-ParseWords-3.31-511.el10.noarch          126/250 
+#6 12.12   Installing       : perl-base-2.27-515.el10_2.noarch                   127/250 
+#6 12.12   Installing       : perl-mro-1.29-515.el10_2.x86_64_v2                 128/250 
+#6 12.12   Installing       : perl-IO-1.55-515.el10_2.x86_64_v2                  129/250 
+#6 12.12   Installing       : perl-overloading-0.02-515.el10_2.noarch            130/250 
+#6 12.12   Installing       : perl-Pod-Usage-4:2.03-511.el10.noarch              131/250 
+#6 12.12   Installing       : perl-Errno-1.38-515.el10_2.x86_64_v2               132/250 
+#6 12.13   Installing       : perl-File-Basename-2.86-515.el10_2.noarch          133/250 
+#6 12.13   Installing       : perl-Getopt-Std-1.14-515.el10_2.noarch             134/250 
+#6 12.13   Installing       : perl-MIME-Base64-3.16-511.el10.x86_64_v2           135/250 
+#6 12.13   Installing       : perl-Scalar-List-Utils-5:1.63-511.el10.x86_64_v2   136/250 
+#6 12.13   Installing       : perl-constant-1.33-512.el10.noarch                 137/250 
+#6 12.13   Installing       : perl-Storable-1:3.32-511.el10.x86_64_v2            138/250 
+#6 12.14   Installing       : perl-overload-1.37-515.el10_2.noarch               139/250 
+#6 12.14   Installing       : perl-parent-1:0.241-512.el10.noarch                140/250 
+#6 12.14   Installing       : perl-vars-1.05-515.el10_2.noarch                   141/250 
+#6 12.14   Installing       : perl-Getopt-Long-1:2.58-3.el10.noarch              142/250 
+#6 12.14   Installing       : perl-Carp-1.54-511.el10.noarch                     143/250 
+#6 12.14   Installing       : perl-Exporter-5.78-511.el10.noarch                 144/250 
+#6 12.15   Installing       : perl-NDBM_File-1.17-515.el10_2.x86_64_v2           145/250 
+#6 12.15   Installing       : perl-PathTools-3.91-512.el10.x86_64_v2             146/250 
+#6 12.15   Installing       : perl-DynaLoader-1.56-515.el10_2.x86_64_v2          147/250 
+#6 12.17   Installing       : perl-Encode-4:3.21-511.el10.x86_64_v2              148/250 
+#6 12.21   Installing       : perl-libs-4:5.40.2-515.el10_2.x86_64_v2            149/250 
+#6 12.22   Installing       : perl-interpreter-4:5.40.2-515.el10_2.x86_64_v2     150/250 
+#6 12.22   Installing       : perl-File-Compare-1.100.800-515.el10_2.noarch      151/250 
+#6 12.22   Installing       : perl-File-Copy-2.41-515.el10_2.noarch              152/250 
+#6 12.22   Installing       : perl-File-Find-1.44-515.el10_2.noarch              153/250 
+#6 12.22   Installing       : google-noto-fonts-common-20240401-5.el10.noarch    154/250 
+#6 12.23   Installing       : google-noto-sans-vf-fonts-20240401-5.el10.noarch   155/250 
+#6 12.24   Installing       : default-fonts-core-sans-4.1-3.el10.noarch          156/250 
+#6 12.25   Installing       : fontconfig-2.15.0-7.el10.x86_64_v2                 157/250 
+#6 12.25   Running scriptlet: fontconfig-2.15.0-7.el10.x86_64_v2                 157/250 
+#6 13.27   Installing       : gettext-envsubst-0.22.5-6.el10.x86_64_v2           158/250 
+#6 13.27   Installing       : gettext-runtime-0.22.5-6.el10.x86_64_v2            159/250 
+#6 13.28   Installing       : gettext-0.22.5-6.el10.x86_64_v2                    160/250 
+#6 13.29   Installing       : ed-1.20-5.el10.x86_64_v2                           161/250 
+#6 13.29   Installing       : patch-2.7.6-26.el10_3.1.x86_64_v2                  162/250 
+#6 13.29   Installing       : diffutils-3.10-8.el10.x86_64_v2                    163/250 
+#6 13.30   Installing       : cpio-2.15-3.el10.x86_64_v2                         164/250 
+#6 13.30   Installing       : bzip2-1.0.8-25.el10.x86_64_v2                      165/250 
+#6 13.30   Installing       : rust-toolset-srpm-macros-1.97.1-5.el10_3.alma.1.   166/250 
+#6 13.30   Installing       : qt6-srpm-macros-6.10.1-1.el10.noarch               167/250 
+#6 13.30   Installing       : publicsuffix-list-20240107-5.el10.noarch           168/250 
+#6 13.31   Installing       : libpsl-devel-0.21.5-6.el10.x86_64_v2               169/250 
+#6 13.31   Installing       : perl-srpm-macros-1-57.el10.noarch                  170/250 
+#6 13.31   Installing       : pcre2-utf32-10.44-1.5.el10_2.x86_64_v2             171/250 
+#6 13.31   Installing       : pcre2-utf16-10.44-1.5.el10_2.x86_64_v2             172/250 
+#6 13.32   Installing       : pcre2-devel-10.44-1.5.el10_2.x86_64_v2             173/250 
+#6 13.33   Installing       : libselinux-devel-3.11-2.el10.x86_64_v2             174/250 
+#6 13.34   Installing       : krb5-devel-1.21.3-11.el10.x86_64_v2                175/250 
+#6 13.34   Installing       : libssh-devel-0.12.2-2.el10.x86_64_v2               176/250 
+#6 13.34   Installing       : libmount-devel-2.40.2-24.el10_3.24.x86_64_v2       177/250 
+#6 13.38   Installing       : glib2-devel-2.80.4-22.el10_3.23.x86_64_v2          178/250 
+#6 13.39   Installing       : package-notes-srpm-macros-0.5-13.el10.noarch       179/250 
+#6 13.39   Installing       : openblas-srpm-macros-2-19.el10.noarch              180/250 
+#6 13.39   Installing       : ocaml-srpm-macros-10-4.el10.noarch                 181/250 
+#6 13.39   Installing       : ncurses-c++-libs-6.4-15.20240127.el10_1.x86_64_v   182/250 
+#6 13.43   Installing       : ncurses-devel-6.4-15.20240127.el10_1.x86_64_v2     183/250 
+#6 13.43   Installing       : m4-1.4.19-11.el10.x86_64_v2                        184/250 
+#6 13.44   Installing       : libwebp-1.3.2-10.el10.x86_64_v2                    185/250 
+#6 13.44   Installing       : libuv-1:1.52.1-1.el10_2.x86_64_v2                  186/250 
+#6 13.59   Installing       : cmake-data-3.31.8-1.el10.noarch                    187/250 
+#6 13.69   Installing       : cmake-3.31.8-1.el10.x86_64_v2                      188/250 
+#6 13.74   Installing       : libstdc++-devel-14.4.1-5.el10_3.alma.3.x86_64_v2   189/250 
+#6 13.75   Installing       : libjpeg-turbo-3.0.2-4.el10.x86_64_v2               190/250 
+#6 13.75   Installing       : libX11-xcb-1.8.13-1.el10_3.1.x86_64_v2             191/250 
+#6 13.76   Installing       : libX11-common-1.8.13-1.el10_3.1.noarch             192/250 
+#6 13.77   Installing       : libX11-1.8.13-1.el10_3.1.x86_64_v2                 193/250 
+#6 13.81   Installing       : libX11-devel-1.8.13-1.el10_3.1.x86_64_v2           194/250 
+#6 13.81   Installing       : libXext-1.3.6-3.el10.x86_64_v2                     195/250 
+#6 13.81   Installing       : libXrender-0.9.11-8.el10_3.1.x86_64_v2             196/250 
+#6 13.82   Installing       : cairo-1.18.2-3.el10.x86_64_v2                      197/250 
+#6 13.82   Installing       : harfbuzz-cairo-8.4.0-6.el10.x86_64_v2              198/250 
+#6 13.82   Installing       : libXrender-devel-0.9.11-8.el10_3.1.x86_64_v2       199/250 
+#6 13.82   Installing       : libXext-devel-1.3.6-3.el10.x86_64_v2               200/250 
+#6 13.83   Installing       : cairo-devel-1.18.2-3.el10.x86_64_v2                201/250 
+#6 13.84   Installing       : fontconfig-devel-2.15.0-7.el10.x86_64_v2           202/250 
+#6 13.86   Installing       : harfbuzz-devel-8.4.0-6.el10.x86_64_v2              203/250 
+#6 13.88   Installing       : freetype-devel-2.13.2-8.el10.x86_64_v2             204/250 
+#6 13.89   Installing       : libXpm-3.5.17-5.el10.x86_64_v2                     205/250 
+#6 13.89   Installing       : libXt-1.3.0-5.el10.x86_64_v2                       206/250 
+#6 13.89   Installing       : kernel-srpm-macros-1.0-29.el10.noarch              207/250 
+#6 14.01   Installing       : kernel-headers-6.12.0-264.29.1.el10_3.x86_64_v2    208/250 
+#6 14.02   Installing       : libxcrypt-devel-4.4.36-10.el10.x86_64_v2           209/250 
+#6 14.04   Installing       : glibc-devel-2.39-147.el10_3.alma.1.x86_64_v2       210/250 
+#6 14.27   Installing       : gcc-14.4.1-5.el10_3.alma.3.x86_64_v2               211/250 
+#6 14.28   Installing       : gcc-plugin-annobin-14.4.1-5.el10_3.alma.3.x86_64   212/250 
+#6 14.28   Installing       : libattr-devel-2.6.0-2.el10.x86_64_v2               213/250 
+#6 14.28   Installing       : annobin-docs-13.28-1.el10.noarch                   214/250 
+#6 14.28   Installing       : annobin-plugin-gcc-13.28-1.el10.x86_64_v2          215/250 
+#6 14.28   Installing       : fonts-srpm-macros-1:2.0.5-18.el10.noarch           216/250 
+#6 14.29   Installing       : forge-srpm-macros-0.4.0-6.el10.noarch              217/250 
+#6 14.29   Installing       : go-srpm-macros-3.8.0-1.el10.noarch                 218/250 
+#6 14.29   Installing       : python-srpm-macros-3.12-11.el10.noarch             219/250 
+#6 14.29   Installing       : pyproject-srpm-macros-1.23.2-1.el10.noarch         220/250 
+#6 14.29   Installing       : redhat-rpm-config-296-1.el10.alma.2.noarch         221/250 
+#6 14.29   Running scriptlet: redhat-rpm-config-296-1.el10.alma.2.noarch         221/250 
+#6 14.31   Installing       : rpm-build-4.19.1.1-31.el10_3.alma.2.x86_64_v2      222/250 
+#6 14.32   Installing       : libacl-devel-2.4.0-2.el10.x86_64_v2                223/250 
+#6 14.42   Installing       : gcc-c++-14.4.1-5.el10_3.alma.3.x86_64_v2           224/250 
+#6 14.42   Installing       : libXpm-devel-3.5.17-5.el10.x86_64_v2               225/250 
+#6 14.43   Installing       : libjpeg-turbo-devel-3.0.2-4.el10.x86_64_v2         226/250 
+#6 14.43   Installing       : libwebp-devel-1.3.2-10.el10.x86_64_v2              227/250 
+#6 14.44   Installing       : autoconf-2.71-13.el10.noarch                       228/250 
+#6 14.44   Installing       : readline-devel-8.2-11.el10.x86_64_v2               229/250 
+#6 14.47   Installing       : libcurl-devel-8.12.1-9.el10_3.x86_64_v2            230/250 
+#6 14.48   Installing       : libxslt-devel-1.1.39-9.el10.x86_64_v2              231/250 
+#6 14.48   Installing       : sqlite-devel-3.46.1-8.el10_3.x86_64_v2             232/250 
+#6 14.49   Installing       : libzip-devel-1.10.1-5.el10.x86_64_v2               233/250 
+#6 14.49   Installing       : oniguruma-devel-6.9.9-7.el10.x86_64_v2             234/250 
+#6 14.49   Upgrading        : python3-rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2    235/250 
+#6 14.50   Upgrading        : rpm-plugin-syslog-4.19.1.1-31.el10_3.alma.2.x86_   236/250 
+#6 14.50   Installing       : nasm-2.16.01-9.el10.x86_64_v2                      237/250 
+#6 14.50   Installing       : systemd-rpm-macros-257-33.el10.alma.2.noarch       238/250 
+#6 14.54   Installing       : glibc-gconv-extra-2.39-147.el10_3.alma.1.x86_64_   239/250 
+#6 14.54   Running scriptlet: glibc-gconv-extra-2.39-147.el10_3.alma.1.x86_64_   239/250 
+#6 14.56   Cleanup          : libcurl-minimal-8.12.1-6.el10.x86_64_v2            240/250 
+#6 14.56   Cleanup          : python3-rpm-4.19.1.1-29.el10_3.alma.1.x86_64_v2    241/250 
+#6 14.56   Cleanup          : rpm-build-libs-4.19.1.1-29.el10_3.alma.1.x86_64_   242/250 
+#6 14.56   Cleanup          : rpm-sign-libs-4.19.1.1-29.el10_3.alma.1.x86_64_v   243/250 
+#6 14.56   Cleanup          : rpm-plugin-syslog-4.19.1.1-29.el10_3.alma.1.x86_   244/250 
+#6 14.56   Cleanup          : rpm-4.19.1.1-29.el10_3.alma.1.x86_64_v2            245/250 
+#6 14.57   Cleanup          : rpm-libs-4.19.1.1-29.el10_3.alma.1.x86_64_v2       246/250 
+#6 14.57   Cleanup          : openssl-fips-provider-1:3.5.9-1.el10_3.alma.1.x8   247/250 
+#6 14.57   Cleanup          : openssl-libs-1:3.5.9-1.el10_3.alma.1.x86_64_v2     248/250 
+#6 14.57   Cleanup          : sqlite-libs-3.46.1-6.el10_2.x86_64_v2              249/250 
+#6 14.57   Cleanup          : libxml2-2.12.5-15.el10_3.2.x86_64_v2               250/250 
+#6 14.57   Running scriptlet: rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2            250/250 
+#6 14.58   Running scriptlet: fontconfig-2.15.0-7.el10.x86_64_v2                 250/250 
+#6 14.59   Running scriptlet: libxml2-2.12.5-15.el10_3.2.x86_64_v2               250/250 
+#6 15.88 
+#6 15.88 Upgraded:
+#6 15.88   libcurl-minimal-8.12.1-9.el10_3.x86_64_v2                                     
+#6 15.88   libxml2-2.12.5-15.el10_3.3.x86_64_v2                                          
+#6 15.88   openssl-fips-provider-1:3.5.10-1.el10_3.alma.1.x86_64_v2                      
+#6 15.88   openssl-libs-1:3.5.10-1.el10_3.alma.1.x86_64_v2                               
+#6 15.88   python3-rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2                               
+#6 15.88   rpm-4.19.1.1-31.el10_3.alma.2.x86_64_v2                                       
+#6 15.88   rpm-build-libs-4.19.1.1-31.el10_3.alma.2.x86_64_v2                            
+#6 15.88   rpm-libs-4.19.1.1-31.el10_3.alma.2.x86_64_v2                                  
+#6 15.88   rpm-plugin-syslog-4.19.1.1-31.el10_3.alma.2.x86_64_v2                         
+#6 15.88   rpm-sign-libs-4.19.1.1-31.el10_3.alma.2.x86_64_v2                             
+#6 15.88   sqlite-libs-3.46.1-8.el10_3.x86_64_v2                                         
+#6 15.88 Installed:
+#6 15.88   annobin-docs-13.28-1.el10.noarch                                              
+#6 15.88   annobin-plugin-gcc-13.28-1.el10.x86_64_v2                                     
+#6 15.88   autoconf-2.71-13.el10.noarch                                                  
+#6 15.88   binutils-2.41-66.el10_3.alma.1.x86_64_v2                                      
+#6 15.88   binutils-gold-2.41-66.el10_3.alma.1.x86_64_v2                                 
+#6 15.88   brotli-1.1.0-8.el10_2.1.x86_64_v2                                             
+#6 15.88   brotli-devel-1.1.0-8.el10_2.1.x86_64_v2                                       
+#6 15.88   bzip2-1.0.8-25.el10.x86_64_v2                                                 
+#6 15.88   bzip2-devel-1.0.8-25.el10.x86_64_v2                                           
+#6 15.88   cairo-1.18.2-3.el10.x86_64_v2                                                 
+#6 15.88   cairo-devel-1.18.2-3.el10.x86_64_v2                                           
+#6 15.88   cmake-3.31.8-1.el10.x86_64_v2                                                 
+#6 15.88   cmake-data-3.31.8-1.el10.noarch                                               
+#6 15.88   cmake-filesystem-3.31.8-1.el10.x86_64_v2                                      
+#6 15.88   cmake-rpm-macros-3.31.8-1.el10.noarch                                         
+#6 15.88   cpio-2.15-3.el10.x86_64_v2                                                    
+#6 15.88   cpp-14.4.1-5.el10_3.alma.3.x86_64_v2                                          
+#6 15.88   debugedit-5.3-2.el10.x86_64_v2                                                
+#6 15.88   default-fonts-core-sans-4.1-3.el10.noarch                                     
+#6 15.88   diffutils-3.10-8.el10.x86_64_v2                                               
+#6 15.88   dwz-0.16-1.el10.x86_64_v2                                                     
+#6 15.88   ed-1.20-5.el10.x86_64_v2                                                      
+#6 15.88   efi-srpm-macros-6-8.el10.alma.2.noarch                                        
+#6 15.88   elfutils-0.195-1.el10.x86_64_v2                                               
+#6 15.88   elfutils-debuginfod-client-0.195-1.el10.x86_64_v2                             
+#6 15.88   emacs-filesystem-1:29.4-19.el10_3.noarch                                      
+#6 15.88   file-5.45-12.el10.x86_64_v2                                                   
+#6 15.88   fontconfig-2.15.0-7.el10.x86_64_v2                                            
+#6 15.88   fontconfig-devel-2.15.0-7.el10.x86_64_v2                                      
+#6 15.88   fonts-filesystem-1:2.0.5-18.el10.noarch                                       
+#6 15.88   fonts-srpm-macros-1:2.0.5-18.el10.noarch                                      
+#6 15.88   forge-srpm-macros-0.4.0-6.el10.noarch                                         
+#6 15.88   freetype-2.13.2-8.el10.x86_64_v2                                              
+#6 15.88   freetype-devel-2.13.2-8.el10.x86_64_v2                                        
+#6 15.88   gcc-14.4.1-5.el10_3.alma.3.x86_64_v2                                          
+#6 15.88   gcc-c++-14.4.1-5.el10_3.alma.3.x86_64_v2                                      
+#6 15.88   gcc-plugin-annobin-14.4.1-5.el10_3.alma.3.x86_64_v2                           
+#6 15.88   gdb-minimal-17.2-4.el10_3.x86_64_v2                                           
+#6 15.88   gettext-0.22.5-6.el10.x86_64_v2                                               
+#6 15.88   gettext-envsubst-0.22.5-6.el10.x86_64_v2                                      
+#6 15.88   gettext-libs-0.22.5-6.el10.x86_64_v2                                          
+#6 15.88   gettext-runtime-0.22.5-6.el10.x86_64_v2                                       
+#6 15.88   glib2-devel-2.80.4-22.el10_3.23.x86_64_v2                                     
+#6 15.88   glibc-devel-2.39-147.el10_3.alma.1.x86_64_v2                                  
+#6 15.88   glibc-gconv-extra-2.39-147.el10_3.alma.1.x86_64_v2                            
+#6 15.88   go-srpm-macros-3.8.0-1.el10.noarch                                            
+#6 15.88   google-noto-fonts-common-20240401-5.el10.noarch                               
+#6 15.88   google-noto-sans-vf-fonts-20240401-5.el10.noarch                              
+#6 15.88   graphite2-1.3.14-17.el10.x86_64_v2                                            
+#6 15.88   graphite2-devel-1.3.14-17.el10.x86_64_v2                                      
+#6 15.88   groff-base-1.23.0-10.el10.x86_64_v2                                           
+#6 15.88   harfbuzz-8.4.0-6.el10.x86_64_v2                                               
+#6 15.88   harfbuzz-cairo-8.4.0-6.el10.x86_64_v2                                         
+#6 15.88   harfbuzz-devel-8.4.0-6.el10.x86_64_v2                                         
+#6 15.88   harfbuzz-icu-8.4.0-6.el10.x86_64_v2                                           
+#6 15.88   jansson-2.14-3.el10.x86_64_v2                                                 
+#6 15.88   kernel-headers-6.12.0-264.29.1.el10_3.x86_64_v2                               
+#6 15.88   kernel-srpm-macros-1.0-29.el10.noarch                                         
+#6 15.88   keyutils-libs-devel-1.6.3-5.el10.x86_64_v2                                    
+#6 15.88   krb5-devel-1.21.3-11.el10.x86_64_v2                                           
+#6 15.88   libICE-1.1.1-5.el10.x86_64_v2                                                 
+#6 15.88   libSM-1.2.4-5.el10.x86_64_v2                                                  
+#6 15.88   libX11-1.8.13-1.el10_3.1.x86_64_v2                                            
+#6 15.88   libX11-common-1.8.13-1.el10_3.1.noarch                                        
+#6 15.88   libX11-devel-1.8.13-1.el10_3.1.x86_64_v2                                      
+#6 15.88   libX11-xcb-1.8.13-1.el10_3.1.x86_64_v2                                        
+#6 15.88   libXau-1.0.11-8.el10.x86_64_v2                                                
+#6 15.88   libXau-devel-1.0.11-8.el10.x86_64_v2                                          
+#6 15.88   libXext-1.3.6-3.el10.x86_64_v2                                                
+#6 15.88   libXext-devel-1.3.6-3.el10.x86_64_v2                                          
+#6 15.88   libXpm-3.5.17-5.el10.x86_64_v2                                                
+#6 15.88   libXpm-devel-3.5.17-5.el10.x86_64_v2                                          
+#6 15.88   libXrender-0.9.11-8.el10_3.1.x86_64_v2                                        
+#6 15.88   libXrender-devel-0.9.11-8.el10_3.1.x86_64_v2                                  
+#6 15.88   libXt-1.3.0-5.el10.x86_64_v2                                                  
+#6 15.88   libacl-devel-2.4.0-2.el10.x86_64_v2                                           
+#6 15.88   libattr-devel-2.6.0-2.el10.x86_64_v2                                          
+#6 15.88   libblkid-devel-2.40.2-24.el10_3.24.x86_64_v2                                  
+#6 15.88   libbrotli-1.1.0-8.el10_2.1.x86_64_v2                                          
+#6 15.88   libcbor-0.11.0-3.el10.x86_64_v2                                               
+#6 15.88   libcom_err-devel-1.47.1-5.el10.x86_64_v2                                      
+#6 15.88   libcurl-devel-8.12.1-9.el10_3.x86_64_v2                                       
+#6 15.88   libffi-devel-3.4.4-10.el10.x86_64_v2                                          
+#6 15.88   libfido2-1.14.0-7.el10.x86_64_v2                                              
+#6 15.88   libgpg-error-1.50-2.el10.x86_64_v2                                            
+#6 15.88   libgpg-error-devel-1.50-2.el10.x86_64_v2                                      
+#6 15.88   libicu-74.2-5.el10_0.x86_64_v2                                                
+#6 15.88   libicu-devel-74.2-5.el10_0.x86_64_v2                                          
+#6 15.88   libidn2-devel-2.3.7-3.el10.x86_64_v2                                          
+#6 15.88   libjpeg-turbo-3.0.2-4.el10.x86_64_v2                                          
+#6 15.88   libjpeg-turbo-devel-3.0.2-4.el10.x86_64_v2                                    
+#6 15.88   libkadm5-1.21.3-11.el10.x86_64_v2                                             
+#6 15.88   libmount-devel-2.40.2-24.el10_3.24.x86_64_v2                                  
+#6 15.88   libmpc-1.3.1-7.el10.x86_64_v2                                                 
+#6 15.88   libnghttp2-devel-1.68.0-6.el10.x86_64_v2                                      
+#6 15.88   libpkgconf-2.1.0-3.el10.x86_64_v2                                             
+#6 15.88   libpng-2:1.6.40-11.el10_2.1.x86_64_v2                                         
+#6 15.88   libpng-devel-2:1.6.40-11.el10_2.1.x86_64_v2                                   
+#6 15.88   libpsl-0.21.5-6.el10.x86_64_v2                                                
+#6 15.88   libpsl-devel-0.21.5-6.el10.x86_64_v2                                          
+#6 15.88   libselinux-devel-3.11-2.el10.x86_64_v2                                        
+#6 15.88   libsepol-devel-3.11-2.el10.x86_64_v2                                          
+#6 15.88   libssh-0.12.2-2.el10.x86_64_v2                                                
+#6 15.88   libssh-config-0.12.2-2.el10.noarch                                            
+#6 15.88   libssh-devel-0.12.2-2.el10.x86_64_v2                                          
+#6 15.88   libstdc++-devel-14.4.1-5.el10_3.alma.3.x86_64_v2                              
+#6 15.88   libuv-1:1.52.1-1.el10_2.x86_64_v2                                             
+#6 15.88   libverto-devel-0.3.2-10.el10.x86_64_v2                                        
+#6 15.88   libwebp-1.3.2-10.el10.x86_64_v2                                               
+#6 15.88   libwebp-devel-1.3.2-10.el10.x86_64_v2                                         
+#6 15.88   libxcb-1.17.0-3.el10.x86_64_v2                                                
+#6 15.88   libxcb-devel-1.17.0-3.el10.x86_64_v2                                          
+#6 15.88   libxcrypt-devel-4.4.36-10.el10.x86_64_v2                                      
+#6 15.88   libxml2-devel-2.12.5-15.el10_3.3.x86_64_v2                                    
+#6 15.88   libxslt-1.1.39-9.el10.x86_64_v2                                               
+#6 15.88   libxslt-devel-1.1.39-9.el10.x86_64_v2                                         
+#6 15.88   libzip-1.10.1-5.el10.x86_64_v2                                                
+#6 15.88   libzip-devel-1.10.1-5.el10.x86_64_v2                                          
+#6 15.88   lua-srpm-macros-1-15.el10.noarch                                              
+#6 15.88   m4-1.4.19-11.el10.x86_64_v2                                                   
+#6 15.88   make-1:4.4.1-9.el10.x86_64_v2                                                 
+#6 15.88   man-pages-6.06-13.el10_2.noarch                                               
+#6 15.88   nasm-2.16.01-9.el10.x86_64_v2                                                 
+#6 15.88   ncurses-6.4-15.20240127.el10_1.x86_64_v2                                      
+#6 15.88   ncurses-c++-libs-6.4-15.20240127.el10_1.x86_64_v2                             
+#6 15.88   ncurses-devel-6.4-15.20240127.el10_1.x86_64_v2                                
+#6 15.88   ocaml-srpm-macros-10-4.el10.noarch                                            
+#6 15.88   oniguruma-6.9.9-7.el10.x86_64_v2                                              
+#6 15.88   oniguruma-devel-6.9.9-7.el10.x86_64_v2                                        
+#6 15.88   openblas-srpm-macros-2-19.el10.noarch                                         
+#6 15.88   openssl-devel-1:3.5.10-1.el10_3.alma.1.x86_64_v2                              
+#6 15.88   package-notes-srpm-macros-0.5-13.el10.noarch                                  
+#6 15.88   patch-2.7.6-26.el10_3.1.x86_64_v2                                             
+#6 15.88   pcre2-devel-10.44-1.5.el10_2.x86_64_v2                                        
+#6 15.88   pcre2-utf16-10.44-1.5.el10_2.x86_64_v2                                        
+#6 15.88   pcre2-utf32-10.44-1.5.el10_2.x86_64_v2                                        
+#6 15.88   perl-AutoLoader-5.74-515.el10_2.noarch                                        
+#6 15.88   perl-B-1.89-515.el10_2.x86_64_v2                                              
+#6 15.88   perl-Carp-1.54-511.el10.noarch                                                
+#6 15.88   perl-Class-Struct-0.68-515.el10_2.noarch                                      
+#6 15.88   perl-Data-Dumper-2.189-512.el10.x86_64_v2                                     
+#6 15.88   perl-Digest-1.20-511.el10.noarch                                              
+#6 15.88   perl-Digest-MD5-2.59-6.el10.x86_64_v2                                         
+#6 15.88   perl-DynaLoader-1.56-515.el10_2.x86_64_v2                                     
+#6 15.88   perl-Encode-4:3.21-511.el10.x86_64_v2                                         
+#6 15.88   perl-Errno-1.38-515.el10_2.x86_64_v2                                          
+#6 15.88   perl-Exporter-5.78-511.el10.noarch                                            
+#6 15.88   perl-Fcntl-1.18-515.el10_2.x86_64_v2                                          
+#6 15.88   perl-File-Basename-2.86-515.el10_2.noarch                                     
+#6 15.88   perl-File-Compare-1.100.800-515.el10_2.noarch                                 
+#6 15.88   perl-File-Copy-2.41-515.el10_2.noarch                                         
+#6 15.88   perl-File-Find-1.44-515.el10_2.noarch                                         
+#6 15.88   perl-File-Path-2.18-512.el10.noarch                                           
+#6 15.88   perl-File-Temp-1:0.231.100-512.el10.noarch                                    
+#6 15.88   perl-File-stat-1.14-515.el10_2.noarch                                         
+#6 15.88   perl-FileHandle-2.05-515.el10_2.noarch                                        
+#6 15.88   perl-Getopt-Long-1:2.58-3.el10.noarch                                         
+#6 15.88   perl-Getopt-Std-1.14-515.el10_2.noarch                                        
+#6 15.88   perl-HTTP-Tiny-0.088-512.el10.noarch                                          
+#6 15.88   perl-IO-1.55-515.el10_2.x86_64_v2                                             
+#6 15.88   perl-IO-Socket-IP-0.42-512.el10.noarch                                        
+#6 15.88   perl-IO-Socket-SSL-2.085-3.el10.noarch                                        
+#6 15.88   perl-IPC-Open3-1.22-515.el10_2.noarch                                         
+#6 15.88   perl-MIME-Base64-3.16-511.el10.x86_64_v2                                      
+#6 15.88   perl-Mozilla-CA-20231213-5.el10.noarch                                        
+#6 15.88   perl-NDBM_File-1.17-515.el10_2.x86_64_v2                                      
+#6 15.88   perl-Net-SSLeay-1.94-9.el10.x86_64_v2                                         
+#6 15.88   perl-POSIX-2.20-515.el10_2.x86_64_v2                                          
+#6 15.88   perl-PathTools-3.91-512.el10.x86_64_v2                                        
+#6 15.88   perl-Pod-Escapes-1:1.07-511.el10.noarch                                       
+#6 15.88   perl-Pod-Perldoc-3.28.01-512.el10.noarch                                      
+#6 15.88   perl-Pod-Simple-1:3.45-511.el10.noarch                                        
+#6 15.88   perl-Pod-Usage-4:2.03-511.el10.noarch                                         
+#6 15.88   perl-Scalar-List-Utils-5:1.63-511.el10.x86_64_v2                              
+#6 15.88   perl-SelectSaver-1.02-515.el10_2.noarch                                       
+#6 15.88   perl-Socket-4:2.038-511.el10.x86_64_v2                                        
+#6 15.88   perl-Storable-1:3.32-511.el10.x86_64_v2                                       
+#6 15.88   perl-Symbol-1.09-515.el10_2.noarch                                            
+#6 15.88   perl-Term-ANSIColor-5.01-512.el10.noarch                                      
+#6 15.88   perl-Term-Cap-1.18-511.el10.noarch                                            
+#6 15.88   perl-Text-ParseWords-3.31-511.el10.noarch                                     
+#6 15.88   perl-Text-Tabs+Wrap-2024.001-511.el10.noarch                                  
+#6 15.88   perl-Time-Local-2:1.350-511.el10.noarch                                       
+#6 15.88   perl-URI-5.27-4.el10_3.noarch                                                 
+#6 15.88   perl-Unicode-Normalize-1.32-511.el10.x86_64_v2                                
+#6 15.88   perl-base-2.27-515.el10_2.noarch                                              
+#6 15.88   perl-constant-1.33-512.el10.noarch                                            
+#6 15.88   perl-if-0.61.000-515.el10_2.noarch                                            
+#6 15.88   perl-interpreter-4:5.40.2-515.el10_2.x86_64_v2                                
+#6 15.88   perl-libnet-3.15-512.el10.noarch                                              
+#6 15.88   perl-libs-4:5.40.2-515.el10_2.x86_64_v2                                       
+#6 15.88   perl-locale-1.12-515.el10_2.noarch                                            
+#6 15.88   perl-mro-1.29-515.el10_2.x86_64_v2                                            
+#6 15.88   perl-overload-1.37-515.el10_2.noarch                                          
+#6 15.88   perl-overloading-0.02-515.el10_2.noarch                                       
+#6 15.88   perl-parent-1:0.241-512.el10.noarch                                           
+#6 15.88   perl-podlators-1:5.01-511.el10.noarch                                         
+#6 15.88   perl-srpm-macros-1-57.el10.noarch                                             
+#6 15.88   perl-vars-1.05-515.el10_2.noarch                                              
+#6 15.88   pixman-0.43.4-2.el10.x86_64_v2                                                
+#6 15.88   pixman-devel-0.43.4-2.el10.x86_64_v2                                          
+#6 15.88   pkgconf-2.1.0-3.el10.x86_64_v2                                                
+#6 15.88   pkgconf-m4-2.1.0-3.el10.noarch                                                
+#6 15.88   pkgconf-pkg-config-2.1.0-3.el10.x86_64_v2                                     
+#6 15.88   publicsuffix-list-20240107-5.el10.noarch                                      
+#6 15.88   publicsuffix-list-dafsa-20240107-5.el10.noarch                                
+#6 15.88   pyproject-srpm-macros-1.23.2-1.el10.noarch                                    
+#6 15.88   python-srpm-macros-3.12-11.el10.noarch                                        
+#6 15.88   python3-packaging-24.2-2.el10.noarch                                          
+#6 15.88   qt6-srpm-macros-6.10.1-1.el10.noarch                                          
+#6 15.88   readline-devel-8.2-11.el10.x86_64_v2                                          
+#6 15.88   redhat-rpm-config-296-1.el10.alma.2.noarch                                    
+#6 15.88   redhat-text-vf-fonts-4.1.0-1.el10.noarch                                      
+#6 15.88   rpm-build-4.19.1.1-31.el10_3.alma.2.x86_64_v2                                 
+#6 15.88   rust-toolset-srpm-macros-1.97.1-5.el10_3.alma.1.noarch                        
+#6 15.88   sqlite-3.46.1-8.el10_3.x86_64_v2                                              
+#6 15.88   sqlite-devel-3.46.1-8.el10_3.x86_64_v2                                        
+#6 15.88   sysprof-capture-devel-47.2-1.el10.x86_64_v2                                   
+#6 15.88   systemd-rpm-macros-257-33.el10.alma.2.noarch                                  
+#6 15.88   unzip-6.0-69.el10.x86_64_v2                                                   
+#6 15.88   vim-filesystem-2:9.1.083-26.el10_3.noarch                                     
+#6 15.88   xml-common-0.6.3-65.el10.noarch                                               
+#6 15.88   xorg-x11-proto-devel-2024.1-3.el10.noarch                                     
+#6 15.88   xz-1:5.6.2-5.el10.x86_64_v2                                                   
+#6 15.88   xz-devel-1:5.6.2-5.el10.x86_64_v2                                             
+#6 15.88   zip-3.0-45.el10.x86_64_v2                                                     
+#6 15.88   zlib-ng-compat-devel-2.2.3-3.el10_1.x86_64_v2                                 
+#6 15.88   zstd-1.5.5-9.el10_3.1.x86_64_v2                                               
+#6 15.88 
+#6 15.88 Complete!
+#6 16.07 26 files removed
+#6 DONE 16.2s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.8s done
+#7 writing image sha256:a7fc65de723d19876ef60b1be1210ff31186c2b58b2f779320c3688f6acfff6a done
+#7 naming to docker.io/library/xrpanel-php-build:almalinux-10 done
+#7 DONE 1.8s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64/v2" (line 2)
+==> everything the recipes ask for is installed
+autoconf-2.71-13.el10.noarch
+binutils-2.41-66.el10_3.alma.1.x86_64_v2
+bzip2-devel-1.0.8-25.el10.x86_64_v2
+cmake-3.31.8-1.el10.x86_64_v2
+diffutils-3.10-8.el10.x86_64_v2
+file-5.45-12.el10.x86_64_v2
+findutils-4.10.0-5.el10.x86_64_v2
+freetype-devel-2.13.2-8.el10.x86_64_v2
+gcc-14.4.1-5.el10_3.alma.3.x86_64_v2
+gcc-c++-14.4.1-5.el10_3.alma.3.x86_64_v2
+gzip-1.13-4.el10_2.x86_64_v2
+libXpm-devel-3.5.17-5.el10.x86_64_v2
+libacl-devel-2.4.0-2.el10.x86_64_v2
+libcurl-devel-8.12.1-9.el10_3.x86_64_v2
+libicu-devel-74.2-5.el10_0.x86_64_v2
+libjpeg-turbo-devel-3.0.2-4.el10.x86_64_v2
+libpng-devel-1.6.40-11.el10_2.1.x86_64_v2
+libwebp-devel-1.3.2-10.el10.x86_64_v2
+libxml2-devel-2.12.5-15.el10_3.3.x86_64_v2
+libxslt-devel-1.1.39-9.el10.x86_64_v2
+libzip-devel-1.10.1-5.el10.x86_64_v2
+make-4.4.1-9.el10.x86_64_v2
+nasm-2.16.01-9.el10.x86_64_v2
+oniguruma-devel-6.9.9-7.el10.x86_64_v2
+openssl-devel-3.5.10-1.el10_3.alma.1.x86_64_v2
+pkgconf-pkg-config-2.1.0-3.el10.x86_64_v2
+readline-devel-8.2-11.el10.x86_64_v2
+redhat-rpm-config-296-1.el10.alma.2.noarch
+rpm-build-4.19.1.1-31.el10_3.alma.2.x86_64_v2
+sqlite-devel-3.46.1-8.el10_3.x86_64_v2
+tar-1.35-13.el10_2.x86_64_v2
+xz-5.6.2-5.el10.x86_64_v2
+zlib-ng-compat-devel-2.2.3-3.el10_1.x86_64_v2
+==> what it links runs on the oldest processor
+readelf: Warning: Gap in build notes detected from 0x401047 to 0x401054
+x86-64-v2 asked, the program says: x86-64-baseline, x86-64-v2
+image: xrpanel-php-build:almalinux-10 ok, 377 packages

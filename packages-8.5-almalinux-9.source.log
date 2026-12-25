@@ -1,0 +1,7 @@
+info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e  out/sources/8.5/php-8.5.14.tar.xz  signed by D95C03BC702BE9515344AE3374E44BC9067701A5

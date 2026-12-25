@@ -1,0 +1,14 @@
+1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e  out/work/almalinux-10-8.5/sources/php-8.5.14.tar.xz  signed by D95C03BC702BE9515344AE3374E44BC9067701A5
+packages of PHP 8.5 for almalinux-10, in 342 s:
+    8076 KiB  xr-php85-8.5.14-1.el10.x86_64.rpm
+      33 KiB  xr-php85-bcmath-8.5.14-1.el10.x86_64.rpm
+     844 KiB  xr-php85-devel-8.5.14-1.el10.x86_64.rpm
+     130 KiB  xr-php85-gd-8.5.14-1.el10.x86_64.rpm
+     180 KiB  xr-php85-intl-8.5.14-1.el10.x86_64.rpm
+     517 KiB  xr-php85-mbstring-8.5.14-1.el10.x86_64.rpm
+     134 KiB  xr-php85-mysqlnd-8.5.14-1.el10.x86_64.rpm
+      87 KiB  xr-php85-pdo-8.5.14-1.el10.x86_64.rpm
+     145 KiB  xr-php85-soap-8.5.14-1.el10.x86_64.rpm
+      34 KiB  xr-php85-sodium-8.5.14-1.el10.x86_64.rpm
+     222 KiB  xr-php85-xml-8.5.14-1.el10.x86_64.rpm
+      37 KiB  xr-php85-zip-8.5.14-1.el10.x86_64.rpm

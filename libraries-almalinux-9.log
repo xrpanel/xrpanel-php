@@ -1,0 +1,13 @@
+12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04  out/sources/libraries/libaom-3.15.3.tar.gz
+2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d  out/sources/libraries/libavif-1.4.2.tar.gz
+adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349  out/sources/libraries/libsodium-1.0.22.tar.gz
+12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04  out/work/almalinux-9-libraries/sources/libaom-3.15.3.tar.gz
+2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d  out/work/almalinux-9-libraries/sources/libavif-1.4.2.tar.gz
+adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349  out/work/almalinux-9-libraries/sources/libsodium-1.0.22.tar.gz
+our libraries for almalinux-9, in 80 s:
+    2428 KiB  xr-lib-libaom-3.15.3-1.el9.x86_64.rpm
+      57 KiB  xr-lib-libaom-devel-3.15.3-1.el9.x86_64.rpm
+     134 KiB  xr-lib-libavif-1.4.2-1.el9.x86_64.rpm
+      31 KiB  xr-lib-libavif-devel-1.4.2-1.el9.x86_64.rpm
+     200 KiB  xr-lib-libsodium-1.0.22-1.el9.x86_64.rpm
+      33 KiB  xr-lib-libsodium-devel-1.0.22-1.el9.x86_64.rpm

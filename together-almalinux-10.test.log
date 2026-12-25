@@ -1,0 +1,36 @@
+==> together.sh on almalinux-10: PHP 8.3 8.4 8.5
+Unable to find image 'almalinux@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375' locally
+docker.io/library/almalinux@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375: Pulling from library/almalinux
+f7eb2ddfe716: Pulling fs layer
+f7eb2ddfe716: Verifying Checksum
+f7eb2ddfe716: Download complete
+f7eb2ddfe716: Pull complete
+Digest: sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+Status: Downloaded newer image for almalinux@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+-- one at a time
+ok   PHP 8.3 installs next to the ones before
+ok   PHP 8.4 installs next to the ones before
+ok   PHP 8.5 installs next to the ones before
+ok   one copy of each of our libraries
+-- all of them
+ok   PHP 8.3 is what it was before the others
+ok   PHP 8.3 uses the library of cryptography
+ok   PHP 8.3 uses the library of images
+ok   PHP 8.4 is what it was before the others
+ok   PHP 8.4 uses the library of cryptography
+ok   PHP 8.4 uses the library of images
+ok   PHP 8.5 is what it was before the others
+ok   PHP 8.5 uses the library of cryptography
+ok   PHP 8.5 uses the library of images
+ok   the FPM of 8.3 answers, with the others up
+ok   the FPM of 8.4 answers, with the others up
+ok   the FPM of 8.5 answers, with the others up
+-- 8.3 goes away
+ok   it is removed
+ok   nothing of it is left
+ok   PHP 8.4 is the same
+ok   its libraries are there
+ok   its FPM goes on
+ok   PHP 8.5 is the same
+ok   its libraries are there
+ok   its FPM goes on

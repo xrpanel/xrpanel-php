@@ -1,0 +1,15 @@
+c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  out/work/almalinux-9-8.3/sources/php-8.3.38.tar.xz  signed by AFD8691FDAEDF03BDF6E460563F15A9B715376CA
+packages of PHP 8.3 for almalinux-9, in 204 s:
+    5425 KiB  xr-php83-8.3.38-1.el9.x86_64.rpm
+      21 KiB  xr-php83-bcmath-8.3.38-1.el9.x86_64.rpm
+     746 KiB  xr-php83-devel-8.3.38-1.el9.x86_64.rpm
+     120 KiB  xr-php83-gd-8.3.38-1.el9.x86_64.rpm
+     158 KiB  xr-php83-intl-8.3.38-1.el9.x86_64.rpm
+     506 KiB  xr-php83-mbstring-8.3.38-1.el9.x86_64.rpm
+     130 KiB  xr-php83-mysqlnd-8.3.38-1.el9.x86_64.rpm
+     365 KiB  xr-php83-opcache-8.3.38-1.el9.x86_64.rpm
+      77 KiB  xr-php83-pdo-8.3.38-1.el9.x86_64.rpm
+     137 KiB  xr-php83-soap-8.3.38-1.el9.x86_64.rpm
+      33 KiB  xr-php83-sodium-8.3.38-1.el9.x86_64.rpm
+     133 KiB  xr-php83-xml-8.3.38-1.el9.x86_64.rpm
+      34 KiB  xr-php83-zip-8.3.38-1.el9.x86_64.rpm

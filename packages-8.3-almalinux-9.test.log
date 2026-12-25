@@ -1,0 +1,329 @@
+==> base.sh on almalinux-9
+Unable to find image 'almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047' locally
+docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047: Pulling from library/almalinux
+ef535f2a6c41: Already exists
+Digest: sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+Status: Downloaded newer image for almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+ok   no script of installation
+ok   no unit, and nothing outside its place
+ok   it says its API
+ok   it offers no library of its own to the system
+ok   it has the license of ext-date-lib
+ok   it has the license of ext-fileinfo-libmagic
+ok   it has the license of ext-mbstring-libmbfl
+ok   it has the license of ext-standard-libavifinfo
+ok   it has the license of Zend
+ok   it installs
+     the system added: nothing
+ok   php -v
+ok   php-fpm -v
+     PHP 8.3.38 (cli) (built: Dec 15 2026 14:53:43) (NTS)
+ok   php is the version of the package
+ok   php-fpm is the version of the package
+ok   the command line has pcntl
+ok   the FPM does not have pcntl
+ok   opcache is a package of its own
+ok   nobody has ffi
+ok   php.ini is ours
+ok   enable_dl is off
+ok   modules are looked for in our directory
+ok   php-fpm -t with a configuration of someone else
+ok   it did not make a php for the system
+ok   it is removed
+ok   a php.ini that was changed is kept aside
+ok   nothing else is left
+==> extensions.sh on almalinux-9
+ok   the base installs
+-- xr-php83-bcmath
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-gd
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: freetype graphite2 harfbuzz libX11 libX11-common libXau libXpm libbrotli libjpeg-turbo libpng libwebp libxcb
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-intl
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: libicu
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-mbstring
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: oniguruma
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-mysqlnd
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-opcache
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-pdo
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-soap
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-sodium
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-xml
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: libxslt
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php83-zip
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for this very build of PHP
+ok   it installs
+     the system added: libzip
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- all together
+ok   they install
+ok   php starts without a warning
+ok   the FPM starts without a warning
+ok   the command line has them all
+ok   the FPM has them all
+ok   bcmath works among the others
+ok   gd works among the others
+ok   intl works among the others
+ok   mbstring works among the others
+ok   mysqlnd works among the others
+ok   opcache works among the others
+ok   pdo works among the others
+ok   soap works among the others
+ok   sodium works among the others
+ok   xml works among the others
+ok   zip works among the others
+ok   all are removed
+ok   a file someone changed is kept aside, where PHP does not read it
+==> libraries.sh on almalinux-9
+-- xr-lib-libaom
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libavif
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libsodium
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- in the system
+ok   they install
+ok   the system does not know them
+ok   what they use is found
+ok   they are removed
+ok   nothing is left
+-- with an extension
+ok   without its library it is refused
+==> blocked.sh on almalinux-9
+ok   everything installs
+ok   the FPM is up, and is not root
+ok   the web server gets in
+ok   nobody else does
+ok   the page is in opcache
+ok   the FPM accepts what the panel writes
+ok   after the reload, the same page stops
+ok   and stops again
+ok   a site cannot do what is blocked
+ok   the command line still has it, for Composer
+==> beside-remi.sh on almalinux-9
+ok   the PHP of Remi installs
+ok   the PHP of the system installs
+-- side by side
+ok   ours installs
+ok   with ours, no file of the others changed
+ok   with ours, the PHP of Remi is the same
+ok   with ours, the PHP of the system is the same
+ok   no file is in both
+ok   ours starts without a warning
+ok   ours does not look at the others
+ok   Remi does not look at ours
+ok   sodium uses our library, with another one in the system
+-- what ours does not have
+     Remi: 8.3.38, ours: 8.3.38
+ok   both made a list
+     missing: function standard: chroot
+ok   nothing is missing but what was accepted
+ok   the FPM has every module of theirs
+-- ours goes away
+ok   nothing of ours is left
+ok   without ours, no file of the others changed
+ok   without ours, the PHP of Remi is the same
+ok   without ours, the PHP of the system is the same
+-- the one of Remi goes away
+ok   ours installs again
+ok   the one of Remi is removed
+ok   it is gone
+ok   ours is the same
+ok   bcmath still works
+ok   gd still works
+ok   intl still works
+ok   mbstring still works
+ok   mysqlnd still works
+ok   opcache still works
+ok   pdo still works
+ok   soap still works
+ok   sodium still works
+ok   xml still works
+ok   zip still works
+==> devel.sh on almalinux-9
+ok   it installs, without network
+ok   phpize, configure and make
+ok   it is installed in our directory
+ok   PHP loads it
+==> versions.sh on almalinux-9
+ok   an extension without PHP is refused
+ok   with a newer PHP, too
+ok   and with the same PHP packed again
+ok   with its own PHP it installs
+ok   PHP alone is not updated, leaving it behind
+ok   and nothing changed
+==> repack.sh on almalinux-9
+ok   xr-php83-mbstring-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-soap-8.3.38-1.el9.x86_64.rpm
+ok   xr-lib-libsodium-1.0.22-1.el9.x86_64.rpm
+ok   xr-php83-opcache-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-sodium-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-zip-8.3.38-1.el9.x86_64.rpm
+ok   xr-lib-libavif-1.4.2-1.el9.x86_64.rpm
+ok   xr-php83-xml-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-gd-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-intl-8.3.38-1.el9.x86_64.rpm
+ok   xr-lib-libaom-3.15.3-1.el9.x86_64.rpm
+ok   xr-php83-bcmath-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-pdo-8.3.38-1.el9.x86_64.rpm
+ok   xr-php83-mysqlnd-8.3.38-1.el9.x86_64.rpm
+==> update.sh on almalinux-9
+ok   there is an update for each package
+ok   the packages install
+ok   the FPM answers
+-- the update
+ok   it installs under the FPM
+ok   every package is the new one
+ok   the FPM goes on with the old files
+ok   and with the old configuration
+-- the reload
+ok   a page that was being made came to its end
+ok   it is the same process, as the panel expects
+ok   with the new files, and no old one
+ok   and the new configuration
+ok   it is still not root
+-- one extension
+ok   it is removed under the FPM
+ok   the FPM still has it
+ok   until the reload
+ok   it is put back
+ok   and is there after the reload
+-- five reloads in a row
+ok   the FPM is up
+     good 16538
+     bad 0
+     longest wait 0.1 s
+ok   there were enough requests to notice
+ok   none was lost
