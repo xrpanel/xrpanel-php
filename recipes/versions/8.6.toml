@@ -1,0 +1,42 @@
+line = "8.6"
+version = "8.6.1"
+release = 1
+source = "https://www.php.net/distributions/php-8.6.1.tar.xz"
+sha256 = "0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd"
+
+# The release managers of 8.6, from https://www.php.net/gpg-keys.php
+signed_by = [
+    "D95C03BC702BE9515344AE3374E44BC9067701A5", # Daniel Scherzer
+    "016895DE9A475111D537A6E69134FF30BC5A99B5", # Matteo Beccati
+    "5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E", # Joe Ferguson
+]
+
+api = "20261112"
+# From 8.6 on, PHP and the Zend Engine are under BSD-3-Clause. One file,
+# main/php_io.h, still says PHP-3.01.
+license = "BSD-3-Clause AND PHP-3.01 AND BSL-1.0 AND MIT AND Apache-1.0 AND Apache-2.0 AND BSD-2-Clause AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND OLDAP-2.8 AND TCL AND Zlib"
+
+# The hashes argon2 come from the OpenSSL of the system.
+configure = ["--with-openssl-argon2"]
+always = [
+    "core",
+    "date",
+    "lexbor",
+    "pcre",
+    "random",
+    "reflection",
+    "spl",
+    "standard",
+    "uri",
+    "zend_opcache",
+]
+active_until = "2028-12-31"
+security_until = "2030-12-31"
+
+# From 8.5 on opcache is PHP itself: always there, without a package and
+# without an .ini file.
+built_in = ["opcache"]
+
+# Extensions we will offer whose authors have no stable version for 8.6. Seen on
+# 2026-12-25. When one comes out, it leaves this list and its recipe gets "8.6".
+waiting = ["igbinary", "imagick", "ioncube", "memcached", "msgpack", "xdebug"]

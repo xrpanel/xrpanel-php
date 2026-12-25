@@ -60,6 +60,10 @@ pub struct Version {
     /// package of their own.
     #[serde(default)]
     pub built_in: Vec<String>,
+    /// Extensions we offer, or will, and that this line does not have because
+    /// their authors have no stable version for it.
+    #[serde(default)]
+    pub waiting: Vec<String>,
 }
 
 /// `extensions/<name>.toml`: one package of extensions.

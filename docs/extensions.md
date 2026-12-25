@@ -47,6 +47,9 @@ and release. The package manager refuses:
 
 So an update is always of everything that is installed of that PHP, at once.
 
+In PHP 8.6 the regular expressions of `mbstring` (`mb_ereg` and the like) work,
+and PHP says they are deprecated: their library is no longer maintained.
+
 The libraries of the system come in by themselves: `rpmbuild` reads each module
 and writes down what it needs. All of them come from the repositories AlmaLinux
 has on from the start; neither EPEL nor CRB is needed. What those repositories
@@ -74,9 +77,31 @@ What the tests expect comes from the recipes:
 cargo run --locked -- contents 8.4
 ```
 
+## What a new PHP does not have yet
+
+A new PHP line starts without the extensions whose authors have not published a
+stable version for it. We do not build them from development code. For PHP 8.6,
+on 25 December 2026:
+
+| Extension | Newest stable version | For 8.6 |
+| --- | --- | --- |
+| `igbinary` | 3.2.16 | does not compile |
+| `imagick` | 3.8.1 | does not compile |
+| `ioncube` | | there is no loader for it |
+| `memcached` | 3.4.0 | does not compile |
+| `msgpack` | 3.0.1 | does not compile |
+| `xdebug` | 3.5.3 | refuses it; 3.6 is an alpha |
+
+We tried each one, but `ioncube`, against our own 8.6.1. `apcu` 5.2.0 and `redis`
+6.4.0, published that same week, compile and load.
+
+They are in `waiting`, in `recipes/versions/8.6.toml`, and `make list` shows
+them. None is one of the first twelve, which 8.6 has.
+
 ## Adding one
 
 1. Write the recipe ([recipes.md](recipes.md)). For what comes with PHP, the
    option of `configure` ends in `=shared`.
 2. Write `tests/packages/extensions/<name>.php`, that uses it.
-3. `make test`, and the CI does the rest.
+3. A PHP line that cannot have it goes in `waiting` of that line.
+4. `make test`, and the CI does the rest.

@@ -54,6 +54,7 @@ into something silently ignored.
 | `active_until`, `security_until` | The end of the bug fixes and of the security fixes |
 | `configure` | Options of `configure` that not every line has |
 | `built_in` | Extensions that are part of PHP itself in this line, and get no package. From 8.5 on, `opcache` |
+| `waiting` | Extensions we offer, or will, whose authors have no stable version for this line |
 
 ### `extensions/<name>.toml`
 
@@ -132,6 +133,9 @@ options of `configure`, so changing the name does not get one through.
   `sodium`.
 - An extension points only to PHP lines, extensions and libraries that exist,
   and never to itself through others.
+- A line that does not have an extension says why: it is in `built_in` or in
+  `waiting`. A recipe that forgets a line fails.
+- Only finished versions: `8.6.0RC1`, a beta or a development version is refused.
 - A module is in one package only.
 - Paths are not options: `--prefix` and the like are decided by the layout.
 - Options and package names are plain words: they reach a shell.

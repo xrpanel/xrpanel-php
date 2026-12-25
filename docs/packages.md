@@ -14,9 +14,16 @@
 | 8.3 | 2025-12-31 | 2027-12-31 | The argon2 hashes of passwords come with `sodium`, and not with PHP |
 | 8.4 | 2026-12-31 | 2028-12-31 | |
 | 8.5 | 2027-12-31 | 2029-12-31 | `opcache` is PHP itself: there is no `xr-php85-opcache`, and it cannot be removed |
+| 8.6 | 2028-12-31 | 2030-12-31 | `opcache` as in 8.5. PHP is under BSD-3-Clause. Sessions are stricter from the start |
 
 They live side by side, each one in its directory, and a site uses the one it
-wants. Everything below is about 8.4, and is the same for the others.
+wants. In 8.6, PHP itself changed three settings of sessions, in the code and in
+the `php.ini` it recommends: `use_strict_mode` and `cookie_httponly` are on, and
+`cookie_samesite` is `Lax`. We deliver them that way. A site that reads the
+cookie of the session in JavaScript, or gets it in a form sent from another
+site, has to set them back.
+
+Everything below is about 8.4, and is the same for the others.
 
 ## What they promise
 

@@ -11,13 +11,15 @@ fn catalogue() -> Catalogue {
 }
 
 /// Every PHP line, on every system.
-const EVERYTHING: [&str; 6] = [
+const EVERYTHING: [&str; 8] = [
     "8.3 almalinux-10",
     "8.3 almalinux-9",
     "8.4 almalinux-10",
     "8.4 almalinux-9",
     "8.5 almalinux-10",
     "8.5 almalinux-9",
+    "8.6 almalinux-10",
+    "8.6 almalinux-9",
 ];
 
 /// What is built after a change, as `8.4 almalinux-10`.
@@ -69,7 +71,12 @@ fn a_new_image_builds_its_system() {
     });
     assert_eq!(
         builds,
-        ["8.3 almalinux-9", "8.4 almalinux-9", "8.5 almalinux-9"]
+        [
+            "8.3 almalinux-9",
+            "8.4 almalinux-9",
+            "8.5 almalinux-9",
+            "8.6 almalinux-9"
+        ]
     );
     let builds = after(|now| {
         let system = now.systems.get_mut("almalinux-10").expect("10 is there");
@@ -77,7 +84,12 @@ fn a_new_image_builds_its_system() {
     });
     assert_eq!(
         builds,
-        ["8.3 almalinux-10", "8.4 almalinux-10", "8.5 almalinux-10"]
+        [
+            "8.3 almalinux-10",
+            "8.4 almalinux-10",
+            "8.5 almalinux-10",
+            "8.6 almalinux-10"
+        ]
     );
 }
 
@@ -112,10 +124,10 @@ fn an_extension_and_a_library_build_the_lines_that_have_them() {
 fn a_line_and_a_system_that_did_not_exist() {
     let builds = after(|now| {
         let mut other = now.versions["8.4"].clone();
-        "8.6".clone_into(&mut other.line);
-        now.versions.insert("8.6".to_owned(), other);
+        "8.9".clone_into(&mut other.line);
+        now.versions.insert("8.9".to_owned(), other);
     });
-    assert_eq!(builds, ["8.6 almalinux-10", "8.6 almalinux-9"]);
+    assert_eq!(builds, ["8.9 almalinux-10", "8.9 almalinux-9"]);
 }
 
 #[test]

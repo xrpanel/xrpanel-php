@@ -62,6 +62,18 @@ fn refuses(name: &str, file: &str, from: &str, to: &str, expected: &[&str]) {
     assert_eq!(recipes.problems(), expected, "{name}");
 }
 
+/// The PHP lines there are.
+const ALL: &str = r#""8.3", "8.4", "8.5", "8.6""#;
+
+/// The recipe of an extension, for these PHP lines.
+fn recipe(name: &str, option: &str, php: &str) -> String {
+    format!(
+        "name = \"{name}\"\nsummary = \"x\"\ngroup = \"development\"\ndefault = false\n\
+         php = [{php}]\nconfigure = [\"{option}\"]\n\
+         modules = [{{ name = \"{name}\", priority = 20 }}]\n[build]\nalmalinux = []\n"
+    )
+}
+
 const PHP: &str = "versions/8.4.toml";
 const GD: &str = "extensions/gd.toml";
 
@@ -93,6 +105,21 @@ fn versions() {
             "versions/8.4.toml: version \"8.4.30RC1\" is not a stable version of the line 8.4",
         ],
     );
+    for (name, unfinished) in [
+        ("alpha", "8.4.0alpha1"),
+        ("beta", "8.4.0beta3"),
+        ("development", "8.4.30-dev"),
+        ("no-last-number", "8.4"),
+    ] {
+        let recipes = Recipes::copy(name);
+        // The address too: the only thing wrong is that it is not finished.
+        recipes.change(PHP, "8.4.29\"", &format!("{unfinished}\""));
+        recipes.change(PHP, "php-8.4.29.tar", &format!("php-{unfinished}.tar"));
+        let expected = format!(
+            "versions/8.4.toml: version {unfinished:?} is not a stable version of the line 8.4"
+        );
+        assert_eq!(recipes.problems(), [expected]);
+    }
     refuses(
         "other-site",
         PHP,
@@ -162,6 +189,54 @@ fn an_extension_built_into_php_gets_no_package() {
     );
 }
 
+const NEWEST: &str = "versions/8.6.toml";
+const WAITING: &str = r#"waiting = ["igbinary", "#;
+
+#[test]
+fn an_extension_that_waits_for_its_author() {
+    refuses(
+        "waiting-forbidden",
+        NEWEST,
+        WAITING,
+        r#"waiting = ["ffi", "igbinary", "#,
+        &[
+            "versions/8.6.toml: waiting ffi is forbidden: it calls functions of the system \
+             directly, past the blocked functions",
+        ],
+    );
+    refuses(
+        "waiting-twice",
+        NEWEST,
+        WAITING,
+        r#"waiting = ["igbinary", "igbinary", "#,
+        &["versions/8.6.toml: waiting \"igbinary\" is not a name, or is repeated"],
+    );
+    refuses(
+        "waiting-first-twelve",
+        NEWEST,
+        WAITING,
+        r#"waiting = ["gd", "igbinary", "#,
+        &[
+            "versions/8.6.toml: gd is waiting, and extensions/gd.toml makes a package",
+            "versions/8.6.toml: waiting gd is one of the first twelve",
+        ],
+    );
+}
+
+/// A recipe that forgets a line is noticed, unless the line says why.
+#[test]
+fn a_line_without_an_extension_says_why() {
+    let recipes = Recipes::copy("forgotten");
+    let lines = r#""8.3", "8.4", "8.5""#;
+    let forgets = recipe("something", "--enable-something=shared", lines);
+    recipes.write("extensions/something.toml", &forgets);
+    let expected = "versions/8.6.toml: something is not made for this line, and neither built_in \
+                    nor waiting has it";
+    assert_eq!(recipes.problems(), [expected]);
+    recipes.change(NEWEST, WAITING, r#"waiting = ["something", "igbinary", "#);
+    assert_eq!(recipes.problems(), Vec::<String>::new());
+}
+
 /// What a line gives to configure follows the same rules as everything else.
 #[test]
 fn an_option_of_one_line_that_is_not_one() {
@@ -185,6 +260,7 @@ fn a_name_that_is_not_the_one_of_the_file() {
             "versions/8.3.toml: gd, one of the first twelve, is missing",
             "versions/8.4.toml: gd, one of the first twelve, is missing",
             "versions/8.5.toml: gd, one of the first twelve, is missing",
+            "versions/8.6.toml: gd, one of the first twelve, is missing",
         ]
     );
 }
@@ -194,8 +270,8 @@ fn a_php_line_that_does_not_exist() {
     refuses(
         "no-such-php",
         GD,
-        r#"php = ["8.3", "8.4", "8.5"]"#,
-        r#"php = ["8.3", "8.4", "8.5", "9.9"]"#,
+        r#"php = ["8.3", "8.4", "8.5", "8.6"]"#,
+        r#"php = ["8.3", "8.4", "8.5", "8.6", "9.9"]"#,
         &["extensions/gd.toml: php 9.9 has no recipe in versions/"],
     );
 }
@@ -240,15 +316,11 @@ fn packages_that_need_each_other() {
 
 #[test]
 fn the_dangerous_extensions_never_enter() {
-    let recipe = |name: &str, option: &str| {
-        format!(
-            "name = \"{name}\"\nsummary = \"x\"\ngroup = \"development\"\ndefault = false\n\
-             php = [\"8.4\"]\nconfigure = [\"{option}\"]\n\
-             modules = [{{ name = \"{name}\", priority = 20 }}]\n[build]\nalmalinux = []\n"
-        )
-    };
     let recipes = Recipes::copy("ffi");
-    recipes.write("extensions/ffi.toml", &recipe("ffi", "--with-ffi=shared"));
+    recipes.write(
+        "extensions/ffi.toml",
+        &recipe("ffi", "--with-ffi=shared", ALL),
+    );
     let why = "calls functions of the system directly, past the blocked functions";
     assert_eq!(
         recipes.problems(),

@@ -229,6 +229,10 @@ fn list(catalogue: &Catalogue) -> String {
                 text.push_str(line.trim_end());
                 text.push('\n');
             }
+            if !version.waiting.is_empty() {
+                let waiting = version.waiting.join(", ");
+                let _ = writeln!(text, "  without a stable version for it: {waiting}");
+            }
             text.push('\n');
         }
     }

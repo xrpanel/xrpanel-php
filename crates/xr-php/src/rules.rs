@@ -196,6 +196,7 @@ fn check_version(file: &mut InFile<'_>, stem: &str, version: &Version, catalogue
             }),
         }
     }
+    check_waiting(file, version, catalogue);
     for name in FIRST_TWELVE {
         let offered = catalogue.base.modules.iter().any(|module| module == name)
             || version.built_in.iter().any(|built_in| built_in == name)
@@ -457,6 +458,41 @@ fn in_circles<'a>(needs: &BTreeMap<&'a str, &'a [String]>) -> Vec<&'a str> {
         }
     }
     circles
+}
+
+/// An extension a line does not have is never a surprise: its recipe has the
+/// line, or the line says why not.
+fn check_waiting(file: &mut InFile<'_>, version: &Version, catalogue: &Catalogue) {
+    let line = &version.line;
+    let mut seen = BTreeSet::new();
+    for name in &version.waiting {
+        file.require(is_name(name) && seen.insert(name), || {
+            format!("waiting {name:?} is not a name, or is repeated")
+        });
+        if let Some(why) = forbidden::module(name) {
+            file.problem(format!("waiting {name} is forbidden: it {why}"));
+        }
+        file.require(!FIRST_TWELVE.contains(&name.as_str()), || {
+            format!("waiting {name} is one of the first twelve")
+        });
+        let made = catalogue
+            .extensions
+            .get(name)
+            .is_some_and(|extension| extension.php.contains(line));
+        file.require(!made, || {
+            format!("{name} is waiting, and extensions/{name}.toml makes a package")
+        });
+    }
+    for (name, extension) in &catalogue.extensions {
+        let explained = extension.php.contains(line)
+            || version.built_in.contains(name)
+            || version.waiting.contains(name)
+            // These have a rule of their own.
+            || FIRST_TWELVE.contains(&name.as_str());
+        file.require(explained, || {
+            format!("{name} is not made for this line, and neither built_in nor waiting has it")
+        });
+    }
 }
 
 fn check_options(file: &mut InFile<'_>, options: &[String]) {
