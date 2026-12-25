@@ -6,11 +6,6 @@
 . "$(dirname "$0")/site.sh"
 
 dnf_() { dnf -y --setopt=install_weak_deps=False "$@"; }
-# The signal, and the time for the new master to have its socket.
-reload() {
-    kill -USR2 "$(master)"
-    sleep "${1:-1}"
-}
 state() { ask gateway site state.php 2>&1; }
 
 make_site
@@ -48,15 +43,15 @@ check "it is still not root" same "$(id -u site)" "$(uid_of "$(master)")"
 echo "-- one extension"
 check "it is removed under the FPM" dnf_ remove "$package-soap"
 check "the FPM still has it" same "updated, with soap" "$(state)"
-reload
+reload 1
 check "until the reload" same "updated, without soap" "$(state)"
 check "it is put back" dnf_ install "$(find /upgrade/ -name "$package-soap-*.rpm")"
-reload
+reload 1
 check "and is there after the reload" same "updated, with soap" "$(state)"
 
 echo "-- five reloads in a row"
 for _ in 1 2 3 4 5; do
-    reload
+    reload 1
 done
 check "the FPM is up" same "updated, with soap" "$(state)"
 

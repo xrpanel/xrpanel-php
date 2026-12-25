@@ -53,10 +53,18 @@ A page then tries to use them, and to get them back:
 - there is no `ffi`, no `pcntl` and no function of theirs;
 - a file outside the home is not read.
 
-All extensions are installed during the test. A second pool, without the list,
-runs `exec()`: this is how we know that the block comes from the pool, that an
-administrator can change it, and that the test sees a function that does run.
+All extensions are installed during the test. The FPM starts without the list,
+and a page runs `exec()`: this is how we know that the test sees a function that
+does run, and that the block comes from the pool. Then the list is written, the
+FPM gets a `SIGUSR2`, and the same page, which `opcache` had in memory, stops.
 On the command line the functions work, as Composer needs.
+
+**One FPM, one list.** All pools of a master share the memory of `opcache`. A
+page compiled in a pool that has a function is used as it is in a pool that
+blocks it, and there PHP calls another function in its place: we saw
+`escapeshellarg()` instead of `exec()`. This is how PHP works, and not
+something of these packages. Pools with different lists need masters of their
+own, and a change of the list needs a reload.
 
 **Blocking functions is not isolation.** It takes the easy ways from somebody
 who broke into a site. What keeps one site from another is the user it runs as.

@@ -16,6 +16,9 @@ make_site() {
     useradd --system --shell /sbin/nologin stranger
     mkdir -p "$home/public" "$home/tmp" "$run"
     cp /tests/site/*.php /tests/blocked-functions.txt "$home/public/"
+    # opcache leaves alone a file of the last two seconds. Those of a site are
+    # older, and it has to be at work here too.
+    find "$home/public" -type f -exec touch -d '1 hour ago' {} +
     chown -R site:site "$home" "$run"
     chmod 0711 "$home"
 }
@@ -68,6 +71,11 @@ start_fpm() {
 }
 
 master() { cat "$run/fpm.pid"; }
+# reload SECONDS: the signal, and the time for the new one to be up.
+reload() {
+    kill -USR2 "$(master)"
+    sleep "$1"
+}
 uid_of() { awk '$1 == "Uid:" { print $2 }' "/proc/$1/status"; }
 # ask USER POOL PAGE
 ask() { as "$1" "$php" /tests/fastcgi.php "$run/$2.sock" "$home/public/$3"; }
