@@ -6,51 +6,23 @@
 //
 // Ends with an error if the FPM does not answer with 200.
 
-const BEGIN = 1, END = 3, PARAMS = 4, STDIN_ = 5, STDOUT_ = 6, STDERR_ = 7;
-
-function fail(string $why): never
-{
-    fwrite(STDERR, "$why\n");
-    exit(1);
-}
-
-function record(int $type, string $content): string
-{
-    return pack('CCnnCx', 1, $type, 1, strlen($content), 0) . $content;
-}
-
-function text(string $text): string
-{
-    $length = strlen($text);
-    return $length < 128 ? chr($length) : pack('N', $length | 0x80000000);
-}
+require __DIR__ . '/fcgi.php';
 
 [, $socket, $script] = $argv;
-$connection = @stream_socket_client("unix://$socket", $code, $error, 5) ?: fail("no connection: $error");
-stream_set_timeout($connection, 30);
-
-$params = '';
-foreach (['REQUEST_METHOD' => 'GET', 'SCRIPT_FILENAME' => $script, 'SCRIPT_NAME' => '/' . basename($script),
-    'DOCUMENT_ROOT' => dirname($script), 'SERVER_PROTOCOL' => 'HTTP/1.1'] as $name => $value) {
-    $params .= text($name) . text($value) . $name . $value;
+$connection = @stream_socket_client("unix://$socket", $code, $error, 5);
+if (!$connection) {
+    fwrite(STDERR, "no connection: $error\n");
+    exit(1);
 }
-fwrite($connection, record(BEGIN, pack('nCx5', 1, 0)) . record(PARAMS, $params) . record(PARAMS, '') . record(STDIN_, ''));
-
-$answer = '';
-do {
-    $header = stream_get_contents($connection, 8);
-    strlen($header) === 8 || fail('the answer stopped halfway');
-    ['type' => $type, 'length' => $length, 'padding' => $padding] = unpack('Cversion/Ctype/nid/nlength/Cpadding', $header);
-    $content = $length + $padding > 0 ? substr(stream_get_contents($connection, $length + $padding), 0, $length) : '';
-    match ($type) {
-        STDOUT_ => $answer .= $content,
-        STDERR_ => fwrite(STDERR, "$content\n"),
-        default => null,
-    };
-} while ($type !== END);
-
-[$headers, $body] = explode("\r\n\r\n", $answer, 2) + [1 => ''];
-echo $body;
-if (preg_match('/^Status: (?!200)(.*)$/m', $headers, $status)) {
-    fail("status $status[1]");
+stream_set_timeout($connection, 30);
+fwrite($connection, fcgi_request($script));
+$answer = new FcgiAnswer();
+while (!$answer->ended && ($bytes = fread($connection, 65536)) !== false && $bytes !== '') {
+    $answer->read($bytes);
+}
+echo $answer->body();
+fwrite(STDERR, $answer->errors);
+if ($answer->problem() !== null) {
+    fwrite(STDERR, $answer->problem() . "\n");
+    exit(1);
 }

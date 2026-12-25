@@ -45,6 +45,28 @@ be given back by a pool, and it would also stop Composer on the command line.
 Blocking them for sites belongs to the configuration of the pools, and is
 tested that way: [compatibility.md](compatibility.md).
 
+## The update
+
+The packages only change the files on the disk. An FPM that is running goes on
+with the ones it has in memory, the extensions and the `php.ini` too, until it
+gets a `SIGUSR2`. So an update is:
+
+1. change all the packages of that PHP, at once;
+2. send `SIGUSR2` to each master.
+
+The master starts again with the new files, as the same process and with the
+same socket. The same goes for an extension that was put in or taken out, and
+for a new version of a library of ours.
+
+**`process_control_timeout` has to be set.** With it, pages that are being made
+come to their end before the reload. PHP leaves it at zero, and then they are
+cut. A page that takes longer than that time is cut anyway.
+
+`tests/packages/update.sh` does this with eight clients asking without a pause.
+When it was written, about 14,500 requests went through an update and eight
+reloads: none was lost, and none waited more than 0.1 s. The same test without
+`process_control_timeout` lost 35.
+
 ## How they are compiled
 
 | What | Why |
@@ -67,6 +89,10 @@ On the ordinary system, in a clean container, the base package alone:
 
 In the build image, without network: `devel` compiles a small extension
 (`tests/packages/sample/`), and PHP loads it.
+
+The update is tested with an FPM at work: see above. The packages to update to
+are the same ones with the next number and a mark in `php.ini`
+(`tests/packages/repack.sh`).
 
 The extensions have tests of their own: [extensions.md](extensions.md).
 

@@ -37,3 +37,8 @@ inside "$image" beside-remi.sh --platform linux/amd64
 # Where there is a compiler, and what makes a package.
 inside "xrpanel-php-build:$system" devel.sh --network=none
 inside "xrpanel-php-build:$system" versions.sh --network=none
+# The same packages with the next number, and the update to them.
+upgrade="$PWD/out/upgrade/$system"
+mkdir -p "$upgrade"
+inside "xrpanel-php-build:$system" repack.sh --network=none -v "$upgrade:/upgrade"
+inside "$image" update.sh --platform linux/amd64 -v "$upgrade:/upgrade:ro"
