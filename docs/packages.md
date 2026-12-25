@@ -42,7 +42,8 @@ out: whoever runs the FPM writes its configuration.
 
 Functions such as `exec` are **not** blocked here. What `php.ini` blocks cannot
 be given back by a pool, and it would also stop Composer on the command line.
-Blocking them for sites belongs to the configuration of the pools.
+Blocking them for sites belongs to the configuration of the pools, and is
+tested that way: [compatibility.md](compatibility.md).
 
 ## How they are compiled
 
