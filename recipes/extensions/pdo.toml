@@ -2,7 +2,7 @@ name = "pdo"
 summary = "PDO, and SQLite with and without it"
 group = "database"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4", "8.5"]
 configure = ["--enable-pdo=shared", "--with-sqlite3=shared", "--with-pdo-sqlite=shared"]
 modules = [
     { name = "pdo", priority = 20 },

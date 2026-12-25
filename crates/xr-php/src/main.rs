@@ -45,11 +45,10 @@ enum Command {
         /// The system, `almalinux-10`.
         system: String,
     },
-    /// Lists the libraries of ours a PHP line uses, in the order to compile
-    /// them in.
+    /// Lists our libraries, in the order to compile them in.
     Libraries {
-        /// The PHP line, `8.4`.
-        php: String,
+        /// Only the ones this PHP line uses, `8.4`.
+        php: Option<String>,
     },
     /// Writes the file `rpmbuild` reads to make the package of a library.
     LibrarySpec {
@@ -63,10 +62,10 @@ enum Command {
         /// The PHP line, `8.4`.
         php: String,
     },
-    /// Brings the source of a PHP line and of its libraries, and checks it.
+    /// Brings the source of a PHP line, or of all our libraries, and checks it.
     Source {
-        /// The PHP line, `8.4`.
-        php: String,
+        /// The PHP line, `8.4`. Without it, the libraries.
+        php: Option<String>,
         /// The directory to put it in.
         #[arg(long)]
         into: PathBuf,
@@ -127,12 +126,17 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
             find_version(catalogue, php)?,
             find_system(catalogue, system)?,
         )),
-        Command::Libraries { php } => Ok(catalogue
-            .libraries_of(&find_version(catalogue, php)?.line)
-            .iter()
-            .map(|library| format!("{}\n", library.name))
-            .collect::<Vec<_>>()
-            .concat()),
+        Command::Libraries { php } => {
+            let libraries = match php {
+                Some(php) => catalogue.libraries_of(&find_version(catalogue, php)?.line),
+                None => catalogue.all_libraries(),
+            };
+            let lines: Vec<String> = libraries
+                .iter()
+                .map(|library| format!("{}\n", library.name))
+                .collect();
+            Ok(lines.concat())
+        }
         Command::LibrarySpec { library, system } => {
             let library = catalogue
                 .libraries
@@ -146,9 +150,11 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
         }
         Command::Contents { php } => Ok(spec::contents(catalogue, find_version(catalogue, php)?)),
         Command::Source { php, into, from } => {
-            let version = find_version(catalogue, php)?;
             let origin = from.clone().map_or(Origin::Network, Origin::Directory);
-            let checked = source::obtain(catalogue, version, &origin, into)?;
+            let checked = match php {
+                Some(php) => vec![source::php(find_version(catalogue, php)?, &origin, into)?],
+                None => source::libraries(catalogue, &origin, into)?,
+            };
             Ok(sources(&checked))
         }
     }

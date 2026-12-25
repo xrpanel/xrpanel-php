@@ -78,6 +78,13 @@ impl Catalogue {
         self.with_needs(&names)
     }
 
+    /// All the libraries, in the order to compile them in.
+    #[must_use]
+    pub fn all_libraries(&self) -> Vec<&Library> {
+        let names: Vec<String> = self.libraries.keys().cloned().collect();
+        self.with_needs(&names)
+    }
+
     fn visit<'a>(&'a self, name: &str, seen: &mut BTreeSet<&'a str>, order: &mut Vec<&'a Library>) {
         // The rules refuse a library that does not exist or needs itself.
         if let Some((name, library)) = self.libraries.get_key_value(name)

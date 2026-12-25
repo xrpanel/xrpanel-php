@@ -42,7 +42,8 @@ The headers, phpize and php-config of PHP @line@, under @prefix@.
 # The licenses of the code PHP carries inside: each under the name of where it
 # was. They are all in the base package, which the others require.
 mkdir licenses
-find Zend ext -name 'LICENSE*' -not -path '*/tests/*' | while IFS= read -r path; do
+find Zend TSRM ext sapi/fpm -type f -not -path '*/tests/*' \
+    \( -name 'LICENSE*' -o -name 'COPYING*' -o -name 'NOTICE*' \) | while IFS= read -r path; do
     cp "$path" "licenses/$(echo "$path" | tr / -)"
 done
 
@@ -68,6 +69,11 @@ export EXTRA_LDFLAGS_PROGRAM="-pie"
 
 ./configure \
 @configure@
+# An option this PHP does not have is only a warning, and what it was to turn on
+# would be missing.
+if grep 'unrecognized options' config.log; then
+    exit 1
+fi
 
 # PHP makes two lists of static extensions: one for the command line, and one
 # without pcntl and readline, which only make sense there. It links the FPM
@@ -166,7 +172,7 @@ done
 @prefix@/share/man/man1/phar.phar.1
 @prefix@/share/man/man1/php.1
 @prefix@/share/man/man8
-@prefix@/share/fpm
+@prefix@/share/php
 %config(noreplace) @ini@
 
 %files devel

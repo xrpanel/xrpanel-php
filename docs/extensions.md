@@ -11,7 +11,7 @@ turn.
 | `xr-php84-intl` | `intl` |
 | `xr-php84-mbstring` | `mbstring` |
 | `xr-php84-mysqlnd` | `mysqlnd`, `mysqli`, `pdo_mysql`. Needs `xr-php84-pdo` |
-| `xr-php84-opcache` | `opcache`, with the compiler to machine code (JIT), which PHP leaves off |
+| `xr-php84-opcache` | `opcache`, with the compiler to machine code (JIT), which PHP leaves off. Up to PHP 8.4: from 8.5 on it is part of PHP |
 | `xr-php84-pdo` | `pdo`, `sqlite3`, `pdo_sqlite` |
 | `xr-php84-soap` | `soap` |
 | `xr-php84-sodium` | `sodium`. Brings `xr-lib-libsodium` |

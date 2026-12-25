@@ -151,6 +151,7 @@ fn check_version(file: &mut InFile<'_>, stem: &str, version: &Version, catalogue
     file.require(is_license(&version.license), || {
         "license is not an SPDX expression".to_owned()
     });
+    check_options(file, &version.configure);
     file.require(!version.always.is_empty(), || "always is empty".to_owned());
     for module in &version.always {
         check_module_name(file, module);

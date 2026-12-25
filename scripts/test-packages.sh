@@ -3,7 +3,8 @@
 #
 #   scripts/test-packages.sh 8.4 almalinux-10
 #
-# Needs Docker on x86_64 and the packages (make packages).
+# Needs Docker on x86_64 and the packages (make packages). Several PHP lines
+# together are tested by scripts/test-together.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -38,7 +39,7 @@ inside "$image" beside-remi.sh --platform linux/amd64
 inside "xrpanel-php-build:$system" devel.sh --network=none
 inside "xrpanel-php-build:$system" versions.sh --network=none
 # The same packages with the next number, and the update to them.
-upgrade="$PWD/out/upgrade/$system"
+upgrade="$PWD/out/upgrade/$system-$php"
 mkdir -p "$upgrade"
 inside "xrpanel-php-build:$system" repack.sh --network=none -v "$upgrade:/upgrade"
 inside "$image" update.sh --platform linux/amd64 -v "$upgrade:/upgrade:ro"

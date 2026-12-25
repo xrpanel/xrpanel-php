@@ -2,7 +2,7 @@ name = "opcache"
 summary = "Keeps compiled scripts in memory"
 group = "cache"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4"]
 configure = ["--enable-opcache"]
 modules = [{ name = "opcache", priority = 10, zend = true, shown = "zend_opcache" }]
 

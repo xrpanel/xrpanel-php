@@ -52,6 +52,7 @@ into something silently ignored.
 | `license` | The licenses of the code in the source |
 | `always` | The modules that are PHP itself, and nothing turns on or off |
 | `active_until`, `security_until` | The end of the bug fixes and of the security fixes |
+| `configure` | Options of `configure` that not every line has |
 | `built_in` | Extensions that are part of PHP itself in this line, and get no package. From 8.5 on, `opcache` |
 
 ### `extensions/<name>.toml`

@@ -9,7 +9,7 @@ dnf_() { dnf -y --setopt=install_weak_deps=False "$@"; }
 state() { ask gateway site state.php 2>&1; }
 
 make_site
-mapfile -t first < <(find /packages/ -name '*.rpm' ! -name '*-devel-*')
+mapfile -t first < <(delivered)
 mapfile -t second < <(find /upgrade/ -name '*.rpm')
 check "there is an update for each package" same "${#first[@]}" "${#second[@]}"
 check "the packages install" dnf_ install "${first[@]}"

@@ -9,6 +9,8 @@ digits="${PHP/./}"
 theirs="/opt/remi/php$digits/root/usr/bin/php"
 system=/usr/bin/php
 
+# From 8.5 on, opcache is PHP itself, there too.
+mapfile -t opcache < <(grep -o '^opcache' /contents)
 install() { dnf -y --setopt=install_weak_deps=False install "$@"; }
 # The network is somebody else's: three tries, and then it is an error, for
 # what was not compared is not equal.
@@ -25,7 +27,8 @@ remi() {
     install dnf-plugins-core epel-release &&
         dnf config-manager --set-enabled crb &&
         install "https://rpms.remirepo.net/enterprise/remi-release-$(rpm -E '%{rhel}').rpm" &&
-        install "php$digits-php-"{fpm,cli,process,opcache,mysqlnd,pdo,gd,intl,mbstring,xml,pecl-zip,bcmath,soap,sodium}
+        install "php$digits-php-"{fpm,cli,process,mysqlnd,pdo,gd,intl,mbstring,xml,pecl-zip,bcmath,soap,sodium} \
+            "${opcache[@]/#/php$digits-php-}"
 }
 # What a PHP says of itself: version, files, directories and modules.
 describe() {
@@ -47,7 +50,7 @@ changed > /tmp/changed
 describe "$theirs" > /tmp/theirs 2>&1
 describe "$system" > /tmp/system 2>&1
 
-mapfile -t files < <(find /packages/ -name '*.rpm' ! -name '*-devel-*')
+mapfile -t files < <(delivered)
 untouched() {
     check "$1, no file of the others changed" same "$(cat /tmp/changed)" "$(changed)"
     check "$1, the PHP of Remi is the same" same "$(cat /tmp/theirs)" "$(describe "$theirs" 2>&1)"
@@ -62,7 +65,7 @@ check "no file is in both" same "" "$(LC_ALL=C comm -12 <(files_of /tmp/ours) <(
 check "ours starts without a warning" silent "$ours" -v
 check "ours does not look at the others" same "" "$(mentions "$ours" '/((etc|var)/)?(opt/remi|php)|/usr/(lib64|share)/php')"
 check "Remi does not look at ours" same "" "$(mentions "$theirs" /opt/xrpanel)"
-check "sodium uses our library, with another one in the system" silent "$ours" /tests/extensions/sodium.php
+check "sodium uses our library, with another one in the system" used "$ours" sodium
 
 echo "-- what ours does not have"
 echo "     Remi: $(head -n 1 /tmp/theirs), ours: $("$ours" -r 'echo PHP_VERSION;')"
@@ -90,6 +93,6 @@ check "it is gone" not test -e "$theirs"
 check "ours is the same" same "$(cat /tmp/before)" "$(describe "$ours" 2>&1)"
 mapfile -t names < <(cut -d '|' -f 1 /contents)
 for name in "${names[@]}"; do
-    check "$name still works" silent "$ours" -d opcache.enable_cli=1 -d opcache.jit=tracing "/tests/extensions/$name.php"
+    check "$name still works" used "$ours" "$name"
 done
 finish

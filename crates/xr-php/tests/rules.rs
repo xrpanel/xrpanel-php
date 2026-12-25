@@ -78,19 +78,9 @@ fn versions() {
         r#"line = "8.4""#,
         r#"line = "8.5""#,
         &[
-            "versions/8.4.toml: bcmath, one of the first twelve, is missing",
-            "versions/8.4.toml: gd, one of the first twelve, is missing",
-            "versions/8.4.toml: intl, one of the first twelve, is missing",
             "versions/8.4.toml: line is 8.5, but the file is 8.4.toml",
-            "versions/8.4.toml: mbstring, one of the first twelve, is missing",
-            "versions/8.4.toml: mysqlnd, one of the first twelve, is missing",
             "versions/8.4.toml: opcache, one of the first twelve, is missing",
-            "versions/8.4.toml: pdo, one of the first twelve, is missing",
-            "versions/8.4.toml: soap, one of the first twelve, is missing",
-            "versions/8.4.toml: sodium, one of the first twelve, is missing",
             "versions/8.4.toml: version \"8.4.29\" is not a stable version of the line 8.5",
-            "versions/8.4.toml: xml, one of the first twelve, is missing",
-            "versions/8.4.toml: zip, one of the first twelve, is missing",
         ],
     );
     refuses(
@@ -172,27 +162,16 @@ fn an_extension_built_into_php_gets_no_package() {
     );
 }
 
-/// The next line, with opcache inside PHP, the way it will arrive.
+/// What a line gives to configure follows the same rules as everything else.
 #[test]
-fn a_line_with_opcache_built_in_is_good() {
-    let recipes = Recipes::copy("next-line");
-    let text = fs::read_to_string(recipes.0.join(PHP)).expect("the recipe is read");
-    let next = text
-        .replace("8.4", "8.5")
-        .replace("active_until", "built_in = [\"opcache\"]\nactive_until");
-    recipes.write("versions/8.5.toml", &next);
-    for file in fs::read_dir(recipes.0.join("extensions")).expect("the directory is read") {
-        let name = file
-            .expect("the entry is read")
-            .file_name()
-            .into_string()
-            .expect("a name");
-        if name != "opcache.toml" {
-            let extension = format!("extensions/{name}");
-            recipes.change(&extension, r#"php = ["8.4"]"#, r#"php = ["8.4", "8.5"]"#);
-        }
-    }
-    assert_eq!(recipes.problems(), Vec::<String>::new());
+fn an_option_of_one_line_that_is_not_one() {
+    refuses(
+        "bad-line-option",
+        PHP,
+        r#"configure = ["--with-openssl-argon2"]"#,
+        r#"configure = ["with-openssl-argon2"]"#,
+        &["versions/8.4.toml: option \"with-openssl-argon2\" is not a plain --option"],
+    );
 }
 
 #[test]
@@ -203,7 +182,9 @@ fn a_name_that_is_not_the_one_of_the_file() {
         recipes.problems(),
         [
             "extensions/gd.toml: name is images, but the file is gd.toml",
+            "versions/8.3.toml: gd, one of the first twelve, is missing",
             "versions/8.4.toml: gd, one of the first twelve, is missing",
+            "versions/8.5.toml: gd, one of the first twelve, is missing",
         ]
     );
 }
@@ -213,8 +194,8 @@ fn a_php_line_that_does_not_exist() {
     refuses(
         "no-such-php",
         GD,
-        r#"php = ["8.4"]"#,
-        r#"php = ["8.4", "9.9"]"#,
+        r#"php = ["8.3", "8.4", "8.5"]"#,
+        r#"php = ["8.3", "8.4", "8.5", "9.9"]"#,
         &["extensions/gd.toml: php 9.9 has no recipe in versions/"],
     );
 }

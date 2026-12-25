@@ -34,6 +34,13 @@ check "php is the version of the package" same "$version" "$("$php" -r 'echo PHP
 check "php-fpm is the version of the package" grep -qF "PHP $version (fpm-fcgi)" <<< "$("$fpm" -v)"
 check "the command line has pcntl" has_module "$php" pcntl
 check "the FPM does not have pcntl" lacks_module "$fpm" pcntl
+# Where there is no package of opcache it is PHP itself, and has to be at work.
+if grep -q '^opcache|' /contents; then
+    check "opcache is a package of its own" lacks_module "$php" zend_opcache
+else
+    check "opcache is inside, and works" used "$php" opcache
+    check "no .ini turns it on" same "" "$(ls "$prefix/etc/php.d")"
+fi
 check "nobody has ffi" lacks_module "$php" ffi
 check "php.ini is ours" same "$prefix/etc/php.ini" "$("$php" -r 'echo php_ini_loaded_file();')"
 check "enable_dl is off" "$php" -r 'exit((bool) ini_get("enable_dl") ? 1 : 0);'

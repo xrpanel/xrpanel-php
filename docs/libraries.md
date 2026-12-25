@@ -23,7 +23,7 @@ The recipe of each one is the source of this table ([recipes.md](recipes.md)).
 /opt/xrpanel/php/lib/libsodium.so.26
 ```
 
-One copy, for all PHP versions. The directory is not one of the system, and the
+One copy, for all PHP versions, compiled once for each system. The directory is not one of the system, and the
 system is not told about it: no other program finds these libraries, and a
 library of the same name in the system does not get in the way. The modules
 that use one carry the path inside (`RUNPATH`), and nothing else does.

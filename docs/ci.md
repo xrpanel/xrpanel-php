@@ -20,7 +20,7 @@ Only what changed. `scripts/plan.sh` compares with what was there before:
 
 - **Only recipes changed:** `xr-php plan` says which PHP lines and systems get
   different packages because of it. A new digest of PHP 8.4 builds PHP 8.4, on
-  every system. A new image of AlmaLinux 9 builds every PHP, on AlmaLinux 9.
+  every system. A fix in `libaom` builds every PHP that uses it. A new image of AlmaLinux 9 builds every PHP, on AlmaLinux 9.
 - **Only documents changed**, or comments: nothing is built, and the check is
   green in seconds.
 - **Anything else changed**, such as the tool, a script or a test of the
@@ -33,10 +33,12 @@ bash scripts/plan.sh main   # what your branch would build
 
 ## What each build does
 
-1. Brings the source of PHP and checks the digest and the signature.
-2. Makes the build image and checks it.
-3. Compiles, in a container without network.
-4. Installs the packages in clean containers and tests them.
+1. **Our libraries**, once for each system: they are the same for every PHP.
+2. **Each PHP on each system**, at the same time, with those libraries:
+   brings the source, checks the digest and the signature, makes the build image
+   and checks it, compiles without network, and installs and tests the packages
+   in clean containers.
+3. **The PHPs side by side**, on each system where two or more were built.
 
 The check named `build` is the sum of all this. It exists even when there is
 nothing to build, so the protection of `main` always has its answer.

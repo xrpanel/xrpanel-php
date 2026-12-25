@@ -1,0 +1,18 @@
+line = "8.3"
+version = "8.3.38"
+release = 1
+source = "https://www.php.net/distributions/php-8.3.38.tar.xz"
+sha256 = "c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415"
+
+# The release managers of 8.3, from https://www.php.net/gpg-keys.php
+signed_by = [
+    "1198C0117593497A5EC5C199286AF1F9897469DC", # Pierrick Charron
+    "AFD8691FDAEDF03BDF6E460563F15A9B715376CA", # Eric Mann
+    "C28D937575603EB4ABB725861C0779DC5C0A9DE4", # Jakub Zelenka
+]
+
+api = "20230831"
+license = "PHP-3.01 AND Zend-2.0 AND BSL-1.0 AND MIT AND Apache-1.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND OLDAP-2.8 AND TCL AND Zlib"
+always = ["core", "date", "pcre", "random", "reflection", "spl", "standard"]
+active_until = "2025-12-31"
+security_until = "2027-12-31"

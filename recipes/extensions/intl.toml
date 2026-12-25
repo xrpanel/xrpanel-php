@@ -2,7 +2,7 @@ name = "intl"
 summary = "Languages, dates and numbers of each country"
 group = "text"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4", "8.5"]
 configure = ["--enable-intl=shared"]
 modules = [{ name = "intl", priority = 20 }]
 

@@ -45,6 +45,19 @@ has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
 
+# used PHP NAME: a program that uses an extension, and says nothing if it is
+# good. The compiler of opcache is off in PHP, and up to 8.3 without memory too.
+used() {
+    silent "$1" -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=16M \
+        "/tests/extensions/$2.php"
+}
+
+# What a server gets of this PHP line: its packages and our libraries, without
+# what is for compiling. The packages of other lines may be there too.
+delivered() {
+    find /packages/ \( -name "$package-*.rpm" -o -name 'xr-lib-*.rpm' \) ! -name '*-devel-*'
+}
+
 # The file of a package. Without it there is nothing to test, and every "it
 # does not have this" would pass.
 package_file() {

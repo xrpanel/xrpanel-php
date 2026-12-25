@@ -6,7 +6,7 @@
 . "$(dirname "$0")/site.sh"
 
 make_site
-mapfile -t files < <(find /packages/ -name '*.rpm' ! -name '*-devel-*')
+mapfile -t files < <(delivered)
 check "everything installs" dnf -y --setopt=install_weak_deps=False install "${files[@]}"
 
 # What a site would write to get out.

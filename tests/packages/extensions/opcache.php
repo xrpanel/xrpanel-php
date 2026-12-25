@@ -2,7 +2,7 @@
 
 require __DIR__ . '/expect.php';
 
-// Run with opcache.enable_cli=1 and opcache.jit=tracing.
+// Run with opcache.enable_cli=1, opcache.jit=tracing and memory for it.
 $status = opcache_get_status();
 expect('it is on', true, $status['opcache_enabled']);
 expect('it keeps this script', true, isset($status['scripts'][__FILE__]));

@@ -45,7 +45,7 @@ repack() {
 }
 
 find /upgrade/ -name '*.rpm' -delete
-mapfile -t files < <(find /packages/ -name '*.rpm' ! -name '*-devel-*')
+mapfile -t files < <(delivered)
 [ "${#files[@]}" -gt 0 ] || { echo "FAIL no packages"; exit 1; }
 for file in "${files[@]}"; do
     check "$(basename "$file")" repack "$file"

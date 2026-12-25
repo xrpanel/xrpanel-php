@@ -235,6 +235,7 @@ fn options(catalogue: &Catalogue, version: &Version, system: &System) -> String 
     let all = paths
         .iter()
         .chain(&catalogue.base.configure)
+        .chain(&version.configure)
         .chain(extensions);
     join(all.map(|option| format!("    {option}")), " \\\n")
 }

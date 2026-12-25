@@ -2,7 +2,7 @@ name = "sodium"
 summary = "Modern cryptography"
 group = "security"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4", "8.5"]
 configure = ["--with-sodium=shared"]
 modules = [{ name = "sodium", priority = 20 }]
 libraries = ["libsodium"]

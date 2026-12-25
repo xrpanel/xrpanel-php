@@ -1,0 +1,36 @@
+line = "8.5"
+version = "8.5.14"
+release = 1
+source = "https://www.php.net/distributions/php-8.5.14.tar.xz"
+sha256 = "1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e"
+
+# The release managers of 8.5, from https://www.php.net/gpg-keys.php
+signed_by = [
+    "1198C0117593497A5EC5C199286AF1F9897469DC", # Pierrick Charron
+    "49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4", # Volker Dusch
+    "D95C03BC702BE9515344AE3374E44BC9067701A5", # Daniel Scherzer
+]
+
+api = "20250925"
+license = "PHP-3.01 AND Zend-2.0 AND BSL-1.0 AND MIT AND Apache-1.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND LGPL-2.1-or-later AND OLDAP-2.8 AND TCL AND Zlib"
+
+# The hashes argon2 come from the OpenSSL of the system.
+configure = ["--with-openssl-argon2"]
+always = [
+    "core",
+    "date",
+    "lexbor",
+    "pcre",
+    "random",
+    "reflection",
+    "spl",
+    "standard",
+    "uri",
+    "zend_opcache",
+]
+
+# From 8.5 on opcache is PHP itself: always there, without a package and
+# without an .ini file.
+built_in = ["opcache"]
+active_until = "2027-12-31"
+security_until = "2029-12-31"

@@ -40,21 +40,20 @@ pub struct Checked {
     pub signed_by: Option<String>,
 }
 
-/// Puts in `into` the source of a PHP line and of the libraries its
-/// extensions use, all checked.
+/// Puts in `into` the source of all our libraries, checked. They are not of one
+/// PHP line: they are compiled once, for all.
 ///
 /// # Errors
 ///
 /// The first file that could not be had or was refused, and why.
-pub fn obtain(
+pub fn libraries(
     catalogue: &Catalogue,
-    version: &Version,
     origin: &Origin,
     into: &Path,
 ) -> Result<Vec<Checked>, String> {
-    fs::create_dir_all(into).map_err(|error| format!("{}: {error}", into.display()))?;
-    let mut checked = vec![php(version, origin, into)?];
-    for library in catalogue.libraries_of(&version.line) {
+    make(into)?;
+    let mut checked = Vec::new();
+    for library in catalogue.all_libraries() {
         let part = fetch(&library.source, origin, into)?;
         check_sha256(&part, &library.sha256)?;
         checked.push(Checked {
@@ -66,7 +65,17 @@ pub fn obtain(
     Ok(checked)
 }
 
-fn php(version: &Version, origin: &Origin, into: &Path) -> Result<Checked, String> {
+fn make(directory: &Path) -> Result<(), String> {
+    fs::create_dir_all(directory).map_err(|error| format!("{}: {error}", directory.display()))
+}
+
+/// Puts in `into` the source of a PHP line, checked.
+///
+/// # Errors
+///
+/// The source could not be had or was refused, and why.
+pub fn php(version: &Version, origin: &Origin, into: &Path) -> Result<Checked, String> {
+    make(into)?;
     let part = fetch(&version.source, origin, into)?;
     check_sha256(&part, &version.sha256)?;
     let signature = fetch(&format!("{}.asc", version.source), origin, into)?;

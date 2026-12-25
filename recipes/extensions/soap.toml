@@ -2,7 +2,7 @@ name = "soap"
 summary = "SOAP services"
 group = "xml"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4", "8.5"]
 configure = ["--enable-soap=shared"]
 modules = [{ name = "soap", priority = 20 }]
 

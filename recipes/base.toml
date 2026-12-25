@@ -16,7 +16,6 @@ configure = [
     "--enable-pcntl",
     "--with-readline",
     "--with-openssl",
-    "--with-openssl-argon2",
     "--with-mhash",
     "--with-libxml",
     "--with-iconv",

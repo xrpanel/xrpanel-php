@@ -7,6 +7,17 @@
 | `xr-php84-gd` and others | One extension each: [extensions.md](extensions.md) |
 | `xr-lib-libsodium` and others | The libraries the system does not have: [libraries.md](libraries.md) |
 
+## The PHP lines
+
+| Line | Bug fixes until | Security fixes until | What is its own |
+| --- | --- | --- | --- |
+| 8.3 | 2025-12-31 | 2027-12-31 | The argon2 hashes of passwords come with `sodium`, and not with PHP |
+| 8.4 | 2026-12-31 | 2028-12-31 | |
+| 8.5 | 2027-12-31 | 2029-12-31 | `opcache` is PHP itself: there is no `xr-php85-opcache`, and it cannot be removed |
+
+They live side by side, each one in its directory, and a site uses the one it
+wants. Everything below is about 8.4, and is the same for the others.
+
 ## What they promise
 
 - **Everything is under `/opt/xrpanel/php/84`**, except the licenses, in
@@ -93,6 +104,11 @@ In the build image, without network: `devel` compiles a small extension
 The update is tested with an FPM at work: see above. The packages to update to
 are the same ones with the next number and a mark in `php.ini`
 (`tests/packages/repack.sh`).
+
+**All the PHPs in one system** (`tests/packages/together.sh`): each one shows
+the same version, configuration and modules as when it was alone, with one copy
+of our libraries for all. One FPM of each is up at the same time and answers a
+page. Then one PHP is removed, and the FPMs of the others go on.
 
 The extensions have tests of their own: [extensions.md](extensions.md).
 

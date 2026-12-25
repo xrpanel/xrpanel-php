@@ -47,6 +47,9 @@ pub struct Version {
     pub api: String,
     /// The licenses of the code in the source, as an SPDX expression.
     pub license: String,
+    /// The options of `configure` that not every line has.
+    #[serde(default)]
+    pub configure: Vec<String>,
     /// The modules that are PHP itself: nothing turns them on or off.
     pub always: Vec<String>,
     /// The last day of bug fixes, `2026-12-31`.

@@ -30,8 +30,8 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 | [docs/libraries.md](docs/libraries.md) | The libraries the system does not have, and who follows their fixes |
 | [docs/compatibility.md](docs/compatibility.md) | Next to the PHP of Remi and of the system, and what a site may not do |
 
-PHP 8.4 with the first twelve extensions is built and tested in the CI. Nothing
-is published yet.
+PHP 8.3, 8.4 and 8.5 with the first twelve extensions are built in the CI, and
+tested alone and side by side. Nothing is published yet.
 
 ## Tests
 

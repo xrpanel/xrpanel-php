@@ -107,6 +107,36 @@ fn the_modules_are_checked_by_the_build() {
     }
 }
 
+/// An option that not every line has reaches only the lines that say it, and one
+/// that PHP does not know stops the build.
+#[test]
+fn a_line_has_options_of_its_own() {
+    let catalogue = catalogue();
+    let system = &catalogue.systems["almalinux-10"];
+    let of = |line: &str| spec(&catalogue, &catalogue.versions[line], system);
+    let argon2 = "    --with-openssl-argon2 \\\n";
+    assert!(!of("8.3").contains(argon2));
+    assert!(of("8.4").contains(argon2) && of("8.5").contains(argon2));
+    assert!(of("8.5").contains("unrecognized options"));
+}
+
+/// From 8.5 on, opcache is PHP itself: no package, no file, and always there.
+#[test]
+fn opcache_inside_php() {
+    let catalogue = catalogue();
+    let system = &catalogue.systems["almalinux-10"];
+    let of = |line: &str| spec(&catalogue, &catalogue.versions[line], system);
+    assert!(of("8.4").contains("%package opcache\n"));
+    let text = of("8.5");
+    assert!(!text.contains("%package opcache") && !text.contains("opcache.so"));
+    assert!(!text.contains("--enable-opcache"));
+    let expected = |file: &str| {
+        text.lines()
+            .any(|line| line.contains(" zend_opcache ") && line.ends_with(file))
+    };
+    assert!(expected("cli.expected") && expected("fpm.expected"));
+}
+
 #[test]
 fn each_system_gets_its_own() {
     let catalogue = catalogue();

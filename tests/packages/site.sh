@@ -23,12 +23,14 @@ make_site() {
     chmod 0711 "$home"
 }
 
-# What comes before the pools in the configuration.
+# What comes before the pools in the configuration. Each FPM that runs at the
+# same time has a name.
+name=fpm
 global() {
     cat << EOF
 [global]
-pid = $run/fpm.pid
-error_log = $run/fpm.log
+pid = $run/$name.pid
+error_log = $run/$name.log
 daemonize = no
 process_control_timeout = 10s
 EOF
@@ -60,9 +62,10 @@ as() {
     setpriv --reuid "$user" --regid "$user" --clear-groups "$@"
 }
 
-# Starts the FPM with /etc/site-fpm.conf, and waits for the socket of a pool.
+# start_fpm POOL: starts the FPM with its configuration, and waits for the
+# socket of the pool.
 start_fpm() {
-    as site "$fpm" --nodaemonize --fpm-config /etc/site-fpm.conf > "$run/output" 2>&1 &
+    as site "$fpm" --nodaemonize --fpm-config "/etc/site-$name.conf" >> "$run/output" 2>&1 &
     for _ in $(seq 1 50); do
         [ -S "$run/$1.sock" ] && return
         sleep 0.2
@@ -70,7 +73,7 @@ start_fpm() {
     echo "the FPM did not start" >&2
 }
 
-master() { cat "$run/fpm.pid"; }
+master() { cat "$run/$name.pid"; }
 # reload SECONDS: the signal, and the time for the new one to be up.
 reload() {
     kill -USR2 "$(master)"

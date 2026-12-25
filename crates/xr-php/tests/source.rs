@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use xr_php::Catalogue;
-use xr_php::source::{Checked, Origin, obtain, sha256};
+use xr_php::source::{self, Checked, Origin, sha256};
 
 const PHP: &str = "php-8.4.29.tar.xz";
 const AOM: &str = "libaom-3.15.3.tar.gz";
@@ -143,12 +143,14 @@ impl Site {
 
     fn obtain(&self) -> Result<Vec<Checked>, String> {
         let origin = Origin::Directory(self.root.join("site"));
-        obtain(
-            &self.catalogue,
-            &self.catalogue.versions["8.4"],
-            &origin,
-            &self.target(),
-        )
+        self.obtain_from(&origin, &self.target())
+    }
+
+    /// PHP, and then the libraries.
+    fn obtain_from(&self, origin: &Origin, into: &Path) -> Result<Vec<Checked>, String> {
+        let mut checked = vec![source::php(&self.catalogue.versions["8.4"], origin, into)?];
+        checked.extend(source::libraries(&self.catalogue, origin, into)?);
+        Ok(checked)
     }
 
     /// The answer is a refusal with these words, and PHP is not left behind
@@ -180,7 +182,7 @@ fn the_right_file_signed_by_the_right_person() {
                 .into_owned()
         })
         .collect();
-    // libaom comes along because libavif needs it.
+    // libaom comes before libavif, that needs it.
     assert_eq!(names, [PHP, AOM, AVIF, SODIUM]);
     assert_eq!(
         checked[0].signed_by.as_ref(),
@@ -194,8 +196,7 @@ fn the_right_file_signed_by_the_right_person() {
     // What it leaves is enough for a build without network, from there.
     let offline = Origin::Directory(site.target());
     let again = site.root.join("again");
-    let version = &site.catalogue.versions["8.4"];
-    assert!(obtain(&site.catalogue, version, &offline, &again).is_ok());
+    assert!(site.obtain_from(&offline, &again).is_ok());
     let leftovers = fs::read_dir(site.target())
         .expect("it is read")
         .filter_map(Result::ok)

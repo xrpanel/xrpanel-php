@@ -12,7 +12,7 @@ installed() { rpm -qa | LC_ALL=C sort; }
 added() { modules "$1" | LC_ALL=C sort | LC_ALL=C comm -13 "$2" -; }
 # The options are only for opcache, which is off on the command line: the
 # others do not know them.
-works() { silent "$php" -d opcache.enable_cli=1 -d opcache.jit=tracing "/tests/extensions/$1.php"; }
+works() { used "$php" "$1"; }
 file_of() { package_file "$package-$1-$PHP.*.rpm"; }
 library_file() { package_file "$1-[0-9]*.rpm"; }
 # The names, the files or whatever is in a column of the extensions given.

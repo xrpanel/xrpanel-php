@@ -69,7 +69,9 @@ impl Layout {
         vec![
             format!("--prefix={prefix}"),
             format!("--sysconfdir={prefix}/etc"),
-            format!("--datadir={prefix}/share"),
+            // Given only as share, some lines add the php by themselves and
+            // others do not.
+            format!("--datadir={prefix}/share/php"),
             format!("--mandir={prefix}/share/man"),
             "--localstatedir=/var".to_owned(),
             format!("--with-libdir={libdir}"),
