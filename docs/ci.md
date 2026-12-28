@@ -38,10 +38,39 @@ bash scripts/plan.sh main   # what your branch would build
    brings the source, checks the digest and the signature, makes the build image
    and checks it, compiles without network, and installs and tests the packages
    in clean containers.
+   The last of these tests are the ones of PHP itself.
 3. **The PHPs side by side**, on each system where two or more were built.
 
 The check named `build` is the sum of all this. It exists even when there is
 nothing to build, so the protection of `main` always has its answer.
+
+## The tests of PHP itself
+
+The source of PHP brings its own tests, more than twenty thousand files. They
+run against our packages, already installed in the system the servers have
+(`tests/packages/php-tests.sh`): as an ordinary user, with the `php.ini` and the
+extensions we deliver, and with `opcache` on, as in a site.
+
+**What runs:** the ones of the language, of the command line, of the FPM, and of
+every extension that is in our packages.
+
+**What does not run, and why:**
+
+| What | Why |
+| --- | --- |
+| Extensions we do not make, and `cgi` and `phpdbg` | There is nothing of ours to test |
+| The ones PHP calls slow | Time: they are few, and made to test limits |
+| The ones that need the internet | They depend on sites of other people |
+| The ones that need a database server | There is none in the container. The drivers are loaded, and tested without a server |
+| The ones of Windows, of 32 bits and of other systems | PHP skips them by itself |
+
+The log has all the reasons PHP gave to skip a test, and how many times.
+
+**What fails:** each test that fails runs again alone, because some only fail
+when the machine is busy. If it fails again, the CI is red, unless the test is in
+`tests/packages/php-tests.txt` with the PHP lines, the systems and the reason why
+it is not a defect of our packages. A test in that list that starts to pass is
+also red: the list only has what is needed.
 
 ## Where the results are
 

@@ -117,6 +117,9 @@ the same version, configuration and modules as when it was alone, with one copy
 of our libraries for all. One FPM of each is up at the same time and answers a
 page. Then one PHP is removed, and the FPMs of the others go on.
 
+**The tests of PHP itself** (`tests/packages/php-tests.sh`), against the
+installed packages. What runs, what does not and why is in [ci.md](ci.md).
+
 The extensions have tests of their own: [extensions.md](extensions.md).
 
 The commands are in `tests/packages/`.

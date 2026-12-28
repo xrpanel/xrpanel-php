@@ -1,0 +1,7 @@
+# Tests of PHP that do not pass with our packages, and why it is not a defect
+# of them. Every line has a reason, or it does not belong here.
+#
+# test | PHP lines, or all | versions of AlmaLinux, or all | always or sometimes | why
+ext/soap/tests/bugs/bug49278.phpt | all | all | always | It loads soap by hand, and our php.d has loaded it already
+ext/soap/tests/bugs/bug62900.phpt | 8.3 | all | always | It expects the errors in the page, and our php.ini, the one for production, does not show them
+sapi/cli/tests/php_cli_server_ipv6_error_message.phpt | all | all | sometimes | The message is another one where there is no IPv6, as in some containers

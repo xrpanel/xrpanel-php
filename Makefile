@@ -22,6 +22,7 @@ help:
 test: guard
 	@bash tests/guard-test.sh
 	@bash tests/syntax-test.sh
+	@bash tests/php-tests-test.sh
 	@command -v gpg >/dev/null || echo "gpg is not installed: the signature tests only run in the CI"
 	cargo test --workspace --locked
 	@cargo build --quiet --locked
