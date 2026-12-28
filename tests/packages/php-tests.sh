@@ -13,13 +13,15 @@ php="$prefix/bin/php"
 tree=/tmp/php-tests
 results="$tree/results"
 
+# What else goes in the environment.
+more=()
 # run WORKERS FILE...: what happened to each test goes to $results, and what
 # PHP says about the ones that did not pass to the output.
 run() {
     local workers="$1"
     shift
     (cd "$tree" && setpriv --reuid tester --regid tester --clear-groups \
-        env HOME=/home/tester TEST_PHP_EXECUTABLE="$php" SKIP_SLOW_TESTS=1 NO_PHPTEST_SUMMARY=1 \
+        env "${more[@]}" HOME=/home/tester TEST_PHP_EXECUTABLE="$php" SKIP_SLOW_TESTS=1 NO_PHPTEST_SUMMARY=1 \
         "$php" run-tests.php -q "-j$workers" --offline --no-color --no-progress \
         -d opcache.enable_cli=1 -g FAIL,BORK,LEAK,WARN,SKIP --show-diff -W "$results" "$@" 2>&1)
 }
@@ -74,6 +76,19 @@ comm -12 <(bad /tmp/second) <(cut -f 1 /tmp/known) | sed 's/^/       /'
 echo "-- what matters"
 check "no test fails that we do not know" same "" "$(comm -23 <(bad /tmp/second) <(cut -f 1 /tmp/known))"
 check "the ones we know still fail" same "" "$(now_good /tmp/known /tmp/first /tmp/second)"
+
+# The cryptography AlmaLinux does not accept: the same tests, with a policy that
+# accepts it, only for them. PHP is good if they pass now.
+mapfile -t again < <(comm -12 <(bad /tmp/second) <(of_kind policy /tmp/known))
+echo "-- with old cryptography accepted"
+if [ "${#again[@]}" -gt 0 ]; then
+    more=(OPENSSL_CONF=/tests/old-cryptography.cnf)
+    run 1 "${again[@]}" > "$tree/third.log"
+    results_of "$results" "$tree" > /tmp/third
+    echo "     pass now: $(grep -c '^PASSED' /tmp/third) of ${#again[@]}"
+    bad /tmp/third | sed 's/^/     still fails: /'
+    [ -z "$(bad /tmp/third)" ] || grep -v '^SKIP' "$tree/third.log" | head -c 60000
+fi
 
 echo "-- skipped, and why"
 skipped < "$tree/first.log" | head -n 60

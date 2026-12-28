@@ -24,6 +24,7 @@ License: @license@
 URL: https://www.php.net/
 Source0: @source@
 Provides: @package@(api) = @api@
+@requires@
 
 %description
 The command line, the FPM and the base extensions of PHP @line@, under

@@ -96,6 +96,7 @@ fn check_base(file: &mut InFile<'_>, base: &Base, families: &BTreeSet<&str>) {
     check_build(file, "tools", &base.tools, families);
     check_build(file, "build", &base.build, families);
     check_build(file, "devel", &base.devel, families);
+    check_build(file, "requires", &base.requires, families);
     check_ini(file, &base.ini);
     file.require(!base.modules.is_empty(), || "modules is empty".to_owned());
     for module in &base.modules {

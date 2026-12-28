@@ -5,6 +5,7 @@ require __DIR__ . '/expect.php';
 $xml = '<list><item id="1">água</item><item id="2">pão</item></list>';
 
 $document = new DOMDocument();
+expect('an old character set', true, $document->loadXML('<?xml version="1.0" encoding="Windows-1251"?><a/>'));
 $document->loadXML($xml);
 expect('dom', 'pão', (new DOMXPath($document))->evaluate('string(//item[@id=2])'));
 if (PHP_VERSION_ID >= 80400) {

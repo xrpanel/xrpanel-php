@@ -41,6 +41,9 @@ else
     check "opcache is inside, and works" used "$php" opcache
     check "no .ini turns it on" same "" "$(ls "$prefix/etc/php.d")"
 fi
+# Old sites, and the files of others, are not all in UTF-8. These are not in the C
+# library itself, and nothing says they are missing until a page needs them.
+check "it knows the old character sets" silent "$php" /tests/character-sets.php
 check "nobody has ffi" lacks_module "$php" ffi
 check "php.ini is ours" same "$prefix/etc/php.ini" "$("$php" -r 'echo php_ini_loaded_file();')"
 check "enable_dl is off" "$php" -r 'exit((bool) ini_get("enable_dl") ? 1 : 0);'

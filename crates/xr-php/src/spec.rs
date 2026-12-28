@@ -1,6 +1,8 @@
 //! The file `rpmbuild` reads, written from the recipes. The commands are in
 //! `spec/base.spec.in`; here are the words that change.
 
+use std::collections::BTreeMap;
+
 use crate::catalogue::Catalogue;
 use crate::layout::{LIBRARIES, Layout, library_package};
 use crate::library;
@@ -134,13 +136,15 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
                 .map(move |module| (*extension, module))
         })
     };
-    let requires: Vec<String> = base
-        .devel
-        .get(&system.family)
-        .into_iter()
-        .flatten()
-        .map(|package| format!("Requires: {package}\n"))
-        .collect();
+    let requires = |lists: &BTreeMap<String, Vec<String>>| {
+        let lines: Vec<String> = lists
+            .get(&system.family)
+            .into_iter()
+            .flatten()
+            .map(|package| format!("Requires: {package}\n"))
+            .collect();
+        lines.concat()
+    };
     let fpm: Vec<&str> = version
         .always
         .iter()
@@ -184,7 +188,8 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
                 ),
             ),
             ("configure", &options(catalogue, version, system)),
-            ("devel_requires", &requires.concat()),
+            ("requires", requires(&base.requires).trim_end()),
+            ("devel_requires", &requires(&base.devel)),
             ("ini_changes", &ini_changes(&layout, &base.ini)),
             ("fpm_modules", &fpm.join(" ")),
             ("cli_modules", &cli.join(" ")),

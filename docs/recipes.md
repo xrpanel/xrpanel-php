@@ -36,6 +36,7 @@ into something silently ignored.
 | `modules` | What the command line **and** the FPM show |
 | `cli_only` | What only the command line has |
 | `ini` | Settings of `php.ini` that are not the ones PHP recommends for production. `enable_dl` has to be `Off` |
+| `requires` | What PHP uses of the system and `rpm` does not find by reading the programs, for each system family |
 | `devel` | What the package to compile extensions requires, for each system family |
 | `tools` | The compiler and the programs every build uses, for each system family |
 | `build` | What to install to compile it, for each system family |

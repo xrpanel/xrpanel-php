@@ -107,6 +107,20 @@ fn the_modules_are_checked_by_the_build() {
     }
 }
 
+/// The character sets that are not in the C library: rpm cannot know PHP uses
+/// them, and it is the PHP of a site that needs them, not only the compiler.
+#[test]
+fn the_base_package_requires_what_rpm_does_not_see() {
+    let catalogue = catalogue();
+    for system in catalogue.systems.values() {
+        for version in catalogue.versions.values() {
+            let text = spec(&catalogue, version, system);
+            let (base, _) = text.split_once("%package devel").expect("it has devel");
+            assert!(base.contains("\nRequires: glibc-gconv-extra\n"), "{base}");
+        }
+    }
+}
+
 /// An option that not every line has reaches only the lines that say it, and one
 /// that PHP does not know stops the build.
 #[test]

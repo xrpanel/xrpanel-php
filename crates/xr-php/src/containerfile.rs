@@ -31,7 +31,12 @@ fn prepare(family: &str) -> Option<(&'static str, &'static str)> {
 /// Everything the recipes ask to install on this system, once, in order.
 #[must_use]
 pub fn installed(catalogue: &Catalogue, system: &System) -> BTreeSet<String> {
-    let base = [&catalogue.base.tools, &catalogue.base.build];
+    let base = [
+        &catalogue.base.tools,
+        &catalogue.base.build,
+        // Some tests install our packages in the image, without network.
+        &catalogue.base.requires,
+    ];
     let extensions = catalogue
         .extensions
         .values()

@@ -18,6 +18,9 @@ pub struct Base {
     /// Settings of `php.ini` that are not the ones PHP recommends for
     /// production.
     pub ini: BTreeMap<String, String>,
+    /// What PHP uses of the system and `rpm` cannot find by reading the
+    /// programs, for each system family.
+    pub requires: BTreeMap<String, Vec<String>>,
     /// What `devel` needs to compile an extension, for each system family.
     pub devel: BTreeMap<String, Vec<String>>,
     /// The compiler and the programs every build uses, for each system family.

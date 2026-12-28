@@ -38,10 +38,14 @@ EOF
 same "of 8.5 on 9" $'every.phpt\talways\ntwo.phpt\tsometimes' "$(known 8.5 9 < "$work/list")"
 same "of 8.5 on 10" $'every.phpt\talways' "$(known 8.5 10 < "$work/list")"
 
-printf 'a.phpt\talways\nb.phpt\talways\nc.phpt\tsometimes\nd.phpt\talways\n' > "$work/known"
-printf 'PASSED\ta.phpt\nFAILED\tb.phpt\nPASSED\tc.phpt\nSKIPPED\td.phpt\n' > "$work/one"
-printf 'FAILED\tb.phpt\n' > "$work/two"
-same "only the one that passes leaves the list" "a.phpt" "$(now_good "$work/known" "$work/one" "$work/two")"
+printf 'a.phpt\talways\nb.phpt\talways\nc.phpt\tsometimes\nd.phpt\talways\ne.phpt\tpolicy\nf.phpt\tpolicy\n' > "$work/known"
+printf 'PASSED\ta.phpt\nFAILED\tb.phpt\nPASSED\tc.phpt\nSKIPPED\td.phpt\nPASSED\te.phpt\nFAILED\tf.phpt\n' > "$work/one"
+printf 'FAILED\tb.phpt\nFAILED\tf.phpt\n' > "$work/two"
+same "only the ones that pass leave the list" "a.phpt
+e.phpt" "$(now_good "$work/known" "$work/one" "$work/two")"
+
+same "of one kind" "e.phpt
+f.phpt" "$(of_kind policy "$work/known")"
 
 same "why they were skipped" "2 no network
 1 slow" "$(printf 'SKIP A [a.phpt] reason: slow\nPASS B\nSKIP C [c.phpt] reason: no network\nSKIP D [d.phpt] reason: no network\n' |
@@ -62,7 +66,7 @@ same "every line of php-tests.txt" "" "$(awk -F ' *[|] *' -v lines="$lines" -v s
     }
     /^(#|$)/ { next }
     NF != 5 || $1 !~ /[.]phpt$/ || !known($2, lines) || !known($3, systems) ||
-        $4 !~ /^(always|sometimes)$/ || length($5) < 10 || seen[$1, $2, $3]++ { print NR ": " $0 }
+        $4 !~ /^(always|sometimes|policy)$/ || length($5) < 10 || seen[$1, $2, $3]++ { print NR ": " $0 }
 ' tests/packages/php-tests.txt)"
 
 [ "$failed" -eq 0 ] || exit 1

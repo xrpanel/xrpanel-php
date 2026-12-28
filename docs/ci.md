@@ -72,6 +72,11 @@ when the machine is busy. If it fails again, the CI is red, unless the test is i
 it is not a defect of our packages. A test in that list that starts to pass is
 also red: the list only has what is needed.
 
+Most of that list is one thing: AlmaLinux does not accept signatures with SHA-1,
+nor TLS 1.0 and 1.1, in any program. PHP follows the system, ours and any other.
+Those tests run once more with a policy that accepts them
+(`tests/packages/old-cryptography.cnf`), to show that nothing else is wrong.
+
 ## Where the results are
 
 - **Logs:** the branch `ci-reports`, rewritten by every push that builds.

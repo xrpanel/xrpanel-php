@@ -27,10 +27,13 @@ known() {
         about($2, php) && about($3, almalinux) { print $1 "\t" $4 }' | sort -u
 }
 
-# now_good KNOWN FIRST SECOND: the tests that always failed and did not. The
-# list would otherwise keep what nobody needs, and hide a failure tomorrow.
+# of_kind KIND KNOWN: the tests with this "when".
+of_kind() { awk -F '\t' -v kind="$1" '$2 == kind { print $1 }' "$2" | sort -u; }
+
+# now_good KNOWN FIRST SECOND: the tests that should have failed and did not.
+# The list would otherwise keep what nobody needs, and hide a failure tomorrow.
 now_good() {
-    comm -23 <(awk -F '\t' '$2 == "always" { print $1 }' "$1" | sort -u) <(bad "$3") |
+    comm -23 <({ of_kind always "$1"; of_kind policy "$1"; } | sort) <(bad "$3") |
         while IFS= read -r test; do grep -hFx "PASSED	$test" "$2" "$3"; done | cut -f 2 | sort -u
 }
 

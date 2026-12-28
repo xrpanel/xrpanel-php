@@ -38,6 +38,12 @@ Everything below is about 8.4, and is the same for the others.
 - **A `php.ini` someone changed is never overwritten.** An update leaves the new
   one next to it as `php.ini.rpmnew`; a removal keeps the changed one as
   `php.ini.rpmsave`.
+- **`iconv` knows all the character sets.** AlmaLinux has most of them in a
+  package of its own, `glibc-gconv-extra`, and ours requires it. Without it,
+  text or XML in `Windows-1251`, `ISO-8859-2` or `Shift_JIS` stops with an error.
+- **The cryptography is the one AlmaLinux accepts.** Signatures with SHA-1, and
+  TLS 1.0 and 1.1, are refused in every program of the system, and PHP is no
+  exception.
 - **The licenses of the code PHP carries inside** are in the base package, which
   every other package requires.
 - **`xr-php84(api)`** says the API number, for extensions made outside this

@@ -1,0 +1,23 @@
+# Only for the tests of PHP that use cryptography AlmaLinux does not accept any
+# more. Nothing we deliver uses this file.
+openssl_conf = everything
+
+[everything]
+alg_section = signatures
+ssl_conf = connections
+
+[signatures]
+rh-allow-sha1-signatures = yes
+
+[connections]
+system_default = old
+
+[old]
+MinProtocol = TLSv1
+CipherString = DEFAULT:@SECLEVEL=0
+
+[req]
+default_bits = 2048
+distinguished_name = name
+
+[name]
