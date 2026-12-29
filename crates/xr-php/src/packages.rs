@@ -14,6 +14,8 @@ pub struct Package {
     pub version: String,
     /// Is it installed unless someone says otherwise?
     pub default: bool,
+    /// Is it only for who is writing a site?
+    pub development: bool,
     /// The packages of ours it needs.
     pub needs: Vec<String>,
 }
@@ -30,12 +32,14 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             name: base.clone(),
             version: full.clone(),
             default: true,
+            development: false,
             needs: vec![],
         },
         Package {
             name: layout.devel_package(),
             version: full.clone(),
             default: false,
+            development: false,
             needs: vec![base.clone()],
         },
     ];
@@ -58,6 +62,7 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
                 name: format!("{name}-devel"),
                 version: version.clone(),
                 default: false,
+                development: false,
                 needs: vec![name.clone()],
             });
         }
@@ -65,6 +70,7 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             name,
             version,
             default: extension.default,
+            development: !extension.for_production,
             needs,
         });
     }
@@ -75,6 +81,7 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             name: format!("{name}-devel"),
             version: version.clone(),
             default: false,
+            development: false,
             needs: [name.clone()]
                 .into_iter()
                 .chain(
@@ -89,6 +96,7 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
             name,
             version,
             default: false,
+            development: false,
             needs: library
                 .needs
                 .iter()

@@ -719,3 +719,71 @@ fn a_library_that_is_not_well_described() {
         ],
     );
 }
+
+/// Their authors turn these on, so the recipe has to say no.
+#[test]
+fn a_part_that_loads_what_a_site_says() {
+    refuses(
+        "mongodb-encryption",
+        "extensions/mongodb.toml",
+        "--with-mongodb-client-side-encryption=no",
+        "--with-mongodb-client-side-encryption=yes",
+        &[
+            "extensions/mongodb.toml: --with-mongodb-client-side-encryption=no is missing",
+            "extensions/mongodb.toml: option --with-mongodb-client-side-encryption=yes is \
+             forbidden: it loads a library, or starts a program, from wherever the site says",
+        ],
+    );
+    refuses(
+        "memcached-sasl",
+        "extensions/memcached.toml",
+        "--enable-memcached-sasl=no",
+        "--enable-memcached-sasl",
+        &[
+            "extensions/memcached.toml: --enable-memcached-sasl=no is missing",
+            "extensions/memcached.toml: option --enable-memcached-sasl is forbidden: it loads \
+             libraries from the directory an environment variable says",
+        ],
+    );
+    let recipes = Recipes::copy("parts-turned-off");
+    for (file, option) in [
+        ("mongodb", "--with-mongodb-client-side-encryption=no"),
+        ("mongodb", "--with-mongodb-sasl=no"),
+        ("memcached", "--enable-memcached-sasl=no"),
+    ] {
+        recipes.change(
+            &format!("extensions/{file}.toml"),
+            &format!("    \"{option}\",\n"),
+            "",
+        );
+    }
+    assert_eq!(
+        recipes.problems(),
+        [
+            "extensions/memcached.toml: --enable-memcached-sasl=no is missing",
+            "extensions/mongodb.toml: --with-mongodb-client-side-encryption=no is missing",
+            "extensions/mongodb.toml: --with-mongodb-sasl=no is missing",
+        ]
+    );
+}
+
+#[test]
+fn one_that_is_not_for_production() {
+    refuses(
+        "development-by-default",
+        "extensions/xdebug.toml",
+        "default = false",
+        "default = true",
+        &["extensions/xdebug.toml: is not for production, and cannot be there by default"],
+    );
+    refuses(
+        "with-development",
+        "extensions/redis.toml",
+        "msgpack = [",
+        "xdebug = [",
+        &[
+            "extensions/redis.toml: 50-redis.ini is loaded before 90-xdebug.ini",
+            "extensions/redis.toml: with xdebug, which is not for production",
+        ],
+    );
+}

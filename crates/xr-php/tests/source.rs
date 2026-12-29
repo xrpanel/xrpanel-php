@@ -193,10 +193,21 @@ fn the_right_file_signed_by_the_right_person() {
                 .into_owned()
         })
         .collect();
-    let extensions = ["apcu-5.2.0.tgz", "igbinary-3.2.16.tgz", "msgpack-3.0.1.tgz"];
-    assert_eq!(names[..4], [[PHP].as_slice(), &extensions].concat());
-    // libaom comes before libavif, that needs it.
-    assert_eq!(names[4..], ["redis-6.4.0.tgz", AOM, AVIF, SODIUM]);
+    // The extensions, by name, and then the libraries: libaom comes before
+    // libavif, that needs it.
+    let extensions = [
+        "apcu-5.2.0.tgz",
+        "igbinary-3.2.16.tgz",
+        "memcached-3.4.0.tgz",
+        "mongodb-2.6.0.tgz",
+        "msgpack-3.0.1.tgz",
+        "redis-6.4.0.tgz",
+        "xdebug-3.5.3.tgz",
+    ];
+    let libraries = [AOM, AVIF, "libmemcached-1.2.0.tar.gz", SODIUM];
+    assert_eq!(names[..1], [PHP]);
+    assert_eq!(names[1..8], extensions);
+    assert_eq!(names[8..], libraries);
     assert_eq!(
         checked[0].signed_by.as_ref(),
         site.catalogue.versions["8.4"].signed_by.first()

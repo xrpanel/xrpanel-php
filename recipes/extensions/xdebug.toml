@@ -1,0 +1,24 @@
+name = "xdebug"
+summary = "Shows what a program does, step by step"
+group = "development"
+default = false
+# It makes every page slower, and lets who controls it run anything.
+for_production = false
+# 8.6: 3.5.3 refuses it.
+php = ["8.3", "8.4", "8.5"]
+configure = ["--enable-xdebug", "--with-xdebug-compression"]
+# After opcache, and after everything it looks into.
+modules = [{ name = "xdebug", priority = 90, zend = true }]
+
+[build]
+almalinux = ["zlib-devel"]
+
+[outside]
+version = "3.5.3"
+release = 1
+source = "https://pecl.php.net/get/xdebug-3.5.3.tgz"
+sha256 = "f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2d"
+license = "Xdebug-1.03"
+license_files = ["LICENSE"]
+advisories = "https://xdebug.org/announcements"
+tests = false

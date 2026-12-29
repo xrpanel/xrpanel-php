@@ -51,6 +51,8 @@ A page then tries to use them, and to get them back:
   `.user.ini` was read, so it was refused and not missed;
 - `dl()` loads nothing;
 - there is no `ffi`, no `pcntl` and no function of theirs;
+- `mongodb` does not load a library the page points to, and `memcached` has no
+  SASL ([extensions.md](extensions.md));
 - a file outside the home is not read.
 
 All extensions are installed during the test. The FPM starts without the list,

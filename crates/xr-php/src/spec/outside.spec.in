@@ -15,7 +15,7 @@
 # The packages do not say in which machine they were made.
 %global _buildhost xrpanel
 %global __provides_exclude_from ^/opt/xrpanel/.*$
-%global __requires_exclude ^/opt/xrpanel/
+%global __requires_exclude ^(@not_asked@)
 
 Name: @package@
 Version: @version@
@@ -38,7 +38,7 @@ mkdir xr-licenses
 for path in @license_files@; do
     cp "$path" "xr-licenses/$(echo "$path" | tr / -)"
 done
-
+@licenses@
 %build
 grep -qx '#define PHP_API_VERSION @api@' @prefix@/include/php/main/php.h
 # The date some of them put inside is the one of the source.
@@ -47,6 +47,7 @@ export SOURCE_DATE_EPOCH
 export CFLAGS="@cflags@"
 export CXXFLAGS="$CFLAGS"
 export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
+export PKG_CONFIG_PATH=@libraries@/pkgconfig
 @prefix@/bin/phpize
 ./configure --with-php-config=@prefix@/bin/php-config@configure@
 # An option it does not have is only a warning, and what it was to turn on would
@@ -54,6 +55,8 @@ export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
 if grep 'unrecognized options' config.log; then
     exit 1
 fi
+# One that uses a library of ours looks for it where it is.
+sed -i -E '\#^[A-Z0-9_]+_SHARED_LIBADD = .*-L@libraries@( |$)#s#$# -Wl,-rpath,@libraries@#' Makefile
 make %{?_smp_mflags}
 
 %install
@@ -67,9 +70,9 @@ find %{buildroot} -name '*.so' -type f | while IFS= read -r path; do
 done
 
 %check
-# It looks for libraries only where the system says.
+# Where it looks for libraries: ours, if it uses one, or only the system.
 for path in %{buildroot}@modules_directory@/*.so; do
-    test -z "$(objdump -p "$path" | awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }')"
+    test "$(objdump -p "$path" | awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }')" = "@rpath@"
 done
 
 # With what it uses, it loads without a word and brings its modules, and no

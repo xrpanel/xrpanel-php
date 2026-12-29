@@ -81,6 +81,9 @@ pub struct Extension {
     pub group: Group,
     /// Is it installed unless someone says otherwise?
     pub default: bool,
+    /// Is it for a server with sites, or only for who is writing one?
+    #[serde(default = "yes")]
+    pub for_production: bool,
     /// The PHP lines that have it.
     pub php: Vec<String>,
     /// Options of `configure`.
@@ -100,6 +103,10 @@ pub struct Extension {
     pub outside: Option<Outside>,
 }
 
+fn yes() -> bool {
+    true
+}
+
 /// An extension that does not come with PHP: it has a version of its own.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -116,6 +123,12 @@ pub struct Outside {
     pub license: String,
     /// The texts of the license, inside the source.
     pub license_files: Vec<String>,
+    /// Code of others inside it, whose license is only at the top of the file.
+    #[serde(default)]
+    pub license_headers: Vec<String>,
+    /// The licenses of others that the source should bring, and does not.
+    #[serde(default)]
+    pub notices: String,
     /// Where its security fixes are announced.
     pub advisories: String,
     /// Can its own tests run with nothing but PHP?

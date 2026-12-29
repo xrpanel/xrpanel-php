@@ -36,10 +36,12 @@ fn names(catalogue: &Catalogue, line: &str) -> Vec<String> {
 fn each_one_comes_after_what_it_needs() {
     let mut catalogue = catalogue();
     let order = names(&catalogue, "8.4");
-    assert_eq!(order, ["libaom", "libavif", "libsodium"]);
+    assert_eq!(order, ["libaom", "libavif", "libmemcached", "libsodium"]);
+    // Nothing in 8.6 uses it.
+    assert_eq!(names(&catalogue, "8.6"), ["libaom", "libavif", "libsodium"]);
 
     catalogue.extensions.retain(|name, _| name.as_str() != "gd");
-    assert_eq!(names(&catalogue, "8.4"), ["libsodium"]);
+    assert_eq!(names(&catalogue, "8.4"), ["libmemcached", "libsodium"]);
     assert!(names(&catalogue, "9.9").is_empty());
 }
 

@@ -5,8 +5,9 @@
 //! in one of them, or in PHP, does not make the other be compiled again.
 
 use crate::catalogue::Catalogue;
-use crate::layout::Layout;
-use crate::recipe::{Extension, Module, Outside, System, Version};
+use crate::layout::{LIBRARIES, Layout};
+use crate::library;
+use crate::recipe::{Extension, Library, Module, Outside, System, Version};
 use crate::spec::{compiler_options, extension_ini, fill, join, module_files};
 
 const OUTSIDE: &str = include_str!("spec/outside.spec.in");
@@ -75,6 +76,25 @@ fn load<'a>(extensions: impl Iterator<Item = &'a Extension>) -> String {
     )
 }
 
+/// The commands that keep the licenses the source does not have in a file.
+fn other_licenses(outside: &Outside) -> String {
+    let headers = outside.license_headers.iter().map(|path| {
+        let name = path.replace('/', "-");
+        // What comes before the first line of the program, and there is some.
+        format!(
+            "sed -n '/^#/q;p' {path} > xr-licenses/{name}.txt\n\
+             grep -qi copyright xr-licenses/{name}.txt\n"
+        )
+    });
+    let mut text = join(headers, "");
+    if !outside.notices.is_empty() {
+        text.push_str("cat > xr-licenses/NOTICES << 'XR_NOTICES'\n");
+        text.push_str(outside.notices.trim());
+        text.push_str("\nXR_NOTICES\n");
+    }
+    text
+}
+
 /// The commands that run the tests its authors wrote.
 fn own_tests(outside: &Outside) -> String {
     if !outside.tests {
@@ -108,6 +128,11 @@ pub fn spec(
         .into_iter()
         .map(|name| &catalogue.extensions[name])
         .collect();
+    let libraries: Vec<&Library> = extension
+        .libraries
+        .iter()
+        .filter_map(|name| catalogue.libraries.get(name))
+        .collect();
     let requires: Vec<String> = uses
         .iter()
         .filter_map(|used| Some((&used.name, used.outside.as_ref()?)))
@@ -115,6 +140,7 @@ pub fn spec(
             let package = layout.extension_package(name);
             format!("Requires: {package} >= {}\n", from.version)
         })
+        .chain(libraries.iter().map(|library| library::requires(library)))
         .collect();
     let options = extension
         .configure
@@ -139,6 +165,10 @@ pub fn spec(
             ("release", &format!("{}.{}", outside.release, system.tag)),
             ("license", &outside.license),
             ("license_files", &outside.license_files.join(" ")),
+            ("licenses", &other_licenses(outside)),
+            ("libraries", LIBRARIES),
+            ("not_asked", &library::not_asked(&libraries)),
+            ("rpath", if libraries.is_empty() { "" } else { LIBRARIES }),
             ("advisories", &outside.advisories),
             ("source", &outside.source),
             ("base", &layout.base_package()),

@@ -41,7 +41,7 @@ asks() {
 files_of() { rpm -qlp "$1" | grep -v '^/usr/share/licenses/' | LC_ALL=C sort; }
 
 dnf -y -q install findutils > /dev/null 2>&1
-redis_server
+servers
 
 base="$(package_file "$package-$PHP.*.rpm")" || exit 1
 check "the base installs" install "$base"

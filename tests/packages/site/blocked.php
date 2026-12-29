@@ -54,6 +54,25 @@ foreach (get_defined_functions()['internal'] as $name) {
     }
 }
 
+// Parts of the extensions that load what a site gives them, and that are turned
+// off when they are compiled.
+if (class_exists('Memcached') && Memcached::HAVE_SASL) {
+    wrong('memcached has SASL');
+}
+if (class_exists('MongoDB\Driver\Manager')) {
+    $options = [
+        'keyVaultNamespace' => 'site.keys',
+        'kmsProviders' => ['local' => ['key' => new MongoDB\BSON\Binary(str_repeat('k', 96))]],
+        'extraOptions' => ['cryptSharedLibPath' => __DIR__ . '/any.so'],
+    ];
+    try {
+        new MongoDB\Driver\Manager('mongodb://127.0.0.1/', [], ['autoEncryption' => $options]);
+        wrong('mongodb took a library of the site');
+    } catch (MongoDB\Driver\Exception\Exception $error) {
+        str_contains($error->getMessage(), 'recompile') || wrong("mongodb looked for a library: {$error->getMessage()}");
+    }
+}
+
 if (@file_get_contents('/etc/passwd') !== false) {
     wrong('a file outside the home was read');
 }

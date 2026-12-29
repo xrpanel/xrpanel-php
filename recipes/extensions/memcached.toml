@@ -1,0 +1,36 @@
+name = "memcached"
+summary = "Talks to memcached"
+group = "cache"
+default = false
+# 8.6: 3.4.0 does not compile with it.
+php = ["8.3", "8.4", "8.5"]
+# Without SASL, that only a server with a password needs: it looks for libraries
+# to load where the variable SASL_PATH says, and a site can write there.
+configure = [
+    "--enable-memcached",
+    "--enable-memcached-json",
+    "--enable-memcached-sasl=no",
+    "--with-zlib-dir=/usr",
+    "--with-zstd",
+]
+# After the two it uses to write data.
+modules = [{ name = "memcached", priority = 50 }]
+libraries = ["libmemcached"]
+
+[build]
+almalinux = ["libzstd-devel", "zlib-devel"]
+
+[outside]
+version = "3.4.0"
+release = 1
+source = "https://pecl.php.net/get/memcached-3.4.0.tgz"
+sha256 = "c163434eb0da97c8f45c7ad41d979d381f8b81c49402b1b90b063987fb37972e"
+license = "PHP-3.01 AND MIT AND dtoa"
+license_files = ["LICENSE", "fastlz/LICENSE"]
+license_headers = ["g_fmt.c"]
+advisories = "https://github.com/php-memcached-dev/php-memcached/releases"
+tests = false
+
+[outside.with]
+igbinary = ["--enable-memcached-igbinary"]
+msgpack = ["--enable-memcached-msgpack"]

@@ -264,14 +264,18 @@ fn list(catalogue: &Catalogue) -> String {
             // Writing to a String never fails.
             let _ = writeln!(text, "PHP {} on {}", version.version, system.id);
             for package in packages::packages(catalogue, version, system) {
-                let mark = if package.default { '*' } else { ' ' };
+                let mark = match (package.development, package.default) {
+                    (true, _) => '!',
+                    (false, true) => '*',
+                    (false, false) => ' ',
+                };
                 let needs = if package.needs.is_empty() {
                     String::new()
                 } else {
                     format!("needs {}", package.needs.join(", "))
                 };
                 let line = format!(
-                    "  {mark} {:<20} {:<16} {needs}",
+                    "  {mark} {:<25} {:<16} {needs}",
                     package.name, package.version
                 );
                 text.push_str(line.trim_end());
@@ -285,5 +289,6 @@ fn list(catalogue: &Catalogue) -> String {
         }
     }
     text.push_str("* installed unless someone says otherwise\n");
+    text.push_str("! for who is writing a site, and not for a server with sites\n");
     text
 }

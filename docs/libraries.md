@@ -10,10 +10,15 @@ the system does the same.
 | `libsodium` | 1.0.22 | `sodium` | | <https://github.com/jedisct1/libsodium/releases> |
 | `libavif` | 1.4.2 | AVIF images in `gd` | `libaom` | <https://github.com/AOMediaCodec/libavif/releases> |
 | `libaom` | 3.15.3 | The codec inside those images | | <https://aomedia.googlesource.com/aom/+/refs/heads/main/CHANGELOG> |
+| `libmemcached` | 1.2.0 | `memcached` | | <https://github.com/awesomized/libmemcached/releases> |
 
 libavif can use several codecs. `libaom` is the only one that both reads and
 writes, so it is one library to follow instead of two. It is also the one that
 needs the most attention: sites give it images sent by anybody.
+
+`libmemcached` is the one its new maintainers publish: the first author stopped
+in 2014. It has four libraries inside, always of the same version, and goes
+without SASL ([extensions.md](extensions.md)).
 
 The recipe of each one is the source of this table ([recipes.md](recipes.md)).
 
@@ -55,7 +60,7 @@ to mix the two.
 
 1. Change `version`, `source` and `sha256` in `recipes/libraries/<name>.toml`,
    and put `release` back to 1.
-2. Compare the digest with another source that publishes it. None of the three
+2. Compare the digest with another source that publishes it. None of them
    is checked by signature yet, only by this digest: it is the recipe that says
    which file is the good one.
 3. Read what changed in how it is compiled. A new option is on unless the
@@ -70,5 +75,5 @@ to mix the two.
   nothing to the system and carries its license.
 - After installing, the system does not know them (`ldconfig -p`).
 - An extension without its library is refused by the package manager.
-- `sodium` and `gd` are used, and the test looks in the memory of PHP to see
-  that the library is the one in our directory.
+- `sodium`, `gd` and `memcached` are used, and the test looks in the memory of
+  PHP to see that the library is the one in our directory.

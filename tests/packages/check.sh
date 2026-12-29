@@ -45,13 +45,18 @@ has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
 
-# The server the test of redis talks to: AlmaLinux 9 has Redis, and 10 Valkey.
-redis_server() { dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1; }
+# The servers the tests of redis and memcached talk to. AlmaLinux 9 has Redis,
+# and 10 Valkey. MongoDB is in none of them.
+servers() {
+    dnf -y -q install memcached > /dev/null 2>&1
+    dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1
+}
 
 # used PHP NAME: a program that uses an extension, and says nothing if it is
 # good. The compiler of opcache is off in PHP, and up to 8.3 without memory too.
+# It does not work while xdebug watches, so that one waits for its own test.
 used() {
-    silent "$1" -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=16M \
+    silent "$1" -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=16M -d xdebug.mode=off \
         "/tests/extensions/$2.php"
 }
 
@@ -64,7 +69,7 @@ delivered() {
 # Only what is there unless someone says otherwise.
 delivered_by_default() {
     local optional
-    optional="$(grep '|optional$' /contents | cut -d '|' -f 1 | sed "s#.*#/$package-&-[0-9]#")"
+    optional="$(grep -E '\|(optional|development)$' /contents | cut -d '|' -f 1 | sed "s#.*#/$package-&-[0-9]#")"
     if [ -z "$optional" ]; then delivered; else delivered | grep -v "$optional"; fi
 }
 

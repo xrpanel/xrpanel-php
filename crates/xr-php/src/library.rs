@@ -56,8 +56,10 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
         .map(|option| format!(" \\\n    {option}"))
         .collect();
     let options = options.concat();
-    // It finds the others by itself, and not through the system.
-    let rpath = if needs.is_empty() { "" } else { LIBRARIES };
+    // It finds the others by itself, and not through the system. The others may
+    // be of the same package.
+    let alone = needs.is_empty() && library.sonames.len() == 1;
+    let rpath = if alone { "" } else { LIBRARIES };
     let (compile, install, check) = match library.tool {
         Tool::Autotools => (
             format!(

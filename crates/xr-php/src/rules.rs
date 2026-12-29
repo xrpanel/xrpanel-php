@@ -249,6 +249,9 @@ fn check_extension(
         });
     }
 
+    file.require(extension.for_production || !extension.default, || {
+        "is not for production, and cannot be there by default".to_owned()
+    });
     file.require(!extension.php.is_empty(), || "php is empty".to_owned());
     for line in &extension.php {
         file.require(catalogue.versions.contains_key(line), || {
@@ -298,6 +301,11 @@ fn check_outside(
     catalogue: &Catalogue,
 ) {
     let name = &extension.name;
+    for option in forbidden::turned_off(name) {
+        file.require(extension.configure.contains(&option), || {
+            format!("{option} is missing")
+        });
+    }
     let stable = is_numbers(&outside.version, 3) || is_numbers(&outside.version, 4);
     file.require(stable, || {
         format!("version {:?} is not a stable version", outside.version)
@@ -312,11 +320,14 @@ fn check_outside(
         "license is not an SPDX expression".to_owned()
     });
     check_license_files(file, &outside.license_files);
+    if !outside.license_headers.is_empty() {
+        check_license_files(file, &outside.license_headers);
+    }
+    // It goes into the spec, between two marks.
+    let notices = !outside.notices.contains('%') && !outside.notices.contains("XR_NOTICES");
+    file.require(notices, || "notices is not plain text".to_owned());
     file.require(is_https(&outside.advisories), || {
         "advisories is not an https address".to_owned()
-    });
-    file.require(extension.libraries.is_empty(), || {
-        "comes from outside, and cannot use a library of ours yet".to_owned()
     });
     file.require(extension.needs.is_empty(), || {
         "comes from outside: the others it uses go in with".to_owned()
@@ -345,6 +356,13 @@ fn check_outside(
                 format!("with {other}, which comes with PHP")
             }),
         }
+        let for_production = catalogue
+            .extensions
+            .get(other)
+            .is_none_or(|used| used.for_production);
+        file.require(for_production || !extension.for_production, || {
+            format!("with {other}, which is not for production")
+        });
     }
     check_loading_order(file, extension, catalogue);
 }

@@ -1,0 +1,28 @@
+name = "libmemcached"
+summary = "Talks to memcached"
+version = "1.2.0"
+release = 1
+source = "https://github.com/awesomized/libmemcached/archive/1.2.0/libmemcached-1.2.0.tar.gz"
+sha256 = "c42a29e9898ae2827b83d81e9a58ae9fa2889d9e72da79886920ba2d7e67df08"
+license = "BSD-3-Clause"
+license_files = ["LICENSE"]
+advisories = "https://github.com/awesomized/libmemcached/releases"
+tool = "cmake"
+configure = [
+    "-DBUILD_DOCS=OFF",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DBUILD_TESTING=OFF",
+    "-DENABLE_BACKTRACE=OFF",
+    "-DENABLE_DTRACE=OFF",
+    "-DENABLE_MEMASLAP=OFF",
+    "-DENABLE_SASL=OFF",
+]
+sonames = [
+    "libhashkit.so.2",
+    "libmemcached.so.11",
+    "libmemcachedprotocol.so.0",
+    "libmemcachedutil.so.2",
+]
+
+[build]
+almalinux = ["bison", "cmake", "flex"]

@@ -25,7 +25,7 @@ pub fn compiler_options(system: &System) -> String {
 /// What is inside each extension package, for the tests of the packages: one
 /// line each, with the name, the other extensions it asks for, the modules as
 /// PHP shows them, the files, the packages of our libraries it takes along, the
-/// version, and whether it is installed unless someone says otherwise.
+/// version, and if it is there by default, optional, or for development.
 #[must_use]
 pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
     let layout = Layout::new(&version.line);
@@ -54,10 +54,10 @@ pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
                     .outside
                     .as_ref()
                     .map_or(&version.version, |outside| &outside.version),
-                if extension.default {
-                    "default"
-                } else {
-                    "optional"
+                match (extension.for_production, extension.default) {
+                    (false, _) => "development",
+                    (true, true) => "default",
+                    (true, false) => "optional",
                 },
             )
         })

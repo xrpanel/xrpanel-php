@@ -53,7 +53,15 @@ fn each_one_comes_after_the_ones_it_uses() {
     let mut catalogue = catalogue();
     assert_eq!(
         names(&catalogue, "8.4"),
-        ["apcu ", "igbinary ", "msgpack ", "redis igbinary msgpack"]
+        [
+            "apcu ",
+            "igbinary ",
+            "mongodb ",
+            "msgpack ",
+            "redis igbinary msgpack",
+            "xdebug ",
+            "memcached igbinary msgpack"
+        ]
     );
     // The order of the names is not the reason.
     let last = catalogue
@@ -68,9 +76,12 @@ fn each_one_comes_after_the_ones_it_uses() {
         names(&catalogue, "8.4"),
         [
             "igbinary ",
+            "mongodb ",
             "msgpack ",
             "redis igbinary msgpack",
-            "apcu msgpack"
+            "xdebug ",
+            "apcu msgpack",
+            "memcached igbinary msgpack"
         ]
     );
 }
@@ -144,4 +155,47 @@ fn the_list_shows_their_own_version() {
     assert!(all.iter().any(|package| {
         package.name == "xr-php84-igbinary-devel" && package.version == "3.2.16-1.el9"
     }));
+}
+
+/// It finds the library by itself, and asks for the package of ours: nobody in
+/// the system answers for that name.
+#[test]
+fn one_that_uses_a_library_of_ours() {
+    let catalogue = catalogue();
+    let text = written(&catalogue, "memcached", "8.4");
+    assert!(text.contains("\nRequires: xr-lib-libmemcached(libmemcached.so.11) >= 1.2.0\n"));
+    assert!(text.contains("|libmemcached[.]so[.]11[(]"));
+    assert!(text.contains(r#"{ print $2 }')" = "/opt/xrpanel/php/lib""#));
+    let other = written(&catalogue, "redis", "8.4");
+    assert!(!other.contains("xr-lib-"));
+    assert!(other.contains(r#"{ print $2 }')" = """#));
+}
+
+/// The code of others inside them goes with its license too.
+#[test]
+fn the_licenses_that_are_not_in_a_file_of_the_source() {
+    let catalogue = catalogue();
+    let text = written(&catalogue, "mongodb", "8.4");
+    assert!(text.contains("> xr-licenses/src-libmongoc-src-common-src-common-md5.c.txt\n"));
+    assert!(text.contains("\ncat > xr-licenses/NOTICES << 'XR_NOTICES'\njsonsl"));
+    assert!(!written(&catalogue, "redis", "8.4").contains("NOTICES"));
+}
+
+/// Who chooses the extensions of a server has to see it.
+#[test]
+fn one_that_is_not_for_production_is_marked() {
+    let catalogue = catalogue();
+    let version = &catalogue.versions["8.4"];
+    let marked: Vec<String> = packages(&catalogue, version, &catalogue.systems["almalinux-10"])
+        .into_iter()
+        .filter(|package| package.development)
+        .map(|package| package.name)
+        .collect();
+    assert_eq!(marked, ["xr-php84-xdebug"]);
+    let marked: Vec<String> = xr_php::spec::contents(&catalogue, version)
+        .lines()
+        .filter(|line| line.ends_with("|development"))
+        .map(str::to_owned)
+        .collect();
+    assert!(matches!(&marked[..], [line] if line.starts_with("xdebug|")));
 }

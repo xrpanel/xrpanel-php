@@ -63,6 +63,7 @@ into something silently ignored.
 | --- | --- |
 | `name`, `summary`, `group` | The name of the package, and how it is shown |
 | `default` | Is it installed unless someone says otherwise? |
+| `for_production` | `false` when it is only for who is writing a site. `make list` marks it, and it cannot be there by default |
 | `php` | The PHP lines that have it |
 | `configure` | Options of `configure` |
 | `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension, and `shown` when PHP shows another name |
@@ -76,6 +77,7 @@ An extension that does not come with PHP has one more part, `[outside]`:
 | --- | --- |
 | `version`, `release` | Its own. Only stable versions |
 | `source`, `sha256`, `license`, `license_files` | The file, at pecl.php.net, its digest and its license |
+| `license_headers`, `notices` | The licenses of the code of others inside it: files that say theirs at the top, and texts the source should bring and does not |
 | `advisories` | Where its security fixes are announced |
 | `tests` | Can the tests its authors wrote run with nothing but PHP? |
 | `without_tests` | The ones that do not run, each one with the reason |
@@ -135,6 +137,10 @@ around that. The list is in `crates/xr-php/src/forbidden.rs`:
 
 The check looks at the name of the package, at the modules inside it and at the
 options of `configure`, so changing the name does not get one through.
+
+The same file has the parts of allowed extensions that are never built, such as
+the encryption of the client in `mongodb`. Their authors turn them on, so the
+recipe has to say `=no`: [extensions.md](extensions.md).
 
 ## The rules
 

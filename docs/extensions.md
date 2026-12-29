@@ -28,11 +28,37 @@ its own version and its own fixes:
 | --- | --- | --- |
 | `xr-php84-apcu` | Keeps data in memory between the requests of one FPM | |
 | `xr-php84-igbinary` | A smaller and faster way to write PHP data | 8.5, 8.6 |
+| `xr-php84-memcached` | Talks to memcached. Packs with FastLZ, zlib and Zstandard, writes with `igbinary` and `msgpack` as `redis` does, and brings `xr-lib-libmemcached` | 8.6 |
+| `xr-php84-mongodb` | Talks to MongoDB. Packs with Snappy, zlib and Zstandard | |
 | `xr-php84-msgpack` | Writes data in the MessagePack format | 8.6 |
 | `xr-php84-redis` | Talks to Redis and Valkey. Packs with LZF, LZ4 and Zstandard, and writes with `igbinary` and `msgpack`, that come along in the PHP lines that have them | |
+| `xr-php84-xdebug` | **Not for a server with sites.** Shows what a program does, step by step | 8.6 |
+
+`make list` marks with `!` what is not for production, and the recipe says it in
+`for_production`. `xdebug` makes every page slower, turns off the compiler of
+`opcache` while it watches, and shows the inside of a program to whoever opens
+its pages. It starts in the mode its author chose, `develop`; `xdebug.mode`
+changes it.
 
 The memory of `apcu` belongs to the FPM, and every pool of that FPM sees it: one
 FPM for sites of two owners would show the data of one to the other.
+
+### What we leave out of them
+
+Sites run with functions such as `exec` blocked, and some parts of these
+extensions load a library from a place the site chooses. Their authors turn them
+on. We turn them off, and the test of the blocked functions tries them:
+
+| Extension | Without | Because | What does not work |
+| --- | --- | --- | --- |
+| `mongodb` | The encryption made by the client | An option of the connection says which library to load, or which program to start | Fields that are encrypted before they leave PHP. TLS works, and so does the encryption of the server |
+| `mongodb` | SASL | It loads what is in the directory of the variable `SASL_PATH`, that a site can set | Kerberos. The ordinary user and password work |
+| `memcached` | SASL | The same | A memcached that asks for a password. The ones of a server are reached by a socket or by its own address |
+
+TLS in `mongodb` follows the policy of the system, as the rest of PHP does.
+
+`mongodb` brings the libraries of MongoDB inside, so a fix of theirs is a new
+version of the extension.
 
 ## What is inside
 
@@ -86,9 +112,14 @@ On the ordinary system, in a clean container, one extension at a time:
 
 Then all of them together, and each one is used again.
 
-`redis` talks to a real server, the one AlmaLinux has: every way to write data
-with every way to pack it, and the sessions of PHP. The others that do not come
-with PHP also run, when they are compiled, the tests their authors wrote.
+`redis` and `memcached` talk to a real server, the one AlmaLinux has: every way
+to write data with every way to pack it, and the sessions of PHP. AlmaLinux does
+not have MongoDB, so `mongodb` talks to a small one, written in the test: it
+shows that the two sides understand each other, and that each way to pack is
+used, but no data is kept. `xdebug` measures a program and calls an editor.
+
+`apcu`, `igbinary` and `msgpack` also run, when they are compiled, the tests
+their authors wrote.
 
 In the build image, a PHP of another version and one of the same version packed
 again are offered to an extension that comes with PHP, and the package manager
