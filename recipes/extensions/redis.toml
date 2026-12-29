@@ -1,0 +1,33 @@
+name = "redis"
+summary = "Talks to Redis and Valkey"
+group = "cache"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+configure = [
+    "--enable-redis",
+    # The code of LZF comes in the source; the other two are of the system.
+    "--enable-redis-lzf",
+    "--enable-redis-lz4",
+    "--with-liblz4",
+    "--enable-redis-zstd",
+    "--with-libzstd",
+]
+# After the two it uses to write data.
+modules = [{ name = "redis", priority = 50 }]
+
+[build]
+almalinux = ["libzstd-devel", "lz4-devel"]
+
+[outside]
+version = "6.4.0"
+release = 1
+source = "https://pecl.php.net/get/redis-6.4.0.tgz"
+sha256 = "d57629a0f312a0b5e6ff7c8b68c57774c743904682ee0e7ac13a2f050cd1a97a"
+license = "PHP-3.01 AND BSD-2-Clause"
+license_files = ["LICENSE", "liblzf/LICENSE"]
+advisories = "https://github.com/phpredis/phpredis/releases"
+tests = false
+
+[outside.with]
+igbinary = ["--enable-redis-igbinary"]
+msgpack = ["--enable-redis-msgpack"]

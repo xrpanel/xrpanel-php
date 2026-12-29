@@ -41,7 +41,8 @@ directories() {
 
 echo "-- preparing"
 dnf -y -q install findutils gawk shadow-utils tar util-linux xz > /dev/null 2>&1
-mapfile -t files < <(delivered)
+# Without the optional ones: some of the tests print all there is of something.
+mapfile -t files < <(delivered_by_default)
 check "the packages install" dnf -y --setopt=install_weak_deps=False install "${files[@]}"
 useradd --create-home tester
 mkdir "$tree"
@@ -86,7 +87,7 @@ if [ "${#again[@]}" -gt 0 ]; then
     run 1 "${again[@]}" > "$tree/third.log"
     results_of "$results" "$tree" > /tmp/third
     echo "     pass now: $(grep -c '^PASSED' /tmp/third) of ${#again[@]}"
-    bad /tmp/third | sed 's/^/     still fails: /'
+    check "nothing else is wrong with them" same "" "$(bad /tmp/third)"
     [ -z "$(bad /tmp/third)" ] || grep -v '^SKIP' "$tree/third.log" | head -c 60000
 fi
 

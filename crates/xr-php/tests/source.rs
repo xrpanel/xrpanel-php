@@ -69,6 +69,16 @@ impl Site {
             fs::write(&path, format!("the source of {name}")).expect("it is written");
             library.sha256 = sha256(&path).expect("it is read");
         }
+        for extension in site.catalogue.extensions.values_mut() {
+            if let Some(outside) = &mut extension.outside {
+                let path = site
+                    .root
+                    .join("site")
+                    .join(outside.source.rsplit('/').next().expect("it has a name"));
+                fs::write(&path, &extension.name).expect("it is written");
+                outside.sha256 = sha256(&path).expect("it is read");
+            }
+        }
         Some(site)
     }
 
@@ -146,9 +156,10 @@ impl Site {
         self.obtain_from(&origin, &self.target())
     }
 
-    /// PHP, and then the libraries.
+    /// PHP, its extensions, and then the libraries.
     fn obtain_from(&self, origin: &Origin, into: &Path) -> Result<Vec<Checked>, String> {
         let mut checked = vec![source::php(&self.catalogue.versions["8.4"], origin, into)?];
+        checked.extend(source::extensions(&self.catalogue, "8.4", origin, into)?);
         checked.extend(source::libraries(&self.catalogue, origin, into)?);
         Ok(checked)
     }
@@ -182,8 +193,10 @@ fn the_right_file_signed_by_the_right_person() {
                 .into_owned()
         })
         .collect();
+    let extensions = ["apcu-5.2.0.tgz", "igbinary-3.2.16.tgz", "msgpack-3.0.1.tgz"];
+    assert_eq!(names[..4], [[PHP].as_slice(), &extensions].concat());
     // libaom comes before libavif, that needs it.
-    assert_eq!(names, [PHP, AOM, AVIF, SODIUM]);
+    assert_eq!(names[4..], ["redis-6.4.0.tgz", AOM, AVIF, SODIUM]);
     assert_eq!(
         checked[0].signed_by.as_ref(),
         site.catalogue.versions["8.4"].signed_by.first()
@@ -295,4 +308,21 @@ fn a_file_nobody_signed_is_refused_even_with_the_right_digest() {
         .expect("8.4 is there")
         .sha256 = digest;
     site.refuses("the signature is not of this file");
+}
+
+/// Nobody signs an extension for us: its digest is all there is, and it counts.
+#[test]
+fn an_extension_that_changed_is_refused() {
+    let Some(site) = Site::new("s-extension") else {
+        return;
+    };
+    fs::write(site.file("redis-6.4.0.tgz"), "another one").expect("it is written");
+    let origin = Origin::Directory(site.root.join("site"));
+    let answer = source::extensions(&site.catalogue, "8.4", &origin, &site.target())
+        .expect_err("it has to be refused");
+    assert!(
+        answer.contains("redis-6.4.0.tgz: refused: its SHA-256 is"),
+        "{answer}"
+    );
+    assert!(!site.target().join("redis-6.4.0.tgz").exists());
 }

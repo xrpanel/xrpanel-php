@@ -42,15 +42,28 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
     for extension in catalogue.extensions_of(&version.line) {
         let mut needs = vec![base.clone()];
         needs.extend(
-            extension
-                .needs
-                .iter()
+            catalogue
+                .uses(extension, &version.line)
+                .into_iter()
                 .map(|name| layout.extension_package(name)),
         );
         needs.extend(extension.libraries.iter().map(|name| library_package(name)));
+        let name = layout.extension_package(&extension.name);
+        let version = match &extension.outside {
+            Some(outside) => format!("{}-{}.{}", outside.version, outside.release, system.tag),
+            None => full.clone(),
+        };
+        if extension.outside.is_some() && catalogue.lends_headers(&extension.name) {
+            packages.push(Package {
+                name: format!("{name}-devel"),
+                version: version.clone(),
+                default: false,
+                needs: vec![name.clone()],
+            });
+        }
         packages.push(Package {
-            name: layout.extension_package(&extension.name),
-            version: full.clone(),
+            name,
+            version,
             default: extension.default,
             needs,
         });

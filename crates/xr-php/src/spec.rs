@@ -23,8 +23,9 @@ pub fn compiler_options(system: &System) -> String {
 }
 
 /// What is inside each extension package, for the tests of the packages: one
-/// line each, with the name, the other extensions it needs, the modules as PHP
-/// shows them, the files, and the packages of our libraries it takes along.
+/// line each, with the name, the other extensions it asks for, the modules as
+/// PHP shows them, the files, the packages of our libraries it takes along, the
+/// version, and whether it is installed unless someone says otherwise.
 #[must_use]
 pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
     let layout = Layout::new(&version.line);
@@ -43,12 +44,21 @@ pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
                 .map(|library| library_package(&library.name))
                 .collect();
             format!(
-                "{}|{}|{}|{}|{}\n",
+                "{}|{}|{}|{}|{}|{}|{}\n",
                 extension.name,
-                extension.needs.join(" "),
+                catalogue.uses(extension, &version.line).join(" "),
                 shown.join(" "),
                 files.join(" "),
                 libraries.join(" "),
+                extension
+                    .outside
+                    .as_ref()
+                    .map_or(&version.version, |outside| &outside.version),
+                if extension.default {
+                    "default"
+                } else {
+                    "optional"
+                },
             )
         })
         .collect::<Vec<_>>()
@@ -97,7 +107,7 @@ fn extension_package(
 }
 
 /// The commands that write the file that turns a module on.
-fn extension_ini(layout: &Layout, extension: &Extension, module: &Module) -> String {
+pub(crate) fn extension_ini(layout: &Layout, extension: &Extension, module: &Module) -> String {
     format!(
         "printf '%%s\\n' '; From the package {}: removing it turns this off.' '{}' \\\n    \
          > %{{buildroot}}{}/{}",
@@ -108,8 +118,8 @@ fn extension_ini(layout: &Layout, extension: &Extension, module: &Module) -> Str
     )
 }
 
-/// The files of the package of an extension.
-fn extension_files(layout: &Layout, extension: &Extension) -> String {
+/// The files of the modules of an extension, as the spec lists them.
+pub(crate) fn module_files(layout: &Layout, extension: &Extension) -> String {
     let files: Vec<String> = extension
         .modules
         .iter()
@@ -118,7 +128,23 @@ fn extension_files(layout: &Layout, extension: &Extension) -> String {
             format!("%config(noreplace) {ini}\n{library}\n")
         })
         .collect();
-    format!("%files {}\n{}", extension.name, files.concat())
+    files.concat()
+}
+
+/// The files of the package of an extension.
+fn extension_files(layout: &Layout, extension: &Extension) -> String {
+    format!(
+        "%files {}\n{}",
+        extension.name,
+        module_files(layout, extension)
+    )
+}
+
+/// The extensions that come with PHP. The others have a spec of their own.
+fn with_php<'a>(catalogue: &'a Catalogue, line: &'a str) -> impl Iterator<Item = &'a Extension> {
+    catalogue
+        .extensions_of(line)
+        .filter(|extension| extension.outside.is_none())
 }
 
 /// The spec of a PHP line on a system: the base package, `devel` and the
@@ -127,7 +153,7 @@ fn extension_files(layout: &Layout, extension: &Extension) -> String {
 pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let base = &catalogue.base;
     let layout = Layout::new(&version.line);
-    let extensions: Vec<&Extension> = catalogue.extensions_of(&version.line).collect();
+    let extensions: Vec<&Extension> = with_php(catalogue, &version.line).collect();
     let modules = || {
         extensions.iter().flat_map(|extension| {
             extension
@@ -226,7 +252,7 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
     )
 }
 
-fn join(items: impl Iterator<Item = impl Into<String>>, between: &str) -> String {
+pub(crate) fn join(items: impl Iterator<Item = impl Into<String>>, between: &str) -> String {
     let items: Vec<String> = items.map(Into::into).collect();
     items.join(between)
 }
@@ -234,9 +260,7 @@ fn join(items: impl Iterator<Item = impl Into<String>>, between: &str) -> String
 /// The options of `configure`, one on each line.
 fn options(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let paths = Layout::new(&version.line).options(&system.libdir);
-    let extensions = catalogue
-        .extensions_of(&version.line)
-        .flat_map(|extension| &extension.configure);
+    let extensions = with_php(catalogue, &version.line).flat_map(|extension| &extension.configure);
     let all = paths
         .iter()
         .chain(&catalogue.base.configure)

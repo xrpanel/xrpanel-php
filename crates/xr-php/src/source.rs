@@ -54,15 +54,44 @@ pub fn libraries(
     make(into)?;
     let mut checked = Vec::new();
     for library in catalogue.all_libraries() {
-        let part = fetch(&library.source, origin, into)?;
-        check_sha256(&part, &library.sha256)?;
-        checked.push(Checked {
-            path: keep(&part)?,
-            sha256: library.sha256.clone(),
-            signed_by: None,
-        });
+        checked.push(by_digest(&library.source, &library.sha256, origin, into)?);
     }
     Ok(checked)
+}
+
+/// Puts in `into` the source of the extensions of a PHP line that do not come
+/// with PHP, checked.
+///
+/// # Errors
+///
+/// The first file that could not be had or was refused, and why.
+pub fn extensions(
+    catalogue: &Catalogue,
+    line: &str,
+    origin: &Origin,
+    into: &Path,
+) -> Result<Vec<Checked>, String> {
+    make(into)?;
+    let mut checked = Vec::new();
+    let outside = catalogue
+        .extensions_of(line)
+        .filter_map(|extension| extension.outside.as_ref());
+    for outside in outside {
+        checked.push(by_digest(&outside.source, &outside.sha256, origin, into)?);
+    }
+    Ok(checked)
+}
+
+/// A file nobody signed for us: the digest in the recipe is what says it is the
+/// one that was looked at.
+fn by_digest(address: &str, sha256: &str, origin: &Origin, into: &Path) -> Result<Checked, String> {
+    let part = fetch(address, origin, into)?;
+    check_sha256(&part, sha256)?;
+    Ok(Checked {
+        path: keep(&part)?,
+        sha256: sha256.to_owned(),
+        signed_by: None,
+    })
 }
 
 fn make(directory: &Path) -> Result<(), String> {
@@ -108,7 +137,9 @@ fn fetch(address: &str, origin: &Origin, into: &Path) -> Result<PathBuf, String>
             let done = Command::new("curl")
                 .args(["--fail", "--silent", "--show-error", "--location"])
                 .args(["--proto", "=https", "--proto-redir", "=https"])
-                .args(["--retry", "3", "--connect-timeout", "30", "--output"])
+                // A server that answers with an error for a while is asked again.
+                .args(["--retry", "5", "--retry-all-errors"])
+                .args(["--connect-timeout", "30", "--output"])
                 .arg(&part)
                 .arg(address)
                 .stdin(Stdio::null())

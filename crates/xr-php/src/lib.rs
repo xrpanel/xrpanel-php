@@ -11,6 +11,7 @@ pub mod containerfile;
 pub mod forbidden;
 pub mod layout;
 pub mod library;
+pub mod outside;
 pub mod packages;
 pub mod plan;
 pub mod problem;

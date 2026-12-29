@@ -22,6 +22,7 @@ mkdir -p "$packages" "$work"
 cargo run --quiet --locked -- source "$php" --from "$sources" --into "$work/sources"
 cargo run --quiet --locked -- spec "$php" "$system" > "$work/php.spec"
 library_specs "$work" "$system" "$php"
+outside_specs "$work" "$system" "$php"
 while IFS= read -r library; do
     # The very version of the recipe: an older one may be there.
     version="$(sed -n -E 's/^(Version|Release): //p' "$work/$library.spec" | paste -sd- -)"

@@ -32,5 +32,9 @@ always = [
 # From 8.5 on opcache is PHP itself: always there, without a package and
 # without an .ini file.
 built_in = ["opcache"]
+
+# Extensions we offer whose authors have no stable version for 8.5. Seen on
+# 2026-12-29.
+waiting = ["igbinary"]
 active_until = "2027-12-31"
 security_until = "2029-12-31"

@@ -56,6 +56,36 @@ impl Catalogue {
             .filter(move |extension| extension.php.iter().any(|php| php == line))
     }
 
+    /// The other extensions one of them asks for in a PHP line: the ones it
+    /// needs, and the ones it uses where the line has them.
+    #[must_use]
+    pub fn uses<'a>(&'a self, extension: &'a Extension, line: &str) -> Vec<&'a str> {
+        let with = extension
+            .outside
+            .iter()
+            .flat_map(|outside| outside.with.keys())
+            .filter(|name| {
+                self.extensions
+                    .get(*name)
+                    .is_some_and(|other| other.php.iter().any(|php| php == line))
+            });
+        extension
+            .needs
+            .iter()
+            .chain(with)
+            .map(String::as_str)
+            .collect()
+    }
+
+    /// Is another extension compiled with the headers of this one?
+    #[must_use]
+    pub fn lends_headers(&self, name: &str) -> bool {
+        self.extensions
+            .values()
+            .filter_map(|extension| extension.outside.as_ref())
+            .any(|outside| outside.with.contains_key(name))
+    }
+
     /// The libraries of these names and the ones they need, each one once and
     /// after the ones it needs: the order to compile them in.
     #[must_use]

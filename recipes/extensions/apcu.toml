@@ -1,0 +1,20 @@
+name = "apcu"
+summary = "Keeps data in memory between requests"
+group = "cache"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+configure = ["--enable-apcu"]
+modules = [{ name = "apcu", priority = 40 }]
+
+[build]
+almalinux = []
+
+[outside]
+version = "5.2.0"
+release = 1
+source = "https://pecl.php.net/get/apcu-5.2.0.tgz"
+sha256 = "3ee4330c8405c30f2befa8af0824d634cd8a08abf0393f999a56d2e44069281b"
+license = "PHP-3.01"
+license_files = ["LICENSE", "NOTICE"]
+advisories = "https://github.com/krakjoe/apcu/releases"
+tests = true

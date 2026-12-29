@@ -70,6 +70,17 @@ into something silently ignored.
 | `libraries` | Libraries of ours |
 | `build` | What to install to compile it, for each system family |
 
+An extension that does not come with PHP has one more part, `[outside]`:
+
+| Field | What it says |
+| --- | --- |
+| `version`, `release` | Its own. Only stable versions |
+| `source`, `sha256`, `license`, `license_files` | The file, at pecl.php.net, its digest and its license |
+| `advisories` | Where its security fixes are announced |
+| `tests` | Can the tests its authors wrote run with nothing but PHP? |
+| `without_tests` | The ones that do not run, each one with the reason |
+| `with` | Other extensions from outside it uses in the PHP lines that have them, and the options for that |
+
 ### `libraries/<name>.toml`
 
 | Field | What it says |
@@ -134,6 +145,7 @@ options of `configure`, so changing the name does not get one through.
   `sodium`.
 - An extension points only to PHP lines, extensions and libraries that exist,
   and never to itself through others.
+- An extension from outside is loaded after the ones it uses.
 - A line that does not have an extension says why: it is in `built_in` or in
   `waiting`. A recipe that forgets a line fails.
 - Only finished versions: `8.6.0RC1`, a beta or a development version is refused.

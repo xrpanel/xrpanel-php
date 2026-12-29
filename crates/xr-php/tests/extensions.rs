@@ -39,7 +39,10 @@ fn each_one_asks_for_the_very_build_it_was_made_with() {
     let catalogue = catalogue();
     let text = written(&catalogue);
     let base = "Requires: xr-php84 = %{version}-%{release}";
-    for extension in catalogue.extensions_of("8.4") {
+    let with_php = catalogue
+        .extensions_of("8.4")
+        .filter(|extension| extension.outside.is_none());
+    for extension in with_php {
         let package = section(&text, &format!("%package {}", extension.name));
         assert!(package.contains(&base), "{}", extension.name);
     }
@@ -103,8 +106,13 @@ fn the_contents_say_what_php_shows() {
     let etc = "/opt/xrpanel/php/84/etc/php.d";
     let modules = "/opt/xrpanel/php/84/lib/modules";
     for expected in [
-        format!("gd||gd|{etc}/20-gd.ini {modules}/gd.so|xr-lib-libaom xr-lib-libavif"),
-        format!("opcache||zend_opcache|{etc}/10-opcache.ini {modules}/opcache.so|"),
+        format!(
+            "gd||gd|{etc}/20-gd.ini {modules}/gd.so|xr-lib-libaom xr-lib-libavif|8.4.29|default"
+        ),
+        format!("opcache||zend_opcache|{etc}/10-opcache.ini {modules}/opcache.so||8.4.29|default"),
+        format!(
+            "redis|igbinary msgpack|redis|{etc}/50-redis.ini {modules}/redis.so||6.4.0|optional"
+        ),
     ] {
         assert!(text.lines().any(|line| line == expected), "{expected}");
     }

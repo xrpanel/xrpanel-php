@@ -12,7 +12,7 @@ packages="$PWD/out/packages/$system"
 image="$(sed -n 's/^test_image = "\(.*\)"$/\1/p' "recipes/systems/$system.toml")"
 [ -n "$image" ]
 phps="$(find "$packages" -name 'xr-php[0-9]*-devel-*.rpm' |
-    sed -E 's#.*/xr-php([0-9])([0-9]+)-devel-.*#\1.\2#' | sort -uV | paste -sd' ' -)"
+    sed -n -E 's#.*/xr-php([0-9])([0-9]+)-devel-.*#\1.\2#p' | sort -uV | paste -sd' ' -)"
 
 echo "==> together.sh on $system: PHP $phps"
 docker run --rm --platform linux/amd64 -e "PHPS=$phps" \

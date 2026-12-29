@@ -13,6 +13,16 @@ library_specs() {
     done < "$work/libraries"
 }
 
+# outside_specs WORK SYSTEM PHP: the specs of the extensions that do not come
+# with PHP, and the order they are compiled in.
+outside_specs() {
+    local work="$1" system="$2" php="$3" name
+    cargo run --quiet --locked -- outside "$php" > "$work/outside"
+    while read -r name _; do
+        cargo run --quiet --locked -- outside-spec "$name" "$php" "$system" > "$work/outside-$name.spec"
+    done < "$work/outside"
+}
+
 # run_compile WORK SYSTEM WHAT: the log goes to WORK/build.log.
 run_compile() {
     local work="$1" system="$2" what="$3"

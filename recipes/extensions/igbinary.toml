@@ -1,0 +1,24 @@
+name = "igbinary"
+summary = "A smaller and faster way to write PHP data"
+group = "cache"
+default = false
+# 3.2.16 does not compile with 8.5, nor with 8.6.
+php = ["8.3", "8.4"]
+configure = ["--enable-igbinary"]
+modules = [{ name = "igbinary", priority = 40 }]
+
+[build]
+almalinux = []
+
+[outside]
+version = "3.2.16"
+release = 1
+source = "https://pecl.php.net/get/igbinary-3.2.16.tgz"
+sha256 = "8bf25d465abc7973d9e2c9a3039a5f8eea635b23bc1477017ff3999ff95836da"
+license = "BSD-3-Clause"
+license_files = ["COPYING"]
+advisories = "https://github.com/igbinary/igbinary/releases"
+tests = true
+
+[outside.without_tests]
+"tests/igbinary_009b_php8.phpt" = "The test itself uses E_STRICT, that PHP 8.4 says is deprecated"

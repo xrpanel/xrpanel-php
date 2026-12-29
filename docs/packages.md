@@ -46,8 +46,8 @@ Everything below is about 8.4, and is the same for the others.
   exception.
 - **The licenses of the code PHP carries inside** are in the base package, which
   every other package requires.
-- **`xr-php84(api)`** says the API number, for extensions made outside this
-  repository.
+- **`xr-php84(api)`** says the API number, for the extensions that do not come
+  with PHP: ours, and the ones made outside this repository.
 
 ## The command line and the FPM
 

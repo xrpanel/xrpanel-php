@@ -95,6 +95,38 @@ pub struct Extension {
     pub libraries: Vec<String>,
     /// What has to be installed to compile it, for each system family.
     pub build: BTreeMap<String, Vec<String>>,
+    /// Where it comes from, when it does not come with PHP.
+    #[serde(default)]
+    pub outside: Option<Outside>,
+}
+
+/// An extension that does not come with PHP: it has a version of its own.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Outside {
+    /// The exact version, `6.4.0`.
+    pub version: String,
+    /// The number of the package, from 1.
+    pub release: u32,
+    /// The source, at pecl.php.net.
+    pub source: String,
+    /// The SHA-256 of the source.
+    pub sha256: String,
+    /// The license, as an SPDX expression.
+    pub license: String,
+    /// The texts of the license, inside the source.
+    pub license_files: Vec<String>,
+    /// Where its security fixes are announced.
+    pub advisories: String,
+    /// Can its own tests run with nothing but PHP?
+    pub tests: bool,
+    /// The ones that do not run, and why it is not a defect.
+    #[serde(default)]
+    pub without_tests: BTreeMap<String, String>,
+    /// Extensions it uses in the PHP lines that have them, and the options of
+    /// `configure` for that.
+    #[serde(default)]
+    pub with: BTreeMap<String, Vec<String>>,
 }
 
 /// The groups of extensions.

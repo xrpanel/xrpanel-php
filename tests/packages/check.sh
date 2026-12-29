@@ -45,6 +45,9 @@ has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
 
+# The server the test of redis talks to: AlmaLinux 9 has Redis, and 10 Valkey.
+redis_server() { dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1; }
+
 # used PHP NAME: a program that uses an extension, and says nothing if it is
 # good. The compiler of opcache is off in PHP, and up to 8.3 without memory too.
 used() {
@@ -56,6 +59,13 @@ used() {
 # what is for compiling. The packages of other lines may be there too.
 delivered() {
     find /packages/ \( -name "$package-*.rpm" -o -name 'xr-lib-*.rpm' \) ! -name '*-devel-*'
+}
+
+# Only what is there unless someone says otherwise.
+delivered_by_default() {
+    local optional
+    optional="$(grep '|optional$' /contents | cut -d '|' -f 1 | sed "s#.*#/$package-&-[0-9]#")"
+    if [ -z "$optional" ]; then delivered; else delivered | grep -v "$optional"; fi
 }
 
 # The file of a package. Without it there is nothing to test, and every "it

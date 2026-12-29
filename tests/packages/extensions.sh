@@ -13,7 +13,7 @@ added() { modules "$1" | LC_ALL=C sort | LC_ALL=C comm -13 "$2" -; }
 # The options are only for opcache, which is off on the command line: the
 # others do not know them.
 works() { used "$php" "$1"; }
-file_of() { package_file "$package-$1-$PHP.*.rpm"; }
+file_of() { package_file "$package-$1-$(column 6 "$1")-*.rpm"; }
 library_file() { package_file "$1-[0-9]*.rpm"; }
 # The names, the files or whatever is in a column of the extensions given.
 column() {
@@ -26,7 +26,22 @@ column() {
 # The packages of our libraries, once each.
 libraries_of() { column 5 "$@" | tr ' ' '\n' | grep . | LC_ALL=C sort -u; }
 
+# What it asks of PHP. One that comes with PHP is of the same build. One with a
+# version of its own only needs a PHP it can talk to.
+asks() {
+    local version
+    version="$(rpm -q --qf '%{VERSION}' "$package")"
+    if [ "$(column 6 "$1")" = "$version" ]; then
+        echo "$package = $version-$(rpm -q --qf '%{RELEASE}' "$package")"
+    else
+        rpm -q --provides "$package" | grep -F "$package(api) = "
+    fi
+}
+# The files of a package, without the text of its license.
+files_of() { rpm -qlp "$1" | grep -v '^/usr/share/licenses/' | LC_ALL=C sort; }
+
 dnf -y -q install findutils > /dev/null 2>&1
+redis_server
 
 base="$(package_file "$package-$PHP.*.rpm")" || exit 1
 check "the base installs" install "$base"
@@ -53,8 +68,8 @@ for name in "${names[@]}"; do
     expected="$(words "$(column 3 "${together[@]}")")"
     check "no script of installation" same "" "$(rpm -qp --scripts --triggers "${files[0]}")"
     check "the files are the ones of its modules" same "$(words "$(column 4 "$name")")" \
-        "$(rpm -qlp "${files[0]}" | LC_ALL=C sort)"
-    check "it asks for this very build of PHP" grep -qx "$package = $(rpm -q --qf '%{VERSION}-%{RELEASE}' "$package")" \
+        "$(files_of "${files[0]}")"
+    check "it asks for the PHP it was made for" grep -qxF "$(asks "$name")" \
         <<< "$(rpm -qp --requires "${files[0]}")"
     check "it installs" install "${files[@]}"
     echo "     the system added: $(installed | LC_ALL=C comm -13 /tmp/installed - |

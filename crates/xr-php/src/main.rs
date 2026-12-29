@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
-use xr_php::{Catalogue, Problem, containerfile, library, packages, plan, rules, spec};
+use xr_php::{Catalogue, Problem, containerfile, library, outside, packages, plan, rules, spec};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -57,12 +57,28 @@ enum Command {
         /// The system, `almalinux-10`.
         system: String,
     },
+    /// Lists the extensions of a PHP line that do not come with PHP, in the order
+    /// to compile them in, each one with the ones it is compiled with.
+    Outside {
+        /// The PHP line, `8.4`.
+        php: String,
+    },
+    /// Writes the file `rpmbuild` reads to make the package of one of them.
+    OutsideSpec {
+        /// The extension, `redis`.
+        extension: String,
+        /// The PHP line, `8.4`.
+        php: String,
+        /// The system, `almalinux-10`.
+        system: String,
+    },
     /// Lists what is inside the extension packages, for the tests.
     Contents {
         /// The PHP line, `8.4`.
         php: String,
     },
-    /// Brings the source of a PHP line, or of all our libraries, and checks it.
+    /// Brings the source of a PHP line and of its extensions, or of all our
+    /// libraries, and checks it.
     Source {
         /// The PHP line, `8.4`. Without it, the libraries.
         php: Option<String>,
@@ -148,11 +164,43 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
                 find_system(catalogue, system)?,
             ))
         }
+        Command::Outside { php } => {
+            let version = find_version(catalogue, php)?;
+            let lines: Vec<String> = outside::order(catalogue, &version.line)
+                .into_iter()
+                .map(|(extension, uses)| {
+                    let line = format!("{} {}", extension.name, uses.join(" "));
+                    format!("{}\n", line.trim_end())
+                })
+                .collect();
+            Ok(lines.concat())
+        }
+        Command::OutsideSpec {
+            extension,
+            php,
+            system,
+        } => {
+            let version = find_version(catalogue, php)?;
+            let found = catalogue
+                .extensions_of(&version.line)
+                .filter_map(|known| Some((known, known.outside.as_ref()?)))
+                .find(|(known, _)| known.name == *extension);
+            let (known, from) = found.ok_or_else(|| {
+                format!("PHP {php} has no extension {extension} that comes from outside")
+            })?;
+            let system = find_system(catalogue, system)?;
+            Ok(outside::spec(catalogue, known, from, version, system))
+        }
         Command::Contents { php } => Ok(spec::contents(catalogue, find_version(catalogue, php)?)),
         Command::Source { php, into, from } => {
             let origin = from.clone().map_or(Origin::Network, Origin::Directory);
             let checked = match php {
-                Some(php) => vec![source::php(find_version(catalogue, php)?, &origin, into)?],
+                Some(php) => {
+                    let version = find_version(catalogue, php)?;
+                    let mut checked = vec![source::php(version, &origin, into)?];
+                    checked.extend(source::extensions(catalogue, &version.line, &origin, into)?);
+                    checked
+                }
                 None => source::libraries(catalogue, &origin, into)?,
             };
             Ok(sources(&checked))

@@ -7,7 +7,7 @@ use crate::catalogue::Catalogue;
 use crate::containerfile;
 use crate::forbidden;
 use crate::problem::Problem;
-use crate::recipe::{Base, Extension, Library, System, Version};
+use crate::recipe::{Base, Extension, Library, Outside, System, Version};
 
 /// What the panel installs today with every PHP version. Each PHP line has to
 /// offer them all: in the base, as a package, or as part of PHP itself.
@@ -274,6 +274,111 @@ fn check_extension(
             format!("uses the library {library}, which has no recipe")
         });
     }
+    if let Some(outside) = &extension.outside {
+        check_outside(file, extension, outside, catalogue);
+    } else {
+        for need in &extension.needs {
+            let outside = catalogue
+                .extensions
+                .get(need)
+                .is_some_and(|needed| needed.outside.is_some());
+            // They ask for each other by the build of PHP.
+            file.require(!outside, || {
+                format!("needs {need}, which does not come with PHP")
+            });
+        }
+    }
+}
+
+/// What an extension that does not come with PHP says of itself.
+fn check_outside(
+    file: &mut InFile<'_>,
+    extension: &Extension,
+    outside: &Outside,
+    catalogue: &Catalogue,
+) {
+    let name = &extension.name;
+    let stable = is_numbers(&outside.version, 3) || is_numbers(&outside.version, 4);
+    file.require(stable, || {
+        format!("version {:?} is not a stable version", outside.version)
+    });
+    let expected = format!("https://pecl.php.net/get/{name}-{}.tgz", outside.version);
+    file.require(outside.source == expected, || {
+        format!("source is not {expected}")
+    });
+    check_sha256(file, &outside.sha256);
+    file.require(outside.release >= 1, || "release starts at 1".to_owned());
+    file.require(is_license(&outside.license), || {
+        "license is not an SPDX expression".to_owned()
+    });
+    check_license_files(file, &outside.license_files);
+    file.require(is_https(&outside.advisories), || {
+        "advisories is not an https address".to_owned()
+    });
+    file.require(extension.libraries.is_empty(), || {
+        "comes from outside, and cannot use a library of ours yet".to_owned()
+    });
+    file.require(extension.needs.is_empty(), || {
+        "comes from outside: the others it uses go in with".to_owned()
+    });
+    file.require(!FIRST_TWELVE.contains(&name.as_str()), || {
+        "one of the first twelve comes with PHP".to_owned()
+    });
+    for (test, why) in &outside.without_tests {
+        let name = test
+            .strip_prefix("tests/")
+            .and_then(|name| name.strip_suffix(".phpt"));
+        let path = is_plain(test) && name.is_some_and(|name| !name.is_empty());
+        file.require(
+            outside.tests
+                && path
+                && why.len() >= 10
+                && !why.contains(|c: char| c.is_control() || "%@".contains(c)),
+            || format!("without_tests {test:?} is not a test it runs, or has no reason"),
+        );
+    }
+    for (other, options) in &outside.with {
+        check_options(file, options);
+        match catalogue.extensions.get(other) {
+            None => file.problem(format!("with {other}, which has no recipe")),
+            Some(used) => file.require(used.outside.is_some(), || {
+                format!("with {other}, which comes with PHP")
+            }),
+        }
+    }
+    check_loading_order(file, extension, catalogue);
+}
+
+/// PHP reads the files in the order of their names, and a module that uses
+/// another one loads only after it. For the ones that come with PHP, the build
+/// loads them all with their files, and stops if one is too early.
+fn check_loading_order(file: &mut InFile<'_>, extension: &Extension, catalogue: &Catalogue) {
+    let with = extension
+        .outside
+        .iter()
+        .flat_map(|outside| outside.with.keys());
+    let used = extension
+        .needs
+        .iter()
+        .chain(with)
+        .filter_map(|name| catalogue.extensions.get(name))
+        .flat_map(|used| &used.modules);
+    for before in used {
+        for module in &extension.modules {
+            file.require(before.ini() < module.ini(), || {
+                format!("{} is loaded before {}", module.ini(), before.ini())
+            });
+        }
+    }
+}
+
+fn check_license_files(file: &mut InFile<'_>, paths: &[String]) {
+    file.require(!paths.is_empty(), || "license_files is empty".to_owned());
+    for path in paths {
+        file.require(is_plain(path) && !path.starts_with(['/', '-', '.']), || {
+            format!("license file {path:?} is not a plain path inside the source")
+        });
+    }
 }
 
 fn check_library(
@@ -326,14 +431,7 @@ fn check_library(
             format!("soname {soname:?} is not lib<name>.so.<number>")
         });
     }
-    file.require(!library.license_files.is_empty(), || {
-        "license_files is empty".to_owned()
-    });
-    for path in &library.license_files {
-        file.require(is_plain(path) && !path.starts_with(['/', '-', '.']), || {
-            format!("license file {path:?} is not a plain path inside the source")
-        });
-    }
+    check_license_files(file, &library.license_files);
     for need in &library.needs {
         file.require(catalogue.libraries.contains_key(need), || {
             format!("needs {need}, which has no recipe")
@@ -422,10 +520,21 @@ fn check_modules(found: &mut Found, catalogue: &Catalogue) {
 
 /// Packages that need each other, in a circle, could never be installed.
 fn check_circles(found: &mut Found, catalogue: &Catalogue) {
-    let extensions = catalogue
+    let all: BTreeMap<&str, Vec<String>> = catalogue
         .extensions
         .iter()
-        .map(|(name, extension)| (name.as_str(), extension.needs.as_slice()))
+        .map(|(name, extension)| {
+            let with = extension
+                .outside
+                .iter()
+                .flat_map(|outside| outside.with.keys());
+            let uses = extension.needs.iter().chain(with).cloned().collect();
+            (name.as_str(), uses)
+        })
+        .collect();
+    let extensions = all
+        .iter()
+        .map(|(name, uses)| (*name, uses.as_slice()))
         .collect();
     let libraries = catalogue
         .libraries

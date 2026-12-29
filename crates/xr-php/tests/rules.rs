@@ -90,6 +90,8 @@ fn versions() {
         r#"line = "8.4""#,
         r#"line = "8.5""#,
         &[
+            "versions/8.4.toml: igbinary is not made for this line, and neither built_in nor \
+             waiting has it",
             "versions/8.4.toml: line is 8.5, but the file is 8.4.toml",
             "versions/8.4.toml: opcache, one of the first twelve, is missing",
             "versions/8.4.toml: version \"8.4.29\" is not a stable version of the line 8.5",
@@ -235,6 +237,88 @@ fn a_line_without_an_extension_says_why() {
     assert_eq!(recipes.problems(), [expected]);
     recipes.change(NEWEST, WAITING, r#"waiting = ["something", "igbinary", "#);
     assert_eq!(recipes.problems(), Vec::<String>::new());
+}
+
+const REDIS: &str = "extensions/redis.toml";
+
+#[test]
+fn an_extension_from_outside_has_its_own_rules() {
+    let source = "https://pecl.php.net/get/redis-6.4.0.tgz";
+    refuses(
+        "unfinished-extension",
+        REDIS,
+        r#"version = "6.4.0""#,
+        r#"version = "6.4.0RC3""#,
+        &[
+            "extensions/redis.toml: source is not https://pecl.php.net/get/redis-6.4.0RC3.tgz",
+            "extensions/redis.toml: version \"6.4.0RC3\" is not a stable version",
+        ],
+    );
+    refuses(
+        "extension-of-a-mirror",
+        REDIS,
+        source,
+        "https://example.com/redis-6.4.0.tgz",
+        &["extensions/redis.toml: source is not https://pecl.php.net/get/redis-6.4.0.tgz"],
+    );
+    refuses(
+        "loaded-too-early",
+        REDIS,
+        "priority = 50",
+        "priority = 30",
+        &[
+            "extensions/redis.toml: 30-redis.ini is loaded before 40-igbinary.ini",
+            "extensions/redis.toml: 30-redis.ini is loaded before 40-msgpack.ini",
+        ],
+    );
+    refuses(
+        "with-nobody",
+        REDIS,
+        "msgpack = [",
+        "mspack = [",
+        &["extensions/redis.toml: with mspack, which has no recipe"],
+    );
+    refuses(
+        "with-one-of-php",
+        REDIS,
+        "msgpack = [",
+        "gd = [",
+        &["extensions/redis.toml: with gd, which comes with PHP"],
+    );
+    refuses(
+        "outside-circle",
+        "extensions/igbinary.toml",
+        "[outside.without_tests]",
+        "[outside.with]\nredis = []\n[outside.without_tests]",
+        &[
+            "extensions/igbinary.toml: 40-igbinary.ini is loaded before 50-redis.ini",
+            "extensions/igbinary.toml: needs itself, directly or through others",
+            "extensions/redis.toml: needs itself, directly or through others",
+        ],
+    );
+    refuses(
+        "test-without-a-reason",
+        "extensions/igbinary.toml",
+        "The test itself uses E_STRICT, that PHP 8.4 says is deprecated",
+        "fails",
+        &[
+            "extensions/igbinary.toml: without_tests \"tests/igbinary_009b_php8.phpt\" is not a test \
+             it runs, or has no reason",
+        ],
+    );
+}
+
+/// The ones that come with PHP ask for each other by the build of PHP, and one
+/// from outside has another version.
+#[test]
+fn one_of_php_does_not_need_one_from_outside() {
+    refuses(
+        "needs-outside",
+        "extensions/soap.toml",
+        "[build]",
+        "needs = [\"apcu\"]\n[build]",
+        &["extensions/soap.toml: needs apcu, which does not come with PHP"],
+    );
 }
 
 /// What a line gives to configure follows the same rules as everything else.

@@ -42,6 +42,7 @@ files_of() { xargs rpm -ql < "$1" | grep '^/' | LC_ALL=C sort -u; }
 mentions() { "$1" -i 2> /dev/null | grep -E "(^|[^[:alnum:]_./])$2"; }
 
 dnf -y -q install findutils diffutils > /dev/null 2>&1
+redis_server
 check "the PHP of Remi installs" retry remi
 check "the PHP of the system installs" retry install php-cli
 [ "$failed" -eq 0 ] || finish

@@ -10,7 +10,9 @@ brings the source and checks it. The second one compiles, in a container
 make source PHP=8.4
 ```
 
-It leaves in `out/sources/8.4/` the source of PHP. Our libraries are the same for
+It leaves in `out/sources/8.4/` the source of PHP. With it come the
+extensions of that PHP line that do not come with PHP, checked by the digest in
+their recipes. Our libraries are the same for
 every PHP, and `make libraries` brings theirs to `out/sources/libraries/`, with
 the same command without a number. Nothing gets its final name before it passes everything, and
 what is refused is removed.
