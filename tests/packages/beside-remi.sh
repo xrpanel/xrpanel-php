@@ -42,7 +42,6 @@ files_of() { xargs rpm -ql < "$1" | grep '^/' | LC_ALL=C sort -u; }
 mentions() { "$1" -i 2> /dev/null | grep -E "(^|[^[:alnum:]_./])$2"; }
 
 dnf -y -q install findutils diffutils > /dev/null 2>&1
-servers
 check "the PHP of Remi installs" retry remi
 check "the PHP of the system installs" retry install php-cli
 [ "$failed" -eq 0 ] || finish
@@ -92,6 +91,9 @@ mapfile -t packages < <(rpm -qa "php$digits-*")
 check "the one of Remi is removed" dnf -y remove "${packages[@]}"
 check "it is gone" not test -e "$theirs"
 check "ours is the same" same "$(cat /tmp/before)" "$(describe "$ours" 2>&1)"
+# Only now: the server of PostgreSQL has a file that is also of libpq, that comes
+# and goes with ours, and its date changes when one of the two leaves.
+servers
 mapfile -t names < <(cut -d '|' -f 1 /contents)
 for name in "${names[@]}"; do
     check "$name still works" used "$ours" "$name"
