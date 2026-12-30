@@ -68,6 +68,13 @@ export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
 # because configure adds the alignment for huge pages to it.
 export EXTRA_LDFLAGS_PROGRAM="-pie"
 
+# tidy does not ask pkg-config. It only takes a directory, and looks for the
+# library where the system would have it: ours, with those names.
+mkdir xr-ours
+ln -s @headers@ xr-ours/include
+mkdir -p "$(dirname xr-ours/@libdir@)"
+ln -s @libraries@ xr-ours/@libdir@
+
 ./configure \
 @configure@
 # An option this PHP does not have is only a warning, and what it was to turn on
@@ -86,6 +93,7 @@ test "$(grep -cE '^(BUILD_FPM = |\$\(SAPI_FPM_PATH\):).*PHP_SAPI_OBJS' Makefile)
 
 # The modules that use a library of ours look for it where it is. The others
 # look only where the system says.
+sed -i -E 's#-L[^ ]*/xr-ours/@libdir@( |$)#-L@libraries@\1#' Makefile
 sed -i -E '\#^[A-Z0-9_]+_SHARED_LIBADD = .*-L@libraries@( |$)#s#$# -Wl,-rpath,@libraries@#' Makefile
 
 make %{?_smp_mflags}

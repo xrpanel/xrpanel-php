@@ -1,0 +1,10 @@
+name = "gmp"
+summary = "Whole numbers of any size"
+group = "math"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+configure = ["--with-gmp=shared"]
+modules = [{ name = "gmp", priority = 20 }]
+
+[build]
+almalinux = ["gmp-devel"]

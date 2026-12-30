@@ -41,8 +41,8 @@ directories() {
 
 echo "-- preparing"
 dnf -y -q install findutils gawk shadow-utils tar util-linux xz > /dev/null 2>&1
-# Without the optional ones: some of the tests print all there is of something.
-mapfile -t files < <(delivered_by_default)
+# Without the ones of others: some of the tests print all there is of something.
+mapfile -t files < <(delivered_with_php)
 check "the packages install" dnf -y --setopt=install_weak_deps=False install "${files[@]}"
 useradd --create-home tester
 mkdir "$tree"

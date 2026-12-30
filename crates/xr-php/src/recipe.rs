@@ -162,6 +162,8 @@ pub enum Group {
     Math,
     /// Cryptography.
     Security,
+    /// Other servers.
+    Network,
     /// For developers.
     Development,
 }
@@ -228,6 +230,9 @@ pub struct Library {
     pub license: String,
     /// The texts of the license, inside the source.
     pub license_files: Vec<String>,
+    /// The licenses of others that the source only has among its code.
+    #[serde(default)]
+    pub notices: String,
     /// Where its security fixes are announced.
     pub advisories: String,
     /// What it is compiled with.

@@ -87,11 +87,7 @@ fn other_licenses(outside: &Outside) -> String {
         )
     });
     let mut text = join(headers, "");
-    if !outside.notices.is_empty() {
-        text.push_str("cat > xr-licenses/NOTICES << 'XR_NOTICES'\n");
-        text.push_str(outside.notices.trim());
-        text.push_str("\nXR_NOTICES\n");
-    }
+    text.push_str(&library::notices(&outside.notices));
     text
 }
 

@@ -3,7 +3,11 @@
 // What the tests of the extensions share. They say nothing when all is well.
 
 error_reporting(E_ALL);
-set_error_handler(function (int $level, string $message, string $file, int $line): never {
+set_error_handler(function (int $level, string $message, string $file, int $line): bool {
+    // One that the test expects, and keeps quiet with @.
+    if ((error_reporting() & $level) === 0) {
+        return true;
+    }
     fwrite(STDERR, "$message, in line $line\n");
     exit(1);
 });

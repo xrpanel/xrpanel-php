@@ -323,9 +323,7 @@ fn check_outside(
     if !outside.license_headers.is_empty() {
         check_license_files(file, &outside.license_headers);
     }
-    // It goes into the spec, between two marks.
-    let notices = !outside.notices.contains('%') && !outside.notices.contains("XR_NOTICES");
-    file.require(notices, || "notices is not plain text".to_owned());
+    check_notices(file, &outside.notices);
     file.require(is_https(&outside.advisories), || {
         "advisories is not an https address".to_owned()
     });
@@ -390,6 +388,12 @@ fn check_loading_order(file: &mut InFile<'_>, extension: &Extension, catalogue: 
     }
 }
 
+/// It goes into the spec, between two marks.
+fn check_notices(file: &mut InFile<'_>, notices: &str) {
+    let plain = !notices.contains('%') && !notices.contains("XR_NOTICES");
+    file.require(plain, || "notices is not plain text".to_owned());
+}
+
 fn check_license_files(file: &mut InFile<'_>, paths: &[String]) {
     file.require(!paths.is_empty(), || "license_files is empty".to_owned());
     for path in paths {
@@ -410,8 +414,9 @@ fn check_library(
     file.require(stem == name, || {
         format!("name is {name}, but the file is {stem}.toml")
     });
-    file.require(is_name(name), || {
-        format!("name {name:?} is not in small letters, digits and underscores")
+    // The name of its source, and some have a hyphen.
+    file.require(is_name(&name.replace('-', "_")), || {
+        format!("name {name:?} is not in small letters, digits, hyphens and underscores")
     });
     file.require(
         !library.version.is_empty() && library.source.contains(&library.version),
@@ -450,6 +455,7 @@ fn check_library(
         });
     }
     check_license_files(file, &library.license_files);
+    check_notices(file, &library.notices);
     for need in &library.needs {
         file.require(catalogue.libraries.contains_key(need), || {
             format!("needs {need}, which has no recipe")

@@ -95,7 +95,19 @@ fn what_uses_a_library_of_ours_asks_for_it() {
         section(&text, "%package sodium")[2..],
         ["Requires: xr-lib-libsodium(libsodium.so.26) >= 1.0.22"]
     );
-    assert!(text.contains(r#"case " gd.so sodium.so " in"#));
+    assert!(text.contains(r#"case " gd.so sodium.so tidy.so " in"#));
+}
+
+/// tidy only takes a directory, with the lib64 of the system in it. The paths
+/// in the Makefile are the real ones before what looks for them is written.
+#[test]
+fn tidy_is_told_where_our_library_is() {
+    let text = written(&catalogue());
+    assert!(text.contains("\nln -s /opt/xrpanel/php/lib xr-ours/lib64\n"));
+    assert!(text.contains(" --with-tidy=shared,xr-ours"));
+    let place = |what: &str| text.find(what).expect(what);
+    let changed = place("s#-L[^ ]*/xr-ours/lib64( |$)#-L/opt/xrpanel/php/lib\\1#");
+    assert!(changed < place("-Wl,-rpath,/opt/xrpanel/php/lib#"));
 }
 
 /// The tests of the packages read this, inside the containers.

@@ -36,12 +36,27 @@ fn names(catalogue: &Catalogue, line: &str) -> Vec<String> {
 fn each_one_comes_after_what_it_needs() {
     let mut catalogue = catalogue();
     let order = names(&catalogue, "8.4");
-    assert_eq!(order, ["libaom", "libavif", "libmemcached", "libsodium"]);
+    assert_eq!(
+        order,
+        [
+            "libaom",
+            "libavif",
+            "libmemcached",
+            "libsodium",
+            "tidy-html5"
+        ]
+    );
     // Nothing in 8.6 uses it.
-    assert_eq!(names(&catalogue, "8.6"), ["libaom", "libavif", "libsodium"]);
+    assert_eq!(
+        names(&catalogue, "8.6"),
+        ["libaom", "libavif", "libsodium", "tidy-html5"]
+    );
 
     catalogue.extensions.retain(|name, _| name.as_str() != "gd");
-    assert_eq!(names(&catalogue, "8.4"), ["libmemcached", "libsodium"]);
+    assert_eq!(
+        names(&catalogue, "8.4"),
+        ["libmemcached", "libsodium", "tidy-html5"]
+    );
     assert!(names(&catalogue, "9.9").is_empty());
 }
 
@@ -116,4 +131,14 @@ fn there_are_no_scripts_of_installation() {
             );
         }
     }
+}
+
+/// Code of others inside it goes with its license, even when the source only
+/// has it among the code.
+#[test]
+fn a_license_that_is_only_among_the_code() {
+    let catalogue = catalogue();
+    let tidy = written(&catalogue, "tidy-html5");
+    assert!(tidy.contains("\ncat > xr-licenses/NOTICES << 'XR_NOTICES'\nThe sort"));
+    assert!(!written(&catalogue, "libsodium").contains("NOTICES"));
 }

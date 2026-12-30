@@ -47,6 +47,16 @@ pub fn not_asked(libraries: &[&Library]) -> String {
     [vec![format!("{ROOT}/")], names].concat().join("|")
 }
 
+/// The commands that keep the licenses that are only in the recipe.
+#[must_use]
+pub fn notices(text: &str) -> String {
+    if text.is_empty() {
+        return String::new();
+    }
+    let text = text.trim();
+    format!("cat > xr-licenses/NOTICES << 'XR_NOTICES'\n{text}\nXR_NOTICES\n")
+}
+
 /// The spec of a library on a system. `needs` are the ones it uses.
 #[must_use]
 pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
@@ -102,6 +112,7 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
             ("summary", &library.summary),
             ("license", &library.license),
             ("license_files", &library.license_files.join(" ")),
+            ("licenses", &notices(&library.notices)),
             ("source", &library.source),
             ("advisories", &library.advisories),
             ("provides", &provides.concat()),

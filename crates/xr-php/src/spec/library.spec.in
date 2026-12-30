@@ -44,7 +44,7 @@ mkdir xr-licenses
 for path in @license_files@; do
     cp "$path" "xr-licenses/$(echo "$path" | tr / -)"
 done
-
+@licenses@
 %build
 export CFLAGS="@cflags@"
 export CXXFLAGS="$CFLAGS"

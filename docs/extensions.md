@@ -21,6 +21,15 @@ turn.
 `curl` has no package: it is in the base, `xr-php84`. With it, these are the
 first twelve, that are installed unless someone says otherwise.
 
+These come with PHP too, and are optional:
+
+| Package | What it is |
+| --- | --- |
+| `xr-php84-gmp` | Whole numbers of any size |
+| `xr-php84-ldap` | Talks to a directory of users, such as OpenLDAP and Active Directory. Without SASL: see below |
+| `xr-php84-pgsql` | PostgreSQL: `pgsql` and `pdo_pgsql`. Needs `xr-php84-pdo` |
+| `xr-php84-tidy` | Checks and repairs HTML. Brings `xr-lib-tidy-html5`: read [what to expect of it](libraries.md#tidy-html5) |
+
 These are optional, and **do not come with PHP**. Each one has its own author,
 its own version and its own fixes:
 
@@ -54,6 +63,16 @@ on. We turn them off, and the test of the blocked functions tries them:
 | `mongodb` | The encryption made by the client | An option of the connection says which library to load, or which program to start | Fields that are encrypted before they leave PHP. TLS works, and so does the encryption of the server |
 | `mongodb` | SASL | It loads what is in the directory of the variable `SASL_PATH`, that a site can set | Kerberos. The ordinary user and password work |
 | `memcached` | SASL | The same | A memcached that asks for a password. The ones of a server are reached by a socket or by its own address |
+
+| `ldap` | The functions of SASL | They would use it on purpose | Kerberos. The ordinary user and password work, and so does TLS |
+
+**With `ldap` this is only a part of the answer.** The library of the system,
+`libldap`, starts SASL by itself in any connection, and we do not compile it. A
+page that may call `putenv()` can set `SASL_PATH` before it connects, and the
+libraries of that directory are loaded into PHP. The same page does not need
+`ldap` for that: `curl`, that is in every PHP, loads one with `OPENSSL_ENGINES`
+where OpenSSL still has engines. What closes both is to have **`putenv` in the
+list of blocked functions** of the sites.
 
 TLS in `mongodb` follows the policy of the system, as the rest of PHP does.
 
@@ -113,10 +132,12 @@ On the ordinary system, in a clean container, one extension at a time:
 Then all of them together, and each one is used again.
 
 `redis` and `memcached` talk to a real server, the one AlmaLinux has: every way
-to write data with every way to pack it, and the sessions of PHP. AlmaLinux does
-not have MongoDB, so `mongodb` talks to a small one, written in the test: it
-shows that the two sides understand each other, and that each way to pack is
-used, but no data is kept. `xdebug` measures a program and calls an editor.
+to write data with every way to pack it, and the sessions of PHP. So does
+`pgsql`, with a password, and with each type of data. AlmaLinux does not have
+MongoDB nor an LDAP server to install, so `mongodb` and `ldap` talk to a small
+one, written in the test: it shows that the two sides understand each other,
+that each way to pack is used, and that `ldap` does not trust a certificate
+nobody told it to, but no data is kept. `xdebug` measures a program and calls an editor.
 
 `apcu`, `igbinary` and `msgpack` also run, when they are compiled, the tests
 their authors wrote.

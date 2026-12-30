@@ -22,10 +22,14 @@ const MODULES: [(&str, &str); 7] = [
 
 /// Options of `configure` that never appear, and why. The first ones bring the
 /// modules above; the last ones are decided by the layout, not by a recipe.
-const OPTIONS: [(&str, &str); 13] = [
+const OPTIONS: [(&str, &str); 14] = [
     ("--with-ffi", "brings in ffi"),
     ("--enable-dl-test", "brings in dl_test"),
     ("--enable-zend-test", "brings in zend_test"),
+    (
+        "--with-ldap-sasl",
+        "looks for libraries where an environment variable says",
+    ),
     ("--enable-debug", "is for testing PHP itself"),
     ("--enable-zts", "changes the format of every extension"),
     ("--prefix", "is decided by the layout"),
@@ -102,7 +106,12 @@ mod tests {
         for name in ["ffi", "FFI", "uopz", "pcntl"] {
             assert!(module(name).is_some(), "{name}");
         }
-        for name in ["--with-ffi", "--with-ffi=shared", "--prefix=/usr"] {
+        for name in [
+            "--with-ffi",
+            "--with-ffi=shared",
+            "--with-ldap-sasl",
+            "--prefix=/usr",
+        ] {
             assert!(option(name).is_some(), "{name}");
         }
     }

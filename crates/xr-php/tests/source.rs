@@ -204,7 +204,13 @@ fn the_right_file_signed_by_the_right_person() {
         "redis-6.4.0.tgz",
         "xdebug-3.5.3.tgz",
     ];
-    let libraries = [AOM, AVIF, "libmemcached-1.2.0.tar.gz", SODIUM];
+    let libraries = [
+        AOM,
+        AVIF,
+        "libmemcached-1.2.0.tar.gz",
+        SODIUM,
+        "tidy-html5-5.8.0.tar.gz",
+    ];
     assert_eq!(names[..1], [PHP]);
     assert_eq!(names[1..8], extensions);
     assert_eq!(names[8..], libraries);

@@ -1,0 +1,12 @@
+name = "tidy"
+summary = "Checks and repairs HTML"
+group = "text"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+# xr-ours has the headers and the libraries we compile: the spec makes it.
+configure = ["--with-tidy=shared,xr-ours"]
+modules = [{ name = "tidy", priority = 20 }]
+libraries = ["tidy-html5"]
+
+[build]
+almalinux = []

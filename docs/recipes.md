@@ -90,7 +90,7 @@ An extension that does not come with PHP has one more part, `[outside]`:
 | `name`, `version`, `release` | As above; a library has its own version |
 | `summary` | One line saying what it is |
 | `source`, `sha256`, `license` | The file, its digest and its license |
-| `license_files` | The texts of the license, inside the source |
+| `license_files`, `notices` | The texts of the license, inside the source, and the ones of others that are only among its code |
 | `tool`, `configure` | `autotools` or `cmake`, and the options for it |
 | `needs` | Other libraries of ours |
 | `sonames` | The names inside, `libsodium.so.26`: see [libraries.md](libraries.md) |

@@ -45,10 +45,10 @@ has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
 
-# The servers the tests of redis and memcached talk to. AlmaLinux 9 has Redis,
-# and 10 Valkey. MongoDB is in none of them.
+# The servers the tests of memcached, pgsql and redis talk to. AlmaLinux 9 has
+# Redis, and 10 Valkey. The ones of MongoDB and LDAP are in none of them.
 servers() {
-    dnf -y -q install memcached > /dev/null 2>&1
+    dnf -y -q install memcached postgresql-server > /dev/null 2>&1
     dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1
 }
 
@@ -66,11 +66,11 @@ delivered() {
     find /packages/ \( -name "$package-*.rpm" -o -name 'xr-lib-*.rpm' \) ! -name '*-devel-*'
 }
 
-# Only what is there unless someone says otherwise.
-delivered_by_default() {
-    local optional
-    optional="$(grep -E '\|(optional|development)$' /contents | cut -d '|' -f 1 | sed "s#.*#/$package-&-[0-9]#")"
-    if [ -z "$optional" ]; then delivered; else delivered | grep -v "$optional"; fi
+# Only what comes in the source of PHP: the others have a version of their own.
+delivered_with_php() {
+    local others
+    others="$(awk -F '|' -v php="$PHP" 'index($6, php ".") != 1 { print $1 }' /contents | sed "s#.*#/$package-&-[0-9]#")"
+    if [ -z "$others" ]; then delivered; else delivered | grep -v "$others"; fi
 }
 
 # The file of a package. Without it there is nothing to test, and every "it

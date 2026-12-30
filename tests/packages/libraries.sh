@@ -19,7 +19,7 @@ for library in "${libraries[@]}"; do
     check "no script of installation" same "" "$(rpm -qp --scripts --triggers "$file")"
     check "nothing outside its directory" same "" "$(outside "$file")"
     check "nothing is offered to the system" same "" "$(offered "$file" "$library")"
-    check "it has its license" grep -q "^/usr/share/licenses/[^/]*/LICENSE" <<< "$(rpm -qlp "$file")"
+    check "it has its license" grep -qE "^/usr/share/licenses/[^/]*/(README-)?LICENSE" <<< "$(rpm -qlp "$file")"
 done
 
 echo "-- in the system"

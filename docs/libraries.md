@@ -11,6 +11,7 @@ the system does the same.
 | `libavif` | 1.4.2 | AVIF images in `gd` | `libaom` | <https://github.com/AOMediaCodec/libavif/releases> |
 | `libaom` | 3.15.3 | The codec inside those images | | <https://aomedia.googlesource.com/aom/+/refs/heads/main/CHANGELOG> |
 | `libmemcached` | 1.2.0 | `memcached` | | <https://github.com/awesomized/libmemcached/releases> |
+| `tidy-html5` | 5.8.0 | `tidy` | | <https://github.com/htacg/tidy-html5/releases> |
 
 libavif can use several codecs. `libaom` is the only one that both reads and
 writes, so it is one library to follow instead of two. It is also the one that
@@ -21,6 +22,19 @@ in 2014. It has four libraries inside, always of the same version, and goes
 without SASL ([extensions.md](extensions.md)).
 
 The recipe of each one is the source of this table ([recipes.md](recipes.md)).
+
+### tidy-html5
+
+**Nobody has published a stable version since July 2021**, and three defects
+announced in 2025 have no fix of its authors: CVE-2025-6496, CVE-2025-6497 and
+CVE-2025-6498. The first stops the program, the second stops only a build for
+testing, that ours is not, and the third wastes memory. Debian delivers
+this same version, and calls them minor.
+
+We also saw it stop, or take more than 20 seconds, with a page of 100,000 marks
+one inside the other; with 20,000 it works. In a site, that ends one process of
+its FPM, and the FPM starts another. So `tidy` is optional, and it is for pages
+the site trusts, or of a limited size.
 
 ## Where they are
 
@@ -75,5 +89,5 @@ to mix the two.
   nothing to the system and carries its license.
 - After installing, the system does not know them (`ldconfig -p`).
 - An extension without its library is refused by the package manager.
-- `sodium`, `gd` and `memcached` are used, and the test looks in the memory of
+- `sodium`, `gd`, `memcached` and `tidy` are used, and the test looks in the memory of
   PHP to see that the library is the one in our directory.

@@ -61,7 +61,7 @@ every extension that is in our packages.
 | Extensions we do not make, and `cgi` and `phpdbg` | There is nothing of ours to test |
 | The ones PHP calls slow | Time: they are few, and made to test limits |
 | The ones that need the internet | They depend on sites of other people |
-| The ones that need a database server | There is none in the container. The drivers are loaded, and tested without a server |
+| The ones that need a database server | There is none for them. `pgsql` has a test of ours with a server ([extensions.md](extensions.md)) |
 | The ones of Windows, of 32 bits and of other systems | PHP skips them by itself |
 
 The log has all the reasons PHP gave to skip a test, and how many times.

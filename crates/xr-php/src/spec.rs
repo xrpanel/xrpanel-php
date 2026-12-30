@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use crate::catalogue::Catalogue;
-use crate::layout::{LIBRARIES, Layout, library_package};
+use crate::layout::{HEADERS, LIBRARIES, Layout, library_package};
 use crate::library;
 use crate::recipe::{Extension, Module, System, Version};
 
@@ -200,6 +200,8 @@ pub fn spec(catalogue: &Catalogue, version: &Version, system: &System) -> String
             ("modules_directory", &layout.modules()),
             ("cflags", &compiler_options(system)),
             ("libraries", LIBRARIES),
+            ("headers", HEADERS),
+            ("libdir", &system.libdir),
             (
                 "not_asked",
                 &library::not_asked(&catalogue.libraries_of(&version.line)),
