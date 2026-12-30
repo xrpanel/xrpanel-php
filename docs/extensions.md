@@ -37,6 +37,7 @@ its own version and its own fixes:
 | --- | --- | --- |
 | `xr-php84-apcu` | Keeps data in memory between the requests of one FPM | |
 | `xr-php84-igbinary` | A smaller and faster way to write PHP data | 8.5, 8.6 |
+| `xr-php84-imagick` | Changes images, with ImageMagick. Brings `xr-lib-imagemagick`, and **only accepts what sites use**: read [its policy](libraries.md#imagemagick) | 8.6 |
 | `xr-php84-memcached` | Talks to memcached. Packs with FastLZ, zlib and Zstandard, writes with `igbinary` and `msgpack` as `redis` does, and brings `xr-lib-libmemcached` | 8.6 |
 | `xr-php84-mongodb` | Talks to MongoDB. Packs with Snappy, zlib and Zstandard | |
 | `xr-php84-msgpack` | Writes data in the MessagePack format | 8.6 |
@@ -138,6 +139,11 @@ MongoDB nor an LDAP server to install, so `mongodb` and `ldap` talk to a small
 one, written in the test: it shows that the two sides understand each other,
 that each way to pack is used, and that `ldap` does not trust a certificate
 nobody told it to, but no data is kept. `xdebug` measures a program and calls an editor.
+
+`imagick` makes and reads the formats it accepts, and then tries to get past its
+policy: files of nine other formats, under their own name and called `.jpg`,
+programs left where it would find them, addresses, images that say they are
+enormous, and a policy of the site.
 
 `apcu`, `igbinary` and `msgpack` also run, when they are compiled, the tests
 their authors wrote.

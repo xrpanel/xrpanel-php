@@ -1,0 +1,18 @@
+header=MagickCore/policy-private.h
+awk '
+    NR == FNR {
+        gsub(/["\\]/, "\\\\&")
+        policy = policy "\"" $0 "\\n\"\n"
+        next
+    }
+    /^"<policymap> \\$/ {
+        print "/* Changed for the PHP packages of xrpanel: the policy is ours. */"
+        print policy ";"
+        inside = 1
+        put = 1
+    }
+    !inside { print }
+    /<\/policymap>";$/ { inside = 0 }
+    END { exit !put }
+' xr-policy.xml "$header" > xr-policy.h
+mv xr-policy.h "$header"

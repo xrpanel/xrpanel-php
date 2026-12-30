@@ -787,3 +787,23 @@ fn one_that_is_not_for_production() {
         ],
     );
 }
+
+/// Without the option, the policy would come from a file that a variable of the
+/// site chooses.
+#[test]
+fn a_policy_that_is_not_inside() {
+    refuses(
+        "policy-outside",
+        "libraries/imagemagick.toml",
+        "    \"--enable-zero-configuration\",\n",
+        "",
+        &["libraries/imagemagick.toml: policy and --enable-zero-configuration go together"],
+    );
+    refuses(
+        "policy-broken",
+        "libraries/imagemagick.toml",
+        "</policymap>\n",
+        "",
+        &["libraries/imagemagick.toml: policy is not a <policymap>"],
+    );
+}

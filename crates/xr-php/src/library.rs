@@ -10,6 +10,7 @@ use crate::recipe::{Library, System, Tool};
 use crate::spec::{compiler_options, fill};
 
 const LIBRARY: &str = include_str!("spec/library.spec.in");
+const PUT_POLICY: &str = include_str!("spec/policy.sh.in");
 
 /// What an extension or another library writes to ask for this one.
 #[must_use]
@@ -21,7 +22,7 @@ pub fn requires(library: &Library) -> String {
             format!(
                 "Requires: {} >= {}\n",
                 offer(library, soname),
-                library.version
+                library.package_version()
             )
         })
         .collect::<Vec<_>>()
@@ -57,6 +58,16 @@ pub fn notices(text: &str) -> String {
     format!("cat > xr-licenses/NOTICES << 'XR_NOTICES'\n{text}\nXR_NOTICES\n")
 }
 
+/// The commands that put our policy inside `ImageMagick`. Its source has an
+/// empty one there, and the build stops if it is not where it was.
+fn policy(text: &str) -> String {
+    if text.is_empty() {
+        return String::new();
+    }
+    let text = text.trim();
+    format!("cat > xr-policy.xml << 'XR_POLICY'\n{text}\nXR_POLICY\n{PUT_POLICY}")
+}
+
 /// The spec of a library on a system. `needs` are the ones it uses.
 #[must_use]
 pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
@@ -77,7 +88,11 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
                  make %{{?_smp_mflags}}"
             ),
             "make install DESTDIR=%{buildroot}",
-            "make check %{?_smp_mflags}",
+            if library.tests {
+                "make check %{?_smp_mflags}"
+            } else {
+                ""
+            },
         ),
         Tool::Cmake => (
             format!(
@@ -90,6 +105,10 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
             "",
         ),
     };
+    let directory = library
+        .directory
+        .clone()
+        .unwrap_or_else(|| format!("{}-{}", library.name, library.version));
     let requires: Vec<String> = needs.iter().map(|need| requires(need)).collect();
     let devel_requires: Vec<String> = needs
         .iter()
@@ -107,7 +126,9 @@ pub fn spec(library: &Library, needs: &[&Library], system: &System) -> String {
         &[
             ("package", &library_package(&library.name)),
             ("name", &library.name),
-            ("version", &library.version),
+            ("version", &library.package_version()),
+            ("directory", &directory),
+            ("policy", &policy(&library.policy)),
             ("release", &format!("{}.{}", library.release, system.tag)),
             ("summary", &library.summary),
             ("license", &library.license),

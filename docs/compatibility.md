@@ -53,6 +53,8 @@ A page then tries to use them, and to get them back:
 - there is no `ffi`, no `pcntl` and no function of theirs;
 - `mongodb` does not load a library the page points to, and `memcached` has no
   SASL ([extensions.md](extensions.md));
+- `imagick` neither reads a text from a file nor runs a script, even with
+  another policy in the site ([libraries.md](libraries.md#imagemagick));
 - a file outside the home is not read.
 
 All extensions are installed during the test. The FPM starts without the list,

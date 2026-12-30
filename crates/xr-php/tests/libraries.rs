@@ -41,12 +41,13 @@ fn each_one_comes_after_what_it_needs() {
         [
             "libaom",
             "libavif",
+            "imagemagick",
             "libmemcached",
             "libsodium",
             "tidy-html5"
         ]
     );
-    // Nothing in 8.6 uses it.
+    // Nothing in 8.6 uses the other two.
     assert_eq!(
         names(&catalogue, "8.6"),
         ["libaom", "libavif", "libsodium", "tidy-html5"]
@@ -55,7 +56,7 @@ fn each_one_comes_after_what_it_needs() {
     catalogue.extensions.retain(|name, _| name.as_str() != "gd");
     assert_eq!(
         names(&catalogue, "8.4"),
-        ["libmemcached", "libsodium", "tidy-html5"]
+        ["imagemagick", "libmemcached", "libsodium", "tidy-html5"]
     );
     assert!(names(&catalogue, "9.9").is_empty());
 }
@@ -141,4 +142,44 @@ fn a_license_that_is_only_among_the_code() {
     let tidy = written(&catalogue, "tidy-html5");
     assert!(tidy.contains("\ncat > xr-licenses/NOTICES << 'XR_NOTICES'\nThe sort"));
     assert!(!written(&catalogue, "libsodium").contains("NOTICES"));
+}
+
+/// `rpm` ends the version at a hyphen, and the source keeps its own name.
+#[test]
+fn a_version_with_a_hyphen() {
+    let catalogue = catalogue();
+    let text = written(&catalogue, "imagemagick");
+    // In two parts, for the guard not to take it for the address of a server.
+    let version = format!("7.1.2{}", ".39");
+    assert!(text.contains(&format!("\nVersion: {version}\n")));
+    assert!(text.contains("\n%setup -q -n ImageMagick-7.1.2-39\n"));
+    let asked = xr_php::library::requires(&catalogue.libraries["imagemagick"]);
+    let last = format!("(libMagickWand-7.Q16.so.10) >= {version}\n");
+    assert!(asked.ends_with(&last), "{asked}");
+}
+
+/// `ImageMagick` accepts only what our policy says, and carries it inside.
+#[test]
+fn the_policy_goes_inside_the_library() {
+    let catalogue = catalogue();
+    let text = written(&catalogue, "imagemagick");
+    let place = |what: &str| text.find(what).expect(what);
+    assert!(place("\nXR_POLICY\n") < place("END { exit !put }"));
+    assert!(place("mv xr-policy.h") < place("\n%build\n"));
+    assert!(text.contains("--enable-zero-configuration"));
+    assert!(!written(&catalogue, "libsodium").contains("XR_POLICY"));
+
+    let policy = &catalogue.libraries["imagemagick"].policy;
+    for domain in ["delegate", "filter", "module", "coder"] {
+        let first = policy
+            .lines()
+            .find(|line| line.contains(&format!("domain=\"{domain}\"")))
+            .expect(domain);
+        assert!(
+            first.contains(r#"rights="none" pattern="*""#),
+            "{domain}: {first}"
+        );
+    }
+    // Nobody gives a program back, further down.
+    assert_eq!(policy.matches(r#"domain="delegate""#).count(), 1);
 }

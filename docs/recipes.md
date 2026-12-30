@@ -92,6 +92,9 @@ An extension that does not come with PHP has one more part, `[outside]`:
 | `source`, `sha256`, `license` | The file, its digest and its license |
 | `license_files`, `notices` | The texts of the license, inside the source, and the ones of others that are only among its code |
 | `tool`, `configure` | `autotools` or `cmake`, and the options for it |
+| `directory` | The one inside the source, when it is not `<name>-<version>` |
+| `tests` | `false` when its own tests cannot run. Only `autotools` has them |
+| `policy` | What ImageMagick accepts. It goes inside the library: see [libraries.md](libraries.md#imagemagick) |
 | `needs` | Other libraries of ours |
 | `sonames` | The names inside, `libsodium.so.26`: see [libraries.md](libraries.md) |
 | `build` | What to install to compile it, for each system family |

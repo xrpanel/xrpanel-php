@@ -38,13 +38,13 @@ Requires: @package@ = %{version}-%{release}
 The headers of @name@, to compile our own PHP packages.
 
 %prep
-%setup -q -n @name@-@version@
+%setup -q -n @directory@
 # Each text under the name of where it was: several are called LICENSE.
 mkdir xr-licenses
 for path in @license_files@; do
     cp "$path" "xr-licenses/$(echo "$path" | tr / -)"
 done
-@licenses@
+@licenses@@policy@
 %build
 export CFLAGS="@cflags@"
 export CXXFLAGS="$CFLAGS"
@@ -56,7 +56,8 @@ export PKG_CONFIG_PATH=@libraries@/pkgconfig
 @install@
 
 # Only the library, its headers and how to compile with it.
-rm -rf %{buildroot}@root@/share %{buildroot}@root@/bin %{buildroot}@libraries@/cmake
+rm -rf %{buildroot}@root@/bin %{buildroot}@root@/etc %{buildroot}@root@/share
+find %{buildroot}@libraries@ -mindepth 1 -maxdepth 1 -type d ! -name pkgconfig -exec rm -r {} +
 find %{buildroot} -name '*.la' -delete -o -name '*.a' -delete
 find %{buildroot} -name '*.so.*' -type f | while IFS= read -r path; do
     chmod 0755 "$path"

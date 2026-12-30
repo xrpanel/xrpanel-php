@@ -11,6 +11,7 @@ the system does the same.
 | `libavif` | 1.4.2 | AVIF images in `gd` | `libaom` | <https://github.com/AOMediaCodec/libavif/releases> |
 | `libaom` | 3.15.3 | The codec inside those images | | <https://aomedia.googlesource.com/aom/+/refs/heads/main/CHANGELOG> |
 | `libmemcached` | 1.2.0 | `memcached` | | <https://github.com/awesomized/libmemcached/releases> |
+| `imagemagick` | 7.1.2-39 | `imagick` | | <https://github.com/ImageMagick/ImageMagick/security/advisories> |
 | `tidy-html5` | 5.8.0 | `tidy` | | <https://github.com/htacg/tidy-html5/releases> |
 
 libavif can use several codecs. `libaom` is the only one that both reads and
@@ -22,6 +23,45 @@ in 2014. It has four libraries inside, always of the same version, and goes
 without SASL ([extensions.md](extensions.md)).
 
 The recipe of each one is the source of this table ([recipes.md](recipes.md)).
+
+### ImageMagick
+
+It reads images sent by anybody, and **it is the one with the most security
+fixes**: there is a new version every few weeks, and most have one. So ours is
+as small as we could make it, and has a policy that a site cannot change.
+
+| It accepts | |
+| --- | --- |
+| Formats | JPEG, PNG, GIF and WebP. ICO is only written |
+| What is not a file | A colour, a gradient, a pattern and a text |
+| Width and height | Up to 16,000 pixels each |
+| Memory of each process | 256 MiB, then 512 MiB of files in memory, then 1 GiB of disk. Past that it stops |
+| Images in an animation | Up to 512 |
+| Time with one image | 120 seconds |
+
+Everything else is refused, whatever the name of the file says:
+
+- **No other format**: SVG, PDF, PostScript, video, TIFF, BMP, HEIC and AVIF
+  among them. For AVIF there is `gd`. A PDF would need Ghostscript, that is
+  another program.
+- **No program**: it never starts one.
+- **No address**: the library has no way to open one. `imagick` itself, given
+  the address of an image, asks PHP to open it, as `file_get_contents()` does,
+  and `allow_url_fopen` decides.
+- **No text from a file**: `caption:@/some/file` does not read it.
+
+The policy is in `recipes/libraries/imagemagick.toml`, and goes **inside the
+library**. The usual `policy.xml` does not exist, and neither a file of the site
+nor a variable such as `MAGICK_CONFIGURE_PATH` brings another one.
+
+What whoever has a server should know:
+
+- This memory is not counted in the `memory_limit` of PHP. In our tests, making
+  an image of 24 megapixels smaller took 280 MB, and one of 48 took 430. Give
+  the FPM of a site a limit of its own.
+- A text needs the path of a font: there is no default one.
+- It works with 16 bits for each colour and without HDRI, that would take twice
+  the memory. So does the package of Debian.
 
 ### tidy-html5
 
@@ -74,8 +114,8 @@ to mix the two.
 
 1. Change `version`, `source` and `sha256` in `recipes/libraries/<name>.toml`,
    and put `release` back to 1.
-2. Compare the digest with another source that publishes it. None of them
-   is checked by signature yet, only by this digest: it is the recipe that says
+2. Compare the digest with another source that publishes it. The build does
+   not check a signature for any of them yet, only this digest: it is the recipe that says
    which file is the good one.
 3. Read what changed in how it is compiled. A new option is on unless the
    recipe says otherwise: libaom 3.15 has one, `ENABLE_APPS`, for two programs
@@ -89,5 +129,5 @@ to mix the two.
   nothing to the system and carries its license.
 - After installing, the system does not know them (`ldconfig -p`).
 - An extension without its library is refused by the package manager.
-- `sodium`, `gd`, `memcached` and `tidy` are used, and the test looks in the memory of
+- `sodium`, `gd`, `imagick`, `memcached` and `tidy` are used, and the test looks in the memory of
   PHP to see that the library is the one in our directory.

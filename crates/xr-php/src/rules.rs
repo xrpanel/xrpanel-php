@@ -388,6 +388,24 @@ fn check_loading_order(file: &mut InFile<'_>, extension: &Extension, catalogue: 
     }
 }
 
+/// Without that option, `ImageMagick` reads its policy from a file, and an
+/// environment variable says where else to look.
+fn check_policy(file: &mut InFile<'_>, library: &Library) {
+    let inside = library
+        .configure
+        .contains(&"--enable-zero-configuration".to_owned());
+    let policy = library.policy.trim();
+    file.require(inside != policy.is_empty(), || {
+        "policy and --enable-zero-configuration go together".to_owned()
+    });
+    let good = policy.is_empty()
+        || (policy.starts_with("<policymap>")
+            && policy.ends_with("</policymap>")
+            && !policy.contains('%')
+            && !policy.contains("XR_POLICY"));
+    file.require(good, || "policy is not a <policymap>".to_owned());
+}
+
 /// It goes into the spec, between two marks.
 fn check_notices(file: &mut InFile<'_>, notices: &str) {
     let plain = !notices.contains('%') && !notices.contains("XR_NOTICES");
@@ -456,6 +474,11 @@ fn check_library(
     }
     check_license_files(file, &library.license_files);
     check_notices(file, &library.notices);
+    let directory = library.directory.as_deref().unwrap_or("good");
+    file.require(is_plain(directory) && !directory.contains('/'), || {
+        format!("directory {directory:?} is not the name of a directory")
+    });
+    check_policy(file, library);
     for need in &library.needs {
         file.require(catalogue.libraries.contains_key(need), || {
             format!("needs {need}, which has no recipe")

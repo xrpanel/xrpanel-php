@@ -50,6 +50,8 @@ lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
 servers() {
     dnf -y -q install memcached postgresql-server > /dev/null 2>&1
     dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1
+    # And a font, for imagick to write with.
+    dnf -y -q install dejavu-sans-fonts > /dev/null 2>&1
 }
 
 # used PHP NAME: a program that uses an extension, and says nothing if it is

@@ -76,7 +76,12 @@ pub fn packages(catalogue: &Catalogue, version: &Version, system: &System) -> Ve
     }
     for library in catalogue.libraries_of(&version.line) {
         let name = library_package(&library.name);
-        let version = format!("{}-{}.{}", library.version, library.release, system.tag);
+        let version = format!(
+            "{}-{}.{}",
+            library.package_version(),
+            library.release,
+            system.tag
+        );
         packages.push(Package {
             name: format!("{name}-devel"),
             version: version.clone(),

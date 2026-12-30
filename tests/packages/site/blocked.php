@@ -73,6 +73,18 @@ if (class_exists('MongoDB\Driver\Manager')) {
     }
 }
 
+if (class_exists('Imagick')) {
+    putenv('MAGICK_CONFIGURE_PATH=' . __DIR__);
+    foreach (['caption:@/etc/passwd', 'msl:' . __DIR__ . '/any.msl'] as $name) {
+        try {
+            (new Imagick())->newPseudoImage(9, 9, $name);
+            wrong("imagick took $name");
+        } catch (ImagickException $error) {
+            str_contains($error->getMessage(), 'NotAuthorized') || wrong("imagick and $name: {$error->getMessage()}");
+        }
+    }
+}
+
 if (@file_get_contents('/etc/passwd') !== false) {
     wrong('a file outside the home was read');
 }

@@ -47,7 +47,9 @@ export SOURCE_DATE_EPOCH
 export CFLAGS="@cflags@"
 export CXXFLAGS="$CFLAGS"
 export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
-export PKG_CONFIG_PATH=@libraries@/pkgconfig
+# Not PKG_CONFIG_PATH: imagick changes it, and then does not find ours.
+PKG_CONFIG_LIBDIR="@libraries@/pkgconfig:$(pkg-config --variable pc_path pkg-config)"
+export PKG_CONFIG_LIBDIR
 @prefix@/bin/phpize
 ./configure --with-php-config=@prefix@/bin/php-config@configure@
 # An option it does not have is only a warning, and what it was to turn on would

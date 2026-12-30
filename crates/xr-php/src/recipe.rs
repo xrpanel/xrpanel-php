@@ -239,6 +239,16 @@ pub struct Library {
     pub tool: Tool,
     /// The options for that tool.
     pub configure: Vec<String>,
+    /// The directory inside the source, when it is not `<name>-<version>`.
+    #[serde(default)]
+    pub directory: Option<String>,
+    /// Does it run its own tests? Only with `autotools`.
+    #[serde(default = "yes")]
+    pub tests: bool,
+    /// What `ImageMagick` accepts, in its own language: it goes inside the
+    /// library.
+    #[serde(default)]
+    pub policy: String,
     /// Other libraries of ours it needs.
     #[serde(default)]
     pub needs: Vec<String>,
@@ -257,6 +267,14 @@ pub enum Tool {
     Autotools,
     /// `cmake`.
     Cmake,
+}
+
+impl Library {
+    /// The version as `rpm` writes it, where a hyphen ends the version.
+    #[must_use]
+    pub fn package_version(&self) -> String {
+        self.version.replace('-', ".")
+    }
 }
 
 /// `systems/<id>.toml`: a system we make packages for.
