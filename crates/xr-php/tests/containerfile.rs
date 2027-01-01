@@ -33,7 +33,11 @@ fn it_installs_everything_the_recipes_ask_for() {
         .extensions
         .values()
         .map(|extension| &extension.build)
-        .chain([&catalogue.base.build, &catalogue.base.tools])
+        .chain([
+            &catalogue.base.build,
+            &catalogue.base.tools,
+            &catalogue.base.requires,
+        ])
         .flat_map(|lists| &lists["almalinux"]);
     for package in asked {
         assert!(

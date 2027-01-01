@@ -27,6 +27,8 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       any: ${{ steps.plan.outputs.any }}
+      systems: ${{ steps.plan.outputs.systems }}
+      together: ${{ steps.plan.outputs.together }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,14 +54,57 @@ jobs:
           esac
           matrix="$(bash scripts/plan.sh "$before")"
           echo "$matrix"
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          if [ "$matrix" = '{"include":[]}' ]; then any=false; else any=true; fi
-          echo "any=$any" >> "$GITHUB_OUTPUT"
+          {
+            echo "matrix=$matrix"
+            jq -r '"any=\(.include != [])"' <<< "$matrix"
+            jq -r '"systems=\([.include[].system] | unique)"' <<< "$matrix"
+            # The systems where two PHPs or more are built.
+            jq -r '"together=\([.include | group_by(.system)[] | select(length > 1) | .[0].system])"' <<< "$matrix"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  # They are the same for every PHP, so they are compiled once.
+  libraries:
+    name: Our libraries on ${{ matrix.system }}
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON(needs.plan.outputs.systems) }}
+    env:
+      SYSTEM: ${{ matrix.system }}
+      LOG: out/logs/libraries-${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make the build image and check it
+        run: |
+          mkdir -p out/logs
+          make image SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.image.log"
+          cp "out/images/$SYSTEM.packages" "$LOG.packages"
+      - name: Bring the source, check it, and compile without network
+        run: make libraries SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.log"
+      - name: Keep the log of the compilation
+        if: always()
+        run: cp "out/work/$SYSTEM-libraries/build.log" "$LOG.build.log" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-libraries-${{ matrix.system }}
+          path: out/logs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: libraries-${{ matrix.system }}
+          path: out/packages
+          if-no-files-found: error
+          retention-days: 7
 
   packages:
     name: PHP ${{ matrix.php }} on ${{ matrix.system }}
-    needs: plan
-    if: needs.plan.outputs.any == 'true'
+    needs: [plan, libraries]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -80,7 +125,11 @@ jobs:
       - name: Make the build image and check it
         run: |
           make image SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.image.log"
-          cp "out/images/$SYSTEM.packages" "out/logs/$SYSTEM.packages"
+          cp "out/images/$SYSTEM.packages" "$LOG.packages"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libraries-${{ matrix.system }}
+          path: out/packages
       - name: Compile, without network
         run: make packages PHP="$PHP" SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.log"
       - name: Test the packages
@@ -97,28 +146,72 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages-${{ matrix.php }}-${{ matrix.system }}
-          path: out/packages
+          path: out/packages/*/xr-php*.rpm
+          if-no-files-found: error
           retention-days: 7
+
+  together:
+    name: The PHPs side by side on ${{ matrix.system }}
+    needs: [plan, packages]
+    if: needs.plan.outputs.together != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON(needs.plan.outputs.together) }}
+    env:
+      SYSTEM: ${{ matrix.system }}
+      LOG: out/logs/together-${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: libraries-${{ matrix.system }}
+          path: out/packages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*-${{ matrix.system }}
+          path: out/packages
+          merge-multiple: true
+      - name: Test them in one system
+        run: |
+          mkdir -p out/logs
+          make test-together SYSTEM="$SYSTEM" 2>&1 | tee "$LOG.test.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-together-${{ matrix.system }}
+          path: out/logs
 
   # One answer for everything above, always with the same name: it is the one
   # the protection of main asks for. The names of the others change with the
   # matrix, and when there is nothing to build they do not exist.
   result:
     name: build
-    needs: [plan, packages]
+    needs: [plan, libraries, packages, together]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       PLAN: ${{ needs.plan.result }}
       ANY: ${{ needs.plan.outputs.any }}
+      LIBRARIES: ${{ needs.libraries.result }}
       PACKAGES: ${{ needs.packages.result }}
+      TOGETHER: ${{ needs.together.result }}
+      # With one PHP on each system there is nothing to test together.
+      ALONE: ${{ needs.plan.outputs.together == '[]' }}
     steps:
       - name: Did everything that had to be built pass?
         run: |
-          echo "plan: $PLAN, something to build: $ANY, packages: $PACKAGES"
-          case "$PLAN $ANY $PACKAGES" in
-            "success true success" | "success false skipped") ;;
+          echo "plan: $PLAN, something to build: $ANY, only one PHP: $ALONE"
+          echo "libraries: $LIBRARIES, packages: $PACKAGES, together: $TOGETHER"
+          case "$PLAN $ANY $LIBRARIES $PACKAGES $ALONE $TOGETHER" in
+            "success true success success false success") ;;
+            "success true success success true skipped") ;;
+            "success false skipped skipped true skipped") ;;
             *) exit 1 ;;
           esac
 
@@ -127,7 +220,7 @@ jobs:
   # pull request.
   reports:
     name: Publish the logs
-    needs: [plan, packages]
+    needs: [plan, libraries, packages, together]
     if: always() && github.event_name == 'push' && needs.plan.outputs.any == 'true' && needs.packages.result != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -142,7 +235,7 @@ jobs:
       - name: Push the branch ci-reports
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTS: "packages ${{ needs.packages.result }}"
+          RESULTS: "libraries ${{ needs.libraries.result }}, packages ${{ needs.packages.result }}, together ${{ needs.together.result }}"
         run: |
           cd reports
           printf '# CI logs\n\nRun %s, commit %s: %s. Rewritten by every run.\n' \

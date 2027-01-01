@@ -6,6 +6,7 @@
 
 use crate::catalogue::Catalogue;
 use crate::containerfile::containerfile;
+use crate::outside;
 use crate::recipe::{System, Version};
 use crate::spec::spec;
 
@@ -48,21 +49,19 @@ pub fn plan(now: &Catalogue, before: Option<&Catalogue>) -> Vec<Build> {
 /// Everything that decides what the packages are and how they are tested.
 fn everything(catalogue: &Catalogue, version: &Version, system: &System) -> String {
     let extensions: Vec<_> = catalogue.extensions_of(&version.line).collect();
-    let libraries: Vec<_> = catalogue
-        .libraries
-        .values()
-        .filter(|library| {
-            extensions
-                .iter()
-                .any(|one| one.libraries.contains(&library.name))
-        })
+    let libraries = catalogue.libraries_of(&version.line);
+    let outside: Vec<String> = outside::order(catalogue, &version.line)
+        .into_iter()
+        .filter_map(|(extension, _)| Some((extension, extension.outside.as_ref()?)))
+        .map(|(extension, from)| outside::spec(catalogue, extension, from, version, system))
         .collect();
     format!(
-        "{}\n{:?}\n{}\n{}\n{extensions:?}\n{libraries:?}",
+        "{}\n{:?}\n{}\n{}\n{extensions:?}\n{libraries:?}\n{}",
         spec(catalogue, version, system),
         containerfile(catalogue, system),
         version.sha256,
         system.test_image,
+        outside.concat(),
     )
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refuses to let private things into a public repository:
 #
-#   - private keys, in PEM or OpenPGP form;
+#   - private keys, in PEM or OpenPGP form, and the ones of the index;
 #   - IPv4 addresses, other than loopback, 0.0.0.0 and the ranges reserved
 #     for documentation (RFC 5737);
 #   - the names listed in .private-names, one per line. That file is
@@ -35,6 +35,9 @@ search() {
 }
 
 search "private key" '-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----'
+# The one that signs the index: the field of its file, or how every key of
+# ed25519 begins in base64.
+search "private key of the index" '(^|[^a-z0-9_])pkcs8=[A-Za-z0-9+/]{32}|M(FE|C4)CAQ[AE]wBQYDK2Vw'
 
 # Loopback, "any" and documentation addresses are dropped before matching.
 octet='(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])'

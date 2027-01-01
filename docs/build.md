@@ -10,8 +10,11 @@ brings the source and checks it. The second one compiles, in a container
 make source PHP=8.4
 ```
 
-It leaves in `out/sources/8.4/` the source of PHP and of the libraries its
-extensions use. Nothing gets its final name before it passes everything, and
+It leaves in `out/sources/8.4/` the source of PHP. With it come the
+extensions of that PHP line that do not come with PHP, checked by the digest in
+their recipes. Our libraries are the same for
+every PHP, and `make libraries` brings theirs to `out/sources/libraries/`, with
+the same command without a number. Nothing gets its final name before it passes everything, and
 what is refused is removed.
 
 | Check | On what | What it proves |
@@ -75,23 +78,41 @@ the build. The list of what was installed is in `out/images/<system>.packages`.
 ```bash
 make source PHP=8.4
 make image SYSTEM=almalinux-10
+make libraries SYSTEM=almalinux-10
 make packages PHP=8.4 SYSTEM=almalinux-10
 make test-packages PHP=8.4 SYSTEM=almalinux-10
 ```
 
-`make packages` checks the source again, writes the file `rpmbuild` reads, and
-compiles in the build image without network. That file comes from the recipes
-and can be read before:
+`make libraries` is done once for each system. `make packages` does it by itself
+when they are not there, and then as many PHPs as wanted use the same ones. Both
+check the source again, write the file `rpmbuild` reads, and compile in the
+build image without network (`scripts/compile.sh`). Those files come from the
+recipes and can be read before:
 
 ```bash
 cargo run --locked -- spec 8.4 almalinux-10
+cargo run --locked -- library-spec libsodium almalinux-10
+```
+
+With more than one PHP made, this tests them in one system:
+
+```bash
+make test-together SYSTEM=almalinux-10
 ```
 
 The build stops by itself when:
 
+- `configure` does not know an option of the recipes, which PHP only warns
+  about;
 - the API number of the source is not the one in the recipe;
 - PHP shows a module that is not in the recipe, or lacks one that is;
 - the FPM has `pcntl`;
+- the extensions, turned on by the files of their packages, are not exactly the
+  ones of the recipes, on the command line or in the FPM;
+- a library does not have the name inside that the recipe says, or `libsodium`
+  fails one of its own tests;
+- a module that uses no library of ours looks in our directory, or one that
+  does use it does not;
 - a file was installed that no package takes.
 
 What goes in the packages, and how they are tested, is in

@@ -38,10 +38,45 @@ silent() {
     echo "$errors"
     [ "$code" -eq 0 ] && [ -z "$errors" ]
 }
-modules() { "$1" -m 2> /dev/null | tr '[:upper:]' '[:lower:]'; }
+# The modules a program shows, once each, in small letters and with _ for a
+# space. A Zend extension is in two lists.
+modules() { "$1" -m 2> /dev/null | grep -Ev '^(\[|$)' | tr '[:upper:] ' '[:lower:]_' | sort -u; }
 has_module() { grep -qx "$2" <<< "$(modules "$1")"; }
 # "It is not there" is only an answer when there is a list to look at.
 lacks_module() { has_module "$1" core && ! has_module "$1" "$2"; }
+
+# The servers the tests of memcached, pgsql and redis talk to. AlmaLinux 9 has
+# Redis, and 10 Valkey. The ones of MongoDB and LDAP are in none of them.
+servers() {
+    dnf -y -q install memcached postgresql-server > /dev/null 2>&1
+    dnf -y -q install redis > /dev/null 2>&1 || dnf -y -q install valkey > /dev/null 2>&1
+    # And a font, for imagick to write with.
+    dnf -y -q install dejavu-sans-fonts > /dev/null 2>&1
+}
+
+# used PHP NAME: a program that uses an extension, and says nothing if it is
+# good. The compiler of opcache is off in PHP, and up to 8.3 without memory too.
+# It does not work while xdebug watches, so that one waits for its own test; and
+# with the loader of ionCube it never does, and PHP would complain.
+used() {
+    local jit=tracing
+    [ ! -e "${1%/bin/php}/etc/php.d/05-ioncube.ini" ] || jit=disable
+    silent "$1" -d opcache.enable_cli=1 -d opcache.jit="$jit" -d opcache.jit_buffer_size=16M -d xdebug.mode=off \
+        "/tests/extensions/$2.php"
+}
+
+# What a server gets of this PHP line: its packages and our libraries, without
+# what is for compiling. The packages of other lines may be there too.
+delivered() {
+    find /packages/ \( -name "$package-*.rpm" -o -name 'xr-lib-*.rpm' \) ! -name '*-devel-*'
+}
+
+# Only what comes in the source of PHP: the others have a version of their own.
+delivered_with_php() {
+    local others
+    others="$(awk -F '|' -v php="$PHP" 'index($6, php ".") != 1 { print $1 }' /contents | sed "s#.*#/$package-&-[0-9]#")"
+    if [ -z "$others" ]; then delivered; else delivered | grep -v "$others"; fi
+}
 
 # The file of a package. Without it there is nothing to test, and every "it
 # does not have this" would pass.

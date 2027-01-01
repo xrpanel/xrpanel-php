@@ -1,0 +1,14 @@
+name = "pgsql"
+summary = "PostgreSQL, and its PDO driver"
+group = "database"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+configure = ["--with-pgsql=shared", "--with-pdo-pgsql=shared"]
+modules = [
+    { name = "pgsql", priority = 20 },
+    { name = "pdo_pgsql", priority = 30 },
+]
+needs = ["pdo"]
+
+[build]
+almalinux = ["libpq-devel"]

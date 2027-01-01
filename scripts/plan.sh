@@ -23,8 +23,8 @@ fi
 
 # What does not go into a package. Everything that is not here, and is not a
 # recipe, builds everything: a new script is not forgotten by this list.
-apart='^(docs/|[^/]*\.md$|LICENSE$|\.gitignore$|\.shellcheckrc$|rustfmt\.toml$'
-apart="$apart"'|\.github/workflows/test\.yml$|scripts/guard\.sh$|tests/[^/]*\.sh$)'
+apart='^(docs/|keys/|[^/]*\.md$|LICENSE$|\.gitignore$|\.shellcheckrc$|rustfmt\.toml$'
+apart="$apart"'|\.github/workflows/(test|keys)\.yml$|scripts/guard\.sh$|tests/[^/]*\.sh$)'
 others="$(git diff --name-only "$before" HEAD | grep -Ev "$apart" | grep -v '^recipes/' || true)"
 if [ -n "$others" ]; then
     {

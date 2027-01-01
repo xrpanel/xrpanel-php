@@ -14,7 +14,7 @@
 # Nothing of ours is offered to the rest of the system, and nobody but us is
 # asked for our own files.
 %global __provides_exclude_from ^/opt/xrpanel/.*$
-%global __requires_exclude ^/opt/xrpanel/.*$
+%global __requires_exclude ^(@not_asked@)
 
 Name: @package@
 Version: @version@
@@ -24,6 +24,7 @@ License: @license@
 URL: https://www.php.net/
 Source0: @source@
 Provides: @package@(api) = @api@
+@requires@
 
 %description
 The command line, the FPM and the base extensions of PHP @line@, under
@@ -36,9 +37,16 @@ Requires: @package@ = %{version}-%{release}
 %description devel
 The headers, phpize and php-config of PHP @line@, under @prefix@.
 
+@extension_packages@
 %prep
 %setup -q -n php-@version@
-cp Zend/LICENSE ZEND_LICENSE
+# The licenses of the code PHP carries inside: each under the name of where it
+# was. They are all in the base package, which the others require.
+mkdir licenses
+find Zend TSRM ext sapi/fpm -type f -not -path '*/tests/*' \
+    \( -name 'LICENSE*' -o -name 'COPYING*' -o -name 'NOTICE*' \) | while IFS= read -r path; do
+    cp "$path" "licenses/$(echo "$path" | tr / -)"
+done
 
 %build
 grep -qx '#define PHP_API_VERSION @api@' main/php.h
@@ -50,6 +58,7 @@ export SOURCE_DATE_EPOCH
 # What phpinfo() says of the build, and not the name of the machine.
 export PHP_BUILD_PROVIDER=xrpanel
 export PHP_BUILD_SYSTEM="@system@"
+export PKG_CONFIG_PATH=@libraries@/pkgconfig
 export EXTENSION_DIR=@modules_directory@
 export CFLAGS="@cflags@ -fPIE"
 export CXXFLAGS="$CFLAGS"
@@ -59,8 +68,20 @@ export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
 # because configure adds the alignment for huge pages to it.
 export EXTRA_LDFLAGS_PROGRAM="-pie"
 
+# tidy does not ask pkg-config. It only takes a directory, and looks for the
+# library where the system would have it: ours, with those names.
+mkdir xr-ours
+ln -s @headers@ xr-ours/include
+mkdir -p "$(dirname xr-ours/@libdir@)"
+ln -s @libraries@ xr-ours/@libdir@
+
 ./configure \
 @configure@
+# An option this PHP does not have is only a warning, and what it was to turn on
+# would be missing.
+if grep 'unrecognized options' config.log; then
+    exit 1
+fi
 
 # PHP makes two lists of static extensions: one for the command line, and one
 # without pcntl and readline, which only make sense there. It links the FPM
@@ -69,6 +90,11 @@ sed -i \
     -e '/^BUILD_FPM = /s/\$(PHP_BINARY_OBJS:\.lo=\.o)/$(PHP_SAPI_OBJS:.lo=.o)/' \
     -e '/^\$(SAPI_FPM_PATH):/s/\$(PHP_BINARY_OBJS)/$(PHP_SAPI_OBJS)/' Makefile
 test "$(grep -cE '^(BUILD_FPM = |\$\(SAPI_FPM_PATH\):).*PHP_SAPI_OBJS' Makefile)" = 2
+
+# The modules that use a library of ours look for it where it is. The others
+# look only where the system says.
+sed -i -E 's#-L[^ ]*/xr-ours/@libdir@( |$)#-L@libraries@\1#' Makefile
+sed -i -E '\#^[A-Z0-9_]+_SHARED_LIBADD = .*-L@libraries@( |$)#s#$# -Wl,-rpath,@libraries@#' Makefile
 
 make %{?_smp_mflags}
 
@@ -84,6 +110,9 @@ mkdir -p %{buildroot}@ini_directory@ %{buildroot}@modules_directory@
 cp php.ini-production %{buildroot}@ini@
 @ini_changes@
 
+# One file for each module, read in the order of their names.
+@extension_ini@
+
 find %{buildroot} -type f | while IFS= read -r path; do
     case "$(file -b "$path")" in
         ELF*)
@@ -94,21 +123,44 @@ find %{buildroot} -type f | while IFS= read -r path; do
 done
 
 %check
+# Only the modules that use a library of ours look for it where it is.
+for path in %{buildroot}@modules_directory@/*.so sapi/cli/php sapi/fpm/php-fpm; do
+    case " @library_modules@ " in
+        *" ${path##*/} "*) expected=@libraries@ ;;
+        *) expected= ;;
+    esac
+    test "$(objdump -p "$path" | awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }')" = "$expected"
+done
+
 # The modules are the ones of the recipe: not one less, and not one more.
 shown() {
-    "$@" -n -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |
+    "$@" -m | sed -n '/^\[PHP Modules\]/,/^\[Zend Modules\]/p' | grep -Ev '^(\[|$)' |
         tr 'A-Z ' 'a-z_' | LC_ALL=C sort
 }
 expect() { tr ' ' '\n' | grep . | LC_ALL=C sort; }
 echo '@cli_modules@' | expect > cli.expected
-shown sapi/cli/php > cli.shown
+shown sapi/cli/php -n > cli.shown
 diff cli.expected cli.shown
 echo '@fpm_modules@ cgi-fcgi' | expect > fpm.expected
-shown sapi/fpm/php-fpm > fpm.shown
+shown sapi/fpm/php-fpm -n > fpm.shown
 diff fpm.expected fpm.shown
 
+# The extensions, turned on by the files of their packages. A module that
+# needs another one loads only if its file comes after.
+export PHP_INI_SCAN_DIR=%{buildroot}@ini_directory@
+echo '@extension_modules@' | expect > extensions.expected
+for program in cli fpm; do
+    case "$program" in
+        cli) set -- sapi/cli/php ;;
+        fpm) set -- sapi/fpm/php-fpm ;;
+    esac
+    shown "$@" -c /dev/null -d extension_dir=%{buildroot}@modules_directory@ |
+        LC_ALL=C comm -13 "$program.shown" - > "$program.extensions"
+    diff extensions.expected "$program.extensions"
+done
+
 %files
-%license LICENSE ZEND_LICENSE README.REDIST.BINS
+%license LICENSE README.REDIST.BINS licenses/*
 %dir /opt/xrpanel
 %dir /opt/xrpanel/php
 %dir @prefix@
@@ -129,7 +181,7 @@ diff fpm.expected fpm.shown
 @prefix@/share/man/man1/phar.phar.1
 @prefix@/share/man/man1/php.1
 @prefix@/share/man/man8
-@prefix@/share/fpm
+@prefix@/share/php
 %config(noreplace) @ini@
 
 %files devel
@@ -139,3 +191,5 @@ diff fpm.expected fpm.shown
 @prefix@/lib/php
 @prefix@/share/man/man1/php-config.1
 @prefix@/share/man/man1/phpize.1
+
+@extension_files@

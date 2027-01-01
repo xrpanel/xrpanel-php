@@ -1,0 +1,38 @@
+# Tests of PHP that do not pass with our packages, and why it is not a defect
+# of them. Every line has a reason, or it does not belong here.
+#
+# test | PHP lines, or all | versions of AlmaLinux, or all | when | why
+#
+# When:
+#   always      it fails every time
+#   sometimes   it depends on the machine
+#   policy      it uses cryptography that AlmaLinux does not accept any more, on
+#               purpose, for all programs. It runs once more with the policy
+#               open, to show that nothing else is wrong
+ext/curl/tests/curl_basic_028.phpt | all | 10 | always | The curl of AlmaLinux 10 is made without the protocol DICT, that the test chooses
+ext/intl/tests/grapheme_levenshtein.phpt | 8.5 8.6 | 9 | always | It expects the answer of a newer ICU than the one of AlmaLinux 9
+ext/intl/tests/grapheme_strpos_locale_dependency.phpt | 8.5 8.6 | 9 | always | It expects the answer of a newer ICU than the one of AlmaLinux 9
+ext/intl/tests/rangeformatter/basic.phpt | 8.6 | 9 | always | It expects the answer of a newer ICU than the one of AlmaLinux 9
+ext/openssl/tests/ecc_custom_params.phpt | all | all | always | The OpenSSL of AlmaLinux only has elliptic curves with a name, and the test makes one of its own
+ext/openssl/tests/gh16433.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1, and it signs with what PHP chooses when nobody says, that is SHA-1
+ext/openssl/tests/session_meta_capture.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/stream_crypto_flags_001.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/stream_crypto_flags_002.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/stream_crypto_flags_003.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/stream_crypto_flags_004.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/tls_wrapper.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/tlsv1.0_wrapper.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/openssl/tests/tlsv1.1_wrapper.phpt | all | all | policy | AlmaLinux does not accept TLS 1.0 and 1.1
+ext/pcntl/tests/pcntl_setns_basic.phpt | all | all | sometimes | It needs a privilege that a container does not give, and does not always notice it
+ext/phar/tests/ghsa-68fq-fh7h-f8gr.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/phar_setsignaturealgo2.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/phar_setsignaturealgo_openssl_key_copy.phpt | 8.4 8.5 8.6 | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/tar/phar_setsignaturealgo2.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/tar/tar_openssl_hash.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/test_signaturealgos.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/phar/tests/zip/phar_setsignaturealgo2.phpt | all | all | policy | AlmaLinux does not accept signatures with SHA-1
+ext/soap/tests/bugs/bug49278.phpt | all | all | always | It loads soap by hand, and our php.d has loaded it already
+ext/soap/tests/bugs/bug62900.phpt | 8.3 | all | always | It expects the errors in the page, and our php.ini, the one for production, does not show them
+sapi/cli/tests/php_cli_server_ipv6_error_message.phpt | all | all | sometimes | The message is another one where there is no IPv6, as in some containers

@@ -16,7 +16,6 @@ configure = [
     "--enable-pcntl",
     "--with-readline",
     "--with-openssl",
-    "--with-openssl-argon2",
     "--with-mhash",
     "--with-libxml",
     "--with-iconv",
@@ -75,6 +74,13 @@ cli_only = ["pcntl", "readline"]
 # The php.ini is the one PHP recommends for production, with these changes.
 [ini]
 enable_dl = "Off"
+
+# What PHP uses of the system and no program of ours is linked with, so rpm
+# does not find it. AlmaLinux has most character sets apart from its C library:
+# without them iconv, and the XML in one of them, stop at anything that is not
+# UTF-8 or Western European.
+[requires]
+almalinux = ["glibc-gconv-extra"]
 
 # What the package to compile extensions needs.
 [devel]

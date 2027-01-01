@@ -1,0 +1,97 @@
+# Written by xr-php from the recipes. Do not edit.
+#
+# @name@, that does not come with PHP. Its security fixes are announced in
+# @advisories@
+#
+# There are no scripts of installation, on purpose: nothing is started, reloaded
+# or stopped.
+
+%global debug_package %{nil}
+%global _build_id_links none
+# The files are stripped below, and rpm must not touch them again.
+%global __os_install_post %{nil}
+# The options of the compiler are below, and not the ones of the system.
+%undefine _auto_set_build_flags
+# The packages do not say in which machine they were made.
+%global _buildhost xrpanel
+%global __provides_exclude_from ^/opt/xrpanel/.*$
+%global __requires_exclude ^(@not_asked@)
+
+Name: @package@
+Version: @version@
+Release: @release@
+Summary: @summary@, for PHP @line@
+License: @license@
+URL: @advisories@
+Source0: @source@
+# The API, and not the build: PHP is updated without this one, and this one
+# without PHP.
+Requires: @base@(api) = @api@
+@requires@
+%description
+@summary@, for PHP @line@.
+Removing the package turns it off.
+@devel@
+%prep
+%setup -q -n @name@-@version@
+mkdir xr-licenses
+for path in @license_files@; do
+    cp "$path" "xr-licenses/$(echo "$path" | tr / -)"
+done
+@licenses@
+%build
+grep -qx '#define PHP_API_VERSION @api@' @prefix@/include/php/main/php.h
+# The date some of them put inside is the one of the source.
+SOURCE_DATE_EPOCH="$(stat -c %Y config.m4)"
+export SOURCE_DATE_EPOCH
+export CFLAGS="@cflags@"
+export CXXFLAGS="$CFLAGS"
+export LDFLAGS="-Wl,-z,relro -Wl,-z,now"
+# Not PKG_CONFIG_PATH: imagick changes it, and then does not find ours.
+PKG_CONFIG_LIBDIR="@libraries@/pkgconfig:$(pkg-config --variable pc_path pkg-config)"
+export PKG_CONFIG_LIBDIR
+@prefix@/bin/phpize
+./configure --with-php-config=@prefix@/bin/php-config@configure@
+# An option it does not have is only a warning, and what it was to turn on would
+# be missing.
+if grep 'unrecognized options' config.log; then
+    exit 1
+fi
+# One that uses a library of ours looks for it where it is.
+sed -i -E '\#^[A-Z0-9_]+_SHARED_LIBADD = .*-L@libraries@( |$)#s#$# -Wl,-rpath,@libraries@#' Makefile
+make %{?_smp_mflags}
+
+%install
+make install INSTALL_ROOT=%{buildroot}
+@headers@
+mkdir -p %{buildroot}@ini_directory@
+@ini@
+find %{buildroot} -name '*.so' -type f | while IFS= read -r path; do
+    chmod 0755 "$path"
+    strip --strip-unneeded "$path"
+done
+
+%check
+# Where it looks for libraries: ours, if it uses one, or only the system.
+for path in %{buildroot}@modules_directory@/*.so; do
+    test "$(objdump -p "$path" | awk '$1 == "RUNPATH" || $1 == "RPATH" { print $2 }')" = "@rpath@"
+done
+
+# With what it uses, it loads without a word and brings its modules, and no
+# other. The ones it uses are installed, and it is not.
+shown() {
+    @prefix@/bin/php -n "$@" -m 2>&1 | grep -Ev '^(\[|$)' | tr 'A-Z ' 'a-z_' | LC_ALL=C sort -u
+}
+echo '@modules@' | tr ' ' '\n' | LC_ALL=C sort > modules.expected
+shown @load_used@ > modules.before
+mkdir xr-modules
+find @modules_directory@ -name '*.so' -exec ln -s {} xr-modules/ \;
+ln -s %{buildroot}@modules_directory@/*.so xr-modules/
+shown -d extension_dir="$PWD/xr-modules" @load_used@ @load@ |
+    LC_ALL=C comm -13 modules.before - > modules.shown
+diff modules.expected modules.shown
+@tests@
+
+%files
+%license xr-licenses/*
+@files@@devel_files@

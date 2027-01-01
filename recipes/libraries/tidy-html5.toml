@@ -1,0 +1,57 @@
+name = "tidy-html5"
+summary = "Checks and repairs HTML"
+version = "5.8.0"
+release = 1
+source = "https://github.com/htacg/tidy-html5/archive/5.8.0/tidy-html5-5.8.0.tar.gz"
+sha256 = "59c86d5b2e452f63c5cdb29c866a12a4c55b1741d7025cf2f3ce0cde99b0660e"
+license = "HTMLTIDY AND MIT AND MPL-2.0"
+license_files = ["README/LICENSE.md"]
+advisories = "https://github.com/htacg/tidy-html5/releases"
+tool = "cmake"
+configure = [
+    "-DBUILD_SHARED_LIB=ON",
+    "-DENABLE_CONFIG_FILES=OFF",
+    "-DSUPPORT_CONSOLE_APP=OFF",
+]
+sonames = ["libtidy.so.58"]
+notices = '''
+The sort of the attributes, in src/attrs.c
+------------------------------------------
+
+Portions copyright Simon Tatham 2001.
+
+Merge sort algortithm adpated from listsort.c linked from
+http://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.html
+
+Original copyright notice proceeds below.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT.  IN NO EVENT SHALL SIMON TATHAM BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The arguments of the messages, in src/messageobj.c
+--------------------------------------------------
+
+Adapted loosely from Mozilla `prprf.c`, under the Mozilla Public License 2.0:
+https://www.mozilla.org/en-US/MPL/2.0/
+'''
+
+[build]
+almalinux = ["cmake"]

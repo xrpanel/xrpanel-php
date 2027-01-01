@@ -1,0 +1,10 @@
+name = "ldap"
+summary = "Talks to a directory of users, such as OpenLDAP and Active Directory"
+group = "network"
+default = false
+php = ["8.3", "8.4", "8.5", "8.6"]
+configure = ["--with-ldap=shared"]
+modules = [{ name = "ldap", priority = 20 }]
+
+[build]
+almalinux = ["openldap-devel"]

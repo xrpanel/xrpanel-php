@@ -22,10 +22,14 @@ const MODULES: [(&str, &str); 7] = [
 
 /// Options of `configure` that never appear, and why. The first ones bring the
 /// modules above; the last ones are decided by the layout, not by a recipe.
-const OPTIONS: [(&str, &str); 13] = [
+const OPTIONS: [(&str, &str); 14] = [
     ("--with-ffi", "brings in ffi"),
     ("--enable-dl-test", "brings in dl_test"),
     ("--enable-zend-test", "brings in zend_test"),
+    (
+        "--with-ldap-sasl",
+        "looks for libraries where an environment variable says",
+    ),
     ("--enable-debug", "is for testing PHP itself"),
     ("--enable-zts", "changes the format of every extension"),
     ("--prefix", "is decided by the layout"),
@@ -36,6 +40,26 @@ const OPTIONS: [(&str, &str); 13] = [
     ("--with-libdir", "is decided by the system"),
     ("--with-config-file-path", "is decided by the layout"),
     ("--with-config-file-scan-dir", "is decided by the layout"),
+];
+
+/// Parts of the extensions of others that never exist either, and why. A recipe
+/// turns them off: their authors turn them on.
+const PARTS: [(&str, &str, &str); 3] = [
+    (
+        "mongodb",
+        "--with-mongodb-client-side-encryption",
+        "loads a library, or starts a program, from wherever the site says",
+    ),
+    (
+        "mongodb",
+        "--with-mongodb-sasl",
+        "loads libraries from the directory an environment variable says",
+    ),
+    (
+        "memcached",
+        "--enable-memcached-sasl",
+        "loads libraries from the directory an environment variable says",
+    ),
 ];
 
 /// Why this module is forbidden, if it is.
@@ -49,14 +73,28 @@ pub fn module(name: &str) -> Option<&'static str> {
 }
 
 /// Why this option is forbidden, if it is. The value does not matter:
-/// `--with-ffi=shared` is `--with-ffi`.
+/// `--with-ffi=shared` is `--with-ffi`. Only a part is there to be turned off.
 #[must_use]
 pub fn option(option: &str) -> Option<&'static str> {
-    let name = option.split('=').next().unwrap_or(option);
+    let (name, value) = option.split_once('=').unwrap_or((option, "yes"));
+    let parts = PARTS
+        .iter()
+        .filter(|_| value != "no")
+        .map(|&(_, option, why)| (option, why));
     OPTIONS
         .iter()
+        .copied()
+        .chain(parts)
         .find(|(option, _)| *option == name)
-        .map(|(_, why)| *why)
+        .map(|(_, why)| why)
+}
+
+/// What the recipe of an extension has to say to turn those parts off.
+pub fn turned_off(extension: &str) -> impl Iterator<Item = String> {
+    PARTS
+        .iter()
+        .filter(move |(name, _, _)| *name == extension)
+        .map(|(_, option, _)| format!("{option}=no"))
 }
 
 #[cfg(test)]
@@ -68,7 +106,12 @@ mod tests {
         for name in ["ffi", "FFI", "uopz", "pcntl"] {
             assert!(module(name).is_some(), "{name}");
         }
-        for name in ["--with-ffi", "--with-ffi=shared", "--prefix=/usr"] {
+        for name in [
+            "--with-ffi",
+            "--with-ffi=shared",
+            "--with-ldap-sasl",
+            "--prefix=/usr",
+        ] {
             assert!(option(name).is_some(), "{name}");
         }
     }

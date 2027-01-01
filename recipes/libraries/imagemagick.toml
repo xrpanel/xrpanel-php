@@ -1,0 +1,127 @@
+name = "imagemagick"
+summary = "Reads, changes and writes images"
+version = "7.1.2-39"
+release = 1
+source = "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
+sha256 = "d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77"
+directory = "ImageMagick-7.1.2-39"
+license = "ImageMagick AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND HPND AND MIT"
+license_files = ["LICENSE", "NOTICE"]
+advisories = "https://github.com/ImageMagick/ImageMagick/security/advisories"
+tool = "autotools"
+# Its tests need the programs we do not make, and formats we do not accept.
+tests = false
+# Only what sites use: each format is one more way in for an image somebody made
+# to break it. The policy is inside the library, and no file nor variable of a
+# site changes it.
+configure = [
+    "--disable-docs",
+    "--disable-dpc",
+    "--disable-hdri",
+    "--disable-opencl",
+    "--disable-openmp",
+    "--disable-static",
+    "--enable-zero-configuration",
+    "--with-freetype",
+    "--with-gcc-arch=generic",
+    "--with-jpeg",
+    "--with-lcms",
+    "--with-png",
+    "--with-quantum-depth=16",
+    "--with-webp",
+    "--with-zlib",
+    "--without-bzlib",
+    "--without-djvu",
+    "--without-dmr",
+    "--without-fontconfig",
+    "--without-gslib",
+    "--without-heic",
+    "--without-jbig",
+    "--without-jxl",
+    "--without-lqr",
+    "--without-lzma",
+    "--without-magick-plus-plus",
+    "--without-modules",
+    "--without-openexr",
+    "--without-openjp2",
+    "--without-pango",
+    "--without-perl",
+    "--without-raqm",
+    "--without-raw",
+    "--without-rsvg",
+    "--without-thorvg",
+    "--without-tiff",
+    "--without-utilities",
+    "--without-wmf",
+    "--without-x",
+    "--without-xml",
+    "--without-zip",
+    "--without-zstd",
+]
+sonames = ["libMagickCore-7.Q16.so.10", "libMagickWand-7.Q16.so.10"]
+# In each group, the last line that is about something is the one that counts.
+policy = '''
+<policymap>
+  <!-- No program, no filter and no address: neither its own nor given by a site. -->
+  <policy domain="delegate" rights="none" pattern="*"/>
+  <policy domain="filter" rights="none" pattern="*"/>
+  <policy domain="path" rights="none" pattern="|*"/>
+
+  <!-- The formats of the web, and the ones that are not a file: a colour, a
+       gradient, a text. The icon of a site is only written. -->
+  <policy domain="module" rights="none" pattern="*"/>
+  <!-- A module is asked for as the site wrote it, in any letters. -->
+  <policy domain="module" rights="read|write" pattern="[Gg][Ii][Ff]"/>
+  <policy domain="module" rights="read|write" pattern="[Ii][Cc][Oo][Nn]"/>
+  <policy domain="module" rights="read|write" pattern="[Jj][Pp][Ee][Gg]"/>
+  <policy domain="module" rights="read|write" pattern="[Pp][Nn][Gg]"/>
+  <policy domain="module" rights="read|write" pattern="[Ww][Ee][Bb][Pp]"/>
+  <policy domain="module" rights="read|write" pattern="[Cc][Aa][Pp][Tt][Ii][Oo][Nn]"/>
+  <policy domain="module" rights="read|write" pattern="[Gg][Rr][Aa][Dd][Ii][Ee][Nn][Tt]"/>
+  <policy domain="module" rights="read|write" pattern="[Ll][Aa][Bb][Ee][Ll]"/>
+  <policy domain="module" rights="read|write" pattern="[Pp][Aa][Tt][Tt][Ee][Rr][Nn]"/>
+  <policy domain="module" rights="read|write" pattern="[Xx][Cc]"/>
+  <policy domain="coder" rights="none" pattern="*"/>
+  <policy domain="coder" rights="read|write" pattern="{GIF,GIF87,JPE,JPEG,JPG,PJPEG,PNG,PNG00,PNG8,PNG24,PNG32,PNG48,PNG64,WEBP}"/>
+  <policy domain="coder" rights="read" pattern="{CANVAS,CAPTION,GRADIENT,LABEL,PATTERN,RADIAL-GRADIENT,XC}"/>
+  <policy domain="coder" rights="write" pattern="{ICO,ICON}"/>
+
+  <!-- A text that starts with @ would be the name of a file to read. -->
+  <policy domain="path" rights="none" pattern="@*"/>
+  <policy domain="path" rights="none" pattern="-"/>
+  <policy domain="path" rights="none" pattern="[Ff][Dd]:*"/>
+  <policy domain="path" rights="none" pattern="/dev/*"/>
+  <policy domain="path" rights="none" pattern="/etc/*"/>
+  <policy domain="path" rights="none" pattern="/proc/*"/>
+  <policy domain="path" rights="none" pattern="/run/*"/>
+  <policy domain="path" rights="none" pattern="/sys/*"/>
+  <policy domain="path" rights="none" pattern="/var/run/*"/>
+  <policy domain="system" name="filename:literal" value="true"/>
+
+  <!-- For each process. Past the memory it uses files, and past those it
+       stops. -->
+  <policy domain="resource" name="memory" value="256MiB"/>
+  <policy domain="resource" name="map" value="512MiB"/>
+  <policy domain="resource" name="disk" value="1GiB"/>
+  <policy domain="resource" name="area" value="128MP"/>
+  <policy domain="resource" name="width" value="16KP"/>
+  <policy domain="resource" name="height" value="16KP"/>
+  <policy domain="resource" name="list-length" value="512"/>
+  <policy domain="resource" name="file" value="256"/>
+  <policy domain="resource" name="thread" value="1"/>
+  <policy domain="resource" name="time" value="120"/>
+  <policy domain="system" name="max-memory-request" value="256MiB"/>
+  <policy domain="system" name="max-profile-count" value="16"/>
+  <policy domain="system" name="max-profile-size" value="16MiB"/>
+</policymap>
+'''
+
+[build]
+almalinux = [
+    "freetype-devel",
+    "lcms2-devel",
+    "libjpeg-turbo-devel",
+    "libpng-devel",
+    "libwebp-devel",
+    "zlib-devel",
+]

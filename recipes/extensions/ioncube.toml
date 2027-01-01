@@ -1,0 +1,32 @@
+name = "ioncube"
+summary = "Runs the PHP files that were encoded with ionCube"
+group = "files"
+default = false
+# 8.6: its author has no loader for it.
+php = ["8.3", "8.4", "8.5"]
+configure = []
+# Before opcache: it refuses to be anything but the first.
+modules = [
+    { name = "ioncube", priority = 5, zend = true, shown = "ioncube_loader", shown_as_zend = "the_ioncube_php_loader" },
+]
+
+[build]
+almalinux = []
+
+[outside]
+version = "15.5.1"
+release = 1
+source = "https://downloads.ioncube.com/loader_downloads/ioncube_loaders_lin_x86-64_15.5.1.tar.gz"
+sha256 = "739962bd012e77ee82bf01f77a9641f050e4be057f0a5d1a95fe59ce11fd62ba"
+license = "LicenseRef-ionCube-PHP-Loader"
+license_files = ["LICENSE.txt"]
+advisories = "https://www.ioncube.com/loaders.php"
+tests = false
+
+# The author does not give the code. The license lets us give the loader to
+# others, if it goes with it, and if the loader is not changed nor given another
+# brand.
+[outside.prebuilt]
+"8.3" = "ioncube_loader_lin_8.3.so"
+"8.4" = "ioncube_loader_lin_8.4.so"
+"8.5" = "ioncube_loader_lin_8.5.so"

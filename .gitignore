@@ -10,5 +10,7 @@
 *.pem
 *.gpg
 *.asc
+# but the public ones
+!/keys/*/packages.asc
 
 .DS_Store

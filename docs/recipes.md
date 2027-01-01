@@ -36,6 +36,7 @@ into something silently ignored.
 | `modules` | What the command line **and** the FPM show |
 | `cli_only` | What only the command line has |
 | `ini` | Settings of `php.ini` that are not the ones PHP recommends for production. `enable_dl` has to be `Off` |
+| `requires` | What PHP uses of the system and `rpm` does not find by reading the programs, for each system family |
 | `devel` | What the package to compile extensions requires, for each system family |
 | `tools` | The compiler and the programs every build uses, for each system family |
 | `build` | What to install to compile it, for each system family |
@@ -52,7 +53,9 @@ into something silently ignored.
 | `license` | The licenses of the code in the source |
 | `always` | The modules that are PHP itself, and nothing turns on or off |
 | `active_until`, `security_until` | The end of the bug fixes and of the security fixes |
+| `configure` | Options of `configure` that not every line has |
 | `built_in` | Extensions that are part of PHP itself in this line, and get no package. From 8.5 on, `opcache` |
+| `waiting` | Extensions we offer, or will, whose authors have no stable version for this line |
 
 ### `extensions/<name>.toml`
 
@@ -60,19 +63,42 @@ into something silently ignored.
 | --- | --- |
 | `name`, `summary`, `group` | The name of the package, and how it is shown |
 | `default` | Is it installed unless someone says otherwise? |
+| `for_production` | `false` when it is only for who is writing a site. `make list` marks it, and it cannot be there by default |
 | `php` | The PHP lines that have it |
 | `configure` | Options of `configure` |
-| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension |
+| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension, `shown` when PHP shows another name, and `shown_as_zend` when its list of Zend extensions has yet another |
 | `needs` | Other extension packages |
 | `libraries` | Libraries of ours |
 | `build` | What to install to compile it, for each system family |
+
+An extension that does not come with PHP has one more part, `[outside]`:
+
+| Field | What it says |
+| --- | --- |
+| `version`, `release` | Its own. Only stable versions |
+| `source`, `sha256`, `license`, `license_files` | The file, at pecl.php.net, its digest and its license |
+| `prebuilt` | Only for `ioncube`, whose author does not give the code: the module of each PHP line, inside `source`. Nothing is compiled: see [extensions.md](extensions.md#ioncube) |
+| `license_headers`, `notices` | The licenses of the code of others inside it: files that say theirs at the top, and texts the source should bring and does not |
+| `advisories` | Where its security fixes are announced |
+| `tests` | Can the tests its authors wrote run with nothing but PHP? |
+| `without_tests` | The ones that do not run, each one with the reason |
+| `with` | Other extensions from outside it uses in the PHP lines that have them, and the options for that |
 
 ### `libraries/<name>.toml`
 
 | Field | What it says |
 | --- | --- |
 | `name`, `version`, `release` | As above; a library has its own version |
+| `summary` | One line saying what it is |
 | `source`, `sha256`, `license` | The file, its digest and its license |
+| `license_files`, `notices` | The texts of the license, inside the source, and the ones of others that are only among its code |
+| `tool`, `configure` | `autotools` or `cmake`, and the options for it |
+| `directory` | The one inside the source, when it is not `<name>-<version>` |
+| `tests` | `false` when its own tests cannot run. Only `autotools` has them |
+| `policy` | What ImageMagick accepts. It goes inside the library: see [libraries.md](libraries.md#imagemagick) |
+| `needs` | Other libraries of ours |
+| `sonames` | The names inside, `libsodium.so.26`: see [libraries.md](libraries.md) |
+| `build` | What to install to compile it, for each system family |
 | `advisories` | Where its security fixes are announced. Whoever adds a library takes on following that page |
 
 ### `systems/<id>.toml`
@@ -116,6 +142,10 @@ around that. The list is in `crates/xr-php/src/forbidden.rs`:
 The check looks at the name of the package, at the modules inside it and at the
 options of `configure`, so changing the name does not get one through.
 
+The same file has the parts of allowed extensions that are never built, such as
+the encryption of the client in `mongodb`. Their authors turn them on, so the
+recipe has to say `=no`: [extensions.md](extensions.md).
+
 ## The rules
 
 - The name inside a file is the name of the file.
@@ -125,6 +155,13 @@ options of `configure`, so changing the name does not get one through.
   `sodium`.
 - An extension points only to PHP lines, extensions and libraries that exist,
   and never to itself through others.
+- An extension from outside is loaded after the ones it uses.
+- One that comes ready is of the short list in `crates/xr-php/src/prebuilt.rs`,
+  from the address in it, with one module for each PHP line. It is loaded before
+  every other, and is never there by default.
+- A line that does not have an extension says why: it is in `built_in` or in
+  `waiting`. A recipe that forgets a line fails.
+- Only finished versions: `8.6.0RC1`, a beta or a development version is refused.
 - A module is in one package only.
 - Paths are not options: `--prefix` and the like are decided by the layout.
 - Options and package names are plain words: they reach a shell.

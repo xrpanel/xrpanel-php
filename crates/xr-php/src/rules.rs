@@ -6,8 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use crate::catalogue::Catalogue;
 use crate::containerfile;
 use crate::forbidden;
+use crate::prebuilt;
 use crate::problem::Problem;
-use crate::recipe::{Base, Extension, Library, System, Version};
+use crate::recipe::{Base, Extension, Library, Outside, System, Version};
 
 /// What the panel installs today with every PHP version. Each PHP line has to
 /// offer them all: in the base, as a package, or as part of PHP itself.
@@ -46,6 +47,7 @@ pub fn check(catalogue: &Catalogue) -> Vec<Problem> {
             stem,
             library,
             catalogue,
+            &families,
         );
     }
     for (stem, system) in &catalogue.systems {
@@ -95,6 +97,7 @@ fn check_base(file: &mut InFile<'_>, base: &Base, families: &BTreeSet<&str>) {
     check_build(file, "tools", &base.tools, families);
     check_build(file, "build", &base.build, families);
     check_build(file, "devel", &base.devel, families);
+    check_build(file, "requires", &base.requires, families);
     check_ini(file, &base.ini);
     file.require(!base.modules.is_empty(), || "modules is empty".to_owned());
     for module in &base.modules {
@@ -150,6 +153,7 @@ fn check_version(file: &mut InFile<'_>, stem: &str, version: &Version, catalogue
     file.require(is_license(&version.license), || {
         "license is not an SPDX expression".to_owned()
     });
+    check_options(file, &version.configure);
     file.require(!version.always.is_empty(), || "always is empty".to_owned());
     for module in &version.always {
         check_module_name(file, module);
@@ -194,6 +198,7 @@ fn check_version(file: &mut InFile<'_>, stem: &str, version: &Version, catalogue
             }),
         }
     }
+    check_waiting(file, version, catalogue);
     for name in FIRST_TWELVE {
         let offered = catalogue.base.modules.iter().any(|module| module == name)
             || version.built_in.iter().any(|built_in| built_in == name)
@@ -222,9 +227,7 @@ fn check_extension(
     });
     // xr-php84-devel is the package to compile extensions.
     file.require(name != "devel", || "the name devel is taken".to_owned());
-    file.require(!extension.summary.trim().is_empty(), || {
-        "summary is empty".to_owned()
-    });
+    check_summary(file, &extension.summary);
     if let Some(why) = forbidden::module(name) {
         file.problem(format!("extension {name} is forbidden: it {why}"));
     }
@@ -236,14 +239,35 @@ fn check_extension(
     });
     for module in &extension.modules {
         check_module_name(file, &module.name);
+        for shown in module.shown.iter().chain(&module.shown_as_zend) {
+            check_module_name(file, shown);
+        }
+        file.require(module.zend || module.shown_as_zend.is_none(), || {
+            format!(
+                "{} is not a Zend extension, and has no other name",
+                module.name
+            )
+        });
         if let Some(why) = forbidden::module(&module.name) {
             file.problem(format!("module {} is forbidden: it {why}", module.name));
         }
-        file.require((10..=99).contains(&module.priority), || {
-            format!("the priority of {} is not between 10 and 99", module.name)
+        // What has to be before everything has the numbers below 10 for itself.
+        let ready = extension
+            .outside
+            .as_ref()
+            .is_some_and(|outside| !outside.prebuilt.is_empty());
+        let (first, last) = if ready { (1, 9) } else { (10, 99) };
+        file.require((first..=last).contains(&module.priority), || {
+            format!(
+                "the priority of {} is not between {first} and {last}",
+                module.name
+            )
         });
     }
 
+    file.require(extension.for_production || !extension.default, || {
+        "is not for production, and cannot be there by default".to_owned()
+    });
     file.require(!extension.php.is_empty(), || "php is empty".to_owned());
     for line in &extension.php {
         file.require(catalogue.versions.contains_key(line), || {
@@ -269,15 +293,204 @@ fn check_extension(
             format!("uses the library {library}, which has no recipe")
         });
     }
+    if let Some(outside) = &extension.outside {
+        check_outside(file, extension, outside, catalogue);
+    } else {
+        for need in &extension.needs {
+            let outside = catalogue
+                .extensions
+                .get(need)
+                .is_some_and(|needed| needed.outside.is_some());
+            // They ask for each other by the build of PHP.
+            file.require(!outside, || {
+                format!("needs {need}, which does not come with PHP")
+            });
+        }
+    }
 }
 
-fn check_library(file: &mut InFile<'_>, stem: &str, library: &Library, catalogue: &Catalogue) {
+/// What an extension that does not come with PHP says of itself.
+fn check_outside(
+    file: &mut InFile<'_>,
+    extension: &Extension,
+    outside: &Outside,
+    catalogue: &Catalogue,
+) {
+    let name = &extension.name;
+    for option in forbidden::turned_off(name) {
+        file.require(extension.configure.contains(&option), || {
+            format!("{option} is missing")
+        });
+    }
+    let stable = is_numbers(&outside.version, 3) || is_numbers(&outside.version, 4);
+    file.require(stable, || {
+        format!("version {:?} is not a stable version", outside.version)
+    });
+    let expected = if outside.prebuilt.is_empty() {
+        format!("https://pecl.php.net/get/{name}-{}.tgz", outside.version)
+    } else {
+        check_prebuilt(file, extension, outside);
+        // One that may not come ready is a problem already.
+        prebuilt::address(name, &outside.version).unwrap_or_else(|| outside.source.clone())
+    };
+    file.require(outside.source == expected, || {
+        format!("source is not {expected}")
+    });
+    check_sha256(file, &outside.sha256);
+    file.require(outside.release >= 1, || "release starts at 1".to_owned());
+    file.require(is_license(&outside.license), || {
+        "license is not an SPDX expression".to_owned()
+    });
+    check_license_files(file, &outside.license_files);
+    if !outside.license_headers.is_empty() {
+        check_license_files(file, &outside.license_headers);
+    }
+    check_notices(file, &outside.notices);
+    file.require(is_https(&outside.advisories), || {
+        "advisories is not an https address".to_owned()
+    });
+    file.require(extension.needs.is_empty(), || {
+        "comes from outside: the others it uses go in with".to_owned()
+    });
+    file.require(!FIRST_TWELVE.contains(&name.as_str()), || {
+        "one of the first twelve comes with PHP".to_owned()
+    });
+    for (test, why) in &outside.without_tests {
+        let name = test
+            .strip_prefix("tests/")
+            .and_then(|name| name.strip_suffix(".phpt"));
+        let path = is_plain(test) && name.is_some_and(|name| !name.is_empty());
+        file.require(
+            outside.tests
+                && path
+                && why.len() >= 10
+                && !why.contains(|c: char| c.is_control() || "%@".contains(c)),
+            || format!("without_tests {test:?} is not a test it runs, or has no reason"),
+        );
+    }
+    for (other, options) in &outside.with {
+        check_options(file, options);
+        match catalogue.extensions.get(other) {
+            None => file.problem(format!("with {other}, which has no recipe")),
+            Some(used) => file.require(used.outside.is_some(), || {
+                format!("with {other}, which comes with PHP")
+            }),
+        }
+        let for_production = catalogue
+            .extensions
+            .get(other)
+            .is_none_or(|used| used.for_production);
+        file.require(for_production || !extension.for_production, || {
+            format!("with {other}, which is not for production")
+        });
+    }
+    check_loading_order(file, extension, catalogue);
+}
+
+/// What we do not compile has nothing of ours: no option, no library, no code.
+fn check_prebuilt(file: &mut InFile<'_>, extension: &Extension, outside: &Outside) {
+    let name = &extension.name;
+    file.require(prebuilt::address(name, "").is_some(), || {
+        format!("{name} is not one of the few that may come ready")
+    });
+    file.require(
+        extension.modules.len() == 1
+            && extension.configure.is_empty()
+            && extension.libraries.is_empty()
+            && extension.build.values().all(Vec::is_empty)
+            && outside.with.is_empty()
+            && outside.license_headers.is_empty()
+            && outside.notices.is_empty()
+            && !outside.tests,
+        || "comes ready: it has one module, and nothing to compile".to_owned(),
+    );
+    file.require(!extension.default, || {
+        "comes ready, and nobody can read its code: it cannot be there by default".to_owned()
+    });
+    file.require(outside.prebuilt.keys().eq(&extension.php), || {
+        "prebuilt does not have the same PHP lines as php".to_owned()
+    });
+    for (line, module) in &outside.prebuilt {
+        let good = module.ends_with(&format!("_{line}.so"))
+            && is_plain(module)
+            && !module.contains('/')
+            && !module.starts_with('-');
+        file.require(good, || {
+            format!("prebuilt {module:?} is not the module of PHP {line}")
+        });
+    }
+}
+
+/// PHP reads the files in the order of their names, and a module that uses
+/// another one loads only after it. For the ones that come with PHP, the build
+/// loads them all with their files, and stops if one is too early.
+fn check_loading_order(file: &mut InFile<'_>, extension: &Extension, catalogue: &Catalogue) {
+    let with = extension
+        .outside
+        .iter()
+        .flat_map(|outside| outside.with.keys());
+    let used = extension
+        .needs
+        .iter()
+        .chain(with)
+        .filter_map(|name| catalogue.extensions.get(name))
+        .flat_map(|used| &used.modules);
+    for before in used {
+        for module in &extension.modules {
+            file.require(before.ini() < module.ini(), || {
+                format!("{} is loaded before {}", module.ini(), before.ini())
+            });
+        }
+    }
+}
+
+/// Without that option, `ImageMagick` reads its policy from a file, and an
+/// environment variable says where else to look.
+fn check_policy(file: &mut InFile<'_>, library: &Library) {
+    let inside = library
+        .configure
+        .contains(&"--enable-zero-configuration".to_owned());
+    let policy = library.policy.trim();
+    file.require(inside != policy.is_empty(), || {
+        "policy and --enable-zero-configuration go together".to_owned()
+    });
+    let good = policy.is_empty()
+        || (policy.starts_with("<policymap>")
+            && policy.ends_with("</policymap>")
+            && !policy.contains('%')
+            && !policy.contains("XR_POLICY"));
+    file.require(good, || "policy is not a <policymap>".to_owned());
+}
+
+/// It goes into the spec, between two marks.
+fn check_notices(file: &mut InFile<'_>, notices: &str) {
+    let plain = !notices.contains('%') && !notices.contains("XR_NOTICES");
+    file.require(plain, || "notices is not plain text".to_owned());
+}
+
+fn check_license_files(file: &mut InFile<'_>, paths: &[String]) {
+    file.require(!paths.is_empty(), || "license_files is empty".to_owned());
+    for path in paths {
+        file.require(is_plain(path) && !path.starts_with(['/', '-', '.']), || {
+            format!("license file {path:?} is not a plain path inside the source")
+        });
+    }
+}
+
+fn check_library(
+    file: &mut InFile<'_>,
+    stem: &str,
+    library: &Library,
+    catalogue: &Catalogue,
+    families: &BTreeSet<&str>,
+) {
     let name = &library.name;
     file.require(stem == name, || {
         format!("name is {name}, but the file is {stem}.toml")
     });
-    file.require(is_name(name), || {
-        format!("name {name:?} is not in small letters, digits and underscores")
+    // The name of its source, and some have a hyphen.
+    file.require(is_name(&name.replace('-', "_")), || {
+        format!("name {name:?} is not in small letters, digits, hyphens and underscores")
     });
     file.require(
         !library.version.is_empty() && library.source.contains(&library.version),
@@ -294,11 +507,61 @@ fn check_library(file: &mut InFile<'_>, stem: &str, library: &Library, catalogue
     file.require(is_license(&library.license), || {
         "license is not an SPDX expression".to_owned()
     });
+    check_summary(file, &library.summary);
+    check_build(file, "build", &library.build, families);
+    for option in &library.configure {
+        let good = (option.starts_with("--") || option.starts_with("-D")) && is_plain(option);
+        file.require(good, || {
+            format!("option {option:?} is not a plain --option or -Doption")
+        });
+    }
+    file.require(!library.sonames.is_empty(), || {
+        "sonames is empty".to_owned()
+    });
+    for soname in &library.sonames {
+        let good = soname.starts_with("lib")
+            && is_plain(soname)
+            && soname.split_once(".so.").is_some_and(|(_, number)| {
+                !number.is_empty() && number.bytes().all(|b| b.is_ascii_digit())
+            });
+        file.require(good, || {
+            format!("soname {soname:?} is not lib<name>.so.<number>")
+        });
+    }
+    check_license_files(file, &library.license_files);
+    check_notices(file, &library.notices);
+    let directory = library.directory.as_deref().unwrap_or("good");
+    file.require(is_plain(directory) && !directory.contains('/'), || {
+        format!("directory {directory:?} is not the name of a directory")
+    });
+    check_policy(file, library);
+    for need in &library.needs {
+        file.require(catalogue.libraries.contains_key(need), || {
+            format!("needs {need}, which has no recipe")
+        });
+    }
     let used = catalogue
         .extensions
         .values()
-        .any(|extension| extension.libraries.contains(name));
-    file.require(used, || "no extension uses it".to_owned());
+        .map(|extension| &extension.libraries)
+        .chain(catalogue.libraries.values().map(|library| &library.needs))
+        .any(|names| names.contains(name));
+    file.require(used, || "nothing uses it".to_owned());
+}
+
+/// It goes into the spec, where `%` starts a command.
+fn check_summary(file: &mut InFile<'_>, summary: &str) {
+    file.require(!summary.trim().is_empty(), || "summary is empty".to_owned());
+    file.require(
+        !summary.contains(|c: char| c.is_control() || "%@|".contains(c)),
+        || "summary is not one line of plain text".to_owned(),
+    );
+}
+
+/// Letters, digits and signs that mean nothing to a shell.
+fn is_plain(text: &str) -> bool {
+    text.bytes()
+        .all(|b| b.is_ascii_alphanumeric() || b"-_=,./+".contains(&b))
 }
 
 fn check_system(file: &mut InFile<'_>, stem: &str, system: &System) {
@@ -360,27 +623,88 @@ fn check_modules(found: &mut Found, catalogue: &Catalogue) {
 
 /// Packages that need each other, in a circle, could never be installed.
 fn check_circles(found: &mut Found, catalogue: &Catalogue) {
-    for stem in catalogue.extensions.keys() {
+    let all: BTreeMap<&str, Vec<String>> = catalogue
+        .extensions
+        .iter()
+        .map(|(name, extension)| {
+            let with = extension
+                .outside
+                .iter()
+                .flat_map(|outside| outside.with.keys());
+            let uses = extension.needs.iter().chain(with).cloned().collect();
+            (name.as_str(), uses)
+        })
+        .collect();
+    let extensions = all
+        .iter()
+        .map(|(name, uses)| (*name, uses.as_slice()))
+        .collect();
+    let libraries = catalogue
+        .libraries
+        .iter()
+        .map(|(name, library)| (name.as_str(), library.needs.as_slice()))
+        .collect();
+    for (kind, needs) in [("extensions", extensions), ("libraries", libraries)] {
+        for stem in in_circles(&needs) {
+            found
+                .of(&format!("{kind}/{stem}.toml"))
+                .problem("needs itself, directly or through others");
+        }
+    }
+}
+
+/// The ones that are reached again by following what they need.
+fn in_circles<'a>(needs: &BTreeMap<&'a str, &'a [String]>) -> Vec<&'a str> {
+    let mut circles = Vec::new();
+    for stem in needs.keys().copied() {
         let mut seen = BTreeSet::new();
         let mut waiting = vec![stem];
         while let Some(name) = waiting.pop() {
-            for need in catalogue
-                .extensions
-                .get(name)
-                .map_or(&[][..], |found| &found.needs)
-            {
-                if need == stem {
-                    found
-                        .of(&format!("extensions/{stem}.toml"))
-                        .problem("needs itself, directly or through others");
-                    waiting.clear();
-                    break;
-                }
-                if seen.insert(need) {
+            for need in needs.get(name).copied().unwrap_or_default() {
+                if seen.insert(need.as_str()) {
                     waiting.push(need);
                 }
             }
         }
+        if seen.contains(stem) {
+            circles.push(stem);
+        }
+    }
+    circles
+}
+
+/// An extension a line does not have is never a surprise: its recipe has the
+/// line, or the line says why not.
+fn check_waiting(file: &mut InFile<'_>, version: &Version, catalogue: &Catalogue) {
+    let line = &version.line;
+    let mut seen = BTreeSet::new();
+    for name in &version.waiting {
+        file.require(is_name(name) && seen.insert(name), || {
+            format!("waiting {name:?} is not a name, or is repeated")
+        });
+        if let Some(why) = forbidden::module(name) {
+            file.problem(format!("waiting {name} is forbidden: it {why}"));
+        }
+        file.require(!FIRST_TWELVE.contains(&name.as_str()), || {
+            format!("waiting {name} is one of the first twelve")
+        });
+        let made = catalogue
+            .extensions
+            .get(name)
+            .is_some_and(|extension| extension.php.contains(line));
+        file.require(!made, || {
+            format!("{name} is waiting, and extensions/{name}.toml makes a package")
+        });
+    }
+    for (name, extension) in &catalogue.extensions {
+        let explained = extension.php.contains(line)
+            || version.built_in.contains(name)
+            || version.waiting.contains(name)
+            // These have a rule of their own.
+            || FIRST_TWELVE.contains(&name.as_str());
+        file.require(explained, || {
+            format!("{name} is not made for this line, and neither built_in nor waiting has it")
+        });
     }
 }
 
@@ -388,11 +712,7 @@ fn check_options(file: &mut InFile<'_>, options: &[String]) {
     let mut seen = BTreeSet::new();
     for option in options {
         // The options reach a shell: nothing in them may mean anything there.
-        let plain = option.starts_with("--")
-            && option
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"-_=,./+".contains(&b));
-        file.require(plain, || {
+        file.require(option.starts_with("--") && is_plain(option), || {
             format!("option {option:?} is not a plain --option")
         });
         if let Some(why) = forbidden::option(option) {

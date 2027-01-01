@@ -26,9 +26,14 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 | [docs/build.md](docs/build.md) | The image that compiles, and how the source is checked |
 | [docs/ci.md](docs/ci.md) | What the CI does, and who may do what |
 | [docs/packages.md](docs/packages.md) | What is inside the packages, and what they promise |
+| [docs/extensions.md](docs/extensions.md) | The packages of the extensions |
+| [docs/libraries.md](docs/libraries.md) | The libraries the system does not have, and who follows their fixes |
+| [docs/index-format.md](docs/index-format.md) | The index: which packages there are, and how to know if a file is the right one |
+| [docs/signing.md](docs/signing.md) | The keys, what each one signs, and what to do when one is lost |
+| [docs/compatibility.md](docs/compatibility.md) | Next to the PHP of Remi and of the system, and what a site may not do |
 
-The base package of PHP 8.4 is built and tested in the CI. The extensions are
-next. Nothing is published yet.
+PHP 8.3, 8.4, 8.5 and 8.6 with their extensions are built in the CI, and tested
+alone and side by side. Nothing is published yet.
 
 ## Tests
 

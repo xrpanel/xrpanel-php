@@ -1,0 +1,23 @@
+name = "imagick"
+summary = "Changes images, with ImageMagick"
+group = "images"
+default = false
+# 8.6: 3.8.1 does not compile with it.
+php = ["8.3", "8.4", "8.5"]
+configure = ["--with-imagick"]
+modules = [{ name = "imagick", priority = 50 }]
+libraries = ["imagemagick"]
+
+[build]
+almalinux = []
+
+[outside]
+version = "3.8.1"
+release = 1
+source = "https://pecl.php.net/get/imagick-3.8.1.tgz"
+sha256 = "3a3587c0a524c17d0dad9673a160b90cd776e836838474e173b549ed864352ee"
+license = "PHP-3.01"
+license_files = ["LICENSE"]
+advisories = "https://github.com/Imagick/imagick/releases"
+# They use formats that our policy does not accept.
+tests = false

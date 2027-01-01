@@ -2,15 +2,17 @@ name = "gd"
 summary = "Images"
 group = "images"
 default = true
-php = ["8.4"]
+php = ["8.3", "8.4", "8.5", "8.6"]
 configure = [
     "--enable-gd=shared",
     "--with-freetype",
     "--with-jpeg",
     "--with-webp",
     "--with-xpm",
+    "--with-avif",
 ]
 modules = [{ name = "gd", priority = 20 }]
+libraries = ["libavif"]
 
 [build]
 almalinux = [

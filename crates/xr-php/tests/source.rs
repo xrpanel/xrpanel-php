@@ -10,9 +10,11 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use xr_php::Catalogue;
-use xr_php::source::{Checked, Origin, obtain, sha256};
+use xr_php::source::{self, Checked, Origin, sha256};
 
 const PHP: &str = "php-8.4.29.tar.xz";
+const AOM: &str = "libaom-3.15.3.tar.gz";
+const AVIF: &str = "libavif-1.4.2.tar.gz";
 const SODIUM: &str = "libsodium-1.0.22.tar.gz";
 
 /// php.net, in a directory.
@@ -49,7 +51,6 @@ impl Site {
 
         let manager = site.key("manager");
         fs::write(site.file(PHP), "the source of PHP").expect("PHP is written");
-        fs::write(site.file(SODIUM), "the source of libsodium").expect("sodium is written");
         site.sign("manager", PHP);
         site.publish_keys("manager");
 
@@ -61,12 +62,23 @@ impl Site {
             .expect("8.4 is there");
         version.sha256 = digest;
         version.signed_by = vec![manager];
-        let digest = sha256(&site.file(SODIUM)).expect("sodium is read");
-        site.catalogue
-            .libraries
-            .get_mut("libsodium")
-            .expect("it is there")
-            .sha256 = digest;
+        let directory = site.root.join("site");
+        for (name, library) in &mut site.catalogue.libraries {
+            let file = library.source.rsplit('/').next().expect("it has a name");
+            let path = directory.join(file);
+            fs::write(&path, format!("the source of {name}")).expect("it is written");
+            library.sha256 = sha256(&path).expect("it is read");
+        }
+        for extension in site.catalogue.extensions.values_mut() {
+            if let Some(outside) = &mut extension.outside {
+                let path = site
+                    .root
+                    .join("site")
+                    .join(outside.source.rsplit('/').next().expect("it has a name"));
+                fs::write(&path, &extension.name).expect("it is written");
+                outside.sha256 = sha256(&path).expect("it is read");
+            }
+        }
         Some(site)
     }
 
@@ -141,12 +153,15 @@ impl Site {
 
     fn obtain(&self) -> Result<Vec<Checked>, String> {
         let origin = Origin::Directory(self.root.join("site"));
-        obtain(
-            &self.catalogue,
-            &self.catalogue.versions["8.4"],
-            &origin,
-            &self.target(),
-        )
+        self.obtain_from(&origin, &self.target())
+    }
+
+    /// PHP, its extensions, and then the libraries.
+    fn obtain_from(&self, origin: &Origin, into: &Path) -> Result<Vec<Checked>, String> {
+        let mut checked = vec![source::php(&self.catalogue.versions["8.4"], origin, into)?];
+        checked.extend(source::extensions(&self.catalogue, "8.4", origin, into)?);
+        checked.extend(source::libraries(&self.catalogue, origin, into)?);
+        Ok(checked)
     }
 
     /// The answer is a refusal with these words, and PHP is not left behind
@@ -178,7 +193,30 @@ fn the_right_file_signed_by_the_right_person() {
                 .into_owned()
         })
         .collect();
-    assert_eq!(names, [PHP, SODIUM]);
+    // The extensions, and then the libraries, by name.
+    let extensions = [
+        "apcu-5.2.0.tgz",
+        "igbinary-3.2.16.tgz",
+        "imagick-3.8.1.tgz",
+        "ioncube_loaders_lin_x86-64_15.5.1.tar.gz",
+        "memcached-3.4.0.tgz",
+        "mongodb-2.6.0.tgz",
+        "msgpack-3.0.1.tgz",
+        "redis-6.4.0.tgz",
+        "xdebug-3.5.3.tgz",
+    ];
+    let libraries = [
+        "ImageMagick-7.1.2-39.tar.xz",
+        AOM,
+        AVIF,
+        "libmemcached-1.2.0.tar.gz",
+        SODIUM,
+        "tidy-html5-5.8.0.tar.gz",
+    ];
+    assert_eq!(names[..1], [PHP]);
+    let (extensions_had, libraries_had) = names[1..].split_at(extensions.len());
+    assert_eq!(extensions_had, extensions);
+    assert_eq!(libraries_had, libraries);
     assert_eq!(
         checked[0].signed_by.as_ref(),
         site.catalogue.versions["8.4"].signed_by.first()
@@ -191,8 +229,7 @@ fn the_right_file_signed_by_the_right_person() {
     // What it leaves is enough for a build without network, from there.
     let offline = Origin::Directory(site.target());
     let again = site.root.join("again");
-    let version = &site.catalogue.versions["8.4"];
-    assert!(obtain(&site.catalogue, version, &offline, &again).is_ok());
+    assert!(site.obtain_from(&offline, &again).is_ok());
     let leftovers = fs::read_dir(site.target())
         .expect("it is read")
         .filter_map(Result::ok)
@@ -291,4 +328,21 @@ fn a_file_nobody_signed_is_refused_even_with_the_right_digest() {
         .expect("8.4 is there")
         .sha256 = digest;
     site.refuses("the signature is not of this file");
+}
+
+/// Nobody signs an extension for us: its digest is all there is, and it counts.
+#[test]
+fn an_extension_that_changed_is_refused() {
+    let Some(site) = Site::new("s-extension") else {
+        return;
+    };
+    fs::write(site.file("redis-6.4.0.tgz"), "another one").expect("it is written");
+    let origin = Origin::Directory(site.root.join("site"));
+    let answer = source::extensions(&site.catalogue, "8.4", &origin, &site.target())
+        .expect_err("it has to be refused");
+    assert!(
+        answer.contains("redis-6.4.0.tgz: refused: its SHA-256 is"),
+        "{answer}"
+    );
+    assert!(!site.target().join("redis-6.4.0.tgz").exists());
 }

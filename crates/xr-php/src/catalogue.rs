@@ -1,6 +1,6 @@
 //! Every recipe, read from the disk.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
@@ -54,6 +54,77 @@ impl Catalogue {
         self.extensions
             .values()
             .filter(move |extension| extension.php.iter().any(|php| php == line))
+    }
+
+    /// The other extensions one of them asks for in a PHP line: the ones it
+    /// needs, and the ones it uses where the line has them.
+    #[must_use]
+    pub fn uses<'a>(&'a self, extension: &'a Extension, line: &str) -> Vec<&'a str> {
+        let with = extension
+            .outside
+            .iter()
+            .flat_map(|outside| outside.with.keys())
+            .filter(|name| {
+                self.extensions
+                    .get(*name)
+                    .is_some_and(|other| other.php.iter().any(|php| php == line))
+            });
+        extension
+            .needs
+            .iter()
+            .chain(with)
+            .map(String::as_str)
+            .collect()
+    }
+
+    /// Is another extension compiled with the headers of this one?
+    #[must_use]
+    pub fn lends_headers(&self, name: &str) -> bool {
+        self.extensions
+            .values()
+            .filter_map(|extension| extension.outside.as_ref())
+            .any(|outside| outside.with.contains_key(name))
+    }
+
+    /// The libraries of these names and the ones they need, each one once and
+    /// after the ones it needs: the order to compile them in.
+    #[must_use]
+    pub fn with_needs<'a>(&'a self, names: &[String]) -> Vec<&'a Library> {
+        let mut seen = BTreeSet::new();
+        let mut order = Vec::new();
+        for name in names {
+            self.visit(name, &mut seen, &mut order);
+        }
+        order
+    }
+
+    /// The libraries a PHP line uses, in the order to compile them in.
+    #[must_use]
+    pub fn libraries_of(&self, line: &str) -> Vec<&Library> {
+        let names: Vec<String> = self
+            .extensions_of(line)
+            .flat_map(|extension| extension.libraries.iter().cloned())
+            .collect();
+        self.with_needs(&names)
+    }
+
+    /// All the libraries, in the order to compile them in.
+    #[must_use]
+    pub fn all_libraries(&self) -> Vec<&Library> {
+        let names: Vec<String> = self.libraries.keys().cloned().collect();
+        self.with_needs(&names)
+    }
+
+    fn visit<'a>(&'a self, name: &str, seen: &mut BTreeSet<&'a str>, order: &mut Vec<&'a Library>) {
+        // The rules refuse a library that does not exist or needs itself.
+        if let Some((name, library)) = self.libraries.get_key_value(name)
+            && seen.insert(name)
+        {
+            for need in &library.needs {
+                self.visit(need, seen, order);
+            }
+            order.push(library);
+        }
     }
 }
 

@@ -21,8 +21,19 @@ git init -q
 save start
 start="$(git rev-parse HEAD)"
 
-both='{"include":[{"php":"8.4","system":"almalinux-10"},{"php":"8.4","system":"almalinux-9"}]}'
-nine='{"include":[{"php":"8.4","system":"almalinux-9"}]}'
+# matrix SYSTEM...: every PHP line on these systems.
+matrix() {
+    local file php system found=""
+    for file in recipes/versions/*.toml; do
+        php="$(basename "$file" .toml)"
+        for system in "$@"; do
+            found="$found,{\"php\":\"$php\",\"system\":\"$system\"}"
+        done
+    done
+    echo "{\"include\":[${found#,}]}"
+}
+both="$(matrix almalinux-10 almalinux-9)"
+nine="$(matrix almalinux-9)"
 nothing='{"include":[]}'
 
 # expect NAME EXPECTED [commit]

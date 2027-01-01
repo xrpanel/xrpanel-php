@@ -15,6 +15,11 @@ check "it says its API" grep -qE "^$package\(api\) = [0-9]{8}$" <<< "$(rpm -qp -
 check "it offers no library of its own to the system" same "" \
     "$(rpm -qp --provides "$file" | grep '\.so')"
 
+for name in ext-date-lib ext-fileinfo-libmagic ext-mbstring-libmbfl ext-standard-libavifinfo TSRM Zend-asm; do
+    check "it has the license of $name" grep -qE "^/usr/share/licenses/[^/]+/$name-LICENSE" \
+        <<< "$(rpm -qlp "$file")"
+done
+
 check "it installs" dnf -y --setopt=install_weak_deps=False install "$file"
 echo "     the system added: $(rpm -qa | sort | comm -13 /tmp/packages-before - |
     grep -v '^xr-' | sed 's/-[^-]*-[^-]*$//' | paste -sd' ' | grep . || echo nothing)"
@@ -29,6 +34,16 @@ check "php is the version of the package" same "$version" "$("$php" -r 'echo PHP
 check "php-fpm is the version of the package" grep -qF "PHP $version (fpm-fcgi)" <<< "$("$fpm" -v)"
 check "the command line has pcntl" has_module "$php" pcntl
 check "the FPM does not have pcntl" lacks_module "$fpm" pcntl
+# Where there is no package of opcache it is PHP itself, and has to be at work.
+if grep -q '^opcache|' /contents; then
+    check "opcache is a package of its own" lacks_module "$php" zend_opcache
+else
+    check "opcache is inside, and works" used "$php" opcache
+    check "no .ini turns it on" same "" "$(ls "$prefix/etc/php.d")"
+fi
+# Old sites, and the files of others, are not all in UTF-8. These are not in the C
+# library itself, and nothing says they are missing until a page needs them.
+check "it knows the old character sets" silent "$php" /tests/character-sets.php
 check "nobody has ffi" lacks_module "$php" ffi
 check "php.ini is ours" same "$prefix/etc/php.ini" "$("$php" -r 'echo php_ini_loaded_file();')"
 check "enable_dl is off" "$php" -r 'exit((bool) ini_get("enable_dl") ? 1 : 0);'

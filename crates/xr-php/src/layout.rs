@@ -4,8 +4,12 @@
 /// The directory of all PHP versions.
 pub const ROOT: &str = "/opt/xrpanel/php";
 
-/// The directory of the libraries we build.
+/// The directory of the libraries we build, for all PHP versions. Only our
+/// own files look there: the system does not know it.
 pub const LIBRARIES: &str = "/opt/xrpanel/php/lib";
+
+/// The directory of their headers.
+pub const HEADERS: &str = "/opt/xrpanel/php/include";
 
 /// The paths and names of one PHP line.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -65,7 +69,9 @@ impl Layout {
         vec![
             format!("--prefix={prefix}"),
             format!("--sysconfdir={prefix}/etc"),
-            format!("--datadir={prefix}/share"),
+            // Given only as share, some lines add the php by themselves and
+            // others do not.
+            format!("--datadir={prefix}/share/php"),
             format!("--mandir={prefix}/share/man"),
             "--localstatedir=/var".to_owned(),
             format!("--with-libdir={libdir}"),

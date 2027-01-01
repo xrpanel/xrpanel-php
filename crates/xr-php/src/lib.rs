@@ -9,9 +9,15 @@
 pub mod catalogue;
 pub mod containerfile;
 pub mod forbidden;
+pub mod index;
+pub mod index_build;
+pub mod keys;
 pub mod layout;
+pub mod library;
+pub mod outside;
 pub mod packages;
 pub mod plan;
+pub mod prebuilt;
 pub mod problem;
 pub mod recipe;
 pub mod rules;
