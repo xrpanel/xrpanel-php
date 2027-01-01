@@ -1,0 +1,34 @@
+name: keys
+
+# Shows that the private keys in the secrets are the ones of the public keys in
+# keys/. Started by hand, when a secret changes. It publishes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    name: The keys of ${{ matrix.channel }}
+    # Only main may use the environments, and stable waits for an approval.
+    environment: ${{ matrix.channel }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [testing, stable]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Before the keys are there: what compiles the tool does not see them.
+      - name: Make the tool
+        run: cargo build --locked
+      - name: Sign, and check
+        env:
+          CHANNEL: ${{ matrix.channel }}
+          XR_INDEX_KEY: ${{ secrets.INDEX_KEY }}
+          XR_PACKAGES_KEY: ${{ secrets.PACKAGES_KEY }}
+        run: bash scripts/test-keys.sh "$CHANNEL"
