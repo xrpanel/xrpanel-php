@@ -71,3 +71,17 @@ inside -v "$work/index:/index:ro" "$image" bash /tests/index.sh
 echo "==> signatures.sh on $system"
 inside -v "$packages:/unsigned:ro" -v "$work/stranger:/stranger:ro" \
     -v "$public/testing/packages.asc:/public.asc:ro" "$image" bash /tests/signatures.sh
+
+echo "==> test-keys.sh, as with the real ones"
+XR_INDEX_KEY="$(cat "$private/stable/index.key")" XR_PACKAGES_KEY="$(cat "$private/stable/packages.key")" \
+    bash scripts/test-keys.sh stable "$public"
+for wrong in index packages; do
+    index_of=stable packages_of=stable
+    case "$wrong" in index) index_of=testing ;; *) packages_of=testing ;; esac
+    if XR_INDEX_KEY="$(cat "$private/$index_of/index.key")" \
+        XR_PACKAGES_KEY="$(cat "$private/$packages_of/packages.key")" \
+        bash scripts/test-keys.sh stable "$public" > /dev/null 2>&1; then
+        echo "FAIL stable took the key of the $wrong of testing"
+        exit 1
+    fi
+done

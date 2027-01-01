@@ -152,6 +152,24 @@ fn the_signature_comes_first() {
     ));
 }
 
+/// The ones everybody knows, in `keys/`.
+#[test]
+fn the_keys_of_this_repository() {
+    let read = |channel: Channel| {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../keys")
+            .join(channel.to_string())
+            .join("index.pub");
+        let trusted = Trusted::read(&fs::read_to_string(path).expect("it is there"))
+            .expect("they are public keys");
+        for name in trusted.names() {
+            assert!(name.starts_with(&xr_php::keys::prefix(channel)), "{name}");
+        }
+        trusted
+    };
+    assert!(!read(Channel::Testing).shares_a_key_with(&read(Channel::Stable)));
+}
+
 fn directory(name: &str) -> PathBuf {
     let directory = Path::new(env!("CARGO_TARGET_TMPDIR"))
         .join("keys")

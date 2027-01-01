@@ -61,6 +61,21 @@ rm -rf "$work/back"
 expect yes "the right one gives everything back" restore "$work/passphrase"
 expect no "a backup is never written over" bash scripts/backup-keys.sh "$keys" "$work/backup.gpg"
 
+# The ones of this repository, that everybody knows.
+keys="$work/ours"
+mkdir "$keys"
+cp -R keys "$keys/public"
+fingerprints() { gpg --batch --with-colons --show-keys "$1" 2> /dev/null | awk -F: '$1 == "fpr" { print $10 }'; }
+named() { fingerprints "$1" | grep . && ! fingerprints "$1" | grep -vxFf <(grep -oE '[0-9A-F]{40}' docs/signing.md); }
+expect no "ours: nothing private" private_in keys
+for channel in testing stable; do
+    expect yes "ours, $channel: RSA of 4096 bits, that does not expire" strong "$channel"
+    expect yes "ours, $channel: docs/signing.md has its fingerprint" named "keys/$channel/packages.asc"
+done
+expect yes "ours: the two channels have nothing in common" apart index.pub
+same_packages() { comm -12 <(fingerprints keys/testing/packages.asc | sort) <(fingerprints keys/stable/packages.asc | sort) | grep .; }
+expect no "ours: not for the packages either" same_packages
+
 if [ "$failed" -ne 0 ]; then
     echo "keys-test: FAILED"
     exit 1

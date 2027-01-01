@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | `test` | Every push and pull request | `make test`: everything that does not build PHP |
 | `build` | Every push to `main` and `feat/**`, and every pull request | Compiles and tests the packages that changed |
+| `keys` | By hand, on `main` | Shows that the keys in the secrets are the right ones ([signing.md](signing.md)) |
 
 A pull request needs two green checks to enter `main`: **test** and **build**.
 
@@ -100,8 +101,9 @@ Those tests run once more with a policy that accepts them
   requests.
 - Every action is pinned by the hash of its commit, and only the ones made by
   GitHub are used.
-- There are no keys in these workflows. Signing will be apart, in an
-  environment that waits for the approval of a maintainer.
+- The workflows `test` and `build` have no keys. What signs is apart, in two
+  environments that only `main` can use; the one of `stable` waits for the
+  approval of a maintainer ([signing.md](signing.md)).
 
 ### How the repository is set
 
