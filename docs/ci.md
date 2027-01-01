@@ -39,7 +39,8 @@ bash scripts/plan.sh main   # what your branch would build
    and checks it, compiles without network, and installs and tests the packages
    in clean containers.
    The last of these tests are the ones of PHP itself.
-3. **The PHPs side by side**, on each system where two or more were built.
+3. **The PHPs side by side**, on each system where two or more were built. When
+   it is all of them, the index too: [index-format.md](index-format.md).
 
 The check named `build` is the sum of all this. It exists even when there is
 nothing to build, so the protection of `main` always has its answer.

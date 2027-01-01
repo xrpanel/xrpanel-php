@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// `base.toml`: what every PHP version has, always installed.
 #[derive(Debug, Clone, Deserialize)]
@@ -147,7 +147,7 @@ pub struct Outside {
 }
 
 /// The groups of extensions.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Group {
     /// Speed.

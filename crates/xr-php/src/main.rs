@@ -1,10 +1,14 @@
 //! `xr-php`: checks the recipes and shows what they make.
 
 use std::fmt::Write as _;
+use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
+use time::OffsetDateTime;
+use xr_php::index::{self, Channel, Index, Reader};
+use xr_php::index_build::{self, Making};
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
 use xr_php::{Catalogue, Problem, containerfile, library, outside, packages, plan, rules, spec};
@@ -89,10 +93,56 @@ enum Command {
         #[arg(long)]
         from: Option<PathBuf>,
     },
+    /// Writes the index of a channel, and lists the files to publish with it.
+    Index {
+        /// The channel, `testing` or `stable`.
+        #[arg(long, value_parser = channel)]
+        channel: Channel,
+        /// The directory with the packages that were made.
+        #[arg(long)]
+        packages: PathBuf,
+        /// An index of this channel that was published before. Can be given many
+        /// times: what is in any of them is not published again.
+        #[arg(long)]
+        published: Vec<PathBuf>,
+        /// Only this system, for a rehearsal. Can be given many times.
+        #[arg(long)]
+        system: Vec<String>,
+        /// The file to write.
+        #[arg(long)]
+        into: PathBuf,
+    },
+    /// Says if an index is good, as who downloads it has to.
+    CheckIndex {
+        /// The index.
+        index: PathBuf,
+        /// The channel it has to be of.
+        #[arg(long, value_parser = channel)]
+        channel: Channel,
+        /// The last index that was accepted.
+        #[arg(long)]
+        last: Option<PathBuf>,
+        /// Files to check against it. Can be given many times.
+        #[arg(long)]
+        file: Vec<PathBuf>,
+    },
+    /// Lists what is in an index, one line for each package.
+    ShowIndex {
+        /// The index.
+        index: PathBuf,
+    },
+}
+
+fn channel(name: &str) -> Result<Channel, String> {
+    Channel::named(name).ok_or_else(|| "it is testing or stable".to_owned())
 }
 
 fn main() -> ExitCode {
     let arguments = Arguments::parse();
+    // Who only reads an index has no recipes.
+    if let Some(result) = read_index(&arguments.command) {
+        return answer(result);
+    }
     let catalogue = match load(&arguments.recipes) {
         Ok(catalogue) => catalogue,
         Err(problems) => {
@@ -103,7 +153,11 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    match run(&arguments.command, &catalogue) {
+    answer(run(&arguments.command, &catalogue))
+}
+
+fn answer(result: Result<String, String>) -> ExitCode {
+    match result {
         Ok(text) => {
             print!("{text}");
             ExitCode::SUCCESS
@@ -205,7 +259,124 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
             };
             Ok(sources(&checked))
         }
+        Command::Index {
+            channel,
+            packages,
+            published,
+            system,
+            into,
+        } => make_index(catalogue, *channel, packages, published, system, into),
+        Command::CheckIndex { .. } | Command::ShowIndex { .. } => {
+            unreachable!("an index is read before the recipes")
+        }
     }
+}
+
+fn read(path: &Path) -> Result<Vec<u8>, String> {
+    fs::read(path).map_err(|error| format!("{}: {error}", path.display()))
+}
+
+/// The commands that have nothing to do with the recipes.
+fn read_index(command: &Command) -> Option<Result<String, String>> {
+    match command {
+        Command::CheckIndex {
+            index,
+            channel,
+            last,
+            file,
+        } => Some(check_index(index, *channel, last.as_deref(), file)),
+        Command::ShowIndex { index } => Some(read(index).and_then(|text| {
+            let index = Index::parse(&text).map_err(|why| why.to_string())?;
+            Ok(show(&index))
+        })),
+        _ => None,
+    }
+}
+
+fn check_index(
+    path: &Path,
+    channel: Channel,
+    last: Option<&Path>,
+    files: &[PathBuf],
+) -> Result<String, String> {
+    let text = read(path)?;
+    let last = last.map(read).transpose()?;
+    let reader = Reader {
+        channel,
+        last: last.as_deref(),
+        now: OffsetDateTime::now_utc(),
+    };
+    let refused = |why: index::Refusal| format!("{}: refused: {why}", path.display());
+    let index = Index::accept(&text, reader).map_err(refused)?;
+    for file in files {
+        index.check_file(file).map_err(refused)?;
+    }
+    Ok(format!(
+        "index: ok ({channel}, number {}, {} packages, good until {}, {} files checked)\n",
+        index.number,
+        index.packages.len(),
+        index.expires,
+        files.len()
+    ))
+}
+
+fn make_index(
+    catalogue: &Catalogue,
+    channel: Channel,
+    files: &Path,
+    published: &[PathBuf],
+    systems: &[String],
+    into: &Path,
+) -> Result<String, String> {
+    let systems: Vec<&System> = if systems.is_empty() {
+        catalogue.systems.values().collect()
+    } else {
+        systems
+            .iter()
+            .map(|id| find_system(catalogue, id))
+            .collect::<Result<_, _>>()?
+    };
+    let published: Vec<Index> = published
+        .iter()
+        .map(|path| Index::parse(&read(path)?).map_err(|why| format!("{}: {why}", path.display())))
+        .collect::<Result<_, String>>()?;
+    let made = index_build::make(Making {
+        catalogue,
+        systems: &systems,
+        channel,
+        files,
+        published: &published,
+        now: OffsetDateTime::now_utc(),
+    })
+    .map_err(|problems| format!("no index was made:\n  {}", problems.join("\n  ")))?;
+    fs::write(into, made.index.text()).map_err(|error| format!("{}: {error}", into.display()))?;
+    let lines: Vec<String> = made
+        .new
+        .iter()
+        .map(|path| format!("{}\n", path.display()))
+        .collect();
+    Ok(lines.concat())
+}
+
+/// What the tests of the packages compare with the packages themselves.
+fn show(index: &Index) -> String {
+    let mut text = String::new();
+    for entry in &index.packages {
+        // Writing to a String never fails.
+        let _ = writeln!(
+            text,
+            "{}|{}|{}|{}|{}|{}|{}|{}",
+            entry.file,
+            entry.name,
+            entry.version,
+            entry.release,
+            entry.arch,
+            entry.size,
+            entry.license,
+            entry.needs.join(" ")
+        );
+    }
+    text
 }
 
 fn find_version<'a>(catalogue: &'a Catalogue, php: &str) -> Result<&'a Version, String> {

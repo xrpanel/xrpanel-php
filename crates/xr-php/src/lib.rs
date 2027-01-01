@@ -9,6 +9,8 @@
 pub mod catalogue;
 pub mod containerfile;
 pub mod forbidden;
+pub mod index;
+pub mod index_build;
 pub mod layout;
 pub mod library;
 pub mod outside;
