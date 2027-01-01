@@ -32,7 +32,7 @@ pub fn contents(catalogue: &Catalogue, version: &Version) -> String {
     catalogue
         .extensions_of(&version.line)
         .map(|extension| {
-            let shown: Vec<&str> = extension.modules.iter().map(Module::shown).collect();
+            let shown: Vec<String> = extension.modules.iter().map(Module::shown).collect();
             let files: Vec<String> = extension
                 .modules
                 .iter()

@@ -807,3 +807,93 @@ fn a_policy_that_is_not_inside() {
         &["libraries/imagemagick.toml: policy is not a <policymap>"],
     );
 }
+
+const IONCUBE: &str = "extensions/ioncube.toml";
+
+/// Nobody can read what is inside: one comes ready only if we chose it, and as
+/// its author gave it.
+#[test]
+fn one_that_comes_ready() {
+    refuses(
+        "ready-from-another-place",
+        IONCUBE,
+        "https://downloads.ioncube.com/loader_downloads/",
+        "https://example.org/",
+        &[
+            "extensions/ioncube.toml: source is not https://downloads.ioncube.com/\
+             loader_downloads/ioncube_loaders_lin_x86-64_15.5.1.tar.gz",
+        ],
+    );
+    // The address without a version changes what it gives when a new one comes.
+    refuses(
+        "ready-without-version",
+        IONCUBE,
+        "_15.5.1.tar.gz",
+        ".tar.gz",
+        &[
+            "extensions/ioncube.toml: source is not https://downloads.ioncube.com/\
+             loader_downloads/ioncube_loaders_lin_x86-64_15.5.1.tar.gz",
+        ],
+    );
+    refuses(
+        "ready-by-default",
+        IONCUBE,
+        "default = false",
+        "default = true",
+        &[
+            "extensions/ioncube.toml: comes ready, and nobody can read its code: it cannot be \
+             there by default",
+        ],
+    );
+    refuses(
+        "ready-and-compiled",
+        IONCUBE,
+        "configure = []",
+        "configure = [\"--with-ioncube\"]",
+        &["extensions/ioncube.toml: comes ready: it has one module, and nothing to compile"],
+    );
+    refuses(
+        "ready-after-opcache",
+        IONCUBE,
+        "priority = 5",
+        "priority = 11",
+        &["extensions/ioncube.toml: the priority of ioncube is not between 1 and 9"],
+    );
+    refuses(
+        "ready-of-another-line",
+        IONCUBE,
+        "\"ioncube_loader_lin_8.4.so\"",
+        "\"ioncube_loader_lin_8.3.so\"",
+        &[
+            "extensions/ioncube.toml: prebuilt \"ioncube_loader_lin_8.3.so\" is not the module \
+             of PHP 8.4",
+        ],
+    );
+    refuses(
+        "ready-without-a-line",
+        IONCUBE,
+        "\"8.5\" = \"ioncube_loader_lin_8.5.so\"\n",
+        "",
+        &["extensions/ioncube.toml: prebuilt does not have the same PHP lines as php"],
+    );
+    refuses(
+        "two-names-and-one-list",
+        GD,
+        "priority = 20",
+        "priority = 20, shown_as_zend = \"images\"",
+        &["extensions/gd.toml: gd is not a Zend extension, and has no other name"],
+    );
+    let recipes = Recipes::copy("ready-and-not-chosen");
+    let apcu = "extensions/apcu.toml";
+    let text = fs::read_to_string(recipes.0.join(apcu)).expect("the file is read");
+    let ready = "\n[outside.prebuilt]\n\"8.3\" = \"apcu_8.3.so\"\n\"8.4\" = \"apcu_8.4.so\"\n\
+                 \"8.5\" = \"apcu_8.5.so\"\n\"8.6\" = \"apcu_8.6.so\"\n";
+    recipes.write(apcu, &format!("{text}{ready}"));
+    let problems = recipes.problems();
+    assert!(
+        problems.contains(
+            &"extensions/apcu.toml: apcu is not one of the few that may come ready".to_owned()
+        ),
+        "{problems:?}"
+    );
+}

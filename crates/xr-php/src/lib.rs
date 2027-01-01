@@ -14,6 +14,7 @@ pub mod library;
 pub mod outside;
 pub mod packages;
 pub mod plan;
+pub mod prebuilt;
 pub mod problem;
 pub mod recipe;
 pub mod rules;

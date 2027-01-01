@@ -198,6 +198,7 @@ fn the_right_file_signed_by_the_right_person() {
         "apcu-5.2.0.tgz",
         "igbinary-3.2.16.tgz",
         "imagick-3.8.1.tgz",
+        "ioncube_loaders_lin_x86-64_15.5.1.tar.gz",
         "memcached-3.4.0.tgz",
         "mongodb-2.6.0.tgz",
         "msgpack-3.0.1.tgz",
@@ -213,8 +214,9 @@ fn the_right_file_signed_by_the_right_person() {
         "tidy-html5-5.8.0.tar.gz",
     ];
     assert_eq!(names[..1], [PHP]);
-    assert_eq!(names[1..9], extensions);
-    assert_eq!(names[9..], libraries);
+    let (extensions_had, libraries_had) = names[1..].split_at(extensions.len());
+    assert_eq!(extensions_had, extensions);
+    assert_eq!(libraries_had, libraries);
     assert_eq!(
         checked[0].signed_by.as_ref(),
         site.catalogue.versions["8.4"].signed_by.first()

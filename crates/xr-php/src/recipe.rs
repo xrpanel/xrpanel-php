@@ -115,7 +115,7 @@ pub struct Outside {
     pub version: String,
     /// The number of the package, from 1.
     pub release: u32,
-    /// The source, at pecl.php.net.
+    /// The source, at pecl.php.net, or what its author made, in `prebuilt`.
     pub source: String,
     /// The SHA-256 of the source.
     pub sha256: String,
@@ -140,6 +140,10 @@ pub struct Outside {
     /// `configure` for that.
     #[serde(default)]
     pub with: BTreeMap<String, Vec<String>>,
+    /// The module of each PHP line inside `source`, when its author does not
+    /// give the code: nothing is compiled, and not one byte of it changes.
+    #[serde(default)]
+    pub prebuilt: BTreeMap<String, String>,
 }
 
 /// The groups of extensions.
@@ -174,7 +178,8 @@ pub enum Group {
 pub struct Module {
     /// The name of the module, which is the name of its `.so`.
     pub name: String,
-    /// The order it is loaded in: the number that starts its `.ini`.
+    /// The order it is loaded in: the number that starts its `.ini`. Below 10 is
+    /// what PHP has to load before everything.
     pub priority: u8,
     /// Is it a Zend extension?
     #[serde(default)]
@@ -183,13 +188,17 @@ pub struct Module {
     /// is not the one of the `.so`.
     #[serde(default)]
     pub shown: Option<String>,
+    /// The name in the list of Zend extensions, in the same way, when it is not
+    /// the same.
+    #[serde(default)]
+    pub shown_as_zend: Option<String>,
 }
 
 impl Module {
     /// The file that turns it on, `20-gd.ini`. PHP reads them in order.
     #[must_use]
     pub fn ini(&self) -> String {
-        format!("{}-{}.ini", self.priority, self.name)
+        format!("{:02}-{}.ini", self.priority, self.name)
     }
 
     /// The line inside that file.
@@ -203,10 +212,15 @@ impl Module {
         format!("{kind}={}", self.name)
     }
 
-    /// The name in the list of modules.
+    /// The name in the list of modules, or the two, when the other list has
+    /// another one.
     #[must_use]
-    pub fn shown(&self) -> &str {
-        self.shown.as_deref().unwrap_or(&self.name)
+    pub fn shown(&self) -> String {
+        let name = self.shown.as_deref().unwrap_or(&self.name);
+        match &self.shown_as_zend {
+            None => name.to_owned(),
+            Some(other) => format!("{name} {other}"),
+        }
     }
 }
 

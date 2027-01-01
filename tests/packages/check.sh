@@ -56,9 +56,12 @@ servers() {
 
 # used PHP NAME: a program that uses an extension, and says nothing if it is
 # good. The compiler of opcache is off in PHP, and up to 8.3 without memory too.
-# It does not work while xdebug watches, so that one waits for its own test.
+# It does not work while xdebug watches, so that one waits for its own test; and
+# with the loader of ionCube it never does, and PHP would complain.
 used() {
-    silent "$1" -d opcache.enable_cli=1 -d opcache.jit=tracing -d opcache.jit_buffer_size=16M -d xdebug.mode=off \
+    local jit=tracing
+    [ ! -e "${1%/bin/php}/etc/php.d/05-ioncube.ini" ] || jit=disable
+    silent "$1" -d opcache.enable_cli=1 -d opcache.jit="$jit" -d opcache.jit_buffer_size=16M -d xdebug.mode=off \
         "/tests/extensions/$2.php"
 }
 

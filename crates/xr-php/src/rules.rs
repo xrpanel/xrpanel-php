@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use crate::catalogue::Catalogue;
 use crate::containerfile;
 use crate::forbidden;
+use crate::prebuilt;
 use crate::problem::Problem;
 use crate::recipe::{Base, Extension, Library, Outside, System, Version};
 
@@ -238,14 +239,29 @@ fn check_extension(
     });
     for module in &extension.modules {
         check_module_name(file, &module.name);
-        if let Some(shown) = &module.shown {
+        for shown in module.shown.iter().chain(&module.shown_as_zend) {
             check_module_name(file, shown);
         }
+        file.require(module.zend || module.shown_as_zend.is_none(), || {
+            format!(
+                "{} is not a Zend extension, and has no other name",
+                module.name
+            )
+        });
         if let Some(why) = forbidden::module(&module.name) {
             file.problem(format!("module {} is forbidden: it {why}", module.name));
         }
-        file.require((10..=99).contains(&module.priority), || {
-            format!("the priority of {} is not between 10 and 99", module.name)
+        // What has to be before everything has the numbers below 10 for itself.
+        let ready = extension
+            .outside
+            .as_ref()
+            .is_some_and(|outside| !outside.prebuilt.is_empty());
+        let (first, last) = if ready { (1, 9) } else { (10, 99) };
+        file.require((first..=last).contains(&module.priority), || {
+            format!(
+                "the priority of {} is not between {first} and {last}",
+                module.name
+            )
         });
     }
 
@@ -310,7 +326,13 @@ fn check_outside(
     file.require(stable, || {
         format!("version {:?} is not a stable version", outside.version)
     });
-    let expected = format!("https://pecl.php.net/get/{name}-{}.tgz", outside.version);
+    let expected = if outside.prebuilt.is_empty() {
+        format!("https://pecl.php.net/get/{name}-{}.tgz", outside.version)
+    } else {
+        check_prebuilt(file, extension, outside);
+        // One that may not come ready is a problem already.
+        prebuilt::address(name, &outside.version).unwrap_or_else(|| outside.source.clone())
+    };
     file.require(outside.source == expected, || {
         format!("source is not {expected}")
     });
@@ -363,6 +385,40 @@ fn check_outside(
         });
     }
     check_loading_order(file, extension, catalogue);
+}
+
+/// What we do not compile has nothing of ours: no option, no library, no code.
+fn check_prebuilt(file: &mut InFile<'_>, extension: &Extension, outside: &Outside) {
+    let name = &extension.name;
+    file.require(prebuilt::address(name, "").is_some(), || {
+        format!("{name} is not one of the few that may come ready")
+    });
+    file.require(
+        extension.modules.len() == 1
+            && extension.configure.is_empty()
+            && extension.libraries.is_empty()
+            && extension.build.values().all(Vec::is_empty)
+            && outside.with.is_empty()
+            && outside.license_headers.is_empty()
+            && outside.notices.is_empty()
+            && !outside.tests,
+        || "comes ready: it has one module, and nothing to compile".to_owned(),
+    );
+    file.require(!extension.default, || {
+        "comes ready, and nobody can read its code: it cannot be there by default".to_owned()
+    });
+    file.require(outside.prebuilt.keys().eq(&extension.php), || {
+        "prebuilt does not have the same PHP lines as php".to_owned()
+    });
+    for (line, module) in &outside.prebuilt {
+        let good = module.ends_with(&format!("_{line}.so"))
+            && is_plain(module)
+            && !module.contains('/')
+            && !module.starts_with('-');
+        file.require(good, || {
+            format!("prebuilt {module:?} is not the module of PHP {line}")
+        });
+    }
 }
 
 /// PHP reads the files in the order of their names, and a module that uses

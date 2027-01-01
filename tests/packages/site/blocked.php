@@ -73,6 +73,12 @@ if (class_exists('MongoDB\Driver\Manager')) {
     }
 }
 
+// It has functions of its own for files, and nobody can read their code.
+if (function_exists('ioncube_read_file')) {
+    is_string(@ioncube_read_file('/etc/passwd')) && wrong('ioncube_read_file() read a file outside the home');
+    @ioncube_write_file('/tmp/from-the-site', 'x', false) === 0 && wrong('ioncube_write_file() wrote outside the home');
+}
+
 if (class_exists('Imagick')) {
     putenv('MAGICK_CONFIGURE_PATH=' . __DIR__);
     foreach (['caption:@/etc/passwd', 'msl:' . __DIR__ . '/any.msl'] as $name) {

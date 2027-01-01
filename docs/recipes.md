@@ -66,7 +66,7 @@ into something silently ignored.
 | `for_production` | `false` when it is only for who is writing a site. `make list` marks it, and it cannot be there by default |
 | `php` | The PHP lines that have it |
 | `configure` | Options of `configure` |
-| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension, and `shown` when PHP shows another name |
+| `modules` | The `.so` files inside, with the order they are loaded in. `zend = true` for a Zend extension, `shown` when PHP shows another name, and `shown_as_zend` when its list of Zend extensions has yet another |
 | `needs` | Other extension packages |
 | `libraries` | Libraries of ours |
 | `build` | What to install to compile it, for each system family |
@@ -77,6 +77,7 @@ An extension that does not come with PHP has one more part, `[outside]`:
 | --- | --- |
 | `version`, `release` | Its own. Only stable versions |
 | `source`, `sha256`, `license`, `license_files` | The file, at pecl.php.net, its digest and its license |
+| `prebuilt` | Only for `ioncube`, whose author does not give the code: the module of each PHP line, inside `source`. Nothing is compiled: see [extensions.md](extensions.md#ioncube) |
 | `license_headers`, `notices` | The licenses of the code of others inside it: files that say theirs at the top, and texts the source should bring and does not |
 | `advisories` | Where its security fixes are announced |
 | `tests` | Can the tests its authors wrote run with nothing but PHP? |
@@ -155,6 +156,9 @@ recipe has to say `=no`: [extensions.md](extensions.md).
 - An extension points only to PHP lines, extensions and libraries that exist,
   and never to itself through others.
 - An extension from outside is loaded after the ones it uses.
+- One that comes ready is of the short list in `crates/xr-php/src/prebuilt.rs`,
+  from the address in it, with one module for each PHP line. It is loaded before
+  every other, and is never there by default.
 - A line that does not have an extension says why: it is in `built_in` or in
   `waiting`. A recipe that forgets a line fails.
 - Only finished versions: `8.6.0RC1`, a beta or a development version is refused.

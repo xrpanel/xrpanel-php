@@ -104,6 +104,15 @@ check "the FPM has them all" same "$expected" "$(added "$fpm" /tmp/fpm)"
 for name in "${names[@]}"; do
     check "$name works among the others" works "$name"
 done
+# With the loader of ionCube there is no compiler to machine code. Most servers
+# do not have it, so the others work together once more, without it.
+if [ -e "$prefix/etc/php.d/05-ioncube.ini" ]; then
+    check "the loader of ionCube leaves alone" rpm -e "$package-ioncube"
+    mapfile -t names < <(printf '%s\n' "${names[@]}" | grep -vx ioncube)
+    for name in "${names[@]}"; do
+        check "$name works among the others, compiled" works "$name"
+    done
+fi
 
 echo "; changed" >> "$prefix/etc/php.d/20-gd.ini"
 check "all are removed" rpm -e "$package" "${names[@]/#/$package-}" "${libraries[@]}"

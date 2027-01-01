@@ -57,6 +57,7 @@ fn each_one_comes_after_the_ones_it_uses() {
             "apcu ",
             "igbinary ",
             "imagick ",
+            "ioncube ",
             "mongodb ",
             "msgpack ",
             "redis igbinary msgpack",
@@ -78,6 +79,7 @@ fn each_one_comes_after_the_ones_it_uses() {
         [
             "igbinary ",
             "imagick ",
+            "ioncube ",
             "mongodb ",
             "msgpack ",
             "redis igbinary msgpack",

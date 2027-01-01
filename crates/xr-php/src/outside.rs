@@ -7,6 +7,7 @@
 use crate::catalogue::Catalogue;
 use crate::layout::{LIBRARIES, Layout};
 use crate::library;
+use crate::prebuilt;
 use crate::recipe::{Extension, Library, Module, Outside, System, Version};
 use crate::spec::{compiler_options, extension_ini, fill, join, module_files};
 
@@ -117,6 +118,9 @@ pub fn spec(
     version: &Version,
     system: &System,
 ) -> String {
+    if let Some(module) = outside.prebuilt.get(&version.line) {
+        return prebuilt::spec(extension, outside, module, version, system);
+    }
     let layout = Layout::new(&version.line);
     let line = version.line.as_str();
     let uses: Vec<&Extension> = catalogue

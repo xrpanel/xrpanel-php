@@ -1,0 +1,61 @@
+# Written by xr-php from the recipes. Do not edit.
+#
+# @name@, that its author gives ready, without the code. Its fixes are announced
+# in @advisories@
+#
+# There are no scripts of installation, on purpose: nothing is started, reloaded
+# or stopped.
+
+%global debug_package %{nil}
+%global _build_id_links none
+# Not one byte of the module changes: nothing strips it, or touches it at all.
+%global __os_install_post %{nil}
+# The packages do not say in which machine they were made.
+%global _buildhost xrpanel
+%global __provides_exclude_from ^/opt/xrpanel/.*$
+
+Name: @package@
+Version: @version@
+Release: @release@
+Summary: @summary@, for PHP @line@
+License: @license@
+URL: @advisories@
+Source0: @source@
+# The API, and not the build: PHP is updated without this one, and this one
+# without PHP.
+Requires: @base@(api) = @api@
+
+%description
+@summary@, for PHP @line@.
+It is the file of its author, as it was given.
+Removing the package turns it off.
+
+%prep
+%setup -q -n @name@
+mkdir xr-licenses
+cp @license_files@ xr-licenses/
+
+%build
+grep -qx '#define PHP_API_VERSION @api@' @prefix@/include/php/main/php.h
+
+%install
+install -D -p -m 0755 @module@ %{buildroot}@modules_directory@/@so@.so
+mkdir -p %{buildroot}@ini_directory@
+@ini@
+
+%check
+cmp @module@ %{buildroot}@modules_directory@/@so@.so
+
+# It loads without a word, in a PHP that has nothing else, and brings its modules
+# and no other.
+shown() {
+    @prefix@/bin/php -n "$@" -m 2>&1 | grep -Ev '^(\[|$)' | tr 'A-Z ' 'a-z_' | LC_ALL=C sort -u
+}
+echo '@modules@' | tr ' ' '\n' | LC_ALL=C sort > modules.expected
+shown > modules.before
+shown -d zend_extension="$PWD/@module@" | LC_ALL=C comm -13 modules.before - > modules.shown
+diff modules.expected modules.shown
+
+%files
+%license xr-licenses/*
+@files@

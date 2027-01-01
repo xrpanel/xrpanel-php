@@ -38,6 +38,7 @@ its own version and its own fixes:
 | `xr-php84-apcu` | Keeps data in memory between the requests of one FPM | |
 | `xr-php84-igbinary` | A smaller and faster way to write PHP data | 8.5, 8.6 |
 | `xr-php84-imagick` | Changes images, with ImageMagick. Brings `xr-lib-imagemagick`, and **only accepts what sites use**: read [its policy](libraries.md#imagemagick) | 8.6 |
+| `xr-php84-ioncube` | Runs the PHP files that were encoded with ionCube. **Its author gives it ready, without the code**: read [below](#ioncube) | 8.6 |
 | `xr-php84-memcached` | Talks to memcached. Packs with FastLZ, zlib and Zstandard, writes with `igbinary` and `msgpack` as `redis` does, and brings `xr-lib-libmemcached` | 8.6 |
 | `xr-php84-mongodb` | Talks to MongoDB. Packs with Snappy, zlib and Zstandard | |
 | `xr-php84-msgpack` | Writes data in the MessagePack format | 8.6 |
@@ -52,6 +53,45 @@ changes it.
 
 The memory of `apcu` belongs to the FPM, and every pool of that FPM sees it: one
 FPM for sites of two owners would show the data of one to the other.
+
+### ionCube
+
+Some who sell programs in PHP encode them with ionCube, and those files only run
+with its loader. ionCube Ltd. gives the loader without charge, and does not give
+its code. So this one is not like the others:
+
+- **we do not compile it, and nobody here read what is inside.** What we know is
+  that it is the file its author published: the digest in the recipe is of the
+  file at ionCube's own address, for that version;
+- not one byte of it changes. The package has the loader, its license and the
+  line that turns it on;
+- it is never there by default, and the recipe cannot say otherwise. Who does
+  not need it should not have it;
+- it is the first thing PHP loads, before `opcache`: it refuses to start after
+  another Zend extension. The numbers below 10 in the names of the `.ini` files
+  are for that;
+- **the compiler to machine code of `opcache` (JIT) does not work with it.** PHP
+  leaves the compiler off, so nothing changes until somebody turns it on. With
+  the loader there, PHP writes a warning and keeps it off. The rest of `opcache`
+  works;
+- a new one comes out a few times a year, and only then the digest changes: the
+  address in the recipe has the version.
+
+[Its license](https://www.ioncube.com/legal/loaders/eula), read on 31 December
+2026, lets anyone give the loader to others, alone or with something else, and
+in something that is sold. In return:
+
+| It asks for | What we do |
+| --- | --- |
+| The license goes along | `LICENSE.txt`, as it came, is in the package |
+| No other brand on it | It is called ionCube in the package, in the description and in the panel |
+| Nobody changes it, nor takes it apart to see how it works | It is copied, and the build compares the two. Our tests only use it |
+
+"ionCube" is a trademark of ionCube Ltd., that has nothing to do with this
+project.
+
+No other extension may come like this: the list of the ones that may is in
+`crates/xr-php/src/prebuilt.rs`, with the address of each one.
 
 ### What we leave out of them
 
@@ -91,7 +131,8 @@ not come with PHP:
 ```
 
 PHP reads the `.ini` files in the order of their names. The number in front is
-the `priority` of the recipe: a module that uses another one comes after it.
+the `priority` of the recipe: a module that uses another one comes after it, and
+`05-ioncube.ini` is before all.
 
 An `.ini` someone changed is never overwritten, like `php.ini`: an update leaves
 the new one next to it as `.rpmnew`, and a removal keeps the changed one as
@@ -145,6 +186,16 @@ policy: files of nine other formats, under their own name and called `.jpg`,
 programs left where it would find them, addresses, images that say they are
 enormous, and a policy of the site.
 
+`ioncube` is tested **without an encoded file**: the encoder is not free. The
+tests show that it loads first and without a word, that the other extensions and
+ordinary pages work with it, and that its two functions for files,
+`ioncube_read_file()` and `ioncube_write_file()`, stop at `open_basedir`. They do
+not show an encoded program running, nor that one finds `exec` blocked as the
+other pages do. Whoever has such a program should try both before trusting it.
+
+With `ioncube` there is no JIT, so after all the extensions are tested together
+it is removed, and the others are tested together once more.
+
 `apcu`, `igbinary` and `msgpack` also run, when they are compiled, the tests
 their authors wrote.
 
@@ -162,14 +213,14 @@ cargo run --locked -- contents 8.4
 ## What a new PHP does not have yet
 
 A new PHP line starts without the extensions whose authors have not published a
-stable version for it. We do not build them from development code. On 29 December
+stable version for it. We do not build them from development code. On 31 December
 2026:
 
 | Extension | Newest stable version | 8.5 | 8.6 |
 | --- | --- | --- | --- |
 | `igbinary` | 3.2.16 | does not compile | does not compile |
 | `imagick` | 3.8.1 | | does not compile |
-| `ioncube` | | | there is no loader for it |
+| `ioncube` | 15.5.1 | | there is no loader for it |
 | `memcached` | 3.4.0 | | does not compile |
 | `msgpack` | 3.0.1 | | does not compile |
 | `xdebug` | 3.5.3 | | refuses it; 3.6 is an alpha |
@@ -190,3 +241,6 @@ None is one of the first twelve, which every line has.
 2. Write `tests/packages/extensions/<name>.php`, that uses it.
 3. A PHP line that cannot have it goes in `waiting` of that line.
 4. `make test`, and the CI does the rest.
+
+One whose author does not give the code does not enter. `ioncube` is the
+exception, [and why](#ioncube) is above.
