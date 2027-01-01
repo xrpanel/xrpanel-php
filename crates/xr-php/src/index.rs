@@ -13,6 +13,7 @@ use serde::{Deserialize, Serialize};
 use time::format_description::well_known::Rfc3339;
 use time::{Duration, OffsetDateTime};
 
+use crate::keys::Trusted;
 use crate::packages::Kind;
 use crate::recipe::Group;
 use crate::source::sha256;
@@ -168,6 +169,8 @@ impl Entry {
 /// Why an index, or a file, is refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Refusal {
+    /// Nobody we believe signed it.
+    Signature(String),
     /// It is not an index: it cannot be read, or does not say it is one.
     NotAnIndex(String),
     /// It is of a format made after this program.
@@ -218,7 +221,9 @@ impl fmt::Display for Refusal {
                 formatter,
                 "another index with the number {number} was already accepted"
             ),
-            Self::Dates(why) | Self::Content(why) | Self::File(why) => formatter.write_str(why),
+            Self::Signature(why) | Self::Dates(why) | Self::Content(why) | Self::File(why) => {
+                formatter.write_str(why)
+            }
         }
     }
 }
@@ -228,6 +233,8 @@ impl fmt::Display for Refusal {
 pub struct Reader<'a> {
     /// The channel that was asked for.
     pub channel: Channel,
+    /// The keys that may sign the index of that channel, and of no other.
+    pub trusted: &'a Trusted,
     /// The last index that was accepted, as it came, if there was one.
     pub last: Option<&'a [u8]>,
     /// What time it is.
@@ -280,13 +287,17 @@ impl Index {
         Ok(index)
     }
 
-    /// Reads an index to use it. The signature is checked before, over the very
-    /// bytes that are given here.
+    /// Reads an index to use it. `signature` is the text of the file next to it.
+    /// Nothing in the index is read before its signature is good.
     ///
     /// # Errors
     ///
     /// The first reason to refuse it.
-    pub fn accept(text: &[u8], reader: Reader<'_>) -> Result<Self, Refusal> {
+    pub fn accept(text: &[u8], signature: &str, reader: Reader<'_>) -> Result<Self, Refusal> {
+        reader
+            .trusted
+            .verify(text, signature)
+            .map_err(Refusal::Signature)?;
         let index = Self::parse(text)?;
         if index.channel != reader.channel {
             return Err(Refusal::Channel {

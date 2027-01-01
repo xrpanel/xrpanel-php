@@ -27,6 +27,7 @@ test: guard
 	cargo test --workspace --locked
 	@cargo build --quiet --locked
 	@XR_PHP="$(CURDIR)/target/debug/xr-php" bash tests/plan-test.sh
+	@XR_PHP="$(CURDIR)/target/debug/xr-php" bash tests/keys-test.sh
 	@$(MAKE) --no-print-directory recipes
 
 lint:

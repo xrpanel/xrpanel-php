@@ -5,11 +5,13 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::OnceLock;
 
 use time::{Duration, OffsetDateTime};
 use xr_php::Catalogue;
 use xr_php::index::{Channel, Index, Reader, Refusal};
 use xr_php::index_build::{Made, Making, make};
+use xr_php::keys::{SigningKey, Trusted};
 use xr_php::packages::packages;
 use xr_php::recipe::System;
 
@@ -91,9 +93,26 @@ impl Site {
     }
 }
 
+/// The key of the index, and who believes it.
+fn signer() -> &'static (SigningKey, Trusted) {
+    static SIGNER: OnceLock<(SigningKey, Trusted)> = OnceLock::new();
+    SIGNER.get_or_init(|| {
+        let (key, _) = SigningKey::new("php-stable-test").expect("a key is made");
+        let trusted = Trusted::read(&key.public()).expect("it is a public key");
+        (key, trusted)
+    })
+}
+
+/// Every index here is signed by the right key: what refuses it is something
+/// else. The tests of the signature are in `keys.rs`.
+fn accept(text: &[u8], reader: Reader<'_>) -> Result<Index, Refusal> {
+    Index::accept(text, &signer().0.sign(text), reader)
+}
+
 fn reader(last: Option<&[u8]>) -> Reader<'_> {
     Reader {
         channel: Channel::Stable,
+        trusted: &signer().1,
         last,
         now: now(),
     }
@@ -103,7 +122,7 @@ fn reader(last: Option<&[u8]>) -> Reader<'_> {
 fn refused(index: &Index, change: impl FnOnce(&mut Index)) -> String {
     let mut changed = index.clone();
     change(&mut changed);
-    Index::accept(changed.text().as_bytes(), reader(None))
+    accept(changed.text().as_bytes(), reader(None))
         .expect_err("it is refused")
         .to_string()
 }
@@ -253,7 +272,7 @@ fn going_back() {
     assert_eq!(back.index.packages, good.packages);
     assert_eq!(back.index.number, 3);
     let last = bad.text();
-    Index::accept(back.index.text().as_bytes(), reader(Some(last.as_bytes())))
+    accept(back.index.text().as_bytes(), reader(Some(last.as_bytes())))
         .expect("who had the bad one accepts it");
 }
 
@@ -292,11 +311,11 @@ fn a_good_one_is_accepted() {
     assert_eq!(index.expires, "2027-04-01T12:00:00Z");
     let text = index.text();
     assert_eq!(
-        Index::accept(text.as_bytes(), reader(None)).expect("it is good"),
+        accept(text.as_bytes(), reader(None)).expect("it is good"),
         index
     );
     // The same one, downloaded again.
-    Index::accept(text.as_bytes(), reader(Some(text.as_bytes()))).expect("it is the same");
+    accept(text.as_bytes(), reader(Some(text.as_bytes()))).expect("it is the same");
 }
 
 #[test]
@@ -306,7 +325,7 @@ fn one_of_the_other_channel() {
         .make(Channel::Testing, &[])
         .expect("nothing is missing");
     assert_eq!(
-        Index::accept(testing.index.text().as_bytes(), reader(None)),
+        accept(testing.index.text().as_bytes(), reader(None)),
         Err(Refusal::Channel {
             expected: Channel::Stable,
             found: Channel::Testing
@@ -322,15 +341,15 @@ fn one_that_is_no_longer_good() {
         now: now() + Duration::days(days) + Duration::seconds(seconds),
         ..reader(None)
     };
-    Index::accept(text.as_bytes(), after(90, -1)).expect("it is the last second");
+    accept(text.as_bytes(), after(90, -1)).expect("it is the last second");
     assert_eq!(
-        Index::accept(text.as_bytes(), after(90, 0)),
+        accept(text.as_bytes(), after(90, 0)),
         Err(Refusal::Expired("2027-04-01T12:00:00Z".to_owned()))
     );
     // The clocks of two computers are never the same.
-    Index::accept(text.as_bytes(), after(0, -3600)).expect("it is only an hour");
+    accept(text.as_bytes(), after(0, -3600)).expect("it is only an hour");
     assert_eq!(
-        Index::accept(text.as_bytes(), after(0, -3601))
+        accept(text.as_bytes(), after(0, -3601))
             .expect_err("it is too much")
             .to_string(),
         "it says it was made on 2027-01-01T12:00:00Z, that has not come yet"
@@ -365,13 +384,13 @@ fn one_that_is_older_than_the_last() {
         .index;
     let last = second.text();
     assert_eq!(
-        Index::accept(first.text().as_bytes(), reader(Some(last.as_bytes()))),
+        accept(first.text().as_bytes(), reader(Some(last.as_bytes()))),
         Err(Refusal::Older { last: 2, found: 1 })
     );
     let mut other = second;
     other.packages[0].size += 1;
     assert_eq!(
-        Index::accept(other.text().as_bytes(), reader(Some(last.as_bytes()))),
+        accept(other.text().as_bytes(), reader(Some(last.as_bytes()))),
         Err(Refusal::SameNumber(2))
     );
 }
@@ -497,6 +516,10 @@ fn the_program_reads_one_without_the_recipes() {
         let output = Command::new(env!("CARGO_BIN_EXE_xr-php"))
             .args(arguments)
             .current_dir(&directory)
+            .env(
+                "XR_INDEX_KEY",
+                fs::read_to_string(directory.join("private")).unwrap_or_default(),
+            )
             .output()
             .expect("it runs");
         let text = if output.status.success() {
@@ -525,10 +548,34 @@ fn the_program_reads_one_without_the_recipes() {
     assert!(good, "{new}");
     assert_eq!(new.lines().count(), site.names().len());
 
+    let (good, public) = run(&[
+        "new-key",
+        "--name",
+        "php-testing-test",
+        "--private",
+        "private",
+        "--public",
+        "public",
+    ]);
+    assert!(good && public.starts_with("php-testing-test "), "{public}");
+    let (good, said) = run(&[
+        "check-index",
+        "index.json",
+        "--trust",
+        "public",
+        "--channel",
+        "testing",
+    ]);
+    assert!(!good && said.contains("index.json.sig"), "{said}");
+    let (good, said) = run(&["sign-index", "index.json", "--trust", "public"]);
+    assert!(good, "{said}");
+
     let gd = format!("../almalinux-10/{GD}");
     let check = [
         "check-index",
         "index.json",
+        "--trust",
+        "public",
         "--channel",
         "testing",
         "--file",
@@ -542,7 +589,14 @@ fn the_program_reads_one_without_the_recipes() {
     site.write("almalinux-10", GD, "another");
     let (good, said) = run(&check);
     assert!(!good && said.contains("refused: "), "{said}");
-    let (good, said) = run(&["check-index", "index.json", "--channel", "stable"]);
+    let (good, said) = run(&[
+        "check-index",
+        "index.json",
+        "--trust",
+        "public",
+        "--channel",
+        "stable",
+    ]);
     assert!(
         !good && said.contains("it is of testing, and not of stable"),
         "{said}"

@@ -96,7 +96,7 @@ know. Anything that an old reader would understand wrongly changes `format`.
 In this order, and stopping at the first thing that is not right:
 
 1. **The signature**, over the bytes of the file as they came, before anything
-   in it is read. There is none yet: nothing is published.
+   in it is read. See below.
 2. `kind` and `format`.
 3. `channel` is the one that was asked for.
 4. **The dates.** It was made in the past, with one hour for clocks that do not
@@ -108,12 +108,26 @@ In this order, and stopping at the first thing that is not right:
 6. The names are names of packages, and what each one `needs` is there.
 7. **Each file**, after it is downloaded: its name, its size and its SHA-256.
 
-`xr-php` does all of them but the first, without the recipes:
+`xr-php` does all of them, without the recipes:
 
 ```bash
-xr-php check-index index.json --channel stable --last accepted.json \
+xr-php check-index index.json --channel stable --trust keys/stable/index.pub \
+    --last accepted.json \
     --file xr-php85-gd-8.5.14-1.el10.x86_64.rpm
 ```
+
+### The signature
+
+It is ed25519, in a file next to the index, `index.json.sig`, with one line: the
+name of the key, a space, and the 64 bytes of the signature in base64.
+
+```
+php-stable-2027 mIUo...
+```
+
+The public keys have the same form, with the 32 bytes of the key. Each channel
+has its own, one or two of them: [signing.md](signing.md). A signature of a key
+that is not in the list is refused, whatever its name.
 
 The same in Rust is `Index::accept` and `Index::check_file`, in
 `crates/xr-php/src/index.rs`.
@@ -158,6 +172,10 @@ xr-php index --channel testing --packages out/packages \
 - **Going back to older packages** is a new index, with a higher number: the
   recipes go back, and the files are the ones that were published then.
 
-In the CI, every time all the PHP lines are built, a rehearsal makes the index
-of each system, and `tests/packages/index.sh` compares what it says with what
-`rpm` says of each package.
+- **The packages are signed first.** Their signature is inside the file, so the
+  digest of the file is another after it.
+
+In the CI, every time all the PHP lines are built, `scripts/test-index.sh` does
+the whole thing for each system, with keys made for that, and
+`tests/packages/index.sh` compares what the index says with what `rpm` says of
+each package.

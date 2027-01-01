@@ -11,6 +11,7 @@ pub mod containerfile;
 pub mod forbidden;
 pub mod index;
 pub mod index_build;
+pub mod keys;
 pub mod layout;
 pub mod library;
 pub mod outside;

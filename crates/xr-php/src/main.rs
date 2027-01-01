@@ -1,14 +1,13 @@
 //! `xr-php`: checks the recipes and shows what they make.
 
+mod index_cli;
+
 use std::fmt::Write as _;
-use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use time::OffsetDateTime;
-use xr_php::index::{self, Channel, Index, Reader};
-use xr_php::index_build::{self, Making};
+use xr_php::index::Channel;
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
 use xr_php::{Catalogue, Problem, containerfile, library, outside, packages, plan, rules, spec};
@@ -112,10 +111,35 @@ enum Command {
         #[arg(long)]
         into: PathBuf,
     },
-    /// Says if an index is good, as who downloads it has to.
+    /// Makes a key to sign the index with.
+    NewKey {
+        /// Its name, `php-stable-2027`.
+        #[arg(long)]
+        name: String,
+        /// The file of the private key. It cannot be there already.
+        #[arg(long)]
+        private: PathBuf,
+        /// The file of the public key. It cannot be there already.
+        #[arg(long)]
+        public: PathBuf,
+    },
+    /// Signs an index, with the private key in the variable `XR_INDEX_KEY`. The
+    /// signature goes next to it, in a file with `.sig` at the end.
+    SignIndex {
+        /// The index.
+        index: PathBuf,
+        /// The public keys of the channel: one of them has to be of this key.
+        #[arg(long)]
+        trust: PathBuf,
+    },
+    /// Says if an index is good, as who downloads it has to. The signature is
+    /// next to it.
     CheckIndex {
         /// The index.
         index: PathBuf,
+        /// The public keys of the channel.
+        #[arg(long)]
+        trust: PathBuf,
         /// The channel it has to be of.
         #[arg(long, value_parser = channel)]
         channel: Channel,
@@ -140,7 +164,7 @@ fn channel(name: &str) -> Result<Channel, String> {
 fn main() -> ExitCode {
     let arguments = Arguments::parse();
     // Who only reads an index has no recipes.
-    if let Some(result) = read_index(&arguments.command) {
+    if let Some(result) = index_cli::without_recipes(&arguments.command) {
         return answer(result);
     }
     let catalogue = match load(&arguments.recipes) {
@@ -247,17 +271,7 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
         }
         Command::Contents { php } => Ok(spec::contents(catalogue, find_version(catalogue, php)?)),
         Command::Source { php, into, from } => {
-            let origin = from.clone().map_or(Origin::Network, Origin::Directory);
-            let checked = match php {
-                Some(php) => {
-                    let version = find_version(catalogue, php)?;
-                    let mut checked = vec![source::php(version, &origin, into)?];
-                    checked.extend(source::extensions(catalogue, &version.line, &origin, into)?);
-                    checked
-                }
-                None => source::libraries(catalogue, &origin, into)?,
-            };
-            Ok(sources(&checked))
+            bring(catalogue, php.as_deref(), into, from.as_ref())
         }
         Command::Index {
             channel,
@@ -265,118 +279,34 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
             published,
             system,
             into,
-        } => make_index(catalogue, *channel, packages, published, system, into),
-        Command::CheckIndex { .. } | Command::ShowIndex { .. } => {
-            unreachable!("an index is read before the recipes")
+        } => index_cli::make(catalogue, *channel, packages, published, system, into),
+        Command::NewKey { .. }
+        | Command::SignIndex { .. }
+        | Command::CheckIndex { .. }
+        | Command::ShowIndex { .. } => {
+            unreachable!("they are done before the recipes are read")
         }
     }
 }
 
-fn read(path: &Path) -> Result<Vec<u8>, String> {
-    fs::read(path).map_err(|error| format!("{}: {error}", path.display()))
-}
-
-/// The commands that have nothing to do with the recipes.
-fn read_index(command: &Command) -> Option<Result<String, String>> {
-    match command {
-        Command::CheckIndex {
-            index,
-            channel,
-            last,
-            file,
-        } => Some(check_index(index, *channel, last.as_deref(), file)),
-        Command::ShowIndex { index } => Some(read(index).and_then(|text| {
-            let index = Index::parse(&text).map_err(|why| why.to_string())?;
-            Ok(show(&index))
-        })),
-        _ => None,
-    }
-}
-
-fn check_index(
-    path: &Path,
-    channel: Channel,
-    last: Option<&Path>,
-    files: &[PathBuf],
-) -> Result<String, String> {
-    let text = read(path)?;
-    let last = last.map(read).transpose()?;
-    let reader = Reader {
-        channel,
-        last: last.as_deref(),
-        now: OffsetDateTime::now_utc(),
-    };
-    let refused = |why: index::Refusal| format!("{}: refused: {why}", path.display());
-    let index = Index::accept(&text, reader).map_err(refused)?;
-    for file in files {
-        index.check_file(file).map_err(refused)?;
-    }
-    Ok(format!(
-        "index: ok ({channel}, number {}, {} packages, good until {}, {} files checked)\n",
-        index.number,
-        index.packages.len(),
-        index.expires,
-        files.len()
-    ))
-}
-
-fn make_index(
+/// The source of a PHP line and of its extensions, or the one of the libraries.
+fn bring(
     catalogue: &Catalogue,
-    channel: Channel,
-    files: &Path,
-    published: &[PathBuf],
-    systems: &[String],
+    php: Option<&str>,
     into: &Path,
+    from: Option<&PathBuf>,
 ) -> Result<String, String> {
-    let systems: Vec<&System> = if systems.is_empty() {
-        catalogue.systems.values().collect()
-    } else {
-        systems
-            .iter()
-            .map(|id| find_system(catalogue, id))
-            .collect::<Result<_, _>>()?
+    let origin = from.cloned().map_or(Origin::Network, Origin::Directory);
+    let checked = match php {
+        Some(php) => {
+            let version = find_version(catalogue, php)?;
+            let mut checked = vec![source::php(version, &origin, into)?];
+            checked.extend(source::extensions(catalogue, &version.line, &origin, into)?);
+            checked
+        }
+        None => source::libraries(catalogue, &origin, into)?,
     };
-    let published: Vec<Index> = published
-        .iter()
-        .map(|path| Index::parse(&read(path)?).map_err(|why| format!("{}: {why}", path.display())))
-        .collect::<Result<_, String>>()?;
-    let made = index_build::make(Making {
-        catalogue,
-        systems: &systems,
-        channel,
-        files,
-        published: &published,
-        now: OffsetDateTime::now_utc(),
-    })
-    .map_err(|problems| format!("no index was made:\n  {}", problems.join("\n  ")))?;
-    fs::write(into, made.index.text()).map_err(|error| format!("{}: {error}", into.display()))?;
-    let lines: Vec<String> = made
-        .new
-        .iter()
-        .map(|path| format!("{}\n", path.display()))
-        .collect();
-    Ok(lines.concat())
-}
-
-/// What the tests of the packages compare with the packages themselves.
-fn show(index: &Index) -> String {
-    let mut text = String::new();
-    for entry in &index.packages {
-        // Writing to a String never fails.
-        let _ = writeln!(
-            text,
-            "{}|{}|{}|{}|{}|{}|{}|{}",
-            entry.file,
-            entry.name,
-            entry.version,
-            entry.release,
-            entry.arch,
-            entry.size,
-            entry.license,
-            entry.needs.join(" ")
-        );
-    }
-    text
+    Ok(sources(&checked))
 }
 
 fn find_version<'a>(catalogue: &'a Catalogue, php: &str) -> Result<&'a Version, String> {

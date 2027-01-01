@@ -40,7 +40,9 @@ bash scripts/plan.sh main   # what your branch would build
    in clean containers.
    The last of these tests are the ones of PHP itself.
 3. **The PHPs side by side**, on each system where two or more were built. When
-   it is all of them, the index too: [index-format.md](index-format.md).
+   it is all of them, a rehearsal of what is published too: the packages and the
+   index are signed, with keys made there, and checked as who downloads them has
+   to ([signing.md](signing.md)).
 
 The check named `build` is the sum of all this. It exists even when there is
 nothing to build, so the protection of `main` always has its answer.
