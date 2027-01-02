@@ -61,6 +61,37 @@ rm -rf "$work/back"
 expect yes "the right one gives everything back" restore "$work/passphrase"
 expect no "a backup is never written over" bash scripts/backup-keys.sh "$keys" "$work/backup.gpg"
 
+# The secrets, with a gh that only writes down what it gets, and the keys made
+# above as the ones of a repository.
+mkdir -p "$work/bin" "$work/tree/scripts" "$work/sent"
+cp scripts/set-secrets.sh "$work/tree/scripts/"
+cp -R "$keys/public" "$work/tree/keys"
+cat > "$work/bin/gh" << 'GH'
+#!/usr/bin/env bash
+echo "$*" >> "$SENT/calls"
+case "$1 $2" in "secret set") cat > "$SENT/$5-$3" ;; esac
+GH
+chmod +x "$work/bin/gh"
+send() { SENT="$work/sent" PATH="$work/bin:$PATH" bash "$work/tree/scripts/set-secrets.sh" "$1" owner/name; }
+arrived() {
+    for channel in testing stable; do
+        cmp "$keys/private/$channel/index.key" "$work/sent/$channel-INDEX_KEY" || return 1
+        cmp "$keys/private/$channel/packages.key" "$work/sent/$channel-PACKAGES_KEY" || return 1
+    done
+}
+expect yes "the secrets are sent" send "$keys"
+expect no "nothing of a key is shown" grep -E 'PRIVATE|pkcs8' "$work/log" "$work/sent/calls"
+expect yes "each one to its place" arrived
+expect yes "and the proof starts" grep -q "^workflow run keys.yml --ref main --repo owner/name$" "$work/sent/calls"
+rm -f "$work/sent"/*
+cp -R "$keys" "$work/mixed"
+cp "$keys/private/stable/index.key" "$work/mixed/private/testing/index.key"
+expect no "a key of another channel is not sent" send "$work/mixed"
+cp "$keys/private/testing/index.key" "$work/mixed/private/testing/index.key"
+cp "$keys/private/testing/index.key" "$work/mixed/private/stable/packages.key"
+expect no "nor one in the place of the other" send "$work/mixed"
+expect no "and then none is" test -e "$work/sent/calls"
+
 # The ones of this repository, that everybody knows.
 keys="$work/ours"
 mkdir "$keys"

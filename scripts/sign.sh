@@ -8,7 +8,10 @@ export GNUPGHOME
 trap 'gpgconf --kill all > /dev/null 2>&1 || true; rm -rf "$GNUPGHOME"' EXIT
 fingerprints() { awk -F: '$1 == "fpr" { print $10 }'; }
 
-gpg --batch --quiet --import
+if ! gpg --batch --quiet --import; then
+    echo "what is in XR_PACKAGES_KEY is not a private key of OpenPGP: nothing was signed" >&2
+    exit 1
+fi
 ours="$(gpg --batch --with-colons --list-secret-keys | fingerprints)"
 # There are two while a new one takes the place of the other.
 known="$(gpg --batch --with-colons --show-keys /public.asc | fingerprints)"
