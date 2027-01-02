@@ -52,7 +52,7 @@ cat > "$work/index.json" << JSON
   "packages": [{
     "name": "xr-lib-proof", "version": "1", "release": "1", "system": "$system", "arch": "x86_64",
     "kind": "library", "summary": "To see if a key signs", "default": false, "development": false,
-    "license": "Apache-2.0", "needs": [], "file": "$file", "size": $size, "sha256": "$digest"
+    "license": "Apache-2.0", "needs": [], "place": "$channel-1", "file": "$file", "size": $size, "sha256": "$digest"
   }]
 }
 JSON
