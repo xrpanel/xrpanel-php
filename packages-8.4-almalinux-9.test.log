@@ -1,0 +1,692 @@
+==> base.sh on almalinux-9
+Unable to find image 'almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047' locally
+docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047: Pulling from library/almalinux
+ef535f2a6c41: Already exists
+Digest: sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+Status: Downloaded newer image for almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+ok   no script of installation
+ok   no unit, and nothing outside its place
+ok   it says its API
+ok   it offers no library of its own to the system
+ok   it has the license of ext-date-lib
+ok   it has the license of ext-fileinfo-libmagic
+ok   it has the license of ext-mbstring-libmbfl
+ok   it has the license of ext-standard-libavifinfo
+ok   it has the license of TSRM
+ok   it has the license of Zend-asm
+ok   it installs
+     the system added: glibc-gconv-extra
+ok   php -v
+ok   php-fpm -v
+     PHP 8.4.29 (cli) (built: Dec 15 2026 16:10:59) (NTS)
+ok   php is the version of the package
+ok   php-fpm is the version of the package
+ok   the command line has pcntl
+ok   the FPM does not have pcntl
+ok   opcache is a package of its own
+ok   it knows the old character sets
+ok   nobody has ffi
+ok   php.ini is ours
+ok   enable_dl is off
+ok   modules are looked for in our directory
+ok   php-fpm -t with a configuration of someone else
+ok   it did not make a php for the system
+ok   it is removed
+ok   a php.ini that was changed is kept aside
+ok   nothing else is left
+==> base.sh took 10 s
+==> extensions.sh on almalinux-9
+ok   the base installs
+-- xr-php84-apcu
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-bcmath
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-gd
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: freetype graphite2 harfbuzz libX11 libX11-common libXau libXpm libbrotli libjpeg-turbo libpng libwebp libxcb
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-gmp
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-igbinary
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-imagick
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: freetype graphite2 harfbuzz lcms2 libbrotli libjpeg-turbo libpng libwebp
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-intl
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-ioncube
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-ldap
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-mbstring
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: oniguruma
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-memcached
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-mongodb
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: snappy
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-msgpack
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-mysqlnd
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-opcache
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-pdo
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-pgsql
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: libpq
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-redis
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-soap
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-sodium
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-tidy
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-xdebug
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: nothing
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-xml
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: libxslt
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- xr-php84-zip
+ok   no script of installation
+ok   the files are the ones of its modules
+ok   it asks for the PHP it was made for
+ok   it installs
+     the system added: libzip
+ok   php starts without a warning
+ok   the command line has its modules, and no other
+ok   the FPM too
+ok   it works
+ok   it is removed
+ok   removing turned it off
+ok   nothing of it is left
+-- all together
+ok   they install
+ok   php starts without a warning
+ok   the FPM starts without a warning
+ok   the command line has them all
+ok   the FPM has them all
+ok   apcu works among the others
+ok   bcmath works among the others
+ok   gd works among the others
+ok   gmp works among the others
+ok   igbinary works among the others
+ok   imagick works among the others
+ok   intl works among the others
+ok   ioncube works among the others
+ok   ldap works among the others
+ok   mbstring works among the others
+ok   memcached works among the others
+ok   mongodb works among the others
+ok   msgpack works among the others
+ok   mysqlnd works among the others
+ok   opcache works among the others
+ok   pdo works among the others
+ok   pgsql works among the others
+ok   redis works among the others
+ok   soap works among the others
+ok   sodium works among the others
+ok   tidy works among the others
+ok   xdebug works among the others
+ok   xml works among the others
+ok   zip works among the others
+ok   the loader of ionCube leaves alone
+ok   apcu works among the others, compiled
+ok   bcmath works among the others, compiled
+ok   gd works among the others, compiled
+ok   gmp works among the others, compiled
+ok   igbinary works among the others, compiled
+ok   imagick works among the others, compiled
+ok   intl works among the others, compiled
+ok   ldap works among the others, compiled
+ok   mbstring works among the others, compiled
+ok   memcached works among the others, compiled
+ok   mongodb works among the others, compiled
+ok   msgpack works among the others, compiled
+ok   mysqlnd works among the others, compiled
+ok   opcache works among the others, compiled
+ok   pdo works among the others, compiled
+ok   pgsql works among the others, compiled
+ok   redis works among the others, compiled
+ok   soap works among the others, compiled
+ok   sodium works among the others, compiled
+ok   tidy works among the others, compiled
+ok   xdebug works among the others, compiled
+ok   xml works among the others, compiled
+ok   zip works among the others, compiled
+ok   all are removed
+ok   a file someone changed is kept aside, where PHP does not read it
+==> extensions.sh took 60 s
+==> libraries.sh on almalinux-9
+-- xr-lib-imagemagick
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libaom
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libavif
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libmemcached
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-libsodium
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- xr-lib-tidy-html5
+ok   no script of installation
+ok   nothing outside its directory
+ok   nothing is offered to the system
+ok   it has its license
+-- in the system
+ok   they install
+ok   the system does not know them
+ok   what they use is found
+ok   they are removed
+ok   nothing is left
+-- with an extension
+ok   without its library it is refused
+==> libraries.sh took 8 s
+==> blocked.sh on almalinux-9
+ok   everything installs
+ok   the FPM is up, and is not root
+ok   the web server gets in
+ok   nobody else does
+ok   the page is in opcache
+ok   the FPM accepts what the panel writes
+ok   after the reload, the same page stops
+ok   and stops again
+ok   a site cannot do what is blocked
+ok   the command line still has it, for Composer
+==> blocked.sh took 12 s
+==> beside-remi.sh on almalinux-9
+ok   the PHP of Remi installs
+ok   the PHP of the system installs
+-- side by side
+ok   ours installs
+ok   with ours, no file of the others changed
+ok   with ours, the PHP of Remi is the same
+ok   with ours, the PHP of the system is the same
+ok   no file is in both
+ok   ours starts without a warning
+ok   ours does not look at the others
+ok   Remi does not look at ours
+ok   sodium uses our library, with another one in the system
+-- what ours does not have
+     Remi: 8.4.29, ours: 8.4.29
+ok   both made a list
+     missing: function intl: intltz_get_iana_id
+     missing: function standard: chroot
+ok   nothing is missing but what was accepted
+ok   the FPM has every module of theirs
+-- ours goes away
+ok   nothing of ours is left
+ok   without ours, no file of the others changed
+ok   without ours, the PHP of Remi is the same
+ok   without ours, the PHP of the system is the same
+-- the one of Remi goes away
+ok   ours installs again
+ok   the one of Remi is removed
+ok   it is gone
+ok   ours is the same
+ok   apcu still works
+ok   bcmath still works
+ok   gd still works
+ok   gmp still works
+ok   igbinary still works
+ok   imagick still works
+ok   intl still works
+ok   ioncube still works
+ok   ldap still works
+ok   mbstring still works
+ok   memcached still works
+ok   mongodb still works
+ok   msgpack still works
+ok   mysqlnd still works
+ok   opcache still works
+ok   pdo still works
+ok   pgsql still works
+ok   redis still works
+ok   soap still works
+ok   sodium still works
+ok   tidy still works
+ok   xdebug still works
+ok   xml still works
+ok   zip still works
+==> beside-remi.sh took 109 s
+==> devel.sh on almalinux-9
+ok   it installs, without network
+ok   phpize, configure and make
+ok   it is installed in our directory
+ok   PHP loads it
+==> devel.sh took 3 s
+==> versions.sh on almalinux-9
+ok   an extension without PHP is refused
+ok   with a newer PHP, too
+ok   and with the same PHP packed again
+ok   an extension from outside goes with its PHP
+ok   and with a fixed one
+ok   but not with one of another API
+ok   with its own PHP it installs
+ok   PHP alone is not updated, leaving it behind
+ok   and nothing changed
+==> versions.sh took 2 s
+==> repack.sh on almalinux-9
+ok   xr-lib-libsodium-1.0.22-1.el9.x86_64.rpm
+ok   xr-php84-mbstring-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-xdebug-3.5.3-1.el9.x86_64.rpm
+ok   xr-php84-intl-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-bcmath-8.4.29-1.el9.x86_64.rpm
+ok   xr-lib-tidy-html5-5.8.0-1.el9.x86_64.rpm
+ok   xr-php84-imagick-3.8.1-1.el9.x86_64.rpm
+ok   xr-php84-igbinary-3.2.16-1.el9.x86_64.rpm
+ok   xr-php84-soap-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-mysqlnd-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-ldap-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-sodium-8.4.29-1.el9.x86_64.rpm
+ok   xr-lib-imagemagick-7.1.2.39-1.el9.x86_64.rpm
+ok   xr-php84-memcached-3.4.0-1.el9.x86_64.rpm
+ok   xr-php84-pdo-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-mongodb-2.6.0-1.el9.x86_64.rpm
+ok   xr-php84-opcache-8.4.29-1.el9.x86_64.rpm
+ok   xr-lib-libavif-1.4.2-1.el9.x86_64.rpm
+ok   xr-lib-libaom-3.15.3-1.el9.x86_64.rpm
+ok   xr-php84-gmp-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-apcu-5.2.0-1.el9.x86_64.rpm
+ok   xr-php84-ioncube-15.5.1-1.el9.x86_64.rpm
+ok   xr-php84-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-msgpack-3.0.1-1.el9.x86_64.rpm
+ok   xr-php84-redis-6.4.0-1.el9.x86_64.rpm
+ok   xr-php84-gd-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-xml-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-tidy-8.4.29-1.el9.x86_64.rpm
+ok   xr-php84-pgsql-8.4.29-1.el9.x86_64.rpm
+ok   xr-lib-libmemcached-1.2.0-1.el9.x86_64.rpm
+ok   xr-php84-zip-8.4.29-1.el9.x86_64.rpm
+==> repack.sh took 23 s
+==> update.sh on almalinux-9
+ok   there is an update for each package
+ok   the packages install
+ok   the FPM answers
+-- the update
+ok   it installs under the FPM
+ok   every package is the new one
+ok   the FPM goes on with the old files
+ok   and with the old configuration
+-- the reload
+ok   a page that was being made came to its end
+ok   it is the same process, as the panel expects
+ok   with the new files, and no old one
+ok   and the new configuration
+ok   it is still not root
+-- one extension
+ok   it is removed under the FPM
+ok   the FPM still has it
+ok   until the reload
+ok   it is put back
+ok   and is there after the reload
+-- five reloads in a row
+ok   the FPM is up
+     good 16467
+     bad 0
+     longest wait 0.1 s
+ok   there were enough requests to notice
+ok   none was lost
+==> update.sh took 29 s
+==> php-tests.sh on almalinux-9
+-- preparing
+ok   the packages install
+ok   the source opens
+-- running
+     Zend tests sapi/cli sapi/fpm ext/bcmath ext/bz2 ext/calendar ext/ctype ext/curl ext/date ext/dom ext/exif ext/fileinfo ext/filter ext/ftp ext/gd ext/gettext ext/gmp ext/hash ext/iconv ext/intl ext/json ext/ldap ext/libxml ext/mbstring ext/mysqli ext/opcache ext/openssl ext/pcntl ext/pcre ext/pdo ext/pdo_mysql ext/pdo_pgsql ext/pdo_sqlite ext/pgsql ext/phar ext/posix ext/random ext/readline ext/reflection ext/session ext/shmop ext/simplexml ext/soap ext/sockets ext/sodium ext/spl ext/sqlite3 ext/standard ext/sysvmsg ext/sysvsem ext/sysvshm ext/tidy ext/tokenizer ext/xml ext/xmlreader ext/xmlwriter ext/xsl ext/zip ext/zlib
+     passed 18720, skipped 2563, expected to fail 9
+ok   PHP ran its tests
+     not steady, passed when alone:
+     known, in php-tests.txt:
+       ext/openssl/tests/ecc_custom_params.phpt
+       ext/openssl/tests/gh16433.phpt
+       ext/openssl/tests/session_meta_capture.phpt
+       ext/openssl/tests/stream_crypto_flags_001.phpt
+       ext/openssl/tests/stream_crypto_flags_002.phpt
+       ext/openssl/tests/stream_crypto_flags_003.phpt
+       ext/openssl/tests/stream_crypto_flags_004.phpt
+       ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
+       ext/openssl/tests/tls_wrapper.phpt
+       ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
+       ext/openssl/tests/tlsv1.0_wrapper.phpt
+       ext/openssl/tests/tlsv1.1_wrapper.phpt
+       ext/phar/tests/ghsa-68fq-fh7h-f8gr.phpt
+       ext/phar/tests/phar_setsignaturealgo2.phpt
+       ext/phar/tests/phar_setsignaturealgo_openssl_key_copy.phpt
+       ext/phar/tests/tar/phar_setsignaturealgo2.phpt
+       ext/phar/tests/tar/tar_openssl_hash.phpt
+       ext/phar/tests/test_signaturealgos.phpt
+       ext/phar/tests/zip/phar_setsignaturealgo2.phpt
+       ext/soap/tests/bugs/bug49278.phpt
+-- what matters
+ok   no test fails that we do not know
+ok   the ones we know still fail
+-- with old cryptography accepted
+     pass now: 18 of 18
+ok   nothing else is wrong with them
+-- skipped, and why
+    395 Can't connect to MySQL Server - [2002] Connection refused
+    276 CGI not available
+    264 could not connect
+    153 SQLSTATE[08006] [7] could not connect to server: Connection refused
+    129 windows only test
+    121 Required extension missing: zend_test
+    112 slow test
+    100 this test is for 32bit platform only
+     93 no driver
+     92 SQLSTATE[HY000] [2002] No such file or directory
+     79 Can't bind to LDAP Server - [-1] Can't contact LDAP server
+     33 .. only for Windows
+     29 Valid only on Windows
+     23 php-cgi not available
+     22 only for Windows
+     21 resource-heavy test
+     19 I/O capture test
+     18 online test
+     17 Run only on Windows
+     17 for ICU < 50.1.2
+     14 Only valid for Windows
+     13 .. only valid for Windows
+     13 this test is for Windows platforms only
+     12 32-bit only
+     11 for ICU < 54.1
+      9 Only run on Windows
+      9 for ICU >= 72.1
+      8 for ICU <= 57.1
+      8 for ICU >= 51.2 and < 52.1
+      7 BIND test server is not running
+      7 Cannot connect to the server using host=127.0.0.1, user=root, passwd=***, dbname=test, port=3306, socket=
+      7 Windows only
+      7 en_US.UTF-8 locale not supported.
+      7 for ICU < 51.2
+      7 for ICU < 53.1
+      7 for Windows only
+      7 only on Windows
+      7 only valid for Windows
+      6 Windows only basename tests
+      6 for ICU < 55.1
+      6 libedit only
+      5 This test is not executed without environment variables USER/USERNAME
+      5 dl_test extension is not built (tried /opt/xrpanel/php/84/lib/modules/dl_test.so)
+      5 for ICU < 62.1
+      5 for ICU >= 68.1
+      5 locale needed for this test is not supported on this platform
+      5 only run on Windows
+      5 setlocale() failed
+      5 test needs Caddy
+      5 this test is for 32bit platforms only
+      4 ...Not valid for Linux
+      4 Not Valid for Linux
+      4 Required extension missing: ffi
+      4 Windows only chmod test
+      4 Windows only test
+      4 available locales not usable
+      4 libxml2 test variant for version >= 2.12
+      4 libzip < 1.10.0
+      4 pcntl_rfork unavailable
+      4 test requiring internet connection
+==> php-tests.sh took 292 s

@@ -1,0 +1,25 @@
+d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77  out/sources/libraries/ImageMagick-7.1.2-39.tar.xz
+12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04  out/sources/libraries/libaom-3.15.3.tar.gz
+2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d  out/sources/libraries/libavif-1.4.2.tar.gz
+c42a29e9898ae2827b83d81e9a58ae9fa2889d9e72da79886920ba2d7e67df08  out/sources/libraries/libmemcached-1.2.0.tar.gz
+adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349  out/sources/libraries/libsodium-1.0.22.tar.gz
+59c86d5b2e452f63c5cdb29c866a12a4c55b1741d7025cf2f3ce0cde99b0660e  out/sources/libraries/tidy-html5-5.8.0.tar.gz
+d768bbb8f7ff49a9c02fdeae4e04e5497073c4b81ade2c1101044701b32f9c77  out/work/almalinux-10-libraries/sources/ImageMagick-7.1.2-39.tar.xz
+12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04  out/work/almalinux-10-libraries/sources/libaom-3.15.3.tar.gz
+2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d  out/work/almalinux-10-libraries/sources/libavif-1.4.2.tar.gz
+c42a29e9898ae2827b83d81e9a58ae9fa2889d9e72da79886920ba2d7e67df08  out/work/almalinux-10-libraries/sources/libmemcached-1.2.0.tar.gz
+adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349  out/work/almalinux-10-libraries/sources/libsodium-1.0.22.tar.gz
+59c86d5b2e452f63c5cdb29c866a12a4c55b1741d7025cf2f3ce0cde99b0660e  out/work/almalinux-10-libraries/sources/tidy-html5-5.8.0.tar.gz
+our libraries for almalinux-10, in 187 s:
+    1925 KiB  xr-lib-imagemagick-7.1.2.39-1.el10.x86_64.rpm
+      84 KiB  xr-lib-imagemagick-devel-7.1.2.39-1.el10.x86_64.rpm
+    2605 KiB  xr-lib-libaom-3.15.3-1.el10.x86_64.rpm
+      57 KiB  xr-lib-libaom-devel-3.15.3-1.el10.x86_64.rpm
+     140 KiB  xr-lib-libavif-1.4.2-1.el10.x86_64.rpm
+      31 KiB  xr-lib-libavif-devel-1.4.2-1.el10.x86_64.rpm
+     113 KiB  xr-lib-libmemcached-1.2.0-1.el10.x86_64.rpm
+      41 KiB  xr-lib-libmemcached-devel-1.2.0-1.el10.x86_64.rpm
+     204 KiB  xr-lib-libsodium-1.0.22-1.el10.x86_64.rpm
+      34 KiB  xr-lib-libsodium-devel-1.0.22-1.el10.x86_64.rpm
+     243 KiB  xr-lib-tidy-html5-5.8.0-1.el10.x86_64.rpm
+      42 KiB  xr-lib-tidy-html5-devel-5.8.0-1.el10.x86_64.rpm

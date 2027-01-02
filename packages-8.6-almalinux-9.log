@@ -1,0 +1,24 @@
+0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd  out/work/almalinux-9-8.6/sources/php-8.6.1.tar.xz  signed by 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E
+3ee4330c8405c30f2befa8af0824d634cd8a08abf0393f999a56d2e44069281b  out/work/almalinux-9-8.6/sources/apcu-5.2.0.tgz
+9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653d29  out/work/almalinux-9-8.6/sources/mongodb-2.6.0.tgz
+d57629a0f312a0b5e6ff7c8b68c57774c743904682ee0e7ac13a2f050cd1a97a  out/work/almalinux-9-8.6/sources/redis-6.4.0.tgz
+packages of PHP 8.6 for almalinux-9, in 278 s:
+    8412 KiB  xr-php86-8.6.1-1.el9.x86_64.rpm
+      42 KiB  xr-php86-apcu-5.2.0-1.el9.x86_64.rpm
+      32 KiB  xr-php86-bcmath-8.6.1-1.el9.x86_64.rpm
+     939 KiB  xr-php86-devel-8.6.1-1.el9.x86_64.rpm
+     210 KiB  xr-php86-gd-8.6.1-1.el9.x86_64.rpm
+      26 KiB  xr-php86-gmp-8.6.1-1.el9.x86_64.rpm
+     186 KiB  xr-php86-intl-8.6.1-1.el9.x86_64.rpm
+      38 KiB  xr-php86-ldap-8.6.1-1.el9.x86_64.rpm
+     498 KiB  xr-php86-mbstring-8.6.1-1.el9.x86_64.rpm
+     696 KiB  xr-php86-mongodb-2.6.0-1.el9.x86_64.rpm
+     133 KiB  xr-php86-mysqlnd-8.6.1-1.el9.x86_64.rpm
+      85 KiB  xr-php86-pdo-8.6.1-1.el9.x86_64.rpm
+      83 KiB  xr-php86-pgsql-8.6.1-1.el9.x86_64.rpm
+     223 KiB  xr-php86-redis-6.4.0-1.el9.x86_64.rpm
+     142 KiB  xr-php86-soap-8.6.1-1.el9.x86_64.rpm
+      42 KiB  xr-php86-sodium-8.6.1-1.el9.x86_64.rpm
+      26 KiB  xr-php86-tidy-8.6.1-1.el9.x86_64.rpm
+     217 KiB  xr-php86-xml-8.6.1-1.el9.x86_64.rpm
+      38 KiB  xr-php86-zip-8.6.1-1.el9.x86_64.rpm

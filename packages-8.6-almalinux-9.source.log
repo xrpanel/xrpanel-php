@@ -1,0 +1,10 @@
+info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd  out/sources/8.6/php-8.6.1.tar.xz  signed by 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E
+3ee4330c8405c30f2befa8af0824d634cd8a08abf0393f999a56d2e44069281b  out/sources/8.6/apcu-5.2.0.tgz
+9b7bf8089d09014c4a4b25151424f7304a28e4f90975da54d8d1f63cd2653d29  out/sources/8.6/mongodb-2.6.0.tgz
+d57629a0f312a0b5e6ff7c8b68c57774c743904682ee0e7ac13a2f050cd1a97a  out/sources/8.6/redis-6.4.0.tgz

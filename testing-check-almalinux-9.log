@@ -1,0 +1,27 @@
+info: syncing channel updates for 1.100.0-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+info: downloading 5 components
+warn: the missing active toolchain `1.100.0-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+index: ok (testing, number 1, 224 packages, good until 2027-02-01T06:37:56Z, 0 files checked)
+index: ok (testing, number 1, 224 packages, good until 2027-02-01T06:37:56Z, 112 files checked)
+Unable to find image 'almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047' locally
+docker.io/library/almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047: Pulling from library/almalinux
+ef535f2a6c41: Pulling fs layer
+ef535f2a6c41: Verifying Checksum
+ef535f2a6c41: Download complete
+ef535f2a6c41: Pull complete
+Digest: sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+Status: Downloaded newer image for almalinux@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+ok   there are packages, of 8.3 8.4 8.5 8.6
+ok   without the key, nothing is installed
+ok   with the key, all of them are
+ok   8.3 starts without a word
+ok   8.3: so does its FPM
+ok   8.4 starts without a word
+ok   8.4: so does its FPM
+ok   8.5 starts without a word
+ok   8.5: so does its FPM
+ok   8.6 starts without a word
+ok   8.6: so does its FPM
