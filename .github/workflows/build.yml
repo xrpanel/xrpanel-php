@@ -34,18 +34,21 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Did what changed get a new number?
+        run: bash scripts/check-numbers.sh
       - name: Compare with what was built before
         id: plan
         env:
           EVENT: ${{ github.event_name }}
           PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
-          PUSHED_OVER: ${{ github.event.before }}
         run: |
           case "$EVENT" in
             pull_request) before="$PULL_REQUEST_BASE" ;;
             push)
               if [ "$GITHUB_REF" = refs/heads/main ]; then
-                before="$PUSHED_OVER"
+                # Since the last publication, and not since the last push: what
+                # did not get out for any reason is built again.
+                before="$(bash scripts/last-published.sh testing | sed -n 1p)"
               else
                 before="$(git merge-base origin/main HEAD || true)"
               fi
@@ -215,12 +218,123 @@ jobs:
             *) exit 1 ;;
           esac
 
+  # What passed on main is signed and published in testing by itself. Each job has
+  # only what it needs: this one has the keys and cannot write, the next one can
+  # write and has no keys.
+  sign-testing:
+    name: Sign for testing
+    needs: [plan, result]
+    if: >-
+      !cancelled() && needs.result.result == 'success' && needs.plan.outputs.any == 'true' &&
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment: testing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Before the keys are there: what compiles the tool does not see them.
+      - name: Make the tool
+        run: cargo build --locked
+      - name: Bring what was published before
+        run: |
+          mkdir -p out/logs
+          bash scripts/fetch-published.sh testing out/published 2>&1 | tee out/logs/testing-sign.log
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: libraries-*
+          path: out/packages
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*
+          path: out/packages
+          merge-multiple: true
+      - name: Sign
+        env:
+          XR_INDEX_KEY: ${{ secrets.INDEX_KEY }}
+          XR_PACKAGES_KEY: ${{ secrets.PACKAGES_KEY }}
+        run: bash scripts/make-channel.sh testing out/packages out/published out/channel 2>&1 | tee -a out/logs/testing-sign.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-testing-sign
+          path: out/logs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: channel-testing
+          path: out/channel
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-testing:
+    name: Publish in testing
+    needs: sign-testing
+    if: ${{ !cancelled() && needs.sign-testing.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      number: ${{ steps.publish.outputs.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make the tool
+        run: cargo build --locked
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: channel-testing
+          path: out/channel
+      - name: Publish
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out/logs
+          bash scripts/publish-channel.sh testing out/channel "$GITHUB_SHA" 2>&1 | tee out/logs/testing-publish.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-testing-publish
+          path: out/logs
+
+  # As a server, with nothing but the public address.
+  check-testing:
+    name: Install from testing on ${{ matrix.system }}
+    needs: publish-testing
+    if: ${{ !cancelled() && needs.publish-testing.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [almalinux-9, almalinux-10]
+    env:
+      SYSTEM: ${{ matrix.system }}
+      NUMBER: ${{ needs.publish-testing.outputs.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download, check and install
+        run: |
+          mkdir -p out/logs
+          bash scripts/check-channel.sh testing "$SYSTEM" "${NUMBER:-0}" 2>&1 | tee "out/logs/testing-check-$SYSTEM.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: logs-testing-check-${{ matrix.system }}
+          path: out/logs
+
   # The logs go to a branch of their own, with one commit only, so they can be
-  # read without a GitHub account. Only this job may write, and never for a
-  # pull request.
+  # read without a GitHub account. Never for a pull request.
   reports:
     name: Publish the logs
-    needs: [plan, libraries, packages, together]
+    needs: [plan, libraries, packages, together, sign-testing, publish-testing, check-testing]
     if: always() && github.event_name == 'push' && needs.plan.outputs.any == 'true' && needs.packages.result != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -235,7 +349,7 @@ jobs:
       - name: Push the branch ci-reports
         env:
           GH_TOKEN: ${{ github.token }}
-          RESULTS: "libraries ${{ needs.libraries.result }}, packages ${{ needs.packages.result }}, together ${{ needs.together.result }}"
+          RESULTS: "libraries ${{ needs.libraries.result }}, packages ${{ needs.packages.result }}, together ${{ needs.together.result }}, testing ${{ needs.sign-testing.result }} ${{ needs.publish-testing.result }} ${{ needs.check-testing.result }}"
         run: |
           cd reports
           printf '# CI logs\n\nRun %s, commit %s: %s. Rewritten by every run.\n' \

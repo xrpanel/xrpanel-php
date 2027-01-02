@@ -44,6 +44,7 @@ JSON, in UTF-8, up to 8 MiB:
       "development": false,
       "license": "PHP-3.01 AND ...",
       "needs": ["xr-php85", "xr-lib-libavif"],
+      "place": "stable-12",
       "file": "xr-php85-gd-8.5.14-1.el10.x86_64.rpm",
       "size": 123456,
       "sha256": "..."
@@ -83,10 +84,12 @@ JSON, in UTF-8, up to 8 MiB:
 | `default` | `true` when it is installed unless someone says otherwise |
 | `development` | `true` when it is not for a server with sites |
 | `needs` | The packages of this index, in the same system, that have to go with it. What it needs of the system, `dnf` finds |
-| `file`, `size`, `sha256` | The file |
+| `place`, `file` | Where the file is: the directory, which is the channel and the number of the index it was published with, and the name |
+| `size`, `sha256` | What the file is |
 
-**There is no address in it.** Where the files are is a setting of who reads the
-index, so the files can move without anything being signed again.
+**There is no address in it.** What comes before `place` is a setting of who reads
+the index, so the files can move without anything being signed again. Where they
+are today is in [channels.md](channels.md).
 
 A new field may appear without `format` changing: ignore the ones you do not
 know. Anything that an old reader would understand wrongly changes `format`.
@@ -105,7 +108,7 @@ In this order, and stopping at the first thing that is not right:
 5. **The number** is not smaller than the one of the last index that was
    accepted in this channel. With the same number, it is the very same file.
    So keep the last one: without it, an old index looks as good as a new one.
-6. The names are names of packages, and what each one `needs` is there.
+6. The names and the places are only letters, numbers and a few signs, and what each one `needs` is there.
 7. **Each file**, after it is downloaded: its name, its size and its SHA-256.
 
 `xr-php` does all of them, without the recipes:

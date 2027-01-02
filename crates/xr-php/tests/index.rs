@@ -238,12 +238,10 @@ fn what_is_out_does_not_change() {
     let changed = site.catalogue.versions.len() * site.catalogue.systems.len();
     assert_eq!(fixed.new.len(), changed);
     assert_eq!(fixed.index.number, 3);
-    assert!(
-        fixed
-            .index
-            .entry("xr-php84-redis-6.4.0-2.el9.x86_64.rpm")
-            .is_some()
-    );
+    // Each file stays where it was published.
+    let place = |file: &str| &fixed.index.entry(file).expect("it is there").place;
+    assert_eq!(place("xr-php84-redis-6.4.0-2.el9.x86_64.rpm"), "stable-3");
+    assert_eq!(place(GD), "stable-1");
 }
 
 /// Going back is one more index: the old files, and a higher number.
@@ -439,6 +437,13 @@ fn names_that_are_not_names() {
         index.packages[0].file = "xr-php84.rpm".to_owned();
     });
     assert_eq!(why, "\"xr-php84.rpm\" is not the name of a package");
+    for place in ["", "..", "a/b", "https:"] {
+        let why = refused(&index, |index| index.packages[0].place = place.to_owned());
+        assert!(
+            why.ends_with("is not the name of a package"),
+            "{place}: {why}"
+        );
+    }
 }
 
 type Change<'a> = dyn Fn(&mut Index) + 'a;
@@ -504,6 +509,29 @@ fn a_file_that_is_not_the_one_in_it() {
             "xr-php84-ffi.rpm: the index does not have it".to_owned()
         ))
     );
+}
+
+/// To make the next index, the ones of before are read again. By then they may
+/// have expired, but it still matters who signed them.
+#[test]
+fn one_of_the_past() {
+    let (key, trusted) = signer();
+    let mut index = Site::new("past").index();
+    index.created = "2020-01-01T00:00:00Z".to_owned();
+    index.expires = "2020-01-02T00:00:00Z".to_owned();
+    let text = index.text();
+    let read =
+        |signature: &str, channel| Index::of_the_past(text.as_bytes(), signature, channel, trusted);
+    let good = key.sign(text.as_bytes());
+    assert_eq!(read(&good, Channel::Stable), Ok(index));
+    assert!(matches!(
+        read(&good, Channel::Testing),
+        Err(Refusal::Channel { .. })
+    ));
+    assert!(matches!(
+        read(&key.sign(b"another"), Channel::Stable),
+        Err(Refusal::Signature(_))
+    ));
 }
 
 /// Who downloads an index has neither the recipes nor anything else of ours.

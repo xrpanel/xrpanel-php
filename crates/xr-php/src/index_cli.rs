@@ -34,13 +34,38 @@ pub fn without_recipes(command: &Command) -> Option<Result<String, String>> {
             channel,
             last,
             file,
-        } => Some(check_index(index, trust, *channel, last.as_deref(), file)),
-        Command::ShowIndex { index } => Some(read(index).and_then(|text| {
-            let index = Index::parse(&text).map_err(|why| why.to_string())?;
-            Ok(show(&index))
-        })),
+            past,
+        } => Some(check_index(
+            index,
+            trust,
+            *channel,
+            last.as_deref(),
+            file,
+            *past,
+        )),
+        Command::IndexFiles { index, system } => {
+            Some(parsed(index).map(|index| places(&index, system.as_deref())))
+        }
+        Command::ShowIndex { index } => Some(parsed(index).map(|index| show(&index))),
         _ => None,
     }
+}
+
+/// An index, to look at it.
+fn parsed(path: &Path) -> Result<Index, String> {
+    Index::parse(&read(path)?).map_err(|why| format!("{}: {why}", path.display()))
+}
+
+/// Where each file is, in one system or in all of them.
+fn places(index: &Index, system: Option<&str>) -> String {
+    let mut text = String::new();
+    for entry in &index.packages {
+        if system.is_none_or(|system| system == entry.system) {
+            // Writing to a String never fails.
+            let _ = writeln!(text, "{}/{}", entry.place, entry.file);
+        }
+    }
+    text
 }
 
 fn read_text(path: &Path) -> Result<String, String> {
@@ -102,6 +127,7 @@ fn check_index(
     channel: Channel,
     last: Option<&Path>,
     files: &[PathBuf],
+    past: bool,
 ) -> Result<String, String> {
     let text = read(path)?;
     let signature = read_text(&signature_of(path))?;
@@ -114,7 +140,12 @@ fn check_index(
         now: OffsetDateTime::now_utc(),
     };
     let refused = |why: index::Refusal| format!("{}: refused: {why}", path.display());
-    let index = Index::accept(&text, &signature, reader).map_err(refused)?;
+    let index = if past {
+        Index::of_the_past(&text, &signature, channel, &trusted)
+    } else {
+        Index::accept(&text, &signature, reader)
+    }
+    .map_err(refused)?;
     for file in files {
         index.check_file(file).map_err(refused)?;
     }

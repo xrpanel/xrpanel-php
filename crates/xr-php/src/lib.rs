@@ -14,6 +14,7 @@ pub mod index_build;
 pub mod keys;
 pub mod layout;
 pub mod library;
+pub mod numbers;
 pub mod outside;
 pub mod packages;
 pub mod plan;

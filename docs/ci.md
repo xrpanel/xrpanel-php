@@ -16,7 +16,7 @@ Only what changed. `scripts/plan.sh` compares with what was there before:
 | --- | --- |
 | A pull request | The branch it goes into |
 | A push to `feat/**` | The point where the branch left `main` |
-| A push to `main` | What `main` had before the push |
+| A push to `main` | What was there when `testing` was last published ([channels.md](channels.md)) |
 | Started by hand | Nothing: everything is built |
 
 - **Only recipes changed:** `xr-php plan` says which PHP lines and systems get
@@ -45,7 +45,13 @@ bash scripts/plan.sh main   # what your branch would build
    index are signed, with keys made there, and checked as who downloads them has
    to ([signing.md](signing.md)).
 
-The check named `build` is the sum of all this. It exists even when there is
+On `main`, and only there, what passed is then signed, published in `testing` and
+installed from there: [channels.md](channels.md).
+
+Before anything is built, `scripts/check-numbers.sh` refuses a package that
+changed and did not get a new number.
+
+The check named `build` is the sum of all this, but the publication. It exists even when there is
 nothing to build, so the protection of `main` always has its answer.
 
 ## The tests of PHP itself
@@ -84,8 +90,8 @@ Those tests run once more with a policy that accepts them
 ## Where the results are
 
 - **Logs:** the branch `ci-reports`, rewritten by every push that builds.
-- **Packages:** at the bottom of the page of the run, for 7 days. They are not
-  signed and not for servers.
+- **Packages:** in the releases ([channels.md](channels.md)). The ones at the bottom
+  of the page of the run, for 7 days, are not signed and not for servers.
 
 ## Who may do what
 

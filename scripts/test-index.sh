@@ -71,6 +71,8 @@ inside -v "$work/index:/index:ro" "$image" bash /tests/index.sh
 echo "==> signatures.sh on $system"
 inside -v "$packages:/unsigned:ro" -v "$work/stranger:/stranger:ro" \
     -v "$public/testing/packages.asc:/public.asc:ro" "$image" bash /tests/signatures.sh
+echo "==> channel.sh on $system"
+inside -v "$public/testing/packages.asc:/public.asc:ro" "$image" bash /tests/channel.sh
 
 echo "==> test-keys.sh, as with the real ones"
 XR_INDEX_KEY="$(cat "$private/stable/index.key")" XR_PACKAGES_KEY="$(cat "$private/stable/packages.key")" \

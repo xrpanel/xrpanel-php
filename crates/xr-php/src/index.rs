@@ -146,8 +146,10 @@ pub struct Entry {
     pub license: String,
     /// The packages of this index it needs, in the same system.
     pub needs: Vec<String>,
-    /// The name of the file, without an address: where the files are is a
-    /// setting of who reads the index.
+    /// The directory the file is in, `testing-12`: the number of the index it was
+    /// published with. What comes before it is a setting of who reads the index.
+    pub place: String,
+    /// The name of the file.
     pub file: String,
     /// The size of the file, in bytes.
     pub size: u64,
@@ -312,6 +314,32 @@ impl Index {
         Ok(index)
     }
 
+    /// Reads an index of the past, to know what was published: one of this channel
+    /// that somebody we believe signed, whatever its dates and its number.
+    ///
+    /// # Errors
+    ///
+    /// The first reason to refuse it.
+    pub fn of_the_past(
+        text: &[u8],
+        signature: &str,
+        channel: Channel,
+        trusted: &Trusted,
+    ) -> Result<Self, Refusal> {
+        trusted
+            .verify(text, signature)
+            .map_err(Refusal::Signature)?;
+        let index = Self::parse(text)?;
+        if index.channel == channel {
+            Ok(index)
+        } else {
+            Err(Refusal::Channel {
+                expected: channel,
+                found: index.channel,
+            })
+        }
+    }
+
     /// The entry of a file with this name.
     #[must_use]
     pub fn entry(&self, file: &str) -> Option<&Entry> {
@@ -449,6 +477,7 @@ impl Entry {
             && plain(&self.release, b".")
             && plain(&self.arch, b"_")
             && plain(&self.system, b"-")
+            && plain(&self.place, b"-")
             && self.file == self.file_name();
         if !good {
             return Err(format!("{:?} is not the name of a package", self.file));

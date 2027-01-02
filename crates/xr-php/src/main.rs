@@ -10,7 +10,9 @@ use clap::{Parser, Subcommand};
 use xr_php::index::Channel;
 use xr_php::recipe::{System, Version};
 use xr_php::source::{self, Checked, Origin};
-use xr_php::{Catalogue, Problem, containerfile, library, outside, packages, plan, rules, spec};
+use xr_php::{
+    Catalogue, Problem, containerfile, library, numbers, outside, packages, plan, rules, spec,
+};
 
 /// The recipes of the PHP packages.
 #[derive(Debug, Parser)]
@@ -35,6 +37,13 @@ enum Command {
         /// Without them, everything is.
         #[arg(long)]
         since: Option<PathBuf>,
+    },
+    /// Says which packages changed since they were published, and did not get a new
+    /// number.
+    Numbers {
+        /// The recipes as they were when the last index was published.
+        #[arg(long)]
+        published: PathBuf,
     },
     /// Writes the file that makes the build image of a system.
     Containerfile {
@@ -149,6 +158,18 @@ enum Command {
         /// Files to check against it. Can be given many times.
         #[arg(long)]
         file: Vec<PathBuf>,
+        /// It is an index of the past: it may have expired, and only who signed it
+        /// matters.
+        #[arg(long, conflicts_with = "last")]
+        past: bool,
+    },
+    /// Lists the files of an index, each one with its place.
+    IndexFiles {
+        /// The index.
+        index: PathBuf,
+        /// Only the ones of this system.
+        #[arg(long)]
+        system: Option<String>,
     },
     /// Lists what is in an index, one line for each package.
     ShowIndex {
@@ -210,6 +231,7 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
                 plan::matrix(&plan::plan(catalogue, before.as_ref()))
             ))
         }
+        Command::Numbers { published } => compare_numbers(catalogue, published),
         Command::Containerfile { system } => {
             let system = find_system(catalogue, system)?;
             containerfile::containerfile(catalogue, system)
@@ -283,9 +305,24 @@ fn run(command: &Command, catalogue: &Catalogue) -> Result<String, String> {
         Command::NewKey { .. }
         | Command::SignIndex { .. }
         | Command::CheckIndex { .. }
+        | Command::IndexFiles { .. }
         | Command::ShowIndex { .. } => {
             unreachable!("they are done before the recipes are read")
         }
+    }
+}
+
+/// Did every package that changed get a new number?
+fn compare_numbers(catalogue: &Catalogue, published: &Path) -> Result<String, String> {
+    let Ok(published) = Catalogue::read(published) else {
+        // They were written for another version of this tool.
+        return Ok("the recipes of before cannot be read: nothing was compared\n".to_owned());
+    };
+    let forgotten = numbers::forgotten(catalogue, &published);
+    if forgotten.is_empty() {
+        Ok("numbers: ok\n".to_owned())
+    } else {
+        Err(forgotten.join("\n"))
     }
 }
 

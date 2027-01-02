@@ -228,7 +228,7 @@ fn the_program_signs_only_with_the_key_of_the_channel() {
             "created":"2027-01-01T12:00:00Z","expires":"2027-04-01T12:00:00Z","php":[],
             "packages":[{"name":"xr-lib-x","version":"1","release":"1","system":"almalinux-10",
             "arch":"x86_64","kind":"library","summary":"x","default":false,"development":false,
-            "license":"MIT","needs":[],"file":"xr-lib-x-1-1.x86_64.rpm","size":1,
+            "license":"MIT","needs":[],"place":"stable-1","file":"xr-lib-x-1-1.x86_64.rpm","size":1,
             "sha256":"0000000000000000000000000000000000000000000000000000000000000000"}]}"#,
     )
     .expect("it is written");

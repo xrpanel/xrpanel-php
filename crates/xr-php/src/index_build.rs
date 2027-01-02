@@ -87,6 +87,10 @@ pub fn make(making: Making<'_>) -> Result<Made, Vec<String>> {
         }
     };
 
+    let last = making.published.iter().map(|index| index.number).max();
+    let number = last.unwrap_or(0) + 1;
+    let place = format!("{}-{number}", making.channel);
+
     let mut entries: BTreeMap<(String, String), Entry> = BTreeMap::new();
     let mut new = Vec::new();
     for system in making.systems {
@@ -98,14 +102,16 @@ pub fn make(making: Making<'_>) -> Result<Made, Vec<String>> {
                     continue;
                 }
                 let mut entry = entry(package, system);
-                if let Some((size, digest)) = published.get(entry.file.as_str()) {
-                    entry.size = *size;
-                    (*digest).clone_into(&mut entry.sha256);
+                if let Some(out) = published.get(entry.file.as_str()) {
+                    out.place.clone_into(&mut entry.place);
+                    entry.size = out.size;
+                    out.sha256.clone_into(&mut entry.sha256);
                 } else if let Some(path) = here.get(&entry.file) {
                     match measure(path) {
                         Ok(measured) => (entry.size, entry.sha256) = measured,
                         Err(why) => problems.push(why),
                     }
+                    place.clone_into(&mut entry.place);
                     new.push(path.clone());
                 } else {
                     problems.push(format!("{} was not made", entry.file));
@@ -123,12 +129,11 @@ pub fn make(making: Making<'_>) -> Result<Made, Vec<String>> {
     }
 
     new.sort();
-    let last = making.published.iter().map(|index| index.number).max();
     let index = Index {
         kind: KIND.to_owned(),
         format: FORMAT,
         channel: making.channel,
-        number: last.unwrap_or(0) + 1,
+        number,
         created,
         expires: written(making.now + making.channel.validity()),
         php: lines(making.catalogue),
@@ -172,6 +177,7 @@ fn entry(package: Package, system: &System) -> Entry {
         development: package.development,
         license: package.license,
         needs: package.needs,
+        place: String::new(),
         file: String::new(),
         size: 0,
         sha256: String::new(),
@@ -181,12 +187,14 @@ fn entry(package: Package, system: &System) -> Entry {
 }
 
 /// What each file that was published is. The same name is always the same file.
-fn digests(published: &[Index]) -> Result<BTreeMap<&str, (u64, &str)>, Vec<String>> {
-    let mut all: BTreeMap<&str, (u64, &str)> = BTreeMap::new();
+fn digests(published: &[Index]) -> Result<BTreeMap<&str, &Entry>, Vec<String>> {
+    let mut all: BTreeMap<&str, &Entry> = BTreeMap::new();
     let mut different = Vec::new();
     for entry in published.iter().flat_map(|index| &index.packages) {
-        let this = (entry.size, entry.sha256.as_str());
-        if *all.entry(&entry.file).or_insert(this) != this {
+        let known = *all.entry(&entry.file).or_insert(entry);
+        let same =
+            known.size == entry.size && known.sha256 == entry.sha256 && known.place == entry.place;
+        if !same {
             different.push(format!("{} was published as two files", entry.file));
         }
     }

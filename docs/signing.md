@@ -69,6 +69,14 @@ Under **Settings → Environments** there are two, and each one has two secrets,
 So no other branch, and no pull request, can use a key; and nothing is signed for
 `stable` before somebody presses a button.
 
+Once the environments are there, the maintainer puts the keys in them, and starts
+the proof below, with one command. It compares each key with the public one
+before it sends anything, and there is nothing to copy and paste:
+
+```bash
+bash scripts/set-secrets.sh ~/xrpanel-php-keys
+```
+
 The workflow `keys` shows that the secrets are the right ones. Start it by hand,
 on `main`, each time a secret changes: it signs an empty package and an index that
 expired in 2020, checks them with the public keys above, and keeps nothing.

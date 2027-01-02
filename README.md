@@ -3,8 +3,9 @@
 PHP packages for Enterprise Linux: several PHP versions side by side, built
 from the official PHP sources.
 
-> **Experimental.** Nothing here is ready for a server yet. There are no
-> published packages, and names, paths and formats may still change.
+> **Experimental.** Nothing here is ready for a server yet. What is published is
+> in the channel `testing`, for trying, and names, paths and formats may still
+> change.
 
 ## What this will be
 
@@ -30,6 +31,7 @@ First targets: PHP 8.3, 8.4, 8.5 and 8.6 on AlmaLinux 9 and 10, `x86_64`.
 | [docs/libraries.md](docs/libraries.md) | The libraries the system does not have, and who follows their fixes |
 | [docs/index-format.md](docs/index-format.md) | The index: which packages there are, and how to know if a file is the right one |
 | [docs/signing.md](docs/signing.md) | The keys, what each one signs, and what to do when one is lost |
+| [docs/channels.md](docs/channels.md) | Where the packages are, and how something gets there |
 | [docs/compatibility.md](docs/compatibility.md) | Next to the PHP of Remi and of the system, and what a site may not do |
 
 PHP 8.3, 8.4, 8.5 and 8.6 with their extensions are built in the CI, and tested
